@@ -53,6 +53,7 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Rooted linear quivers](PersistenceModules/algorithms/README.md) | Compute section dimensions after every single arrow deletion, including failures that cut off a subtree. |
 | [Battery storage](ObstacleProblems/algorithms/README.md) | Compute the full solar-rating curves for grid imports and spill on a finite or contractive periodic trace. |
 | [Switched error bounds](SwitchedHybridControl/algorithms/README.md) | Compute jointly attainable offset margins for new transitions entering the same mode. |
+| [Parametric germs](SwitchedHybridControl/algorithms/parametric-germs.md) | Compute one-sided Taylor coefficients, to any order, of a worst-case reachable value in a design parameter through nonlinear monotone stages, in one shortest-path pass. |
 | [Single storage interventions](ObstacleProblems/algorithms/pulse-response.md) | Compute the changes in shortage, spill and terminal charge from one signed injection at a chosen time, through any deadline. |
 | [Routes under interval uncertainty](ProgramSemantics/algorithms/README.md) | Find one sequence of actions guaranteed to take every possible initial state and outcome into a target band. |
 | [Quantum measurement reports](QuantumChannels/algorithms/README.md) | For each report, find the cheapest set of other reports whose suppression makes that report affect detection by the deadline. |
