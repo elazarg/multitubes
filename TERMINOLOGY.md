@@ -63,6 +63,9 @@ file maps them to the canonical term and the module that develops it.
 | path closure | The join over all walks of transported lower data (`pathClosure`, `maxIncomingWeight`). | path envelope |
 | least lax majorant | The least lax section above given lower data (`leastLaxMajorant`). | |
 | Bellman operator | `lower ⊔ incomingSup` (`bellman`). | |
+| tight edge | An edge whose edge map carries the source value of a family exactly to its target value (`IsTightAt`). A *tight closed walk* has only tight edges; its base is a tight cycle vertex (`IsTightCycleVertex`). | critical edge, outside the critical graph of a cycle mean |
+| filtered closure | The join of transported lower data over walks of weight at most a bound (`filteredClosure`); its lax-section form uses the *graded transport* (`graded`). | cost closure |
+| accepted generator | A weighted fiber element whose joins (`generatorJoin`) compute the filtered closure under the generator criterion. | |
 | relation | The parameter of a relation-parametric statement, which need not be an order. | comparison relation |
 
 ## Quantitative layers
@@ -70,6 +73,8 @@ file maps them to the canonical term and the module that develops it.
 | Term | Meaning | Not |
 | --- | --- | --- |
 | slope, shift, floor | The coefficients of a max-affine label `x ↦ max floor (shift + slope * x)`. Queueing names (retention, service) may gloss them in the reflection files. | gain, bias, offset, rate |
+| cap | The upper clamp of an upper-clamped affine map `x ↦ min cap (shift + slope * x)`, dual to *floor*. | ceiling |
+| nonnegative Möbius map | `x ↦ (a x + b)/(c x + d)` with `a, b, c ≥ 0`, `d > 0` and `ad - bc ≥ 0` (`IsNonnegMobius`); also called linear-fractional. Riccati covariance updates and Beverton–Holt maps are examples. | |
 | defect | The per-edge failure of an inequality: positive when violated, the negative of LP slack. | edge slack |
 | residual | The per-row or per-branch failure, as in `WorstResidualAtMost`. | |
 | slack | Only LP complementary slackness. | |
@@ -107,6 +112,7 @@ Domain readings in the application packages are collected in
 | balance (gain graphs) | flat labelling | [`Graph/WalkLabel`](Maths/Graph/WalkLabel.lean), [`Multitubes/Switching`](Maths/Multitubes/Switching.lean) |
 | Bellman equation, Bellman operator | Bellman operator | [`Multitubes/Closure`](Maths/Multitubes/Closure.lean), [`Mixed/Bellman`](Maths/Multitubes/Mixed/Bellman.lean) |
 | Bellman-Ford criterion, difference constraints, feasible potential | potential | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
+| Beverton–Holt map, linear-fractional map | nonnegative Möbius map | [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
 | chaotic iteration, worklist | fair local relaxation | [`Multitubes/Worklist`](Maths/Multitubes/Worklist.lean) |
 | circuit (of a graph), cycle | closed walk, simple cycle | [`Graph/EdgeGraph`](Maths/Graph/EdgeGraph.lean), [`Additive/Cycles`](Maths/Multitubes/Additive/Cycles.lean) |
 | circulation, flow decomposition | circulation | [`Graph/Circulation`](Maths/Graph/Circulation.lean), [`Additive/CirculationDecomposition`](Maths/Multitubes/Additive/CirculationDecomposition.lean) |
@@ -114,7 +120,9 @@ Domain readings in the application packages are collected in
 | coboundary, tension, Kirchhoff voltage law | section of translation transport | [`Additive/Exact`](Maths/Multitubes/Additive/Exact.lean) |
 | connection, parallel transport, holonomy, monodromy | transport, walk map, holonomy | [`Multitubes/Basic`](Maths/Multitubes/Basic.lean), [`Multitubes/ElementsGraph`](Maths/Multitubes/ElementsGraph.lean) |
 | covering graph, derived graph, graph of elements | graph of elements | [`Multitubes/ElementsGraph`](Maths/Multitubes/ElementsGraph.lean) |
+| critical columns, eigenspace generation | tight closed walk, holonomy fixed point | [`Multitubes/HolonomyGeneration`](Maths/Multitubes/HolonomyGeneration.lean) |
 | critical graph, Kleene star, max-plus eigenvector | critical graph, eigenvector | [`Additive/CriticalGraph`](Maths/Multitubes/Additive/CriticalGraph.lean), [`Additive/Eigenvector`](Maths/Multitubes/Additive/Eigenvector.lean) |
+| Dijkstra's algorithm, Knuth's generalization, greedy closure | filtered closure, accepted generator | [`Multitubes/FilteredClosure`](Maths/Multitubes/FilteredClosure.lean) |
 | Euler circuit, Hierholzer | Eulerian trail | [`Graph/EulerianTrail`](Maths/Graph/EulerianTrail.lean) |
 | Farkas lemma, Fourier-Motzkin, infeasibility certificate | Farkas certificate, theorem of the alternative | [`LinearProgramming/FourierMotzkin`](Maths/LinearProgramming/FourierMotzkin.lean), [`FiniteInequality/Basic`](Maths/Multitubes/FiniteInequality/Basic.lean) |
 | frustration index | frustration | [`Multitubes/Frustration`](Maths/Multitubes/Frustration.lean) |
@@ -136,6 +144,8 @@ Domain readings in the application packages are collected in
 | quiver representation, path category | transport, path category | [`Multitubes/Category`](Maths/Multitubes/Category.lean), [`Graph/PathCategory`](Maths/Graph/PathCategory.lean) |
 | reduced cost, Johnson reweighting | defect | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
 | shortest path, longest path | path closure | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean), [`Additive/Budget`](Maths/Multitubes/Additive/Budget.lean) |
+| single crossing | running composites of concave maps | [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
+| standard interference function, concave Perron–Frobenius | uniqueness of Bellman fixed points | [`Multitubes/HolonomyGeneration`](Maths/Multitubes/HolonomyGeneration.lean), [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
 | strongly connected component, condensation | strongly connected component | [`Graph/Condensation`](Maths/Graph/Condensation.lean) |
 | subeigenvector, subinvariant vector | subeigenvector | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
 | TVPI system, loop residue, two variables per inequality | lax section of max-affine transport | [`MaxAffine/Sections`](Maths/Multitubes/MaxAffine/Sections.lean), [`MaxAffine/Farkas`](Maths/Multitubes/MaxAffine/Farkas.lean) |

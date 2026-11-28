@@ -9,6 +9,7 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.List.Chain
 public import Mathlib.Data.Set.CoeSort
 
+import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.List.ChainOfFn
 import Mathlib.Data.List.Count
 import Mathlib.Data.List.Nodup
@@ -78,6 +79,9 @@ circulations, and application-specific semantics belong in files that import thi
 * `Maths.EdgeGraph.exists_walk_length_eq_forall_mem_edges` and
   `Maths.EdgeGraph.exists_walk_length_eq`: when every vertex has an incoming edge of some
   kind, every vertex ends walks of every length along edges of that kind.
+* `Maths.EdgeGraph.exists_closedWalk_of_forall_exists_incoming`: on finitely many edges, a
+  vertex predicate propagated backwards along selected edges holds at the base of a nonempty
+  closed walk of selected edges.
 * `Maths.EdgeGraph.exists_source_eq`: a vertex with an incoming edge that reaches every vertex
   has an outgoing edge.
 * `Maths.linkedTo_source_of_mem_edges` and `Maths.linkedTo_target_of_mem_edges`: a closed
@@ -896,6 +900,45 @@ theorem exists_source_eq {vertex : V} (hin : ∃ e : E, G.target e = vertex)
   obtain ⟨e, he⟩ := hin
   obtain ⟨walk⟩ := hreach (G.source e)
   exact hne e (hstay walk)
+
+/-- **Backward tracing closes up.**  On a graph with finitely many edges, let `P` be a vertex
+predicate such that every vertex satisfying `P` is the target of a selected edge whose source
+satisfies `P`.  Then `P` holds at the base of a nonempty closed walk all of whose edges are
+selected. -/
+theorem exists_closedWalk_of_forall_exists_incoming [Finite E] {P : V → Prop} {Q : E → Prop}
+    (hstep : ∀ vertex, P vertex → ∃ edge, G.target edge = vertex ∧ Q edge ∧ P (G.source edge))
+    {vertex : V} (hvertex : P vertex) :
+    ∃ base, P base ∧
+      ∃ cycle : G.Walk base base, 0 < cycle.length ∧ ∀ edge ∈ cycle.edges, Q edge := by
+  have key : ∀ n : ℕ, ∃ start, P start ∧ ∃ walk : G.Walk start vertex, walk.length = n ∧
+      ∀ edge ∈ walk.edges, Q edge ∧ P (G.target edge) := by
+    intro n
+    induction n with
+    | zero => exact ⟨vertex, hvertex, .nil, rfl, by simp⟩
+    | succ n ih =>
+        obtain ⟨start, hstart, walk, hlength, hwalk⟩ := ih
+        obtain ⟨edge, rfl, hedge, hsource⟩ := hstep start hstart
+        refine ⟨G.source edge, hsource, (Walk.singleton edge).append walk, ?_, ?_⟩
+        · rw [Walk.length_append, Walk.length_singleton, hlength, Nat.add_comm]
+        · intro edge' hedge'
+          rw [Walk.edges_append, Walk.edges_singleton, List.singleton_append,
+            List.mem_cons] at hedge'
+          rcases hedge' with rfl | hedge'
+          · exact ⟨hedge, hstart⟩
+          · exact hwalk edge' hedge'
+  have := Fintype.ofFinite E
+  obtain ⟨start, -, walk, hlength, hwalk⟩ := key (Fintype.card E + 1)
+  have hdup : ¬ walk.visited.Nodup := fun hnodup => by
+    have hle := (walk.edges_nodup_of_visited_nodup hnodup).length_le_card
+    rw [Walk.edges_length, hlength] at hle
+    omega
+  obtain ⟨base, before, cycle, after, hpos, hedges⟩ := walk.exists_closedSubwalk_of_not_nodup hdup
+  have hcycle : ∀ edge ∈ cycle.edges, Q edge ∧ P (G.target edge) := fun edge hedge =>
+    hwalk edge (by rw [hedges]; simp [hedge])
+  obtain ⟨last, _, hlast, hlastEdges⟩ := cycle.exists_last_edge hpos
+  refine ⟨base, ?_, cycle, hpos, fun edge hedge => (hcycle edge hedge).1⟩
+  rw [← hlast]
+  exact (hcycle last (by simp [hlastEdges])).2
 
 end EdgeGraph
 

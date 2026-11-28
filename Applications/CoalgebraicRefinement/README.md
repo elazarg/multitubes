@@ -15,3 +15,8 @@ The model permits different state and observation types on the two sides and an 
 relation between observations. Nondeterministic, probabilistic, and other functor-specific
 relation liftings require their own semantics; the transport and fixed-point organization does
 not prescribe them.
+
+An executable algorithm finds the cheapest distinguishing word of two weighted automata. More
+generally, it computes the cost filtration and the cheapest detected walk of any linear
+transport, accepting walk vectors in cost order when they enlarge the span at their vertex.
+[Cheapest distinguishing words](algorithms/cheapest-distinguishing-word.md)

@@ -65,6 +65,9 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Individual calibration replacements](CellularSheaves/algorithms/calibration-replacement.md) | Compute the best uniform fit after any one comparison changes, and find all replacement offsets that meet a given tolerance. |
 | [Migration round trips](DataMigration/algorithms/round-trip-audit.md) | Classify every record by round-trip stability and compute the largest domain of unambiguous registry readback. |
 | [Zero-drift schedules](DiscreteEventSystems/algorithms/periodic-buffers.md) | Realize a connected circulation in compressed form and find every restart phase safe under shared calibration uncertainty. |
+| [Cheapest distinguishing words](CoalgebraicRefinement/algorithms/cheapest-distinguishing-word.md) | Decide whether two weighted automata over the rationals are equivalent, and find a minimum-cost word they weigh differently under arbitrary nonnegative letter costs. |
+| [Population and reservoir windows](RiccatiFiltering/algorithms/concave-windows.md) | On any window of a stocked Beverton–Holt or spill-only storage log, find the peak relative to a cap profile, the first breach, and every starting level that meets all caps. |
+| [Max-coupled Möbius networks](RiccatiFiltering/algorithms/max-coupled-networks.md) | Compute the exact least fixed point when each vertex takes the worst of its incoming Riccati or Beverton–Holt predictions, and decide whether it is the only finite fixed point. |
 
 ## Compiled capstones
 

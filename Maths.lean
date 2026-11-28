@@ -29,6 +29,7 @@ public import Maths.Recursion.TwoSidedReflection
 public import Maths.Recursion.ClampedAffineFixedPoint
 public import Maths.Recursion.InverseCoordinate
 public import Maths.Recursion.CyclicMaxAffine
+public import Maths.Recursion.ConcaveCrossing
 
 -- Linear programming: Fourier-Motzkin elimination and standard-form duality
 public import Maths.LinearProgramming.FourierMotzkin
@@ -48,6 +49,8 @@ public import Maths.Multitubes.Mixed.Bellman
 public import Maths.Multitubes.Category
 public import Maths.Multitubes.Closure
 public import Maths.Multitubes.Worklist
+public import Maths.Multitubes.FilteredClosure
+public import Maths.Multitubes.HolonomyGeneration
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationalClosure

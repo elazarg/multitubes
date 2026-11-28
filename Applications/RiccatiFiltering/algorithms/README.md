@@ -91,3 +91,12 @@ The checker compares the index against direct physical-covariance recurrence and
 - Sinopoli et al. formulate the Kalman recurrence conditional on packet arrivals and analyze expected covariance under random arrivals. Huang and Dey use the peaks of prediction covariance across stochastic loss runs to study stability and tails. Here the logged arrival sequence is fixed, and the envelope variable is the proposed entering covariance for a finite window. [Sinopoli et al., §II–III](https://people.eecs.berkeley.edu/~sastry/pubs/PDFs%20of%20Pubs2000-2005/Publications%20of%20Grad%20Students%2020042005/Sinopoli/SinopoliKalmanFiltering2004.pdf), [Huang and Dey, §II–IV](https://people.math.carleton.ca/~mhuang/cdc06kf.pdf).
 - Dance and Silander represent scalar posterior variance updates as Möbius maps and multiply their $2\times2$ matrices along observation words in a threshold-policy analysis. Vitus et al. use the corresponding numerator and denominator matrix recursion for predictor covariance perturbations in sensor scheduling. The finite-log index uses the relative order of *different prefixes* of one sequence to answer exact peak and preimage queries. [Dance and Silander, §1.1 and Definition 68](https://www.jmlr.org/papers/volume20/17-185/17-185.pdf), [Vitus et al., Theorem 3](https://engineering.purdue.edu/~jianghai/Publication/CDC2010_SensorSch_Bound.pdf).
 - The stack update is the ordered upper-envelope technique used for affine functions. The factorization $P_j=G\circ P_i$ supplies the required crossing order for these nonlinear covariance maps. Generic envelope construction by recursive merging is also established. The contribution substantiated here is this Riccati crossing property and its use for the range and inverse queries above. Literature priority for the combined workload is open. [Bringmann et al., Algorithm 2](https://people.mpi-inf.mpg.de/~kbringma/paper/2014GECCO.pdf), [CGAL envelope construction](https://doc.cgal.org/6.1.3/Envelope_2/index.html).
+
+## Extensions
+
+- [Concave window index](concave-windows.md) applies the same index to every concave
+  composition-closed family, with stocked Beverton–Holt and spill-only storage logs.
+  [Implementation](concave_windows.py), [checker](concave_windows_check.py).
+- [Max-coupled Möbius networks](max-coupled-networks.md) computes exact worst-case fixed points
+  of networks of Riccati or Beverton–Holt maps coupled by maxima.
+  [Implementation](max_coupled_networks.py), [checker](max_coupled_networks_check.py).
