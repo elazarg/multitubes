@@ -88,8 +88,10 @@ the base point sends a right `1`-germ `(c₀, c₁)` to `(F (c₀, θ₀), F' (c
 
 ## TODO
 
-* The order-`k` chain rule for right germs (Faà di Bruno's formula), which would make the
-  order-`k` jet transport of a `C^k` map explicit; its monotonicity
+* The explicit order-`k` jet transport of a `C^k` map of two variables, as the truncated
+  composition of its bivariate Taylor polynomial (Faà di Bruno's formula).  The chain rule along
+  the polynomial curve of a jet is `Maths.HasRightGerm.comp_contDiffAt`, the explicit formula
+  for maps polynomial in the state is `Maths.jetComp`, and monotonicity
   (`Maths.HasRightGerm.toLex_le_comp`) needs no formula.
 
 ## References

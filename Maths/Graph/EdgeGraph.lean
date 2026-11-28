@@ -61,6 +61,8 @@ circulations, and application-specific semantics belong in files that import thi
 
 * `Maths.EdgeGraph.Walk.ext`: a walk is determined by its edge list.
 * `Maths.EdgeGraph.Walk.edges_isChain`: consecutive edges have matching endpoints.
+* `Maths.EdgeGraph.Walk.forall_mem_edges_of_finish`: a vertex property propagating backwards
+  along the edges of a walk from its finish holds along the whole walk.
 * `Maths.EdgeGraph.Walk.reverse_nil`, `reverse_concat`, and `reverse_append`: reversal
   distributes over the basic walk constructors.
 * `Maths.EdgeGraph.Walk.length_reverse`, `edges_reverse`, and `reverse_reverse`:
@@ -852,6 +854,22 @@ theorem nonempty_restrictEdges_of_forall_mem {S : Set E} {start finish : V}
     (walk : (G.restrictEdges S).Walk start finish) :
     (ofRestrictEdges walk).length = walk.length := by
   rw [← edges_length, ← edges_length, edges_ofRestrictEdges, List.length_map]
+
+/-- A vertex property propagating backwards along every edge of a walk, from target to source,
+and holding at the finish, holds at the start and at both endpoints of every edge. -/
+theorem forall_mem_edges_of_finish {P : V → Prop} (walk : G.Walk start finish)
+    (hedge : ∀ edge ∈ walk.edges, P (G.target edge) → P (G.source edge)) (hfinish : P finish) :
+    P start ∧ ∀ edge ∈ walk.edges, P (G.source edge) ∧ P (G.target edge) := by
+  induction walk with
+  | nil => exact ⟨hfinish, by simp⟩
+  | concat edge walk ih =>
+      have hsource := hedge edge (by simp) hfinish
+      obtain ⟨hstart, hwalk⟩ := ih (fun e he => hedge e (by simp [he])) hsource
+      refine ⟨hstart, fun e he => ?_⟩
+      rcases List.mem_append.1 he with he | he
+      · exact hwalk e he
+      · rw [List.mem_singleton.1 he]
+        exact ⟨hsource, hfinish⟩
 
 end Walk
 

@@ -114,7 +114,7 @@ theorem exists_witness_iff_not_filteredClosure_le_ker
   rfl
 
 /-- In a partial order, a set and its upward closure have the same least elements. -/
-private theorem isLeast_iff_isLeast_upward {α : Type*} [PartialOrder α] {low up : Set α}
+theorem isLeast_iff_isLeast_upward {α : Type*} [PartialOrder α] {low up : Set α}
     (hup : ∀ bound, bound ∈ up ↔ ∃ value ∈ low, value ≤ bound) {least : α} :
     IsLeast low least ↔ IsLeast up least := by
   constructor

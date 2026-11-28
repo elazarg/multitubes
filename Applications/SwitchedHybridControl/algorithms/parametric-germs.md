@@ -102,4 +102,4 @@ The searches did not locate a source that runs Dijkstra or Bellman–Ford over l
 
 ## Formalization
 
-Statement 1, the lexicographic comparison on both sides, and monotonicity of jet transport at every order are formalized, with one-sided germs defined by little-o expansions and a bridge from one-sided `C^k` hypotheses ([`OneSidedGerm`](../../../Maths/Recursion/OneSidedGerm.lean)). The higher-order chain rule is not.
+Statement 1, the lexicographic comparison on both sides, and monotonicity of jet transport at every order are formalized, with one-sided germs defined by little-o expansions and a bridge from one-sided `C^k` hypotheses ([`OneSidedGerm`](../../../Maths/Recursion/OneSidedGerm.lean)). The order-`k` chain rule, the explicit jet transport of maps polynomial or rational in the state, and lex-monotonicity of jet transport for maps nondecreasing in the state are formalized too ([`HasRightGerm.comp_contDiffAt`, `jetComp`, `jetInv`, `monotone_jetComp`](../../../Maths/Recursion/GermComposition.lean)). The explicit bivariate Faà di Bruno formula for general `C^k` maps and the label-correcting pass are not.

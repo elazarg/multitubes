@@ -96,4 +96,4 @@ The independent checker uses its own matrix products and Gaussian elimination. O
 
 ## Formalization
 
-The correctness criterion is formalized: a witness of weight at most `c` exists exactly when the filtered closure at weight `c` leaves the kernel of the functional, and the cheapest witness weight is the least such `c` ([`isLeast_witnessWeight_iff`, `exists_witness_iff_exists_generator`](../../../Maths/Multitubes/CheapestWitness.lean)). Seeds enter there at weight zero.
+The correctness criterion is formalized: a witness of weight at most `c` exists exactly when the filtered closure at weight `c` leaves the kernel of the functional, and the cheapest witness weight is the least such `c` ([`isLeast_witnessWeight_iff`, `exists_witness_iff_exists_generator`](../../../Maths/Multitubes/CheapestWitness.lean)). Seeds with entry weights are covered by the weighted filtered closure ([`isLeast_weightedWitnessWeight_iff`](../../../Maths/Multitubes/WeightedSeeds.lean)).

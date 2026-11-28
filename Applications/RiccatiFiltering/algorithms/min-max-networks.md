@@ -132,4 +132,4 @@ Searches on min-max functions, Shapley operators, standard interference function
 
 ## Formalization
 
-Theorem G, the comparison of Theorem U, uniqueness under (K) and its positive variant, and counterexample C3 are formalized ([`MinMaxBellman`](../../../Maths/Multitubes/MinMaxBellman.lean)). The dual generation statement, C1, C2, the saddle point and the solver are not.
+Theorem G, the comparison of Theorem U, uniqueness under (K) and its positive variant, and counterexample C3 are formalized ([`MinMaxBellman`](../../../Maths/Multitubes/MinMaxBellman.lean)). The outer ascent of the solver is formalized: evaluated above the current iterate, max strategies increase, stay below the least fixed point, stop exactly at it, and under (K) with a finite least fixed point reach it within the number of strategies ([`maxStrategyMinMaxIterate_succ_eq_iff`, `IsConcaveOnFinite.maxStrategyMinMaxIterate_eq_lfp`](../../../Maths/Multitubes/MaxStrategyIteration.lean)). The dual generation statement, C1, C2, the saddle point and the inner descent are not.
