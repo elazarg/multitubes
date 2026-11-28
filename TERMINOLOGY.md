@@ -74,8 +74,8 @@ file maps them to the canonical term and the module that develops it.
 | --- | --- | --- |
 | slope, shift, floor | The coefficients of a max-affine label `x ↦ max floor (shift + slope * x)`. Queueing names (retention, service) may gloss them in the reflection files. | gain, bias, offset, rate |
 | cap | The upper clamp of an upper-clamped affine map `x ↦ min cap (shift + slope * x)`, dual to *floor*. | ceiling |
-| concave on finite values | A transport with fibers `[0, ∞]` agreeing on finite values with a real transport whose edge maps are concave, nondecreasing self-maps of `[0, ∞)` (`IsConcaveOnFinite`); its *real holonomies* are the holonomies of that real transport. | |
-| nonnegative Möbius map | `x ↦ (a x + b)/(c x + d)` with `a, b, c ≥ 0`, `d > 0` and `ad - bc ≥ 0` (`IsNonnegMobius`); also called linear-fractional. Riccati covariance updates and Beverton–Holt maps are examples. | |
+| concave on finite values | A transport with fibers `[0, ∞]` agreeing on finite values with a real transport whose edge maps are concave, nondecreasing self-maps of `[0, ∞)` (`IsConcaveOnFinite`); its *real holonomies* are the holonomies of that real transport. The *extension to `[0, ∞]`* of a real transport (`ennrealExtension`) sends `∞` to the limit at infinity. | |
+| nonnegative Möbius map | `x ↦ (a x + b)/(c x + d)` with `a, b, c ≥ 0`, `d > 0` and `ad - bc ≥ 0` (`IsNonnegMobius`); also called linear-fractional. Riccati covariance updates and Beverton–Holt maps are examples. A *Möbius transport* (`ofMobius`) has such maps as edge maps; its walk maps are the maps of the walk labels, the ordered products of the edge matrices. | |
 | defect | The per-edge failure of an inequality: positive when violated, the negative of LP slack. | edge slack |
 | residual | The per-row or per-branch failure, as in `WorstResidualAtMost`. | |
 | slack | Only LP complementary slackness. | |

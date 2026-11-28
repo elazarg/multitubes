@@ -86,6 +86,10 @@ given explicit composition laws, in the manner of the transfer summaries:
   `Maths.ConcaveCrossing.UpperClampedAffine.isConcaveMonotoneSelfMap` - the clamped affine family.
 * `Maths.ConcaveCrossing.mobius_mul`, `Maths.ConcaveCrossing.IsNonnegMobius.mul`,
   `Maths.ConcaveCrossing.IsNonnegMobius.isConcaveMonotoneSelfMap` - the Möbius family.
+* `Maths.ConcaveCrossing.IsNonnegMobius.mobius_zero_pos_iff`,
+  `Maths.ConcaveCrossing.IsNonnegMobius.forall_pos_mobius_ne_iff`,
+  `Maths.ConcaveCrossing.IsNonnegMobius.eqOn_id_Icc_iff` - the hypotheses of the fixed-point
+  comparisons, read off the matrix entries.
 
 ## Implementation notes
 
@@ -348,6 +352,10 @@ matrix. -/
 def mobius (M : Matrix (Fin 2) (Fin 2) ℝ) (x : ℝ) : ℝ :=
   (M 0 0 * x + M 0 1) / (M 1 0 * x + M 1 1)
 
+/-- The linear-fractional map of the identity matrix is the identity. -/
+@[simp] theorem mobius_one (x : ℝ) : mobius 1 x = x := by
+  simp [mobius]
+
 /-- The composite of two linear-fractional maps is the map of the product matrix, wherever the
 inner denominator does not vanish. -/
 theorem mobius_mul (M N : Matrix (Fin 2) (Fin 2) ℝ) {x : ℝ} (hx : N 1 0 * x + N 1 1 ≠ 0) :
@@ -458,6 +466,64 @@ theorem concaveOn (hM : IsNonnegMobius M) : ConcaveOn ℝ (Ici 0) (mobius M) := 
 theorem isConcaveMonotoneSelfMap (hM : IsNonnegMobius M) :
     IsConcaveMonotoneSelfMap (mobius M) :=
   ⟨hM.concaveOn, hM.monotoneOn, hM.mapsTo⟩
+
+/-- A nonnegative Möbius map is positive at `0` exactly when its upper right entry is
+positive. -/
+theorem mobius_zero_pos_iff (hM : IsNonnegMobius M) : 0 < mobius M 0 ↔ 0 < M 0 1 := by
+  simp only [mobius, mul_zero, zero_add]
+  exact div_pos_iff_of_pos_right hM.pos_11
+
+/-- **Positive fixed points.**  A nonnegative Möbius map vanishing at `0`, that is with
+`M 0 1 = 0`, has no positive fixed point exactly when either `M 1 0 = 0` and the map is not the
+identity, `M 0 0 ≠ M 1 1`, or `M 1 0 > 0` and its slope `M 0 0 / M 1 1` at `0` is at most `1`.
+The positive fixed points are then the solutions `p` of `M 0 0 = M 1 0 * p + M 1 1`. -/
+theorem forall_pos_mobius_ne_iff (hM : IsNonnegMobius M) (h01 : M 0 1 = 0) :
+    (∀ p : ℝ, 0 < p → mobius M p ≠ p) ↔
+      (M 1 0 = 0 → M 0 0 ≠ M 1 1) ∧ (0 < M 1 0 → M 0 0 ≤ M 1 1) := by
+  have hfix : ∀ p : ℝ, 0 < p → (mobius M p = p ↔ M 0 0 = M 1 0 * p + M 1 1) := by
+    intro p hp
+    rw [mobius, div_eq_iff (hM.denom_pos hp.le).ne', h01, add_zero]
+    constructor
+    · intro h
+      refine mul_left_cancel₀ hp.ne' ?_
+      linear_combination h
+    · intro h
+      rw [h]
+      ring
+  constructor
+  · intro H
+    refine ⟨fun h10 h => H 1 one_pos ((hfix 1 one_pos).2 (by rw [h10, h]; ring)), fun h10 => ?_⟩
+    by_contra hlt
+    have hp : 0 < (M 0 0 - M 1 1) / M 1 0 := div_pos (sub_pos.2 (not_le.1 hlt)) h10
+    refine H _ hp ((hfix _ hp).2 ?_)
+    field_simp
+    ring
+  · rintro ⟨h0, hpos⟩ p hp h
+    have h := (hfix p hp).1 h
+    rcases hM.nonneg_10.eq_or_lt with h10 | h10
+    · exact h0 h10.symm (by rw [h, ← h10]; ring)
+    · nlinarith [hpos h10, mul_pos h10 hp]
+
+/-- **Identity on an interval.**  A nonnegative Möbius map is the identity on `[0, p]` for some
+`0 < p` exactly when its matrix is a positive multiple of the identity matrix. -/
+theorem eqOn_id_Icc_iff (hM : IsNonnegMobius M) {p : ℝ} (hp : 0 < p) :
+    EqOn (mobius M) id (Icc 0 p) ↔ M 0 1 = 0 ∧ M 1 0 = 0 ∧ M 0 0 = M 1 1 := by
+  have hd := hM.pos_11
+  constructor
+  · intro h
+    have h0 := h (left_mem_Icc.2 hp.le)
+    have h1 := h (right_mem_Icc.2 hp.le)
+    have h2 := h (show p / 2 ∈ Icc 0 p from ⟨by positivity, by linarith⟩)
+    simp only [mobius, id, mul_zero, zero_add, div_eq_zero_iff, hd.ne', or_false] at h0
+    rw [mobius, id, div_eq_iff (hM.denom_pos hp.le).ne', h0, add_zero] at h1
+    rw [mobius, id, div_eq_iff (hM.denom_pos (by positivity)).ne', h0, add_zero] at h2
+    have h10 : M 1 0 = 0 := by nlinarith [mul_pos hp hp]
+    refine ⟨h0, h10, ?_⟩
+    rw [h10] at h1
+    nlinarith
+  · rintro ⟨h01, h10, h00⟩ x -
+    simp only [mobius, id, h01, h10, h00, zero_mul, zero_add, add_zero]
+    field_simp
 
 end IsNonnegMobius
 

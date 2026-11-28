@@ -33,10 +33,21 @@ is the least lax majorant.
 Finiteness of the fixed point is necessary: an edge map may fix `∞` even when its finite part
 is a concave map with a positive value at `0`, so `∞` can be a second fixed point.
 
+Every real transport with concave, nondecreasing self-maps of `[0, ∞)` as edge maps is the finite
+part of a monotone transport on `[0, ∞]`, its extension sending `∞` to the limit at infinity.
+For edge maps that are linear-fractional maps of nonnegative Möbius matrices, the real holonomy
+of a closed walk is, on `[0, ∞)`, the linear-fractional map of its cycle label, the ordered
+product of the edge matrices, and the hypotheses of the uniqueness theorems become conditions on
+the entries of these products.
+
 ## Main definitions
 
 * `Maths.Transport.IsConcaveOnFinite`: a transport with fibers `[0, ∞]` agrees on finite values
   with a real transport whose edge maps are concave, nondecreasing self-maps of `[0, ∞)`.
+* `Maths.Transport.ennrealExtension`: the extension of a transport with real fibers to fibers
+  `[0, ∞]`.
+* `Maths.Transport.ofMobius`: the transport with real fibers whose edge maps are the
+  linear-fractional maps of a labelling by `2 × 2` matrices.
 
 ## Main results
 
@@ -55,6 +66,16 @@ is a concave map with a positive value at `0`, so `∞` can be a second fixed po
   `Maths.Transport.IsConcaveOnFinite.eq_of_bellman_eq_of_pos`: the comparison with positive
   pre-fixed points, and uniqueness for positive lower data, when no real holonomy is the
   identity on an interval `[0, p]` with `0 < p`.
+
+* `Maths.Transport.isMonotone_ennrealExtension` and
+  `Maths.Transport.isConcaveOnFinite_ennrealExtension`: the extension to `[0, ∞]` is monotone,
+  and is concave on finite values when the real edge maps are.
+* `Maths.Transport.isNonnegMobius_walkLabel`, `Maths.Transport.walkMap_ofMobius`,
+  `Maths.Transport.holonomy_ofMobius`, and `Maths.Transport.isConcaveOnFinite_ofMobius`: walk
+  maps of Möbius transports are the linear-fractional maps of the walk labels.
+* `Maths.Transport.IsConcaveOnFinite.eq_leastLaxMajorant_of_bellman_eq_of_mobius` and
+  `Maths.Transport.IsConcaveOnFinite.eq_leastLaxMajorant_of_bellman_eq_of_pos_of_mobius`:
+  **uniqueness for Möbius networks**, with the hypotheses on the entries of cycle labels.
 
 ## Implementation notes
 
@@ -104,6 +125,86 @@ structure IsConcaveOnFinite (T : Transport G fun _ : V => ℝ≥0∞)
   /-- On finite values the edge maps agree with the real edge maps. -/
   edgeMap_ofReal : ∀ edge {x : ℝ}, 0 ≤ x →
     T.edgeMap edge (ENNReal.ofReal x) = ENNReal.ofReal (R.edgeMap edge x)
+
+/-! ### The extension to `[0, ∞]` -/
+
+/-- The extension of a transport with real fibers to fibers `[0, ∞]`: the edge map at `x` is the
+join of the real edge map over the nonnegative reals at most `x`.  For edge maps nondecreasing
+on `[0, ∞)` it agrees with the real edge map on finite values
+(`Maths.Transport.ennrealExtension_edgeMap_ofReal`), and its value at `∞` is the limit of the
+real edge map at infinity. -/
+def ennrealExtension (R : Transport G fun _ : V => ℝ) : Transport G fun _ : V => ℝ≥0∞ where
+  edgeMap edge x :=
+    ⨆ (y : ℝ) (_ : 0 ≤ y) (_ : ENNReal.ofReal y ≤ x), ENNReal.ofReal (R.edgeMap edge y)
+
+/-- The extension to `[0, ∞]` has monotone edge maps. -/
+theorem isMonotone_ennrealExtension (R : Transport G fun _ : V => ℝ) :
+    R.ennrealExtension.IsMonotone := fun _ _ _ hxx' =>
+  iSup₂_mono fun _ _ => iSup_mono' fun hle => ⟨hle.trans hxx', le_rfl⟩
+
+/-- On finite values the extension to `[0, ∞]` of an edge map nondecreasing on `[0, ∞)` is that
+edge map. -/
+theorem ennrealExtension_edgeMap_ofReal {R : Transport G fun _ : V => ℝ} {edge : E}
+    (hR : MonotoneOn (R.edgeMap edge) (Ici 0)) {x : ℝ} (hx : 0 ≤ x) :
+    R.ennrealExtension.edgeMap edge (ENNReal.ofReal x) = ENNReal.ofReal (R.edgeMap edge x) := by
+  refine le_antisymm (iSup₂_le fun y hy => iSup_le fun hyx => ?_)
+    (le_iSup₂_of_le x hx (le_iSup_of_le le_rfl le_rfl))
+  exact ENNReal.ofReal_le_ofReal (hR hy hx ((ENNReal.ofReal_le_ofReal_iff hx).1 hyx))
+
+/-- A transport with real fibers whose edge maps are concave, nondecreasing self-maps of
+`[0, ∞)` is the finite part of its extension to `[0, ∞]`. -/
+theorem isConcaveOnFinite_ennrealExtension {R : Transport G fun _ : V => ℝ}
+    (hR : ∀ edge, IsConcaveMonotoneSelfMap (R.edgeMap edge)) :
+    IsConcaveOnFinite R.ennrealExtension R :=
+  ⟨hR, fun edge _ hx => ennrealExtension_edgeMap_ofReal (hR edge).monotoneOn hx⟩
+
+/-! ### Möbius transports -/
+
+/-- The transport with real fibers whose edge maps are the linear-fractional maps of a labelling
+by `2 × 2` matrices. -/
+def ofMobius (G : EdgeGraph V E) (M : E → Matrix (Fin 2) (Fin 2) ℝ) :
+    Transport G fun _ : V => ℝ :=
+  ofEdgeAct G ℝ fun edge => mobius (M edge)
+
+variable {M : E → Matrix (Fin 2) (Fin 2) ℝ}
+
+@[simp] theorem ofMobius_edgeMap (edge : E) : (ofMobius G M).edgeMap edge = mobius (M edge) :=
+  rfl
+
+/-- Walk labels of a labelling by nonnegative Möbius matrices are nonnegative Möbius matrices. -/
+theorem isNonnegMobius_walkLabel (hM : ∀ edge, IsNonnegMobius (M edge)) {start finish : V}
+    (walk : G.Walk start finish) : IsNonnegMobius (walkLabel M walk) := by
+  induction walk with
+  | nil => exact IsNonnegMobius.one
+  | concat edge walk ih => exact (hM edge).mul ih
+
+/-- **Walk maps of Möbius transports.**  For a labelling by nonnegative Möbius matrices, the walk
+map on `[0, ∞)` is the linear-fractional map of the walk label, the product of the edge matrices
+with the last edge leftmost. -/
+theorem walkMap_ofMobius (hM : ∀ edge, IsNonnegMobius (M edge)) {start finish : V}
+    (walk : G.Walk start finish) {x : ℝ} (hx : 0 ≤ x) :
+    (ofMobius G M).walkMap walk x = mobius (walkLabel M walk) x := by
+  induction walk with
+  | nil => simp
+  | concat edge walk ih =>
+      rw [walkMap_concat, ih, walkLabel_concat, ofMobius_edgeMap,
+        mobius_mul _ _ ((isNonnegMobius_walkLabel hM walk).denom_pos hx).ne']
+
+/-- For a labelling by nonnegative Möbius matrices, the holonomy of a closed walk on `[0, ∞)` is
+the linear-fractional map of its cycle label. -/
+theorem holonomy_ofMobius (hM : ∀ edge, IsNonnegMobius (M edge)) {base : V}
+    (cycle : G.Walk base base) {x : ℝ} (hx : 0 ≤ x) :
+    (ofMobius G M).holonomy cycle x = mobius (walkLabel M cycle) x :=
+  walkMap_ofMobius hM cycle hx
+
+/-- A transport with fibers `[0, ∞]` agreeing on finite values with the linear-fractional maps of
+nonnegative Möbius matrices is concave on finite values. -/
+theorem isConcaveOnFinite_ofMobius {T : Transport G fun _ : V => ℝ≥0∞}
+    (hM : ∀ edge, IsNonnegMobius (M edge))
+    (hT : ∀ edge {x : ℝ}, 0 ≤ x →
+      T.edgeMap edge (ENNReal.ofReal x) = ENNReal.ofReal (mobius (M edge) x)) :
+    IsConcaveOnFinite T (ofMobius G M) :=
+  ⟨fun edge => (hM edge).isConcaveMonotoneSelfMap, hT⟩
 
 namespace IsConcaveOnFinite
 
@@ -248,6 +349,51 @@ theorem eq_of_bellman_eq_of_pos [Finite E] (hmono : T.IsMonotone) (hT : IsConcav
     (hw : T.bellman lower w = w) (hwfin : ∀ vertex, w vertex ≠ ∞) : y = w :=
   (hT.eq_leastLaxMajorant_of_bellman_eq_of_pos hmono hcycle hlowerpos hy hyfin).trans
     (hT.eq_leastLaxMajorant_of_bellman_eq_of_pos hmono hcycle hlowerpos hw hwfin).symm
+
+/-! ### Möbius networks -/
+
+/-- **Uniqueness for Möbius networks.**  Let the edge maps be, on finite values, the
+linear-fractional maps of nonnegative Möbius matrices, and suppose the cycle label `P` of every
+nonempty closed walk has `P 0 1 > 0`, or else has `P 0 0 ≠ P 1 1` when `P 1 0 = 0` and
+`P 0 0 ≤ P 1 1` when `P 1 0 > 0`.  Then every finite fixed point of the Bellman operator is the
+least lax majorant of the lower data.  Closed walk by closed walk, the condition on `P` is
+equivalent to the hypothesis of
+`Maths.Transport.IsConcaveOnFinite.eq_leastLaxMajorant_of_bellman_eq` on the real holonomy. -/
+theorem eq_leastLaxMajorant_of_bellman_eq_of_mobius [Finite E] (hmono : T.IsMonotone)
+    (hM : ∀ edge, IsNonnegMobius (M edge)) (hT : IsConcaveOnFinite T (ofMobius G M))
+    (hcycle : ∀ (base : V) (cycle : G.Walk base base), 0 < cycle.length →
+      0 < walkLabel M cycle 0 1 ∨
+        (walkLabel M cycle 1 0 = 0 → walkLabel M cycle 0 0 ≠ walkLabel M cycle 1 1) ∧
+          (0 < walkLabel M cycle 1 0 → walkLabel M cycle 0 0 ≤ walkLabel M cycle 1 1))
+    {lower y : ∀ _ : V, ℝ≥0∞} (hy : T.bellman lower y = y) (hyfin : ∀ vertex, y vertex ≠ ∞) :
+    y = T.leastLaxMajorant lower := by
+  refine hT.eq_leastLaxMajorant_of_bellman_eq hmono (fun base cycle hpos => ?_) hy hyfin
+  have hP := isNonnegMobius_walkLabel hM cycle
+  rw [holonomy_ofMobius hM cycle le_rfl]
+  rcases hP.nonneg_01.lt_or_eq with h01 | h01
+  · exact Or.inl (hP.mobius_zero_pos_iff.2 h01)
+  refine Or.inr fun p hp => ?_
+  rw [holonomy_ofMobius hM cycle hp.le]
+  refine (hP.forall_pos_mobius_ne_iff h01.symm).2 ?_ p hp
+  exact (hcycle base cycle hpos).resolve_left h01.not_lt
+
+/-- **Uniqueness for Möbius networks with positive lower data.**  Let the edge maps be, on finite
+values, the linear-fractional maps of nonnegative Möbius matrices, let the lower data be positive
+at every vertex, and suppose no nonempty closed walk has a positive multiple of the identity
+matrix as cycle label.  Then every finite fixed point of the Bellman operator is the least lax
+majorant of the lower data. -/
+theorem eq_leastLaxMajorant_of_bellman_eq_of_pos_of_mobius [Finite E] (hmono : T.IsMonotone)
+    (hM : ∀ edge, IsNonnegMobius (M edge)) (hT : IsConcaveOnFinite T (ofMobius G M))
+    (hcycle : ∀ (base : V) (cycle : G.Walk base base), 0 < cycle.length →
+      ¬(walkLabel M cycle 0 1 = 0 ∧ walkLabel M cycle 1 0 = 0 ∧
+        walkLabel M cycle 0 0 = walkLabel M cycle 1 1))
+    {lower y : ∀ _ : V, ℝ≥0∞} (hlowerpos : ∀ vertex, lower vertex ≠ 0)
+    (hy : T.bellman lower y = y) (hyfin : ∀ vertex, y vertex ≠ ∞) :
+    y = T.leastLaxMajorant lower := by
+  refine hT.eq_leastLaxMajorant_of_bellman_eq_of_pos hmono (fun base cycle hpos p hp hid => ?_)
+    hlowerpos hy hyfin
+  refine hcycle base cycle hpos (((isNonnegMobius_walkLabel hM cycle).eqOn_id_Icc_iff hp).1 ?_)
+  exact fun x hx => (holonomy_ofMobius hM cycle hx.1).symm.trans (hid hx)
 
 end IsConcaveOnFinite
 
