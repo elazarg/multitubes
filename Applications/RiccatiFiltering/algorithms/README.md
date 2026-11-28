@@ -100,3 +100,8 @@ The checker compares the index against direct physical-covariance recurrence and
 - [Max-coupled Möbius networks](max-coupled-networks.md) computes exact worst-case fixed points
   of networks of Riccati or Beverton–Holt maps coupled by maxima.
   [Implementation](max_coupled_networks.py), [checker](max_coupled_networks_check.py).
+- [Every fixed point of a max-coupled Möbius network](mobius-fixed-levels.md) lists all fixed
+  points, including saturated ones and those of convex increasing Möbius maps on bounded
+  intervals. They are joins of at most $2n$ join-prime generators, with continua only along
+  cycles of linear maps with gain exactly one.
+  [Implementation](mobius_fixed_levels.py), [checker](mobius_fixed_levels_check.py).
