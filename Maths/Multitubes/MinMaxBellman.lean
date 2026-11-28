@@ -95,8 +95,8 @@ The vertex partition is a predicate `isMax : V → Prop`, decided classically.  
 recorded at every vertex, as an optional incoming edge, and its value at maximizing vertices is
 ignored.  Encoding the strategy operator as the Bellman operator of an edge subgraph, rather than
 as a new operator, makes holonomy generation and the comparison theorems available for it
-without restatement.  The dual statements, for strategies of the maximizer and greatest lax
-minorants of min operators, follow by reversing the order and are not stated.
+without restatement.  The dual statements, for strategies of the maximizer and greatest
+post-fixed points, follow by reversing the order (`Maths.Transport.orderDual`).
 
 ## Tags
 

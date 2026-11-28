@@ -37,6 +37,7 @@ even when separate witnesses for individual closed walks are not.
 * `Maths.Transport.bellman` and `Maths.Transport.bellmanOrderHom`: the Bellman operator of a
   monotone transport, as a function and as an order homomorphism.
 * `Maths.Transport.PreservesSSup`: every edge map preserves arbitrary suprema.
+* `Maths.Transport.PreservesNonemptySSup`: every edge map preserves suprema of nonempty sets.
 * `Maths.Transport.pathClosure`: the join over all directed walks of the transported values of
   a given lower bound.
 
@@ -327,6 +328,35 @@ theorem PreservesSSup.map_iSup (hsup : T.PreservesSSup) (edge : E) {ι : Sort*}
 theorem PreservesSSup.map_bot (hsup : T.PreservesSSup) (edge : E) :
     T.edgeMap edge ⊥ = ⊥ := by
   rw [← sSup_empty, hsup, Set.image_empty, sSup_empty]
+
+variable (T) in
+/-- Every edge map preserves the suprema of nonempty sets.  On complete linear orders this holds
+for edge maps that are monotone and continuous from below; unlike
+`Maths.Transport.PreservesSSup` it does not force `⊥` to be sent to `⊥`. -/
+def PreservesNonemptySSup : Prop :=
+  ∀ (edge : E) (points : Set (Fiber (G.source edge))), points.Nonempty →
+    T.edgeMap edge (sSup points) = sSup (T.edgeMap edge '' points)
+
+/-- Edge maps preserving nonempty suprema preserve binary joins. -/
+theorem PreservesNonemptySSup.map_sup (hsup : T.PreservesNonemptySSup) (edge : E)
+    (first second : Fiber (G.source edge)) :
+    T.edgeMap edge (first ⊔ second) = T.edgeMap edge first ⊔ T.edgeMap edge second := by
+  have h := hsup edge {first, second} (Set.insert_nonempty _ _)
+  rwa [sSup_pair, Set.image_pair, sSup_pair] at h
+
+/-- Edge maps preserving nonempty suprema are monotone. -/
+theorem PreservesNonemptySSup.isMonotone (hsup : T.PreservesNonemptySSup) : T.IsMonotone :=
+  fun edge first second hle => by
+    have h := hsup.map_sup edge first second
+    rw [sup_eq_right.2 hle] at h
+    exact h ▸ le_sup_left
+
+/-- Edge maps preserving nonempty suprema preserve indexed suprema over a nonempty index type. -/
+theorem PreservesNonemptySSup.map_iSup (hsup : T.PreservesNonemptySSup) (edge : E)
+    {ι : Sort*} [Nonempty ι] (family : ι → Fiber (G.source edge)) :
+    T.edgeMap edge (⨆ index, family index) = ⨆ index, T.edgeMap edge (family index) := by
+  rw [iSup, hsup edge _ (Set.range_nonempty family), ← Set.range_comp, iSup]
+  rfl
 
 /-- Supremum-preserving edge maps are monotone. -/
 theorem PreservesSSup.isMonotone (hsup : T.PreservesSSup) : T.IsMonotone := by

@@ -72,6 +72,9 @@ given explicit composition laws, in the manner of the transfer summaries:
 * `Maths.ConcaveCrossing.lt_apply_of_le_of_lt_apply` - the initial positive set.
 * `Maths.ConcaveCrossing.lt_apply_comp_of_le`, `Maths.ConcaveCrossing.lt_of_le_of_lt_of_eq_comp` -
   single crossing of a concave map precomposed with a monotone one.
+* `Maths.ConcaveCrossing.eq_zero_of_apply_eq_zero` and
+  `Maths.ConcaveCrossing.lt_of_lt_of_eq_comp`: a concave nondecreasing self-map vanishing at a
+  positive input vanishes on `[0, ∞)`, so single crossing holds at every positive input.
 * `Maths.ConcaveCrossing.concaveOn_comp` - concavity of a composite whose outer map is concave
   and nondecreasing.
 * `Maths.ConcaveCrossing.IsConcaveMonotoneSelfMap.comp` - composition closure.
@@ -205,6 +208,43 @@ theorem comp {f g : ℝ → ℝ} (hg : IsConcaveMonotoneSelfMap g) (hf : IsConca
     hg.monotoneOn.comp hf.monotoneOn hf.mapsTo, hg.mapsTo.comp hf.mapsTo⟩
 
 end IsConcaveMonotoneSelfMap
+
+/-- A concave nondecreasing self-map of `[0, ∞)` vanishing at a positive input vanishes on all of
+`[0, ∞)`. -/
+theorem eq_zero_of_apply_eq_zero {P : ℝ → ℝ} (hP : IsConcaveMonotoneSelfMap P) {x : ℝ}
+    (hx : 0 < x) (hPx : P x = 0) {z : ℝ} (hz : 0 ≤ z) : P z = 0 := by
+  have hnonneg : ∀ y, 0 ≤ y → 0 ≤ P y := fun y hy => hP.mapsTo (show y ∈ Ici 0 from hy)
+  rcases le_or_gt z x with hzx | hxz
+  · exact le_antisymm (hPx ▸ hP.monotoneOn (show z ∈ Ici 0 from hz)
+      (show x ∈ Ici 0 from hx.le) hzx) (hnonneg z hz)
+  · have hz0 : 0 < z := hx.trans hxz
+    have ht0 : 0 ≤ x / z := div_nonneg hx.le hz0.le
+    have ht1 : 0 ≤ 1 - x / z := sub_nonneg.2 ((div_le_one hz0).2 hxz.le)
+    have h := hP.concaveOn.2 (show (0 : ℝ) ∈ Ici 0 from le_rfl) (show z ∈ Ici (0 : ℝ) from hz)
+      ht1 ht0 (by ring)
+    have hpt : (1 - x / z) * 0 + x / z * z = x := by field_simp; ring
+    rw [smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul, hpt, hPx] at h
+    have hP0 := hnonneg 0 le_rfl
+    have hxz' : 0 < x / z := div_pos hx hz0
+    refine le_antisymm ?_ (hnonneg z hz)
+    by_contra hpos
+    push Not at hpos
+    nlinarith [mul_nonneg ht1 hP0, mul_pos hxz' hpos]
+
+/-- **Single crossing at positive inputs.**  Let `P` be a concave nondecreasing self-map of
+`[0, ∞)` and `Q = G ∘ P` on `[0, ∞)` with `G` concave on `[0, ∞)` and `0 ≤ G 0`.  If `P x' < Q x'`
+and `0 < x ≤ x'`, then `P x < Q x`. -/
+theorem lt_of_lt_of_eq_comp {P Q G : ℝ → ℝ} (hP : IsConcaveMonotoneSelfMap P)
+    (hG : ConcaveOn ℝ (Ici 0) G) (hG0 : 0 ≤ G 0) (hQ : ∀ x, 0 ≤ x → Q x = G (P x)) {x x' : ℝ}
+    (hx : 0 < x) (hxx' : x ≤ x') (hlt : P x' < Q x') : P x < Q x := by
+  have hx' : 0 ≤ x' := hx.le.trans hxx'
+  rcases (hP.mapsTo (show x ∈ Ici 0 from hx.le) : 0 ≤ P x).lt_or_eq with hPx | hPx
+  · exact lt_of_le_of_lt_of_eq_comp hG hG0 hP.monotoneOn hQ (show x ∈ Ici 0 from hx.le)
+      (show x' ∈ Ici 0 from hx') hxx' hPx hlt
+  · have hPx' := eq_zero_of_apply_eq_zero hP hx hPx.symm hx'
+    rw [hQ x hx.le, ← hPx]
+    rw [hQ x' hx', hPx'] at hlt
+    simpa [hPx'] using hlt
 
 /-! ## Fixed points -/
 

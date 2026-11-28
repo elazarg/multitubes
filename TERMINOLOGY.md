@@ -79,6 +79,11 @@ file maps them to the canonical term and the module that develops it.
 | strategy iteration | Alternating choice of a strategy tight at the current iterate with evaluation of that strategy above the current iterate (`StrategyIteration.iterate`, `maxStrategyIterate`, `maxStrategyMinMaxIterate`). | policy iteration (gloss only) |
 | raised majorant | The least lax majorant of lower data raised at one vertex `b` to `p` (`leastLaxMajorant (lower ⊔ Function.update ⊥ b p)`): the least lax section with value at least `p` at `b`, a Bellman fixed point when `p` is a post-fixed point of a nonempty holonomy at `b`, and join-prime among pre-fixed points on chains. | generator (unqualified) |
 | dormant closed walk | A closed walk whose holonomy fixes `0` (walk label with upper right entry `0`) and has a positive fixed point; a Bellman fixed point above the least one activates one where the least fixed point vanishes (`exists_dormant_of_lt`). | extinct cycle |
+| tight raised majorants | The raised majorants `G_b(y b)` at tight cycle vertices of fixed points `y` with `y b` above the least fixed point (`tightRaisedMajorants`); exactly the join-irreducible fixed points. Of three kinds: a *top generator* `G_b(∞)`, an *activation generator* (the least fixed point positive at a vertex), and points of a *ray*, the strictly increasing family `p ↦ G_b(p)` of fixed points along a closed walk with scalar walk label. | generators (unqualified), saturation generator, continuum branch |
+| order dual of a transport | The same edge maps between the order duals of the fibers (`Transport.orderDual`); its min-max operator with the players exchanged is the min-max operator. | opposite transport, reversed transport |
+| operator of a pair of strategies | The value of the maximizer's option at maximizing vertices and of the minimizer's at minimizing vertices (`strategyPairBellman`). A *saddle point* is a pair `σ*, τ*` with `lfp B_{σ,τ*} ≤ lfp B_{σ*,τ*} ≤ lfp B_{σ*,τ}` for all `σ, τ`. | joint policy operator; equilibrium |
+| strategy descent | Alternating evaluation of the least fixed point of the operator of a pair with a choice of a minimizer's strategy tight there (`minStrategyDescent`). | policy iteration from above (gloss only) |
+| tight-closed-walk upper seed | The value of a family at bases of tight closed walks and `⊤` elsewhere (`tightCycleUpperSeed`), dual to the tight-closed-walk seed. | ceiling seed |
 | relation | The parameter of a relation-parametric statement, which need not be an order. | comparison relation |
 
 ## Quantitative layers
@@ -93,6 +98,8 @@ file maps them to the canonical term and the module that develops it.
 | interval chart | The increasing Möbius bijection `y ↦ (h * y + l) / (y + 1)` from `[0, ∞)` onto `[l, h)` (`intervalChart`); its inverse is the map of the adjugate. Conjugating by interval charts puts a nondecreasing Möbius map between intervals in *normal form*, a nonnegative Möbius matrix up to sign (`isNonnegMobius_conj_intervalChart`). | coordinate map, normalization |
 | right germ, left germ | The coefficients `c` of a one-sided expansion `f θ = ∑ c_j (θ - θ₀)^j + o((θ - θ₀)^k)` (`HasRightGerm`, `HasLeftGerm`); the *jet* is the coefficient vector, compared lexicographically, and the *alternating jet* `(c₀, -c₁, c₂, …)` (`alternatingJet`) is the comparison key on the left. | Taylor germ; reversed order on the left |
 | jet transport | The map on jets induced by an edge map: the right germ of `θ ↦ F (φ θ, θ)` as a function of the germ of `φ` (`jetComp` for maps polynomial in the state, `jetTransport` for `C^k` maps); `jetMul` and `jetInv` are the truncated product and reciprocal. | Taylor-mode step (gloss only) |
+| parametric transport, walk value, walk jet | Edge maps `x ↦ F e (x, θ)` at a parameter value (`parametricTransport`); the walk map applied to a seed (`walkValue`) and the walk map of jet transports applied to a seed jet (`walkJet`). The real closure `closureValue` is the supremum of walk values over *seeded walks* (`SeededWalk`). | path value, path jet |
+| running composite, peak time, first breach, restart set | `P t = f t ∘ ⋯ ∘ f 1 ∘ P 0` (`ConcaveWindow.IsConcaveRun`); the earliest time of largest replay over a window (`peakTime`), the first time the replay exceeds a level (`firstBreach`), and the initial values meeting every level (`restartSet`). | prefix map, earliest maximizer, safe initial set |
 | defect | The per-edge failure of an inequality: positive when violated, the negative of LP slack. | edge slack |
 | residual | The per-row or per-branch failure, as in `WorstResidualAtMost`. | |
 | slack | Only LP complementary slackness. | |
@@ -131,6 +138,7 @@ Domain readings in the application packages are collected in
 | Bellman equation, Bellman operator | Bellman operator | [`Multitubes/Closure`](Maths/Multitubes/Closure.lean), [`Mixed/Bellman`](Maths/Multitubes/Mixed/Bellman.lean) |
 | Bellman-Ford criterion, difference constraints, feasible potential | potential | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
 | Beverton–Holt map, linear-fractional map | nonnegative Möbius map | [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
+| Birkhoff representation, join-irreducible fixed points | tight raised majorants | [`Multitubes/MobiusFixedLattice`](Maths/Multitubes/MobiusFixedLattice.lean) |
 | chaotic iteration, worklist | fair local relaxation | [`Multitubes/Worklist`](Maths/Multitubes/Worklist.lean) |
 | circuit (of a graph), cycle | closed walk, simple cycle | [`Graph/EdgeGraph`](Maths/Graph/EdgeGraph.lean), [`Additive/Cycles`](Maths/Multitubes/Additive/Cycles.lean) |
 | circulation, flow decomposition | circulation | [`Graph/Circulation`](Maths/Graph/Circulation.lean), [`Additive/CirculationDecomposition`](Maths/Multitubes/Additive/CirculationDecomposition.lean) |
@@ -155,6 +163,7 @@ Domain readings in the application packages are collected in
 | inductive invariant, pre-invariant, subsolution, supersolution | lax section, oplax section | [`Multitubes/Basic`](Maths/Multitubes/Basic.lean), [`Mixed/Basic`](Maths/Multitubes/Mixed/Basic.lean) |
 | initial distances (Dijkstra), initial weights (weighted automaton) | weighted filtered closure | [`Multitubes/WeightedSeeds`](Maths/Multitubes/WeightedSeeds.lean) |
 | Karp's formula, maximum cycle mean, Perron root, tropical spectral radius | maximum cycle mean | [`Additive/CycleMean`](Maths/Multitubes/Additive/CycleMean.lean) |
+| label-correcting algorithm on jets, Dijkstra on jets | walk jet | [`Multitubes/ParametricGerm`](Maths/Multitubes/ParametricGerm.lean) |
 | Lindley recursion, Loynes construction, Skorokhod reflection | reflection | [`Recursion/TransferSummary`](Maths/Recursion/TransferSummary.lean), [`Recursion/LoynesConstruction`](Maths/Recursion/LoynesConstruction.lean), [`Recursion/TwoSidedReflection`](Maths/Recursion/TwoSidedReflection.lean) |
 | linear-fractional change of coordinates | interval chart | [`Recursion/MobiusConjugation`](Maths/Recursion/MobiusConjugation.lean) |
 | linear programming duality, complementary slackness | standard-form duality | [`LinearProgramming/Duality`](Maths/LinearProgramming/Duality.lean) |
@@ -162,6 +171,7 @@ Domain readings in the application packages are collected in
 | max-affine eigenvalue, spectrum | eigenvalue, relaxation level | [`MaxAffine/Spectrum`](Maths/Multitubes/MaxAffine/Spectrum.lean), [`MaxAffine/Eigenproblem`](Maths/Multitubes/MaxAffine/Eigenproblem.lean) |
 | mean payoff | maximum cycle mean | [`Additive/CycleMean`](Maths/Multitubes/Additive/CycleMean.lean), [`MaxAffine/Sections`](Maths/Multitubes/MaxAffine/Sections.lean) |
 | min-max function, Shapley operator (deterministic), strategy iteration | min-max Bellman operator, strategy of the minimizer | [`Multitubes/MinMaxBellman`](Maths/Multitubes/MinMaxBellman.lean) |
+| order duality, saddle point, policy iteration from above | order dual of a transport, operator of a pair of strategies, strategy descent | [`Multitubes/MinMaxDuality`](Maths/Multitubes/MinMaxDuality.lean) |
 | path consistency, constraint network | relation-labelled transport, closed-walk consistency | [`Multitubes/Relational`](Maths/Multitubes/Relational.lean), [`Multitubes/RelationalCycles`](Maths/Multitubes/RelationalCycles.lean) |
 | path independence, integrability, flat connection | flat | [`Multitubes/Exact`](Maths/Multitubes/Exact.lean) |
 | polarity | mode | [`Mixed/Basic`](Maths/Multitubes/Mixed/Basic.lean) |
@@ -177,3 +187,4 @@ Domain readings in the application packages are collected in
 | TVPI system, loop residue, two variables per inequality | lax section of max-affine transport | [`MaxAffine/Sections`](Maths/Multitubes/MaxAffine/Sections.lean), [`MaxAffine/Farkas`](Maths/Multitubes/MaxAffine/Farkas.lean) |
 | transition system, nondeterministic transition | transport, relation-labelled transport | [`Multitubes/Basic`](Maths/Multitubes/Basic.lean), [`Multitubes/Relational`](Maths/Multitubes/Relational.lean) |
 | upper envelope of lines, convex piecewise-linear map | envelope | [`Recursion/LineEnvelope`](Maths/Recursion/LineEnvelope.lean) |
+| window peak query, prefix composites | running composite, peak time | [`Recursion/ConcaveWindow`](Maths/Recursion/ConcaveWindow.lean) |
