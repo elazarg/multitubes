@@ -105,3 +105,9 @@ The checker compares the index against direct physical-covariance recurrence and
   intervals. They are joins of at most $2n$ join-prime generators, with continua only along
   cycles of linear maps with gain exactly one.
   [Implementation](mobius_fixed_levels.py), [checker](mobius_fixed_levels_check.py).
+- [Min-max networks](min-max-networks.md) adds a minimizing player. Holonomy generation
+  survives relative to one player's tight strategy but not through the full operator, and
+  fixed points are closed under neither joins nor meets. For concave maps, finite fixed points
+  are unique when every cycle composite has $h(0)>0$ or lies below the identity, which differs
+  from the max-only hypothesis. Nested strategy iteration computes the fixed point exactly.
+  [Implementation](min_max_networks.py), [checker](min_max_networks_check.py).

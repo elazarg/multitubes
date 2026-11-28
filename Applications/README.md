@@ -71,6 +71,7 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Population and reservoir windows](RiccatiFiltering/algorithms/concave-windows.md) | On any window of a stocked Beverton–Holt or spill-only storage log, find the peak relative to a cap profile, the first breach, and every starting level that meets all caps. |
 | [Max-coupled Möbius networks](RiccatiFiltering/algorithms/max-coupled-networks.md) | Compute the exact least fixed point when each vertex takes the worst of its incoming Riccati or Beverton–Holt predictions, and decide whether it is the only finite fixed point. |
 | [All operating points of Möbius networks](RiccatiFiltering/algorithms/mobius-fixed-levels.md) | List every fixed point of a max-coupled network of increasing Möbius maps on bounded or unbounded intervals, as joins of finitely many generators, including saturated and dormant states and continua. |
+| [Min-max Möbius networks](RiccatiFiltering/algorithms/min-max-networks.md) | Compute the unique finite equilibrium when some vertices take the worst and others the best of their incoming Riccati or Beverton–Holt predictions, or prove none exists. |
 
 ## Compiled capstones
 
