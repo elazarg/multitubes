@@ -38,7 +38,10 @@ them.
   `[0, ∞)` (`Maths.ConcaveCrossing.subsingleton_fixedPoints_inter_Ici`). This is the scalar form
   of the uniqueness theorem for concave maps of Krause, and of the uniqueness of the fixed point
   of a standard interference function of Yates. Applied to the holonomy of a closed walk, it
-  says the holonomy has at most one nonnegative fixed point.
+  says the holonomy has at most one nonnegative fixed point. Without `0 < f 0`, the comparison
+  still holds against a positive pre-fixed point unless `f` is the identity on the interval
+  from `0` to the post-fixed point
+  (`Maths.ConcaveCrossing.le_of_le_apply_of_apply_le_of_not_eqOn`).
 
 Concave nondecreasing self-maps of `[0, ∞)` are closed under composition
 (`Maths.ConcaveCrossing.IsConcaveMonotoneSelfMap.comp`). Two composition-closed families are
@@ -76,6 +79,9 @@ given explicit composition laws, in the manner of the transfer summaries:
   points.
 * `Maths.ConcaveCrossing.eq_of_isFixedPt`,
   `Maths.ConcaveCrossing.subsingleton_fixedPoints_inter_Ici` - at most one nonnegative fixed point.
+* `Maths.ConcaveCrossing.le_apply_of_mem_Icc`, `Maths.ConcaveCrossing.eqOn_id_of_apply_le_of_lt`,
+  `Maths.ConcaveCrossing.le_of_le_apply_of_apply_le_of_not_eqOn` - without `0 < f 0`, a
+  post-fixed point exceeds a positive pre-fixed point only when `f` is the identity below it.
 * `Maths.ConcaveCrossing.UpperClampedAffine.apply_comp`,
   `Maths.ConcaveCrossing.UpperClampedAffine.isConcaveMonotoneSelfMap` - the clamped affine family.
 * `Maths.ConcaveCrossing.mobius_mul`, `Maths.ConcaveCrossing.IsNonnegMobius.mul`,
@@ -84,10 +90,12 @@ given explicit composition laws, in the manner of the transfer summaries:
 ## Implementation notes
 
 Concavity is mathlib's `ConcaveOn ℝ (Set.Ici 0)`. The crossing results need only `0 ≤ f 0`; the
-fixed-point comparison needs `0 < f 0`, and fails without it (the identity map). Neither uses
-monotonicity of `f`. Mathlib's `ConcaveOn.comp` asks for concavity of the outer map on the image
-of the inner one; `Maths.ConcaveCrossing.concaveOn_comp` asks instead for concavity on a convex
-set that the inner map maps into, which is the form a self-map of `[0, ∞)` supplies.
+fixed-point comparison needs `0 < f 0`, or else a positive pre-fixed point and an `f` that is not
+the identity below the post-fixed point; it fails without them (the pre-fixed point `0` of a map
+with `f 0 = 0`, and the identity map). Neither uses monotonicity of `f`. Mathlib's `ConcaveOn.comp`
+asks for concavity of the outer map on the image of the inner one;
+`Maths.ConcaveCrossing.concaveOn_comp` asks instead for concavity on a convex set that the inner map
+maps into, which is the form a self-map of `[0, ∞)` supplies.
 
 ## References
 
@@ -221,6 +229,59 @@ theorem eq_of_isFixedPt {f : ℝ → ℝ} (hf : ConcaveOn ℝ (Ici 0) f) (h0 : 0
 theorem subsingleton_fixedPoints_inter_Ici {f : ℝ → ℝ} (hf : ConcaveOn ℝ (Ici 0) f)
     (h0 : 0 < f 0) : (Function.fixedPoints f ∩ Ici 0).Subsingleton :=
   fun _ hp _ hq => eq_of_isFixedPt hf h0 hp.2 hq.2 hp.1 hq.1
+
+/-- For `f` concave on `[0, ∞)` with `0 ≤ f 0`, a post-fixed point `y` lies above the
+diagonal: `x ≤ f x` for every `x ∈ [0, y]`. -/
+theorem le_apply_of_mem_Icc {f : ℝ → ℝ} (hf : ConcaveOn ℝ (Ici 0) f) (h0 : 0 ≤ f 0) {y x : ℝ}
+    (hy : y ≤ f y) (hx : x ∈ Icc 0 y) : x ≤ f x := by
+  rcases hx.1.eq_or_lt with rfl | hx0
+  · exact h0
+  have hy0 : 0 < y := hx0.trans_le hx.2
+  have ht0 : 0 ≤ x / y := div_nonneg hx0.le hy0.le
+  have ht1 : 0 ≤ 1 - x / y := sub_nonneg.2 ((div_le_one hy0).2 hx.2)
+  have hchord := chord_le hf hx0.le hx.2 hy0
+  have hx_eq : x / y * y = x := by field_simp
+  nlinarith [mul_nonneg ht1 h0, mul_le_mul_of_nonneg_left hy ht0]
+
+/-- **The degenerate case.**  Let `f` be concave on `[0, ∞)` with `0 ≤ f 0`, let `y` be a
+post-fixed point and `z` a positive pre-fixed point with `z < y`.  Then `f` is the identity on
+`[0, y]`.  So when `0 < f 0` fails, a post-fixed point can exceed a positive pre-fixed point only
+if `f` is the identity on the interval between `0` and the post-fixed point. -/
+theorem eqOn_id_of_apply_le_of_lt {f : ℝ → ℝ} (hf : ConcaveOn ℝ (Ici 0) f) (h0 : 0 ≤ f 0)
+    {y z : ℝ} (hy : y ≤ f y) (hz0 : 0 < z) (hz : f z ≤ z) (hzy : z < y) :
+    EqOn f id (Icc 0 y) := by
+  intro x hx
+  refine le_antisymm ?_ (le_apply_of_mem_Icc hf h0 hy hx)
+  rcases lt_or_ge x z with hxz | hzx
+  · -- `z` is a convex combination of `x` and `y`.
+    have hyx : 0 < y - x := by linarith
+    have ha : 0 < (y - z) / (y - x) := div_pos (by linarith) hyx
+    have hb : 0 ≤ (z - x) / (y - x) := div_nonneg (by linarith) hyx.le
+    have hab : (y - z) / (y - x) + (z - x) / (y - x) = 1 := by field_simp; ring
+    have hcomb : (y - z) / (y - x) * x + (z - x) / (y - x) * y = z := by field_simp; ring
+    have h := hf.2 (show x ∈ Ici (0 : ℝ) from hx.1) (show y ∈ Ici (0 : ℝ) from hx.1.trans hx.2)
+      ha.le hb hab
+    simp only [smul_eq_mul, hcomb] at h
+    have hlin : (y - z) / (y - x) * f x ≤ (y - z) / (y - x) * x := by
+      nlinarith [mul_le_mul_of_nonneg_left hy hb]
+    exact le_of_mul_le_mul_left hlin ha
+  · -- `z` is a convex combination of `0` and `x`.
+    have hx0 : 0 < x := hz0.trans_le hzx
+    have ht0 : 0 < z / x := div_pos hz0 hx0
+    have ht1 : 0 ≤ 1 - z / x := sub_nonneg.2 ((div_le_one hx0).2 hzx)
+    have hchord := chord_le hf hz0.le hzx hx0
+    have hz_eq : z / x * x = z := by field_simp
+    have hlin : z / x * f x ≤ z / x * x := by nlinarith [mul_nonneg ht1 h0]
+    exact le_of_mul_le_mul_left hlin ht0
+
+/-- For `f` concave on `[0, ∞)` with `0 ≤ f 0`, a post-fixed point `p` lies below a positive
+pre-fixed point `x` unless `f` is the identity on `[0, p]`.  Both exceptions are genuine: if
+`f 0 = 0` then `0` is a pre-fixed point below every positive fixed point, and if `f` is the
+identity on `[0, p]` then every point of `[0, p]` is a fixed point. -/
+theorem le_of_le_apply_of_apply_le_of_not_eqOn {f : ℝ → ℝ} (hf : ConcaveOn ℝ (Ici 0) f)
+    (h0 : 0 ≤ f 0) {p x : ℝ} (hp : p ≤ f p) (hx : 0 < x) (hfx : f x ≤ x)
+    (hid : ¬EqOn f id (Icc 0 p)) : p ≤ x :=
+  not_lt.1 fun hlt => hid (eqOn_id_of_apply_le_of_lt hf h0 hp hx hfx hlt)
 
 /-! ## Upper-clamped affine maps -/
 

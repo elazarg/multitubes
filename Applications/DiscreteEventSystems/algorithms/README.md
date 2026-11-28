@@ -8,6 +8,8 @@ The running time is $O(H+n+(M+WG)(K+1)2^w)$ arithmetic and index operations. Her
 
 A second algorithm handles calendars nested to any depth, provided occurrences of two distinct causes never alternate as $A,B,A,B$. It computes the worst lateness at each budget by reusing a transfer for each enclosed calendar. [Nested calendars and a depth-120 example](nested-calendars.md)
 
+The same sweep stays exact when each dependency carries a max-affine label $x\mapsto\max_i(a_ix+b_i)$ with nonnegative slopes, such as a backlog that keeps a fraction of its level and never goes below zero. Only maxima at merges and nondecreasing labels are used. The one-group table then joins forward dates with convex suffix summaries. A cap leaves the budget profile exact but makes those summaries nonconvex, while a minimum at a merge or a negative slope breaks the sweep. [Max-affine labels, counterexamples and a storage example](max-affine-calendars.md)
+
 ## Timing model
 
 Let $x_0(v)$ be the initial time of event $v$. In firing $t$, every dependency occurrence $e=(u,v)$ has nominal delay $a_e$, nonnegative extra delay $d_e$, and optionally a group $g(e)$. A scenario $S$ is a subset of named groups. The recurrence is

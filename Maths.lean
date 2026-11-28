@@ -51,6 +51,7 @@ public import Maths.Multitubes.Closure
 public import Maths.Multitubes.Worklist
 public import Maths.Multitubes.FilteredClosure
 public import Maths.Multitubes.HolonomyGeneration
+public import Maths.Multitubes.ConcaveBellman
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationalClosure

@@ -74,6 +74,7 @@ file maps them to the canonical term and the module that develops it.
 | --- | --- | --- |
 | slope, shift, floor | The coefficients of a max-affine label `x ↦ max floor (shift + slope * x)`. Queueing names (retention, service) may gloss them in the reflection files. | gain, bias, offset, rate |
 | cap | The upper clamp of an upper-clamped affine map `x ↦ min cap (shift + slope * x)`, dual to *floor*. | ceiling |
+| concave on finite values | A transport with fibers `[0, ∞]` agreeing on finite values with a real transport whose edge maps are concave, nondecreasing self-maps of `[0, ∞)` (`IsConcaveOnFinite`); its *real holonomies* are the holonomies of that real transport. | |
 | nonnegative Möbius map | `x ↦ (a x + b)/(c x + d)` with `a, b, c ≥ 0`, `d > 0` and `ad - bc ≥ 0` (`IsNonnegMobius`); also called linear-fractional. Riccati covariance updates and Beverton–Holt maps are examples. | |
 | defect | The per-edge failure of an inequality: positive when violated, the negative of LP slack. | edge slack |
 | residual | The per-row or per-branch failure, as in `WorstResidualAtMost`. | |
@@ -145,7 +146,7 @@ Domain readings in the application packages are collected in
 | reduced cost, Johnson reweighting | defect | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
 | shortest path, longest path | path closure | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean), [`Additive/Budget`](Maths/Multitubes/Additive/Budget.lean) |
 | single crossing | running composites of concave maps | [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
-| standard interference function, concave Perron–Frobenius | uniqueness of Bellman fixed points | [`Multitubes/HolonomyGeneration`](Maths/Multitubes/HolonomyGeneration.lean), [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
+| standard interference function, concave Perron–Frobenius, max-coupled network | uniqueness of Bellman fixed points, concave on finite values | [`Multitubes/HolonomyGeneration`](Maths/Multitubes/HolonomyGeneration.lean), [`Multitubes/ConcaveBellman`](Maths/Multitubes/ConcaveBellman.lean), [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
 | strongly connected component, condensation | strongly connected component | [`Graph/Condensation`](Maths/Graph/Condensation.lean) |
 | subeigenvector, subinvariant vector | subeigenvector | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
 | TVPI system, loop residue, two variables per inequality | lax section of max-affine transport | [`MaxAffine/Sections`](Maths/Multitubes/MaxAffine/Sections.lean), [`MaxAffine/Farkas`](Maths/Multitubes/MaxAffine/Farkas.lean) |
