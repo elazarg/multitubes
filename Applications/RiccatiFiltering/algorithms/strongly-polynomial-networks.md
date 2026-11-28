@@ -156,6 +156,10 @@ The oracle of T4 computes the greatest lax section below the ceiling $\xi$ at $v
 - **N4 (minimizing vertices).** A minimizing vertex imposes a disjunction of edge constraints. The fixed points of a min-max network are closed under neither joins nor meets, as counterexample C2 of the [min-max note](min-max-networks.md) shows, so the residual oracle has no min-max analogue.
 - **N5 (not a convex program).** The lax region $\{(s,t):t\ge T(s)\}$ of $T(y)=2y/(y+1)$ contains $(0,0)$ and $(2,4/3)$ but not their midpoint $(1,2/3)$, since $T(1)=1$. The least fixed point is therefore not the optimum of a convex program in the natural variables, and the method is not linear programming in disguise.
 
+## Other edge families
+
+The [families note](piecewise-linear-networks.md) instantiates Layer A for further edge maps. Concave piecewise-linear maps $\min_i(a_iy+b_i)$ with rational $a_i,b_i\ge0$ give rational least fixed points, with every comparison linear in the unknown and explicit bounds on operations and bits. Minima of nonnegative Möbius maps and concave piecewise-Möbius maps with rational knots keep Lemma R and Lemma B. The same note locates the line in min-max networks of affine maps: Min vertices with one source inside their strongly connected component reduce to piecewise-linear edges, while two sources make finiteness as hard as mean-payoff games. Its family table records where exactness or strong polynomiality fails.
+
 ## Examples
 
 The built-in examples are the four networks of the least-fixed-point note, the outage network with its divergent loop capped at $5$, and a min-coupled pair. Each prints one JSON line:

@@ -46,3 +46,11 @@ one assignment of radii attains the largest feasible offset for each transition 
 Starting from a least feasible radius and a suitable gauge, one backward graph pass and one
 forward pass per destination compute the limits and supply paths certifying rejected offsets.
 [Derivation, Python implementation and two-mode example](algorithms/README.md)
+
+The least invariant radius itself is computed exactly, with a worst-case switching execution
+attaining it: one switching path from a floor, or a periodic switching cycle at its threshold.
+Its one-sided derivatives in a parameter follow even when the worst case is only a limit along a
+contracting cycle, and a static choice of design law per mode can be optimized against
+adversarial switching. [Least radius](algorithms/least-radius.md) ·
+[Radius sensitivity](algorithms/radius-germs.md) ·
+[Design against switching](algorithms/design-switching.md)

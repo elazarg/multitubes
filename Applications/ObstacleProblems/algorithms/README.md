@@ -23,6 +23,12 @@ For a full, lossless battery, one threshold per generating interval describes th
 For an intervention that changes supply at only one time, a separate index computes how much
 shortage and spill change by a specified deadline. [Single-intervention algorithm](pulse-response.md)
 
+For a restart from any state of charge over any window, a window index returns the earliest peak
+against a cap profile, the first breach and the exact set of starting levels meeting every cap,
+and through the headroom $C-x$ the same queries for a lower reserve. It needs retention at most
+one, which makes the running composites cross once although the steps are not concave.
+[Window queries, proof and metered example](storage-windows.md)
+
 For phase $i$, define
 $$
  r_i(\theta)=a_i x_{i-1}(\theta)+b_i+w_i\theta,

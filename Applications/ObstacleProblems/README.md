@@ -25,3 +25,8 @@ battery can finish the day at the same charge whether that energy served a later
 or spilled immediately. An index of the two obstacles calculates each quantity separately
 for any intervention time, signed amount and deadline. [Derivation, implementation and
 96-hour household example](algorithms/pulse-response.md)
+
+When retention never exceeds one, the running composites of a log of clamped storage steps
+cross each other at most once, so window queries take the starting level as their variable: the
+first reserve or headroom breach and the safe starting levels on any window, against
+time-varying profiles. [Storage windows](algorithms/storage-windows.md)

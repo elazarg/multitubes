@@ -28,7 +28,12 @@ When some holonomy has `h 0 = 0` and a positive fixed point, uniqueness can fail
 point `0` lies below the positive fixed point.  Against pre-fixed points that are positive at
 every vertex, the comparison survives as long as no holonomy is the identity on an interval
 `[0, p]` with `0 < p`.  In particular, with positive lower data, every finite Bellman fixed point
-is the least lax majorant.
+is the least lax majorant.  Zeros of a lax section propagate: if it vanishes at the base of a
+closed walk whose real holonomy has a positive fixed point, then no edge map of the closed walk
+vanishes on `[0, ∞)`, and the lax section vanishes at every vertex of the closed walk.  So a
+positive fixed point `p` of the real holonomy of a closed walk, when the holonomy is not the
+identity on `[0, p]`, lies below the value at the base of every lax section that does not vanish
+along the whole closed walk.
 
 Finiteness of the fixed point is necessary: an edge map may fix `∞` even when its finite part
 is a concave map with a positive value at `0`, so `∞` can be a second fixed point.
@@ -66,6 +71,11 @@ the entries of these products.
   `Maths.Transport.IsConcaveOnFinite.eq_of_bellman_eq_of_pos`: the comparison with positive
   pre-fixed points, and uniqueness for positive lower data, when no real holonomy is the
   identity on an interval `[0, p]` with `0 < p`.
+* `Maths.Transport.IsConcaveOnFinite.walkMap_eq_walkMap_zero_of_mem_edges` and
+  `Maths.Transport.IsConcaveOnFinite.source_eq_zero_of_holonomy_eq`: a lax section vanishing at
+  the base of a closed walk whose real holonomy has a positive fixed point vanishes along it.
+* `Maths.Transport.IsConcaveOnFinite.ofReal_le_or_forall_source_eq_zero`: the comparison of a
+  positive holonomy fixed point with a lax section at one base.
 
 * `Maths.Transport.isMonotone_ennrealExtension` and
   `Maths.Transport.isConcaveOnFinite_ennrealExtension`: the extension to `[0, ∞]` is monotone,
@@ -349,6 +359,83 @@ theorem eq_of_bellman_eq_of_pos [Finite E] (hmono : T.IsMonotone) (hT : IsConcav
     (hw : T.bellman lower w = w) (hwfin : ∀ vertex, w vertex ≠ ∞) : y = w :=
   (hT.eq_leastLaxMajorant_of_bellman_eq_of_pos hmono hcycle hlowerpos hy hyfin).trans
     (hT.eq_leastLaxMajorant_of_bellman_eq_of_pos hmono hcycle hlowerpos hw hwfin).symm
+
+/-! ### Propagation of zeros along closed walks -/
+
+/-- A walk through an edge whose real edge map vanishes on `[0, ∞)` has a real walk map that is
+constant on `[0, ∞)`. -/
+theorem walkMap_eq_walkMap_zero_of_mem_edges (hT : IsConcaveOnFinite T R) {start finish : V}
+    (walk : G.Walk start finish) {edge : E} (hedge : edge ∈ walk.edges)
+    (hzero : ∀ x : ℝ, 0 ≤ x → R.edgeMap edge x = 0) {x : ℝ} (hx : 0 ≤ x) :
+    R.walkMap walk x = R.walkMap walk 0 := by
+  induction walk with
+  | nil => simp at hedge
+  | concat e walk ih =>
+      rw [EdgeGraph.Walk.edges_concat, List.mem_append, List.mem_singleton] at hedge
+      rw [walkMap_concat, walkMap_concat]
+      rcases hedge with hedge | rfl
+      · rw [ih hedge]
+      · have hwalk := hT.isConcaveMonotoneSelfMap_walkMap walk
+        rw [hzero _ (hwalk.mapsTo hx), hzero _ (hwalk.mapsTo (mem_Ici.2 le_rfl))]
+
+/-- **Zeros propagate along closed walks.**  Let `z` be a lax section vanishing at the base of a
+closed walk whose real holonomy has a positive fixed point.  Then `z` vanishes at every vertex
+of the closed walk.  Laxity at the base gives `h 0 = 0`, so no edge map of the closed walk
+vanishes on `[0, ∞)`, and a concave edge map not vanishing on `[0, ∞)` is positive at every
+positive input. -/
+theorem source_eq_zero_of_holonomy_eq (hmono : T.IsMonotone) (hT : IsConcaveOnFinite T R)
+    {z : V → ℝ≥0∞} (hz : T.IsLaxSection z) {base : V} (cycle : G.Walk base base)
+    (hbase : z base = 0) {p : ℝ} (hp : 0 < p) (hfixed : R.holonomy cycle p = p) :
+    ∀ edge ∈ cycle.edges, z (G.source edge) = 0 := by
+  have hcycle := hT.isConcaveMonotoneSelfMap_walkMap cycle
+  have h0 : R.holonomy cycle 0 = 0 := by
+    have hle := hz.holonomy_le hmono cycle
+    rw [hbase, ← ENNReal.ofReal_zero, holonomy, hT.walkMap_ofReal cycle le_rfl,
+      ENNReal.ofReal_le_ofReal_iff le_rfl] at hle
+    exact le_antisymm hle (hcycle.mapsTo (mem_Ici.2 le_rfl))
+  have hstep : ∀ edge ∈ cycle.edges, z (G.target edge) = 0 → z (G.source edge) = 0 := by
+    intro edge hedge htarget
+    by_contra hne
+    obtain ⟨r, hr, hlt, hrz⟩ := ENNReal.lt_iff_exists_real_btwn.1 (pos_iff_ne_zero.2 hne)
+    have hr0 : 0 < r := ENNReal.ofReal_pos.1 hlt
+    have hle : T.edgeMap edge (ENNReal.ofReal r) ≤ 0 :=
+      ((hmono edge hrz.le).trans (hz edge)).trans htarget.le
+    rw [hT.edgeMap_ofReal edge hr, nonpos_iff_eq_zero, ENNReal.ofReal_eq_zero] at hle
+    have hedgeMap := hT.isConcaveMonotoneSelfMap edge
+    have hvanish : ∀ x : ℝ, 0 ≤ x → R.edgeMap edge x = 0 := fun x hx =>
+      eq_zero_of_apply_eq_zero hedgeMap hr0 (le_antisymm hle (hedgeMap.mapsTo hr)) hx
+    have hconst := hT.walkMap_eq_walkMap_zero_of_mem_edges cycle hedge hvanish hp.le
+    change R.holonomy cycle p = R.holonomy cycle 0 at hconst
+    rw [hfixed, h0] at hconst
+    exact hp.ne' hconst
+  obtain ⟨-, hzeros⟩ :=
+    cycle.forall_mem_edges_of_finish (P := fun vertex => z vertex = 0) hstep hbase
+  exact fun edge hedge => (hzeros edge hedge).1
+
+/-- **Comparison at one base.**  Let `z` be a lax section and `p` a positive fixed point of the
+real holonomy `h` of a closed walk, with `h` not the identity on `[0, p]`.  Then `p` lies below
+the value of `z` at the base, or `z` vanishes at every vertex of the closed walk. -/
+theorem ofReal_le_or_forall_source_eq_zero (hmono : T.IsMonotone) (hT : IsConcaveOnFinite T R)
+    {z : V → ℝ≥0∞} (hz : T.IsLaxSection z) {base : V} (cycle : G.Walk base base) {p : ℝ}
+    (hp : 0 < p) (hfixed : R.holonomy cycle p = p)
+    (hid : ¬EqOn (R.holonomy cycle) id (Icc 0 p)) :
+    ENNReal.ofReal p ≤ z base ∨ ∀ edge ∈ cycle.edges, z (G.source edge) = 0 := by
+  rcases eq_or_ne (z base) 0 with hzero | hzero
+  · exact Or.inr (hT.source_eq_zero_of_holonomy_eq hmono hz cycle hzero hp hfixed)
+  refine Or.inl ?_
+  rcases eq_or_ne (z base) ⊤ with htop | htop
+  · rw [htop]
+    exact le_top
+  have hcycle := hT.isConcaveMonotoneSelfMap_walkMap cycle
+  have hq : 0 < (z base).toReal := ENNReal.toReal_pos hzero htop
+  have hpre : R.holonomy cycle (z base).toReal ≤ (z base).toReal := by
+    have hle := hz.holonomy_le hmono cycle
+    rw [← ENNReal.ofReal_toReal htop, holonomy, hT.walkMap_ofReal cycle hq.le,
+      ENNReal.ofReal_le_ofReal_iff hq.le] at hle
+    exact hle
+  rw [← ENNReal.ofReal_toReal htop]
+  exact ENNReal.ofReal_le_ofReal (le_of_le_apply_of_apply_le_of_not_eqOn hcycle.concaveOn
+    (hcycle.mapsTo (mem_Ici.2 le_rfl)) hfixed.ge hq hpre hid)
 
 /-! ### Möbius networks -/
 

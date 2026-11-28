@@ -6,14 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Multitubes.MobiusFixedLattice
-public import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+public import Maths.Recursion.ConcaveMultiplier
 
 /-!
 # Selection of the greatest finite fixed point of a max-coupled Möbius network
@@ -40,27 +33,16 @@ has no activating closed walk.
 For a closed walk whose edge maps fix `0`, the map of the walk label `P` has derivative, or
 multiplier, `P 0 0 / P 1 1` at `0`, the product of the ratios `a / d` of the edge matrices;
 activating closed walks are the zero-set closed walks with `P 1 0 > 0` whose multiplier at `0`
-exceeds `1`.  At a positive fixed point `p` of a map `f` concave on `[0, ∞)`, the derivative is
-at most `1 - f 0 / p`; for a nonnegative Möbius matrix the defect is
-`c p det / (d (c p + d) ^ 2)`, and the derivative equals `1` only for positive multiples of the
-identity matrix.  So at a finite fixed point the holonomy of a tight closed walk has derivative
-at most `1` at a positive base value, and a derivative above `1` requires the base value `0`.
+exceeds `1` (`Maths.ConcaveCrossing.IsNonnegMobius.deriv_mobius_zero`).  At a positive fixed
+point `p` of a map `f` concave on `[0, ∞)`, the derivative is at most `1 - f 0 / p`
+(`Maths.ConcaveCrossing.le_one_sub_div_of_hasDerivAt`); for a nonnegative Möbius matrix the
+defect is `c p det / (d (c p + d) ^ 2)`, and the derivative equals `1` only for positive
+multiples of the identity matrix (`Maths.ConcaveCrossing.IsNonnegMobius.deriv_mobius_eq_one_iff`).
+So at a finite fixed point the holonomy of a tight closed walk has derivative at most `1` at a
+positive base value, and a derivative above `1` requires the base value `0`.
 
 ## Main results
 
-* `Maths.ConcaveCrossing.le_one_sub_div_of_hasDerivAt`: at a positive fixed point `p` of a
-  concave map, the derivative is at most `1 - f 0 / p`.
-* `Maths.ConcaveCrossing.hasDerivAt_mobius`: the derivative of a linear-fractional map.
-* `Maths.ConcaveCrossing.IsNonnegMobius.one_sub_sub_deriv_mobius` and
-  `Maths.ConcaveCrossing.IsNonnegMobius.deriv_mobius_eq_one_sub_iff`: the exact defect of the
-  multiplier bound for a nonnegative Möbius map, which vanishes only for affine or constant
-  maps.
-* `Maths.ConcaveCrossing.IsNonnegMobius.deriv_mobius_le`,
-  `Maths.ConcaveCrossing.IsNonnegMobius.deriv_mobius_le_one`, and
-  `Maths.ConcaveCrossing.IsNonnegMobius.deriv_mobius_eq_one_iff`: the **multiplier bound**, with
-  derivative `1` only for positive multiples of the identity matrix.
-* `Maths.ConcaveCrossing.IsNonnegMobius.deriv_mobius_zero`: the derivative at `0` of a map
-  fixing `0` is the ratio of the diagonal entries.
 * `Maths.Transport.hasDerivAt_holonomy_ofMobius` and
   `Maths.Transport.deriv_holonomy_ofMobius_le`: the derivative of the real holonomy of a Möbius
   transport at a positive value is that of the map of its walk label, and at a positive fixed
@@ -96,127 +78,6 @@ namespace Maths
 universe uV uE
 
 open Set
-
-namespace ConcaveCrossing
-
-/-- **Multiplier bound for concave maps.**  Let `f` be concave on `[0, ∞)` with a positive fixed
-point `p` and derivative `f'` at `p`.  Then `f' ≤ 1 - f 0 / p`: the chord of `f` from `0` to `p`
-has slope `1 - f 0 / p`, and the derivative of a concave map at the right end of a chord is at
-most the slope of the chord. -/
-theorem le_one_sub_div_of_hasDerivAt {f : ℝ → ℝ} (hf : ConcaveOn ℝ (Ici 0) f) {p f' : ℝ}
-    (hp : 0 < p) (hfixed : f p = p) (hderiv : HasDerivAt f f' p) : f' ≤ 1 - f 0 / p := by
-  have h := hf.le_slope_of_hasDerivAt (mem_Ici.2 le_rfl) (mem_Ici.2 hp.le) hp hderiv
-  rwa [slope_def_field, hfixed, sub_zero, sub_div, div_self hp.ne'] at h
-
-/-- The derivative of a linear-fractional map: wherever its denominator does not vanish,
-`mobius M` has derivative `det M / (M 1 0 * x + M 1 1) ^ 2`. -/
-theorem hasDerivAt_mobius (M : Matrix (Fin 2) (Fin 2) ℝ) {x : ℝ}
-    (hx : M 1 0 * x + M 1 1 ≠ 0) :
-    HasDerivAt (mobius M) (M.det / (M 1 0 * x + M 1 1) ^ 2) x := by
-  have hnum : HasDerivAt (fun y => M 0 0 * y + M 0 1) (M 0 0) x := by
-    simpa using ((hasDerivAt_id x).const_mul (M 0 0)).add_const (M 0 1)
-  have hden : HasDerivAt (fun y => M 1 0 * y + M 1 1) (M 1 0) x := by
-    simpa using ((hasDerivAt_id x).const_mul (M 1 0)).add_const (M 1 1)
-  exact (hnum.div hden hx).congr_deriv (by rw [Matrix.det_fin_two]; ring)
-
-namespace IsNonnegMobius
-
-variable {M : Matrix (Fin 2) (Fin 2) ℝ}
-
-/-- The derivative of a nonnegative Möbius map on `[0, ∞)`. -/
-theorem deriv_mobius (hM : IsNonnegMobius M) {x : ℝ} (hx : 0 ≤ x) :
-    deriv (mobius M) x = M.det / (M 1 0 * x + M 1 1) ^ 2 :=
-  (hasDerivAt_mobius M (hM.denom_pos hx).ne').deriv
-
-/-- The fixed-point equation of a linear-fractional map at a point of positive denominator. -/
-private theorem mobius_eq_self_iff' (hM : IsNonnegMobius M) {p : ℝ} (hp : 0 ≤ p) :
-    mobius M p = p ↔ M 0 0 * p + M 0 1 = p * (M 1 0 * p + M 1 1) := by
-  rw [mobius, div_eq_iff (hM.denom_pos hp).ne']
-
-/-- **The defect of the multiplier bound.**  At a positive fixed point `p` of a nonnegative
-Möbius map, `1 - f 0 / p - f' p = c p det / (d (c p + d) ^ 2)`. -/
-theorem one_sub_sub_deriv_mobius (hM : IsNonnegMobius M) {p : ℝ} (hp : 0 < p)
-    (hfixed : mobius M p = p) :
-    1 - mobius M 0 / p - deriv (mobius M) p =
-      M 1 0 * p * M.det / (M 1 1 * (M 1 0 * p + M 1 1) ^ 2) := by
-  have hD := hM.denom_pos hp.le
-  have hd := hM.pos_11
-  have hfix := (hM.mobius_eq_self_iff' hp.le).1 hfixed
-  rw [hM.deriv_mobius hp.le, Matrix.det_fin_two]
-  simp only [mobius, mul_zero, zero_add]
-  generalize hDdef : M 1 0 * p + M 1 1 = D at hD hfix ⊢
-  field_simp
-  linear_combination (-(M 1 1) * (M 1 1 + M 1 0 * p)) * hfix +
-    (M 0 1 * (D + M 1 1 + M 1 0 * p) - M 1 1 * p * D) * hDdef
-
-/-- **Multiplier bound.**  At a positive fixed point `p` of a nonnegative Möbius map, the
-derivative is at most `1 - f 0 / p`. -/
-theorem deriv_mobius_le (hM : IsNonnegMobius M) {p : ℝ} (hp : 0 < p)
-    (hfixed : mobius M p = p) : deriv (mobius M) p ≤ 1 - mobius M 0 / p :=
-  le_one_sub_div_of_hasDerivAt hM.concaveOn hp hfixed
-    (hasDerivAt_mobius M (hM.denom_pos hp.le).ne').differentiableAt.hasDerivAt
-
-/-- **Equality in the bound `1 - f 0 / p`.**  At a positive fixed point `p` of a nonnegative
-Möbius map, the derivative equals `1 - f 0 / p` exactly when the map is affine, `c = 0`, or
-constant, `det = 0`. -/
-theorem deriv_mobius_eq_one_sub_iff (hM : IsNonnegMobius M) {p : ℝ} (hp : 0 < p)
-    (hfixed : mobius M p = p) :
-    deriv (mobius M) p = 1 - mobius M 0 / p ↔ M 1 0 = 0 ∨ M.det = 0 := by
-  rw [eq_comm, ← sub_eq_zero, hM.one_sub_sub_deriv_mobius hp hfixed, div_eq_zero_iff,
-    mul_eq_zero, mul_eq_zero, or_iff_left (mul_ne_zero hM.pos_11.ne'
-      (pow_ne_zero 2 (hM.denom_pos hp.le).ne')), or_iff_left hp.ne']
-
-/-- At a positive fixed point of a nonnegative Möbius map, the derivative is at most `1`. -/
-theorem deriv_mobius_le_one (hM : IsNonnegMobius M) {p : ℝ} (hp : 0 < p)
-    (hfixed : mobius M p = p) : deriv (mobius M) p ≤ 1 :=
-  (hM.deriv_mobius_le hp hfixed).trans
-    (sub_le_self _ (div_nonneg (hM.mapsTo (mem_Ici.2 le_rfl)) hp.le))
-
-/-- **Equality in the multiplier bound.**  At a positive fixed point of a nonnegative Möbius
-map, the derivative is `1` exactly when the matrix is a positive multiple of the identity
-matrix. -/
-theorem deriv_mobius_eq_one_iff (hM : IsNonnegMobius M) {p : ℝ} (hp : 0 < p)
-    (hfixed : mobius M p = p) :
-    deriv (mobius M) p = 1 ↔ M 0 1 = 0 ∧ M 1 0 = 0 ∧ M 0 0 = M 1 1 := by
-  have hD := hM.denom_pos hp.le
-  have hd := hM.pos_11
-  have hfix := (hM.mobius_eq_self_iff' hp.le).1 hfixed
-  constructor
-  · intro hone
-    have hle := hM.deriv_mobius_le hp hfixed
-    rw [hone] at hle
-    simp only [mobius, mul_zero, zero_add] at hle
-    have hb : M 0 1 = 0 := by
-      refine le_antisymm (not_lt.1 fun hpos => ?_) hM.nonneg_01
-      have := div_pos (div_pos hpos hd) hp
-      linarith
-    rw [hM.deriv_mobius hp.le, Matrix.det_fin_two, div_eq_one_iff_eq (pow_pos hD 2).ne', hb,
-      zero_mul, sub_zero] at hone
-    rw [hb, add_zero] at hfix
-    have ha : M 0 0 = M 1 0 * p + M 1 1 := mul_right_cancel₀ hp.ne' (by linarith)
-    rw [ha] at hone
-    have hc : (M 1 0 * p + M 1 1) * (M 1 0 * p) = 0 := by linear_combination (-1 : ℝ) * hone
-    have hc' : M 1 0 = 0 :=
-      (mul_eq_zero.1 ((mul_eq_zero.1 hc).resolve_left hD.ne')).resolve_right hp.ne'
-    exact ⟨hb, hc', by rw [ha, hc', zero_mul, zero_add]⟩
-  · rintro ⟨hb, hc, ha⟩
-    have hne : (0 * p + M 1 1) ^ 2 ≠ 0 := by
-      rw [zero_mul, zero_add]
-      exact pow_ne_zero 2 hd.ne'
-    rw [hM.deriv_mobius hp.le, Matrix.det_fin_two, hb, hc, ha, div_eq_one_iff_eq hne]
-    ring
-
-/-- At `0`, a nonnegative Möbius map fixing `0` has derivative `M 0 0 / M 1 1`, the ratio of the
-diagonal entries. -/
-theorem deriv_mobius_zero (hM : IsNonnegMobius M) (h01 : M 0 1 = 0) :
-    deriv (mobius M) 0 = M 0 0 / M 1 1 := by
-  have hd := hM.pos_11
-  rw [hM.deriv_mobius le_rfl, Matrix.det_fin_two, h01, mul_zero, zero_add, zero_mul, sub_zero]
-  field_simp
-
-end IsNonnegMobius
-
-end ConcaveCrossing
 
 variable {V : Type uV} {E : Type uE}
 

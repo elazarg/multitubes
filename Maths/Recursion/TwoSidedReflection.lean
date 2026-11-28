@@ -65,6 +65,10 @@ floor is the infinite-buffer case, recovered exactly where the upper clamp does 
   keep four coefficients.
 * `Maths.TransferSummary.ClampedAffineSummary.apply_mem_Icc` and
   `Maths.TransferSummary.ClampedAffineSummary.not_exists_apply_eq_id`.
+* `Maths.TransferSummary.ClampedAffineSummary.antitone_apply_sub` and
+  `Maths.TransferSummary.ClampedAffineSummary.lt_apply_add_of_le` -- at slope at most `1`,
+  `y ↦ G y - y` is nonincreasing, so a nondecreasing input crosses `G` at most once at every
+  level.
 * `Maths.TransferSummary.bandIter_mem_Icc`,
   `Maths.TransferSummary.monotone_bandIter` and
   `Maths.TransferSummary.bandIter_le_of_le_service` -- confinement to the band,
@@ -163,6 +167,28 @@ affine and max-affine summaries: a band that is a single point or empty collapse
 a constant, which is monotone at every slope. -/
 theorem monotone_apply {f : ClampedAffineSummary} (hslope : 0 ≤ f.slope) : Monotone f.apply :=
   fun x y hxy => min_le_min le_rfl (max_le_max le_rfl (by nlinarith))
+
+/-- For a clamped affine map with slope at most `1`, `y ↦ G y - y` is nonincreasing.  No sign
+condition on the slope is needed. -/
+theorem antitone_apply_sub {G : ClampedAffineSummary} (hslope : G.slope ≤ 1) :
+    Antitone fun y => G.apply y - y := by
+  intro x y hxy
+  have h1 : G.hi - y ≤ G.hi - x := by linarith
+  have h2 : G.lo - y ≤ G.lo - x := by linarith
+  have h3 : G.shift + G.slope * y - y ≤ G.shift + G.slope * x - x := by
+    nlinarith [mul_nonneg (sub_nonneg.2 hslope) (sub_nonneg.2 hxy)]
+  simp only [apply]
+  rw [← min_sub_sub_right, ← max_sub_sub_right, ← min_sub_sub_right, ← max_sub_sub_right]
+  exact min_le_min h1 (max_le_max h2 h3)
+
+/-- **Single crossing for two-sided clamps.**  For a clamped affine map `G` with slope at most
+`1`, a nondecreasing `P`, inputs `x ≤ x'` and every level `c`, if `P x' + c < G (P x')` then
+`P x + c < G (P x)`. -/
+theorem lt_apply_add_of_le {α : Type*} [Preorder α] {G : ClampedAffineSummary}
+    (hslope : G.slope ≤ 1) {P : α → ℝ} (hP : Monotone P) (c : ℝ) {x x' : α} (hxx' : x ≤ x')
+    (hlt : P x' + c < G.apply (P x')) : P x + c < G.apply (P x) := by
+  have h : G.apply (P x') - P x' ≤ G.apply (P x) - P x := antitone_apply_sub hslope (hP hxx')
+  linarith
 
 /-- **The upper clamp is inactive below the top of the band.** Where the affine branch does not
 exceed `hi`, the clamped affine action agrees with the max-affine action of the same floor,

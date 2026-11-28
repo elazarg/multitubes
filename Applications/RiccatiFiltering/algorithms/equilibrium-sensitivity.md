@@ -84,6 +84,8 @@ The solutions exist because strategy iteration stops at one. The proof never use
 - *One strategy is not enough.* Following tight edges from $v$ along any single strategy that attains the Bellman operator at $\theta_0$ traces one active lasso. Differentiating along that strategy gives a value between $\delta^-_v$ and $\delta^+_v$, which is correct exactly at the differentiable vertices.
 - *The refinement matters.* Drawing the order-$m$ options from the order-$0$ tight subgraph instead of the options tight through order $m-1$ gives wrong coefficients from order two on. Using max on the left at odd orders gives wrong left coefficients. The checker requires both variants to fail.
 
+**Two players.** The [min-max sensitivity note](minmax-sensitivity.md) extends Theorem 2 to networks with minimizing vertices. The order-$m$ coefficient solves a min-max-affine system on the options still tight, with max at Max vertices and min at Min vertices, swapped at every vertex on the left at odd orders. The Yates hypothesis is replaced by the condition that every tight closed walk has slope product below one, and the least fixed point is then the only fixed point nearby. With two players, Max vertices can have concave kinks, differentiable vertices can differ at order two, and first-order germs are as hard to compute as mean-payoff games.
+
 ## Exact arithmetic
 
 The least-fixed-point solver returns values $p+q\sqrt r$, and the radicand $r$ differs from one closed walk to another.

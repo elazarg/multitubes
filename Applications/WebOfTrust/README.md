@@ -49,3 +49,15 @@ This example marks the boundary of the all-path union formula. Individual path i
 combine evidence at an intermediate vertex, while local relaxation repeatedly aggregates the
 current values before transporting them. The finite computation models a logical threshold only;
 it does not establish cryptographic validity, independence of endorsers, probability, or truth.
+
+Scalar beliefs show what holonomy does to circular endorsement. Take beliefs in $[0,1]$ about one
+proposition, endorsements that apply a likelihood ratio, pass through an introducer who errs, or
+attenuate, and let each agent believe what its most persuasive chain supports. A closed walk of
+endorsements whose likelihood ratios multiply to more than one is a dormant echo chamber: zero
+belief is consistent, and so is the level to which it amplifies a trace of belief. A closed walk of
+Bayes updates can certify certainty with no evidence, whatever its ratios. Every self-consistent
+state is the least state joined with such generators; at most one state is stable, and it is
+identified exactly. When every closed walk passes through a fallible relay, the equilibrium is
+unique and its one-sided derivatives in an error rate are computed exactly. The model aggregates by
+maximum, not by fusing independent evidence, which lies outside it.
+[Belief states, stability and sensitivity](algorithms/trust-states.md)

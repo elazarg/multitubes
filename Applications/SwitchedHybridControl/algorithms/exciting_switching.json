@@ -1,0 +1,13 @@
+{
+  "dims": [2, 2, 1],
+  "edges": [
+    {"source": 0, "target": 0, "matrix": [[1, 1], [0, 1]], "cost": 1},
+    {"source": 0, "target": 1, "matrix": [[1, 0], [0, 0]], "cost": 2},
+    {"source": 1, "target": 1, "matrix": [["1/2", 0], [0, "1/2"]], "cost": 1},
+    {"source": 1, "target": 0, "matrix": [[0, 0], [1, 0]], "cost": 3},
+    {"source": 1, "target": 2, "matrix": [[1, 0]], "cost": 0},
+    {"source": 0, "target": 2, "matrix": [[0, 0]], "cost": 0}
+  ],
+  "seeds": [{"vertex": 0, "vector": [0, 1], "cost": 0}],
+  "targets": [{"vertex": 2, "functional": [1]}]
+}

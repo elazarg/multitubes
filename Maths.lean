@@ -30,12 +30,14 @@ public import Maths.Recursion.ClampedAffineFixedPoint
 public import Maths.Recursion.InverseCoordinate
 public import Maths.Recursion.CyclicMaxAffine
 public import Maths.Recursion.ConcaveCrossing
+public import Maths.Recursion.ConcaveMultiplier
 public import Maths.Recursion.LineEnvelope
 public import Maths.Recursion.MobiusConjugation
 public import Maths.Recursion.OneSidedGerm
 public import Maths.Recursion.GermComposition
 public import Maths.Recursion.StrategyIteration
 public import Maths.Recursion.ConcaveWindow
+public import Maths.Recursion.NonexpansiveCrossing
 
 -- Linear programming: Fourier-Motzkin elimination and standard-form duality
 public import Maths.LinearProgramming.FourierMotzkin
@@ -68,6 +70,7 @@ public import Maths.Multitubes.MobiusFixedLattice
 public import Maths.Multitubes.ParametricGerm
 public import Maths.Multitubes.LassoFormula
 public import Maths.Multitubes.MobiusSelection
+public import Maths.Multitubes.ConcaveSelection
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationalClosure

@@ -86,7 +86,9 @@ given explicit composition laws, in the manner of the transfer summaries:
   `Maths.ConcaveCrossing.le_of_le_apply_of_apply_le_of_not_eqOn` - without `0 < f 0`, a
   post-fixed point exceeds a positive pre-fixed point only when `f` is the identity below it.
 * `Maths.ConcaveCrossing.UpperClampedAffine.apply_comp`,
-  `Maths.ConcaveCrossing.UpperClampedAffine.isConcaveMonotoneSelfMap` - the clamped affine family.
+  `Maths.ConcaveCrossing.UpperClampedAffine.isConcaveMonotoneSelfMap` - the clamped affine family;
+  `Maths.ConcaveCrossing.UpperClampedAffine.antitone_apply_sub` - at slope at most `1`, the map
+  minus the identity is nonincreasing.
 * `Maths.ConcaveCrossing.mobius_mul`, `Maths.ConcaveCrossing.IsNonnegMobius.mul`,
   `Maths.ConcaveCrossing.IsNonnegMobius.isConcaveMonotoneSelfMap` - the Möbius family.
 * `Maths.ConcaveCrossing.IsNonnegMobius.mobius_zero_pos_iff`,
@@ -374,6 +376,17 @@ theorem concaveOn_apply (f : UpperClampedAffine) : ConcaveOn ℝ univ f.apply :=
 /-- An upper-clamped affine map with nonnegative slope is monotone. -/
 theorem monotone_apply {f : UpperClampedAffine} (hslope : 0 ≤ f.slope) : Monotone f.apply :=
   fun _ _ hxy => min_le_min le_rfl (by nlinarith)
+
+/-- For an upper-clamped affine map with slope at most `1`, `y ↦ G y - y` is nonincreasing. -/
+theorem antitone_apply_sub {G : UpperClampedAffine} (hslope : G.slope ≤ 1) :
+    Antitone fun y => G.apply y - y := by
+  intro x y hxy
+  have h1 : G.cap - y ≤ G.cap - x := by linarith
+  have h3 : G.shift + G.slope * y - y ≤ G.shift + G.slope * x - x := by
+    nlinarith [mul_nonneg (sub_nonneg.2 hslope) (sub_nonneg.2 hxy)]
+  simp only [apply]
+  rw [← min_sub_sub_right, ← min_sub_sub_right]
+  exact min_le_min h1 h3
 
 /-- An upper-clamped affine map with nonnegative coefficients is a concave, nondecreasing
 self-map of `[0, ∞)`. -/

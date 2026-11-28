@@ -124,9 +124,30 @@ The checker compares the index against direct physical-covariance recurrence and
   closed walk of zero-preserving maps with gain at least one, and every other finite fixed
   point is unstable.
   [Implementation](stable_equilibrium.py), [checker](stable_equilibrium_check.py).
+- [The stable equilibrium of concave networks](concave-selection.md) extends the selection theorem
+  to arbitrary continuous concave nondecreasing edge maps, smooth or not: the greatest finite fixed
+  point is the least one joined with one seeded raised majorant per activation component; it is
+  stable exactly when its zero-set gains are at most one, and every other finite fixed point is
+  unstable ([implementation](concave_selection.py), [checker](concave_selection_check.py)).
 - [Strongly polynomial least fixed points](strongly-polynomial-networks.md) solves max-coupled
   Möbius networks in O(n³(n+m)²) exact operations on numbers p + q√r, by a positivity reduction,
   a residual oracle and parametric search; it also covers clamped edges, min-coupled networks and a
   strongly polynomial uniqueness decision. The min-max note's Section 4 encodes mean-payoff games
   in polynomial size, so a polynomial bound on nested strategy iteration would solve them
   ([encoding](mean_payoff_encoding.py), [checker](mean_payoff_encoding_check.py)).
+- [Worst covariance under shared outage causes](outage-budgets.md) chooses up to $K$ causes,
+  such as a jammer or a relay that each remove several scans, to maximize the excess of a filter's
+  or fusion center's variance over checkpoint caps, for every budget at once. The forward sweep of
+  the delay calendars is exact on Möbius labels, and the one-cause hardening tables take one forced
+  sweep per cause because the envelope pass cannot carry concave labels.
+  [Implementation](outage_budgets.py), [checker](outage_budgets_check.py).
+- [Strongly polynomial families](piecewise-linear-networks.md): concave piecewise-linear networks
+  have rational least fixed points in strongly polynomial time with explicit bit bounds; minima of
+  Möbius maps and piecewise-Möbius maps with rational knots stay in quadratic surds. In min-max
+  affine networks, minimizing vertices with one source inside their strongly connected component
+  stay strongly polynomial, while two sources make finiteness mean-payoff hard
+  ([implementation](piecewise_linear_networks.py), [checker](piecewise_linear_networks_check.py)).
+- [Sensitivity of min-max Möbius equilibria](minmax-sensitivity.md): one-sided germs of every order
+  from contracting min-max-affine systems on tight options, with max and min swapped on the left at
+  odd orders, under the hypothesis that tight cycles contract; first-order germs are mean-payoff
+  hard ([implementation](minmax_sensitivity.py), [checker](minmax_sensitivity_check.py)).

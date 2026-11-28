@@ -7,6 +7,8 @@ module
 
 public import Maths.Multitubes.HolonomyGeneration
 public import Maths.Multitubes.ConcaveBellman
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
 
 /-!
 # Min-max Bellman operators
@@ -38,8 +40,9 @@ sending `1` to `2` has the fixed point `1`, but no tight closed walk, and the le
 as, for every nonempty closed walk, the holonomy cannot carry a post-fixed value of the first
 above a pre-fixed value of the second at its base.  The proof fixes a strategy tight at the
 pre-fixed point and applies the comparison of a post-fixed point with a pre-fixed point of the
-resulting Bellman operator.  Unlike the comparison of a fixed point with a pre-fixed point,
-this uses post-fixed values of the holonomies, not fixed ones.
+resulting Bellman operator (`Maths.Transport.le_of_le_bellman_of_bellman_le_of_holonomy`).
+Unlike the comparison of a fixed point with a pre-fixed point, this uses post-fixed values of the
+holonomies, not fixed ones.
 
 **Concave networks.**  For transports with fibers `[0, ∞]` that are concave on finite values,
 suppose the real holonomy `h` of every nonempty closed walk has `0 < h 0`, or `h p < p` for every
@@ -48,6 +51,14 @@ point, so the min-max operator has at most one finite fixed point, which is then
 point.  The weaker hypothesis that suffices for max-only networks, `0 < h 0` or no positive fixed
 point, does not suffice here: a minimizing vertex with upper data `1` and the doubling loop has
 the two finite fixed points `0` and `1`.
+
+**Joins of lower data.**  On chains, the least fixed point of the Bellman operator preserves
+binary joins of lower data (`Maths.Transport.lfp_bellmanOrderHom_sup`): raising the lower data in
+two ways and joining the two least fixed points gives the least fixed point of the joined lower
+data.  The least fixed point of a min-max Bellman operator does not.  At a minimizing vertex `v`
+with upper data `∞` and two incoming edges carrying the identity from maximizing vertices `0` and
+`1`, the least fixed point is `min (lower 0) (lower 1)` at `v`.  Lower data `1` at `0` alone, or
+at `1` alone, gives the value `0` at `v`, while lower data `1` at both gives `1`.
 
 ## Main definitions
 
@@ -78,7 +89,7 @@ the two finite fixed points `0` and `1`.
   are tight closed walks of the graph.
 * `Maths.Transport.le_of_le_minMaxBellman_of_minMaxBellman_le`: a post-fixed point of the
   min-max operator lies below a pre-fixed point under a holonomy comparison of post-fixed with
-  pre-fixed values, from `Maths.Transport.le_of_le_bellman_of_bellman_le_of_holonomy`.
+  pre-fixed values.
 * `Maths.Transport.IsConcaveOnFinite.le_of_le_minMaxBellman_of_minMaxBellman_le`,
   `Maths.Transport.IsConcaveOnFinite.eq_of_minMaxBellman_eq`, and
   `Maths.Transport.IsConcaveOnFinite.eq_lfp_of_minMaxBellman_eq`: **uniqueness** of finite
@@ -88,6 +99,9 @@ the two finite fixed points `0` and `1`.
   positive pre-fixed points when no real holonomy is the identity on an interval `[0, p]`.
 * `Maths.Transport.exists_minMaxBellman_two_fixedPoints`: the hypothesis that suffices for
   max-only networks does not give uniqueness for min-max networks.
+* `Maths.Transport.exists_lfp_minMaxBellmanOrderHom_sup_ne`: the least fixed point of a min-max
+  Bellman operator does not preserve binary joins of lower data, already for a concave network
+  with identity edge maps.
 
 ## Implementation notes
 
@@ -101,7 +115,8 @@ post-fixed points, follow by reversing the order (`Maths.Transport.orderDual`).
 ## Tags
 
 min-max function, Bellman operator, strategy, tight strategy, fixed point, holonomy,
-uniqueness of fixed points, concave map, deterministic game, policy iteration
+uniqueness of fixed points, concave map, deterministic game, policy iteration, least fixed point,
+join, lower data
 -/
 
 @[expose] public section
@@ -569,6 +584,74 @@ theorem exists_minMaxBellman_two_fixedPoints :
     change (1 : ℝ≥0∞) ⊓ 2 * 1 = 1
     rw [mul_one]
     exact inf_eq_left.2 one_le_two
+
+/-- **Min-max least fixed points do not preserve joins of lower data.**  There is a concave
+min-max network, a minimizing vertex `2` with upper data `∞` and identity edges from the
+maximizing vertices `0` and `1`, whose least fixed point vanishes at `2` for the lower data
+`(1, 0, 0)` and for the lower data `(0, 1, 0)`, and equals `1` at `2` for their join
+`(1, 1, 0)`. -/
+theorem exists_lfp_minMaxBellmanOrderHom_sup_ne :
+    ∃ (G : EdgeGraph (Fin 3) (Fin 2)) (T : Transport G fun _ => ℝ≥0∞) (hmono : T.IsMonotone)
+      (R : Transport G fun _ => ℝ), IsConcaveOnFinite T R ∧
+      ∃ (isMax : Fin 3 → Prop) (lower other upper : Fin 3 → ℝ≥0∞),
+        OrderHom.lfp (T.minMaxBellmanOrderHom hmono isMax lower upper) 2 = 0 ∧
+        OrderHom.lfp (T.minMaxBellmanOrderHom hmono isMax other upper) 2 = 0 ∧
+        OrderHom.lfp (T.minMaxBellmanOrderHom hmono isMax (lower ⊔ other) upper) 2 = 1 := by
+  let G : EdgeGraph (Fin 3) (Fin 2) := ⟨fun edge => edge.castSucc, fun _ => 2⟩
+  let T : Transport G fun _ => ℝ≥0∞ := ⟨fun _ x => x⟩
+  let R : Transport G fun _ => ℝ := ⟨fun _ x => x⟩
+  have hmono : T.IsMonotone := fun _ => monotone_id
+  let isMax : Fin 3 → Prop := fun vertex => vertex ≠ 2
+  let upper : Fin 3 → ℝ≥0∞ := fun _ => ⊤
+  -- At the maximizing vertices there are no incoming edges.
+  have hsup : ∀ (family : Fin 3 → ℝ≥0∞) (vertex : Fin 3), vertex ≠ 2 →
+      T.incomingSup family vertex = ⊥ := fun family vertex hvertex =>
+    le_antisymm (iSup_le fun ⟨_, hedge⟩ => absurd hedge.symm hvertex) bot_le
+  -- A pre-fixed point bounds the least fixed point.
+  have hbound : ∀ (lower family : Fin 3 → ℝ≥0∞), lower 0 ≤ family 0 → lower 1 ≤ family 1 →
+      (family 0 ≤ family 2 ∨ family 1 ≤ family 2) →
+      OrderHom.lfp (T.minMaxBellmanOrderHom hmono isMax lower upper) ≤ family := by
+    intro lower family h0 h1 h2
+    refine OrderHom.lfp_le _ fun vertex => ?_
+    have hv0 : T.minMaxBellman isMax lower upper family 0 ≤ family 0 := by
+      rw [minMaxBellman_of_isMax (by decide : isMax 0), bellman, Pi.sup_apply,
+        hsup family 0 (by decide), sup_bot_eq]
+      exact h0
+    have hv1 : T.minMaxBellman isMax lower upper family 1 ≤ family 1 := by
+      rw [minMaxBellman_of_isMax (by decide : isMax 1), bellman, Pi.sup_apply,
+        hsup family 1 (by decide), sup_bot_eq]
+      exact h1
+    have hv2 : T.minMaxBellman isMax lower upper family 2 ≤ family 2 := by
+      rw [minMaxBellman_of_not_isMax (by decide : ¬isMax 2)]
+      rcases h2 with h2 | h2
+      · exact inf_le_right.trans ((incomingInf_le_edgeMap (T := T) family 0).trans h2)
+      · exact inf_le_right.trans ((incomingInf_le_edgeMap (T := T) family 1).trans h2)
+    fin_cases vertex
+    exacts [hv0, hv1, hv2]
+  let lower : Fin 3 → ℝ≥0∞ := ![1, 0, 0]
+  let other : Fin 3 → ℝ≥0∞ := ![0, 1, 0]
+  refine ⟨G, T, hmono, R, ⟨fun _ => ConcaveCrossing.IsConcaveMonotoneSelfMap.id,
+    fun _ _ _ => rfl⟩, isMax, lower, other, upper, ?_, ?_, ?_⟩
+  · exact nonpos_iff_eq_zero.1 (hbound lower lower le_rfl le_rfl (Or.inr le_rfl) 2)
+  · exact nonpos_iff_eq_zero.1 (hbound other other le_rfl le_rfl (Or.inl le_rfl) 2)
+  · set family := OrderHom.lfp (T.minMaxBellmanOrderHom hmono isMax (lower ⊔ other) upper)
+      with hfamily
+    have hfixed : T.minMaxBellman isMax (lower ⊔ other) upper family = family :=
+      (T.minMaxBellmanOrderHom hmono isMax _ upper).map_lfp
+    have hmax : ∀ vertex : Fin 3, isMax vertex → 1 ≤ (lower ⊔ other) vertex →
+        1 ≤ family vertex := fun vertex hvertex hle => by
+      rw [← hfixed, minMaxBellman_of_isMax hvertex, bellman, Pi.sup_apply]
+      exact le_sup_of_le_left hle
+    have h0 := hmax 0 (by decide) (by simp [lower, other])
+    have h1 := hmax 1 (by decide) (by simp [lower, other])
+    refine le_antisymm
+      (hbound _ (fun _ => 1) (by simp [lower, other]) (by simp [lower, other])
+        (Or.inl le_rfl) 2) ?_
+    rw [← hfixed, minMaxBellman_of_not_isMax (by decide : ¬isMax 2)]
+    refine le_inf le_top ((le_incomingInf_iff (other := fun _ => (1 : ℝ≥0∞))).2
+      (fun edge => ?_) 2)
+    fin_cases edge
+    exacts [h0, h1]
 
 end Transport
 

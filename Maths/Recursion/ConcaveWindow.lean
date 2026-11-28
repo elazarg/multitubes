@@ -37,7 +37,11 @@ initial value decreases, the earliest maximizing time can only move later.  So f
 `i` the predicate `peakTime x ≤ i` is monotone in `x > 0`
 (`Maths.ConcaveWindow.IsConcaveRun.peakTime_le_of_le`), and the peak time is found by binary
 search over the decreasing cutoffs at which successive maximizers take over.  At `x = 0` the
-statement fails: `x` and `2 x / (1 + x)` tie at `0`, and the later one wins on `(0, 1)`.
+statement fails: `x` and `2 x / (1 + x)` tie at `0`, and the later one wins on `(0, 1)`.  The
+antitonicity uses nothing but single crossing: the peak time is antitone on every set of
+initial values on which the family is single crossing
+(`Maths.ConcaveWindow.IsSingleCrossing.antitoneOn_peakTime`), and concave runs are single
+crossing on `(0, ∞)` (`Maths.ConcaveWindow.IsConcaveRun.isSingleCrossing`).
 
 **First breach.**  The *first breach* above a cap `h` (`Maths.ConcaveWindow.firstBreach`) is the
 first time of the window with `h < P t x`, a `Nat.find` over the monotone predicate "some time up
@@ -56,6 +60,8 @@ uses only monotonicity, together with continuity.
 * `Maths.ConcaveWindow.IsConcaveRun`: the running composites of a log of concave nondecreasing
   self-maps of `[0, ∞)`.
 * `Maths.ConcaveWindow.peakTime`: the earliest time of a window at which the replay is largest.
+* `Maths.ConcaveWindow.IsSingleCrossing`: later maps of a family strictly above earlier ones on
+  an initial segment of a set of initial values.
 * `Maths.ConcaveWindow.breachBy`: some time of the window up to a given time exceeds the cap.
 * `Maths.ConcaveWindow.firstBreach`: the first time of the window exceeding the cap.
 * `Maths.ConcaveWindow.restartSet`: the initial values meeting every cap of a window.
@@ -65,6 +71,9 @@ uses only monotonicity, together with continuity.
 * `Maths.ConcaveWindow.IsConcaveRun.of_succ`: running composites of concave nondecreasing
   self-maps.
 * `Maths.ConcaveWindow.IsConcaveRun.lt_of_lt`: single crossing of two running composites.
+* `Maths.ConcaveWindow.IsSingleCrossing.antitoneOn_peakTime` and
+  `Maths.ConcaveWindow.IsConcaveRun.isSingleCrossing`: the peak time of every single-crossing
+  family is antitone, and concave runs are single crossing on `(0, ∞)`.
 * `Maths.ConcaveWindow.IsConcaveRun.antitoneOn_peakTime`,
   `Maths.ConcaveWindow.IsConcaveRun.peakTime_le_of_le`: the peak time moves later as the initial
   value decreases.
@@ -180,19 +189,36 @@ theorem apply_lt_apply_peakTime (hs : s.Nonempty) {x : ℝ} {j : ℕ} (hj : j �
   refine absurd (peakTime_le hs hj fun l hl => ?_) (not_le.2 hjlt)
   exact heq ▸ apply_le_apply_peakTime hs x hl
 
-/-- **The peak time is antitone in the initial value.**  For running composites of concave
-nondecreasing self-maps of `[0, ∞)`, as the positive initial value decreases the earliest time
-of largest replay over a window can only move later. -/
-theorem IsConcaveRun.antitoneOn_peakTime (hP : IsConcaveRun P) (hs : s.Nonempty) :
-    AntitoneOn (peakTime P hs) (Ioi 0) := by
-  intro x hx x' _ hxx'
+/-- A family `P` of maps indexed by time is single crossing on a set `S` of initial values when,
+for times `i ≤ j` and initial values `x ≤ x'` in `S`, `P i x' < P j x'` forces
+`P i x < P j x`. -/
+def IsSingleCrossing (P : ℕ → ℝ → ℝ) (S : Set ℝ) : Prop :=
+  ∀ ⦃i j : ℕ⦄, i ≤ j → ∀ ⦃x : ℝ⦄, x ∈ S → ∀ ⦃x' : ℝ⦄, x' ∈ S → x ≤ x' → P i x' < P j x' →
+    P i x < P j x
+
+/-- **The peak time of a single-crossing family is antitone.**  As the initial value in `S`
+decreases, the earliest time of largest replay over a window can only move later. -/
+theorem IsSingleCrossing.antitoneOn_peakTime {P : ℕ → ℝ → ℝ} {S : Set ℝ} {s : Finset ℕ}
+    (hP : IsSingleCrossing P S) (hs : s.Nonempty) : AntitoneOn (peakTime P hs) S := by
+  intro x hx x' hx' hxx'
   by_contra hlt
   push Not at hlt
   have hi := peakTime_mem (P := P) hs x'
   have hj := peakTime_mem (P := P) hs x
   have hlt' := apply_lt_apply_peakTime hs hj hlt
-  have := hP.lt_of_lt hlt.le hx hxx' hlt'
-  exact absurd (apply_le_apply_peakTime hs x hi) (not_le.2 this)
+  exact absurd (apply_le_apply_peakTime hs x hi) (not_le.2 (hP hlt.le hx hx' hxx' hlt'))
+
+/-- Running composites of concave nondecreasing self-maps of `[0, ∞)` are single crossing on
+`(0, ∞)`. -/
+theorem IsConcaveRun.isSingleCrossing (hP : IsConcaveRun P) : IsSingleCrossing P (Ioi 0) :=
+  fun _ _ hij _ hx _ _ hxx' hlt => hP.lt_of_lt hij hx hxx' hlt
+
+/-- **The peak time is antitone in the initial value.**  For running composites of concave
+nondecreasing self-maps of `[0, ∞)`, as the positive initial value decreases the earliest time
+of largest replay over a window can only move later. -/
+theorem IsConcaveRun.antitoneOn_peakTime (hP : IsConcaveRun P) (hs : s.Nonempty) :
+    AntitoneOn (peakTime P hs) (Ioi 0) :=
+  hP.isSingleCrossing.antitoneOn_peakTime hs
 
 /-- The monotone predicate behind the binary search for the peak time: once the peak time at a
 positive initial value is at most `i`, it stays at most `i` for every larger initial value. -/

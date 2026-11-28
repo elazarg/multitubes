@@ -64,7 +64,8 @@ raised majorants at the tight cycle vertices of `y` where `y` exceeds the least 
   at tight cycle vertices are Bellman fixed points.
 * `Maths.Transport.leastLaxMajorant_sup_update_le_or_le`: raised majorants are join-prime among
   Bellman pre-fixed points.
-* `Maths.Transport.leastLaxMajorant_sup`: least lax majorants preserve binary joins on chains.
+* `Maths.Transport.leastLaxMajorant_sup` and `Maths.Transport.lfp_bellmanOrderHom_sup`: least
+  lax majorants, the least Bellman fixed points, preserve binary joins of lower data on chains.
 * `Maths.Transport.eq_leastLaxMajorant_sup_iSup`: every Bellman fixed point is the join of the
   least fixed point with raised majorants at tight cycle vertices.
 * `Maths.Transport.forall_mem_edges_of_walkLabel_zero_one`,
@@ -238,6 +239,16 @@ theorem leastLaxMajorant_sup (hmono : T.IsMonotone) (lower other : ∀ vertex, F
   exact sup_le_sup
     (isLaxSection_iff_incomingSup_le.1 (isLaxSection_leastLaxMajorant hmono lower))
     (isLaxSection_iff_incomingSup_le.1 (isLaxSection_leastLaxMajorant hmono other))
+
+omit [DecidableEq V] in
+/-- **Least fixed points preserve joins of lower data.**  On chains, with monotone edge maps, the
+least fixed point of the Bellman operator with the join of two lower data is the join of the two
+least fixed points. -/
+theorem lfp_bellmanOrderHom_sup (hmono : T.IsMonotone) (lower other : ∀ vertex, Fiber vertex) :
+    OrderHom.lfp (bellmanOrderHom hmono (lower ⊔ other)) =
+      OrderHom.lfp (bellmanOrderHom hmono lower) ⊔ OrderHom.lfp (bellmanOrderHom hmono other) := by
+  rw [← leastLaxMajorant_eq_lfp, ← leastLaxMajorant_eq_lfp, ← leastLaxMajorant_eq_lfp,
+    leastLaxMajorant_sup hmono]
 
 omit [DecidableEq V] in
 /-- On chains, with monotone edge maps, the join of a lax section with a finite family of lax

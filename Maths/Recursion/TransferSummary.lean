@@ -79,6 +79,8 @@ still has a bounded number of coefficients.
   three coefficients.
 * `Maths.TransferSummary.MaxAffineSummary.monotone_apply_iff` and
   `Maths.TransferSummary.MaxAffineSummary.not_exists_apply_eq_id`.
+* `Maths.TransferSummary.MaxAffineSummary.antitone_apply_sub` -- at slope at most `1`,
+  `y ↦ f y - y` is nonincreasing.
 * `Maths.TransferSummary.floorIter_eq_sup'` -- Lindley's representation above a general
   floor, and its case `Maths.TransferSummary.reflectedIter_eq_sup'` at the floor `0`.
 * `Maths.TransferSummary.monotone_reflectedIter` and
@@ -359,6 +361,17 @@ theorem monotone_apply_iff (f : MaxAffineSummary) : Monotone f.apply ↔ 0 ≤ f
 
 /-- The floor is never undercut: the action dominates its floor. -/
 theorem floor_le_apply (f : MaxAffineSummary) (x : ℝ) : f.floor ≤ f.apply x := le_max_left _ _
+
+/-- For a max-affine map with slope at most `1`, `y ↦ G y - y` is nonincreasing. -/
+theorem antitone_apply_sub {G : MaxAffineSummary} (hslope : G.slope ≤ 1) :
+    Antitone fun y => G.apply y - y := by
+  intro x y hxy
+  have h2 : G.floor - y ≤ G.floor - x := by linarith
+  have h3 : G.shift + G.slope * y - y ≤ G.shift + G.slope * x - x := by
+    nlinarith [mul_nonneg (sub_nonneg.2 hslope) (sub_nonneg.2 hxy)]
+  simp only [apply]
+  rw [← max_sub_sub_right, ← max_sub_sub_right]
+  exact max_le_max h2 h3
 
 /-- **No max-affine summary acts as the identity.** The floor caps the map from below at a
 finite value, which the identity does not. So the nonnegative-slope summaries form a semigroup,

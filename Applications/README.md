@@ -7,6 +7,9 @@ developments may live in a separate project.
 The [concept dictionary](CONCEPTS.md) maps abstract constructions to domain terminology,
 with formal theorem anchors, transport directions, and qualifications for prospective mappings.
 
+The [results map](RESULTS_MAP.md) states which theorems and algorithms apply in which package,
+with their status, and the complexity line where the methods stop.
+
 ## Specializations and applications
 
 A **specialization** adds reusable mathematical structure, such as additive weights, complete
@@ -54,11 +57,18 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Battery storage](ObstacleProblems/algorithms/README.md) | Compute the full solar-rating curves for grid imports and spill on a finite or contractive periodic trace. |
 | [Switched error bounds](SwitchedHybridControl/algorithms/README.md) | Compute jointly attainable offset margins for new transitions entering the same mode. |
 | [Parametric germs](SwitchedHybridControl/algorithms/parametric-germs.md) | Compute one-sided Taylor coefficients, to any order, of a worst-case reachable value in a design parameter through nonlinear monotone stages, in one shortest-path pass. |
+| [Least error radius](SwitchedHybridControl/algorithms/least-radius.md) | Compute the exact least invariant error radius of every mode, with a worst-case switching execution attaining it and a contraction verdict. |
+| [Radius sensitivity](SwitchedHybridControl/algorithms/radius-germs.md) | Compute one-sided Taylor coefficients of the least error radius in a parameter, including contracting switching cycles where the worst case is only a limit. |
+| [Design against switching](SwitchedHybridControl/algorithms/design-switching.md) | Choose one static design law per mode against adversarial switching: the optimal design, the worst switching and the equilibrium radii, or a certificate that every design leaves a radius unbounded. |
 | [Single storage interventions](ObstacleProblems/algorithms/pulse-response.md) | Compute the changes in shortage, spill and terminal charge from one signed injection at a chosen time, through any deadline. |
+| [Storage windows](ObstacleProblems/algorithms/storage-windows.md) | On any window of a storage log with spill and withdrawal clamps and retention at most one, find the first reserve or headroom breach and the safe starting levels. |
 | [Routes under interval uncertainty](ProgramSemantics/algorithms/README.md) | Find one sequence of actions guaranteed to take every possible initial state and outcome into a target band. |
+| [Exact intervals](ProgramSemantics/algorithms/exact-intervals.md) | Compute exact interval bounds over the reals for loops with unary affine or Möbius updates and constant guards, without widening. |
 | [Quantum measurement reports](QuantumChannels/algorithms/README.md) | For each report, find the cheapest set of other reports whose suppression makes that report affect detection by the deadline. |
 | [Inverse binary dilation](MathematicalMorphology/algorithms/README.md) | After any contiguous outage on a scan line, find the cheapest seed mask that still produces the observed pixels. |
 | [Scalar filter deadlines](RiccatiFiltering/algorithms/README.md) | On any window of a fixed observation log, find the peak relative covariance, the first cap violation, and the largest safe starting covariance. |
+| [Outage budgets](RiccatiFiltering/algorithms/outage-budgets.md) | Compute the worst filter covariance at checkpoints under a budget of shared outage causes, each removing several scans, with the effect of ruling out or requiring each cause. |
+| [Trust states](WebOfTrust/algorithms/trust-states.md) | List every self-consistent belief state of an endorsement network, find the stable one (possibly with certainty), and compute how beliefs respond to an introducer's error rate. |
 | [Correlated production delays](DiscreteEventSystems/algorithms/README.md) | Compute worst deadline lateness under a budget of shared delay causes, including the effect of ruling out or requiring each cause. |
 | [Retention and forgetting delays](DiscreteEventSystems/algorithms/max-affine-calendars.md) | Extend the shared-cause stress test to stages that retain a fraction of the backlog or saturate, with the effect of ruling out or requiring each cause. |
 | [Max-affine operating points](AffineOperatingPoints/) | Test an offset with certificates, compute all offsets for a strongly connected network, or synthesize a network for a prescribed set of intervals. |
@@ -75,7 +85,10 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Min-max Möbius networks](RiccatiFiltering/algorithms/min-max-networks.md) | Compute the unique finite equilibrium when some vertices take the worst and others the best of their incoming Riccati or Beverton–Holt predictions, or prove none exists. |
 | [Equilibrium sensitivity](RiccatiFiltering/algorithms/equilibrium-sensitivity.md) | Compute exact one-sided derivatives, to any order, of a worst-case Riccati or interference equilibrium in a parameter, and where it is not differentiable. |
 | [The stable equilibrium](RiccatiFiltering/algorithms/stable-equilibrium.md) | Among all operating points of a max-coupled Möbius network, find the only one that can be stable, and classify every other one. |
+| [Stable equilibrium of concave networks](RiccatiFiltering/algorithms/concave-selection.md) | For max-coupled networks of arbitrary concave maps (√, exponential, log, Hill, Möbius, piecewise linear), find the only operating point that can be stable, without enumeration, and classify it by its zero set. |
 | [Strongly polynomial worst-case equilibria](RiccatiFiltering/algorithms/strongly-polynomial-networks.md) | Compute the exact least fixed point of a max-coupled Möbius or clamped network with a number of operations polynomial in its size alone. |
+| [Piecewise-linear networks](RiccatiFiltering/algorithms/piecewise-linear-networks.md) | Compute exact rational least fixed points of max-coupled networks of concave piecewise-linear maps (spill, leak, several clamps) in strongly polynomial time, and locate the line where a second minimizing input makes the problem mean-payoff hard. |
+| [Min-max sensitivity](RiccatiFiltering/algorithms/minmax-sensitivity.md) | Compute exact one-sided derivatives, to any order, of a two-player Riccati or interference equilibrium in a parameter. |
 
 ## Compiled capstones
 

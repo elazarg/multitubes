@@ -147,6 +147,8 @@ A game lists `vertices`, `min_vertices` and `edges`, each edge a move with `sour
 
 [Implementation](mean_payoff_encoding.py), [checker](mean_payoff_encoding_check.py). References: Zwick and Paterson, *The complexity of mean payoff games on graphs* (TCS 1996), and [Auger, Coucheney and Strozecki](https://arxiv.org/abs/1402.0471). Allamigeon, Benchimol, Gaubert and Joswig relate mean-payoff games to linear programming over fields of Puiseux series, the closest prior use of a parametric field (abstract read).
 
+**Sensitivity.** When the coefficients depend polynomially on a parameter, the [min-max sensitivity note](minmax-sensitivity.md) computes exact one-sided germs of the least fixed point to any order. Each coefficient solves a contracting min-max-affine system on the tight options, a deterministic discounted game, and computing first-order germs is as hard as solving mean-payoff games. Its local argument needs no (K): if every tight closed walk contracts, the least fixed point is the only fixed point near its base value.
+
 ## Examples
 
 ```sh

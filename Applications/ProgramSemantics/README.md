@@ -37,3 +37,9 @@ and a single instruction can also have several possible outputs. On finite order
 spaces with monotone transition bounds, a checkable order condition gives an index linear
 in the size of the transition tables. A successful query returns an instruction sequence.
 [Algorithm, proof and explicit subset checks](algorithms/README.md)
+
+For loops whose assignments are unary affine or Möbius updates with nonnegative coefficients
+and whose guards compare a variable with a constant, exact interval bounds over the reals follow
+without widening, in a number of operations polynomial in the program size alone: the loop
+`while(*) {assume x ≤ 100; x := x/2 + 3}` gets exactly `[0, 6]`.
+[Exact intervals](algorithms/exact-intervals.md)
