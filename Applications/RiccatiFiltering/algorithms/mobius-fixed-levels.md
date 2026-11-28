@@ -154,3 +154,7 @@ Agreement with max_coupled_networks on [0, oo] networks: continuum: 63, no finit
 - The [mixed-cycle fibre note](../../AffineOperatingPoints/algorithms/mixed-cycle-fibres.md) gives the analogous finite-upset-or-continuum description for max-affine maps at a fixed level. There, extremal readings come from LPs. Here they come from Möbius holonomy fixed points and one least-fixed-point solve per generator.
 
 Searches combining Möbius or linear-fractional maps with max-coupled fixed-point sets, lattices of fixed points or Bellman equations found no description of the full fixed-point set of max-coupled increasing Möbius maps. They also found no use of the vertexwise conjugation that reduces the convex bounded case to the nonnegative one. This result is unreferenced in the sources checked, which is weaker than knowing it is new.
+
+## Formalization
+
+Lemma 0 on finite values and the fixed-point sets of zero-preserving cycle holonomies are formalized ([`isNonnegMobius_conj_intervalChart`, `mapsTo_Ico_or_eqOn_const`, `IsNonnegMobius.fixedPoints_eq_of_upperRight_eq_zero`](../../../Maths/Recursion/MobiusConjugation.lean)). Theorems A and B are not.

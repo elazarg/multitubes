@@ -68,6 +68,8 @@ edges.
   comparison of the two values under each holonomy.
 * `Maths.Transport.eq_leastLaxMajorant_of_bellman_eq_of_holonomy`: uniqueness of Bellman fixed
   points when every holonomy has its fixed points below its pre-fixed points.
+* `Maths.Transport.le_of_le_bellman_of_bellman_le_of_holonomy`: a post-fixed point lies below a
+  pre-fixed point under a comparison of post-fixed with pre-fixed values of each holonomy.
 
 ## Implementation notes
 
@@ -298,6 +300,50 @@ theorem eq_leastLaxMajorant_of_bellman_eq_of_holonomy [Finite E] (hmono : T.IsMo
       (bellman_leastLaxMajorant hmono lower).le fun base cycle hpos =>
         hholonomy base cycle hpos _ _)
     (leastLaxMajorant_le hlower hlax)
+
+/-- **Comparison of a post-fixed with a pre-fixed point.**  On chains, with monotone edge maps
+and finitely many edges, let `family` be a post-fixed point and `other` a pre-fixed point of the
+Bellman operator.  Suppose that for every nonempty closed walk whose holonomy has the value of
+`family` at its base as a post-fixed point and the value of `other` there as a pre-fixed point,
+the first value lies below the second.  Then `family ≤ other`. -/
+theorem le_of_le_bellman_of_bellman_le_of_holonomy [Finite E] (hmono : T.IsMonotone)
+    {lower family other : ∀ vertex, Fiber vertex} (hfamily : family ≤ T.bellman lower family)
+    (hother : T.bellman lower other ≤ other)
+    (hholonomy : ∀ (base : V) (cycle : G.Walk base base), 0 < cycle.length →
+      family base ≤ T.holonomy cycle (family base) →
+        T.holonomy cycle (other base) ≤ other base → family base ≤ other base) :
+    family ≤ other := by
+  obtain ⟨hlower, hlax⟩ := bellman_le_iff.1 hother
+  have hstep : ∀ vertex, other vertex < family vertex →
+      ∃ edge, G.target edge = vertex ∧
+        family (G.target edge) ≤ T.edgeMap edge (family (G.source edge)) ∧
+          other (G.source edge) < family (G.source edge) := by
+    intro vertex hlt
+    have hpost : family vertex ≤ lower vertex ⊔ T.incomingSup family vertex := hfamily vertex
+    have hsup : family vertex ≤ T.incomingSup family vertex := by
+      rcases le_total (lower vertex) (T.incomingSup family vertex) with hle | hle
+      · exact hpost.trans (sup_eq_right.2 hle).le
+      · exact absurd ((hpost.trans (sup_eq_left.2 hle).le).trans (hlower vertex)) hlt.not_ge
+    cases isEmpty_or_nonempty (IncomingAt (G := G) vertex) with
+    | inl hempty =>
+        have hbot : T.incomingSup family vertex = ⊥ := iSup_of_empty _
+        exact absurd (hbot ▸ hsup) (bot_le.trans_lt hlt).not_ge
+    | inr hne =>
+        obtain ⟨⟨edge, hedge⟩, hattain⟩ := exists_edgeMap_eq_incomingSup (T := T) family vertex
+        subst hedge
+        have hedge : family (G.target edge) ≤ T.edgeMap edge (family (G.source edge)) :=
+          hsup.trans hattain.ge
+        exact ⟨edge, rfl, hedge, not_le.1 fun hle =>
+          hlt.not_ge (hedge.trans ((hmono edge hle).trans (hlax edge)))⟩
+  refine fun vertex => not_lt.1 fun hlt => ?_
+  obtain ⟨base, hbase, cycle, hpos, hcycle⟩ :=
+    EdgeGraph.exists_closedWalk_of_forall_exists_incoming
+      (Q := fun edge => family (G.target edge) ≤ T.edgeMap edge (family (G.source edge)))
+      hstep hlt
+  have hup : family base ≤ T.holonomy cycle (family base) :=
+    walkMap_rel_of_forall_mem_edges (R := fun _ point other => other ≤ point) (fun _ => le_rfl)
+      (fun _ _ _ _ hxy hyz => hyz.trans hxy) cycle (fun edge _ _ _ hxy => hmono edge hxy) hcycle
+  exact hbase.not_ge (hholonomy base cycle hpos hup (hlax.holonomy_le hmono cycle))
 
 end CompleteLinearOrder
 

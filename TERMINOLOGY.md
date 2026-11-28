@@ -66,6 +66,13 @@ file maps them to the canonical term and the module that develops it.
 | tight edge | An edge whose edge map carries the source value of a family exactly to its target value (`IsTightAt`). A *tight closed walk* has only tight edges; its base is a tight cycle vertex (`IsTightCycleVertex`). | critical edge, outside the critical graph of a cycle mean |
 | filtered closure | The join of transported lower data over walks of weight at most a bound (`filteredClosure`); its lax-section form uses the *graded transport* (`graded`). | cost closure |
 | accepted generator | A weighted fiber element whose joins (`generatorJoin`) compute the filtered closure under the generator criterion. | |
+| witness | A walk along which a seed vector of a subspace transport is carried outside the kernel of a functional (`exists_witness_iff_not_filteredClosure_le_ker`); its weight is the walk's total weight. The *subspace transport* of a linear transport has edge maps `Submodule.map`. | distinguishing walk (keep *distinguishing word* for automata) |
+| min-max Bellman operator | `lower ⊔ incomingSup` at maximizing vertices and `upper ⊓ incomingInf` at minimizing vertices (`minMaxBellman`); a deterministic min-max function. | |
+| maximizing vertex, minimizing vertex | The two classes of the vertex partition `isMax` of a min-max Bellman operator. | Max node, Min node |
+| upper data | The data met at minimizing vertices, dual to lower data. | ceiling, cap (cap stays the affine clamp) |
+| option | The upper data or one incoming edge at a minimizing vertex (`minOptionValue`). | |
+| strategy of the minimizer | A choice of option at every vertex (`MinStrategy`); it induces the *strategy operator* `strategyBellman`, the Bellman operator of the edge subgraph `strategyEdges` with lower data `strategyLower`. | policy |
+| tight strategy | A strategy whose options attain the min-max operator at a family (`IsTightStrategy`). | optimal strategy, unless shown so |
 | relation | The parameter of a relation-parametric statement, which need not be an order. | comparison relation |
 
 ## Quantitative layers
@@ -76,6 +83,9 @@ file maps them to the canonical term and the module that develops it.
 | cap | The upper clamp of an upper-clamped affine map `x ↦ min cap (shift + slope * x)`, dual to *floor*. | ceiling |
 | concave on finite values | A transport with fibers `[0, ∞]` agreeing on finite values with a real transport whose edge maps are concave, nondecreasing self-maps of `[0, ∞)` (`IsConcaveOnFinite`); its *real holonomies* are the holonomies of that real transport. The *extension to `[0, ∞]`* of a real transport (`ennrealExtension`) sends `∞` to the limit at infinity. | |
 | nonnegative Möbius map | `x ↦ (a x + b)/(c x + d)` with `a, b, c ≥ 0`, `d > 0` and `ad - bc ≥ 0` (`IsNonnegMobius`); also called linear-fractional. Riccati covariance updates and Beverton–Holt maps are examples. A *Möbius transport* (`ofMobius`) has such maps as edge maps; its walk maps are the maps of the walk labels, the ordered products of the edge matrices. | |
+| envelope | The pointwise maximum of a nonempty finite family of lines `x ↦ c * x + d` with nonnegative slopes (`LineEnvelope.IsEnvelope`, `LineEnvelope.envelope`); lines are slope-shift pairs, and *composite lines* (`compLines`) represent composition. Not the path envelope rejected under path closure. | upper envelope (as a gloss only), tropical polynomial |
+| interval chart | The increasing Möbius bijection `y ↦ (h * y + l) / (y + 1)` from `[0, ∞)` onto `[l, h)` (`intervalChart`); its inverse is the map of the adjugate. Conjugating by interval charts puts a nondecreasing Möbius map between intervals in *normal form*, a nonnegative Möbius matrix up to sign (`isNonnegMobius_conj_intervalChart`). | coordinate map, normalization |
+| right germ, left germ | The coefficients `c` of a one-sided expansion `f θ = ∑ c_j (θ - θ₀)^j + o((θ - θ₀)^k)` (`HasRightGerm`, `HasLeftGerm`); the *jet* is the coefficient vector, compared lexicographically, and the *alternating jet* `(c₀, -c₁, c₂, …)` (`alternatingJet`) is the comparison key on the left. | Taylor germ; reversed order on the left |
 | defect | The per-edge failure of an inequality: positive when violated, the negative of LP slack. | edge slack |
 | residual | The per-row or per-branch failure, as in `WorstResidualAtMost`. | |
 | slack | Only LP complementary slackness. | |
@@ -124,6 +134,7 @@ Domain readings in the application packages are collected in
 | critical columns, eigenspace generation | tight closed walk, holonomy fixed point | [`Multitubes/HolonomyGeneration`](Maths/Multitubes/HolonomyGeneration.lean) |
 | critical graph, Kleene star, max-plus eigenvector | critical graph, eigenvector | [`Additive/CriticalGraph`](Maths/Multitubes/Additive/CriticalGraph.lean), [`Additive/Eigenvector`](Maths/Multitubes/Additive/Eigenvector.lean) |
 | Dijkstra's algorithm, Knuth's generalization, greedy closure | filtered closure, accepted generator | [`Multitubes/FilteredClosure`](Maths/Multitubes/FilteredClosure.lean) |
+| distinguishing word, automaton equivalence counterexample | witness, filtered closure | [`Multitubes/CheapestWitness`](Maths/Multitubes/CheapestWitness.lean) |
 | Euler circuit, Hierholzer | Eulerian trail | [`Graph/EulerianTrail`](Maths/Graph/EulerianTrail.lean) |
 | Farkas lemma, Fourier-Motzkin, infeasibility certificate | Farkas certificate, theorem of the alternative | [`LinearProgramming/FourierMotzkin`](Maths/LinearProgramming/FourierMotzkin.lean), [`FiniteInequality/Basic`](Maths/Multitubes/FiniteInequality/Basic.lean) |
 | frustration index | frustration | [`Multitubes/Frustration`](Maths/Multitubes/Frustration.lean) |
@@ -135,19 +146,23 @@ Domain readings in the application packages are collected in
 | inductive invariant, pre-invariant, subsolution, supersolution | lax section, oplax section | [`Multitubes/Basic`](Maths/Multitubes/Basic.lean), [`Mixed/Basic`](Maths/Multitubes/Mixed/Basic.lean) |
 | Karp's formula, maximum cycle mean, Perron root, tropical spectral radius | maximum cycle mean | [`Additive/CycleMean`](Maths/Multitubes/Additive/CycleMean.lean) |
 | Lindley recursion, Loynes construction, Skorokhod reflection | reflection | [`Recursion/TransferSummary`](Maths/Recursion/TransferSummary.lean), [`Recursion/LoynesConstruction`](Maths/Recursion/LoynesConstruction.lean), [`Recursion/TwoSidedReflection`](Maths/Recursion/TwoSidedReflection.lean) |
+| linear-fractional change of coordinates | interval chart | [`Recursion/MobiusConjugation`](Maths/Recursion/MobiusConjugation.lean) |
 | linear programming duality, complementary slackness | standard-form duality | [`LinearProgramming/Duality`](Maths/LinearProgramming/Duality.lean) |
 | local system, trivialization | trivial holonomy on a component | [`Multitubes/SCC`](Maths/Multitubes/SCC.lean) |
 | max-affine eigenvalue, spectrum | eigenvalue, relaxation level | [`MaxAffine/Spectrum`](Maths/Multitubes/MaxAffine/Spectrum.lean), [`MaxAffine/Eigenproblem`](Maths/Multitubes/MaxAffine/Eigenproblem.lean) |
 | mean payoff | maximum cycle mean | [`Additive/CycleMean`](Maths/Multitubes/Additive/CycleMean.lean), [`MaxAffine/Sections`](Maths/Multitubes/MaxAffine/Sections.lean) |
+| min-max function, Shapley operator (deterministic), strategy iteration | min-max Bellman operator, strategy of the minimizer | [`Multitubes/MinMaxBellman`](Maths/Multitubes/MinMaxBellman.lean) |
 | path consistency, constraint network | relation-labelled transport, closed-walk consistency | [`Multitubes/Relational`](Maths/Multitubes/Relational.lean), [`Multitubes/RelationalCycles`](Maths/Multitubes/RelationalCycles.lean) |
 | path independence, integrability, flat connection | flat | [`Multitubes/Exact`](Maths/Multitubes/Exact.lean) |
 | polarity | mode | [`Mixed/Basic`](Maths/Multitubes/Mixed/Basic.lean) |
 | quiver representation, path category | transport, path category | [`Multitubes/Category`](Maths/Multitubes/Category.lean), [`Graph/PathCategory`](Maths/Graph/PathCategory.lean) |
 | reduced cost, Johnson reweighting | defect | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
 | shortest path, longest path | path closure | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean), [`Additive/Budget`](Maths/Multitubes/Additive/Budget.lean) |
+| sensitivity analysis, directional derivative of a maximum, Danskin's theorem | right germ, alternating jet | [`Recursion/OneSidedGerm`](Maths/Recursion/OneSidedGerm.lean) |
 | single crossing | running composites of concave maps | [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
 | standard interference function, concave Perron–Frobenius, max-coupled network | uniqueness of Bellman fixed points, concave on finite values | [`Multitubes/HolonomyGeneration`](Maths/Multitubes/HolonomyGeneration.lean), [`Multitubes/ConcaveBellman`](Maths/Multitubes/ConcaveBellman.lean), [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
 | strongly connected component, condensation | strongly connected component | [`Graph/Condensation`](Maths/Graph/Condensation.lean) |
 | subeigenvector, subinvariant vector | subeigenvector | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
 | TVPI system, loop residue, two variables per inequality | lax section of max-affine transport | [`MaxAffine/Sections`](Maths/Multitubes/MaxAffine/Sections.lean), [`MaxAffine/Farkas`](Maths/Multitubes/MaxAffine/Farkas.lean) |
 | transition system, nondeterministic transition | transport, relation-labelled transport | [`Multitubes/Basic`](Maths/Multitubes/Basic.lean), [`Multitubes/Relational`](Maths/Multitubes/Relational.lean) |
+| upper envelope of lines, convex piecewise-linear map | envelope | [`Recursion/LineEnvelope`](Maths/Recursion/LineEnvelope.lean) |

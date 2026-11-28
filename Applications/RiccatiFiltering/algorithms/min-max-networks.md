@@ -129,3 +129,7 @@ On the 517 networks violating (K) it counts multiplicity, as in C3, and checks t
 - **Generation.** Holonomy generation for max operators is in [`HolonomyGeneration`](../../../Maths/Multitubes/HolonomyGeneration.lean) and generalizes critical-column generation of max-plus eigenspaces (Butkovič). No source checked states a generation theorem for min-max operators relative to one player's tight strategy, together with the failure through the full operator.
 
 Searches on min-max functions, Shapley operators, standard interference functions, and uniqueness for monotone subhomogeneous maps found the results above. None states Theorem G, Theorem U under (K) with its counterexamples, or the finite-start inner step. These are unreferenced in the sources checked, which is weaker than knowing they are new. The special case with every edge positive at $0$ is referenced, to Yates.
+
+## Formalization
+
+Theorem G, the comparison of Theorem U, uniqueness under (K) and its positive variant, and counterexample C3 are formalized ([`MinMaxBellman`](../../../Maths/Multitubes/MinMaxBellman.lean)). The dual generation statement, C1, C2, the saddle point and the solver are not.
