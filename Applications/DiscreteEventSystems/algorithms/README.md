@@ -10,6 +10,8 @@ A second algorithm handles calendars nested to any depth, provided occurrences o
 
 The same sweep stays exact when each dependency carries a max-affine label $x\mapsto\max_i(a_ix+b_i)$ with nonnegative slopes, such as a backlog that keeps a fraction of its level and never goes below zero. Only maxima at merges and nondecreasing labels are used. The one-group table then joins forward dates with convex suffix summaries. A cap leaves the budget profile exact but makes those summaries nonconvex, while a minimum at a merge or a negative slope breaks the sweep. [Max-affine labels, counterexamples and a storage example](max-affine-calendars.md)
 
+The cycle time of a timed event graph is its maximum cycle mean, which Howard's policy iteration computes in practice. Its worst-case iteration count is open. A separate note reproduces the known lower-bound families exactly and confirms a preprint's exponential counting lemma computationally. It gives a gated family on which every admissible run of the max-plus rule of Cochet-Terrasson, Cohen, Gaubert, McGettrick and Quadrat is forced and takes $6\cdot2^d+3$ iterations, checked for $d\le8$. It also proves bounds in terms of closed-walk creations and distinct cycle means. [Howard's algorithm: lower bounds and structure](howard-iterations.md)
+
 ## Timing model
 
 Let $x_0(v)$ be the initial time of event $v$. In firing $t$, every dependency occurrence $e=(u,v)$ has nominal delay $a_e$, nonnegative extra delay $d_e$, and optionally a group $g(e)$. A scenario $S$ is a subset of named groups. The recurrence is

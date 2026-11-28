@@ -76,6 +76,10 @@ circulations, and application-specific semantics belong in files that import thi
   it visits.
 * `Maths.EdgeGraph.Walk.exists_closedSubwalk_of_not_nodup`: a walk revisiting a
   vertex contains a nonempty closed subwalk.
+* `Maths.EdgeGraph.Walk.exists_visited_nodup_subset`: every walk contains a walk with the same
+  endpoints visiting pairwise distinct vertices.
+* `Maths.EdgeGraph.Walk.exists_isSimpleCycle_subset`: every nonempty closed walk contains a
+  simple cycle, together with a walk from its base back to the base of the closed walk.
 * `Maths.EdgeGraph.Walk.IsSimpleCycle.length_le_card`: a simple cycle on finitely many
   vertices has at most one edge per vertex.
 * `Maths.EdgeGraph.exists_walk_length_eq_forall_mem_edges` and
@@ -871,6 +875,76 @@ theorem forall_mem_edges_of_finish {P : V → Prop} (walk : G.Walk start finish)
       · rw [List.mem_singleton.1 he]
         exact ⟨hsource, hfinish⟩
 
+
+/-- **Pruning to distinct vertices.**  Every walk contains a walk with the same endpoints that
+visits pairwise distinct vertices and uses only edges of the original walk. -/
+theorem exists_visited_nodup_subset (walk : G.Walk start finish) :
+    ∃ pruned : G.Walk start finish, pruned.visited.Nodup ∧ pruned.edges ⊆ walk.edges := by
+  suffices key : ∀ (n : ℕ) (start finish : V) (walk : G.Walk start finish), walk.length = n →
+      ∃ pruned : G.Walk start finish, pruned.visited.Nodup ∧ pruned.edges ⊆ walk.edges from
+    key _ start finish walk rfl
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro start finish walk hlength
+    by_cases hnodup : walk.visited.Nodup
+    · exact ⟨walk, hnodup, List.Subset.refl _⟩
+    obtain ⟨vertex, before, cycle, after, hpos, hedges⟩ :=
+      walk.exists_closedSubwalk_of_not_nodup hnodup
+    have hshort : (before.append after).length < n := by
+      have hcongr := congrArg List.length hedges
+      simp only [edges_length, List.length_append] at hcongr
+      rw [length_append]
+      omega
+    obtain ⟨pruned, hpruned, hsub⟩ := ih _ hshort start finish (before.append after) rfl
+    refine ⟨pruned, hpruned, fun edge hedge => ?_⟩
+    have hmem := hsub hedge
+    rw [edges_append, List.mem_append] at hmem
+    rw [hedges, List.mem_append, List.mem_append]
+    rcases hmem with hmem | hmem
+    · exact Or.inl (Or.inl hmem)
+    · exact Or.inr hmem
+
+/-- **Simple cycles in closed walks.**  Every nonempty closed walk contains a simple cycle,
+together with a walk from the base of the simple cycle to the base of the closed walk, both using
+only edges of the closed walk. -/
+theorem exists_isSimpleCycle_subset {base : V} (cycle : G.Walk base base)
+    (hpos : 0 < cycle.length) :
+    ∃ (simpleBase : V) (simple : G.Walk simpleBase simpleBase) (back : G.Walk simpleBase base),
+      simple.IsSimpleCycle ∧ simple.edges ⊆ cycle.edges ∧ back.edges ⊆ cycle.edges := by
+  suffices key : ∀ (n : ℕ) (base : V) (cycle : G.Walk base base), cycle.length = n →
+      0 < cycle.length → ∃ (simpleBase : V) (simple : G.Walk simpleBase simpleBase)
+        (back : G.Walk simpleBase base),
+        simple.IsSimpleCycle ∧ simple.edges ⊆ cycle.edges ∧ back.edges ⊆ cycle.edges from
+    key _ base cycle rfl hpos
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro base cycle hlength hpos
+    by_cases hsimple : cycle.IsSimpleCycle
+    · exact ⟨base, cycle, .nil, hsimple, List.Subset.refl _, by simp⟩
+    have hsplit : ∃ (vertex : V) (before : G.Walk base vertex) (inner : G.Walk vertex vertex)
+        (after : G.Walk vertex base), cycle.edges = before.edges ++ inner.edges ++ after.edges ∧
+          0 < inner.length ∧ 0 < before.length + after.length := by
+      by_contra hnone
+      exact hsimple ⟨hpos, fun vertex before inner after hedges hinner hrest =>
+        hnone ⟨vertex, before, inner, after, hedges, hinner, hrest⟩⟩
+    obtain ⟨vertex, before, inner, after, hedges, hinner, hrest⟩ := hsplit
+    have hshort : inner.length < n := by
+      have hcongr := congrArg List.length hedges
+      simp only [edges_length, List.length_append] at hcongr
+      omega
+    obtain ⟨simpleBase, simple, back, hsimple', hsub, hback⟩ :=
+      ih _ hshort vertex inner rfl hinner
+    refine ⟨simpleBase, simple, back.append after, hsimple', fun edge hedge => ?_,
+      fun edge hedge => ?_⟩
+    · rw [hedges]
+      exact List.mem_append_left _ (List.mem_append_right _ (hsub hedge))
+    · rw [edges_append, List.mem_append] at hedge
+      rw [hedges]
+      rcases hedge with hedge | hedge
+      · exact List.mem_append_left _ (List.mem_append_right _ (hback hedge))
+      · exact List.mem_append_right _ hedge
 end Walk
 
 variable {G}

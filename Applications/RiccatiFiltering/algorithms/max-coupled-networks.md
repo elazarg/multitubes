@@ -82,6 +82,8 @@ Evaluation finds closed walks of a functional graph and multiplies their matrice
 
 With $B$-bit coefficients, a holonomy over $k$ edges has $O(k(B+1))$-bit entries. A tree path of length $k$ adds $O(k(B+\log\Delta))$ bits to the components of $p+q\sqrt\Delta$. Exact costs scale with these lengths.
 
+A strongly polynomial algorithm computes the same least fixed point without policy iteration. It uses a positivity reduction, a decision oracle by backward residual relaxation and Megiddo's parametric search, in $O(n^3(n+m)^2)$ exact operations on numbers $p+q\sqrt r$ whose rationals have $O(nB)$ bits. Running the extra solves of the uniqueness pass with it makes the uniqueness decision strongly polynomial as well (Corollary C7 there). Clamped edges and the greatest fixed points of min-coupled networks are covered too. [Strongly polynomial least fixed points](strongly-polynomial-networks.md).
+
 ## Examples
 
 **Relay network.** A hub, a relay and an edge station exchange predictions with prediction-update steps. The hub has a floor of $1/2$, and a probe listens to the hub and the edge station over lossy links with no observation. The least fixed point is irrational. It is reached in three improvements, and the selected closed walk is hub $\to$ relay $\to$ edge $\to$ hub. Every closed walk has $h(0)>0$, so the fixed point is unique.

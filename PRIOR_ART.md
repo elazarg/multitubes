@@ -177,8 +177,22 @@ library's switching, balance, and frustration results in the group case only.
   point is the least lax majorant of its values on tight closed walks, which are holonomy fixed
   points.
 - **[verified]** Howard policy iteration for max-plus spectral problems costs O(E) per
-  iteration; polynomiality of its iteration count is conjectured and open (Cochet-Terrasson,
+  iteration, and its authors conjecture an iteration count polynomial in E (Cochet-Terrasson,
   Cohen, Gaubert, Mc Gettrick, Quadrat, [notes](https://jpquadrat.github.io/Howard-Nantes.pdf)).
+  Quadratic lower bounds: Hansen–Zwick (ISAAC 2010, abstract verified) and Asadi–Chatterjee–de
+  Raaij (UAI 2025, [arXiv:2506.12254](https://arxiv.org/abs/2506.12254); Thm 3.2 reproduced
+  exactly).
+- **[lead]** Zhong–Ye, *Policy Iteration Is Not Polynomial for Deterministic Markov Decision
+  Processes* ([arXiv:2609.40147](https://arxiv.org/abs/2609.40147), preprint, v3 November 2026):
+  Howard's lexicographic rule needs at least 6·2^d − 6 iterations on strongly connected
+  deterministic average-reward MDPs with 44d states and at most 4 actions per state, refuting
+  Hansen's conjecture of at most one iteration per edge; the same for deterministic discounted
+  MDPs. Proofs not verified here; the construction was reproduced exactly (the cycle schedule of
+  their Lemma 5.2 for d ≤ 9; 13, 27, 51, 99, 195, 387, 771, 1542 iterations for d = 1..8, and
+  1542 > 1144 edges at d = 8). The two-case rule of the Howard–Nantes notes is covered on their
+  family only for one choice in the gain step; a gated variant forcing every admissible run of
+  it to 14, 27, 51, …, 1539 iterations (d = 1..8) is checked for d ≤ 8
+  ([note](Applications/DiscreteEventSystems/algorithms/howard-iterations.md)).
   Policy iteration is strongly polynomial for stochastic mean-payoff games with bounded
   first-return times (Akian–Gaubert, [arXiv:1310.4953](https://arxiv.org/abs/1310.4953));
   Friedmann proved exponential lower bounds for switch-all and switch-best rules on parity and
@@ -500,14 +514,24 @@ side of these lines it sits on.
 
 Open questions:
 
-0. *Algorithmic open problems the library's certificates bear on.* A strongly polynomial
-   algorithm for least fixed points of monotone affine systems with several variables per
-   right-hand side (beyond TVPI, Leontief with two nonzeros per column, and fixed-discount
-   MDPs); polynomiality of Howard's iteration count for max-plus spectra; polynomial-time
-   mean-payoff, parity, and simple stochastic games. No reference was found for minimum-cost
-   (letter-weighted) distinguishing words of weighted automata, or for uniqueness of fixed
-   points in max-coupled networks of concave maps; both are treated as unreferenced, not as
-   new.
+0. *Algorithmic open problems the library's certificates bear on.*
+   - A strongly polynomial algorithm for least fixed points of monotone affine systems with
+     several variables per right-hand side (beyond TVPI, Leontief with two nonzeros per column,
+     and fixed-discount MDPs) remains open. For nonlinear *unary* constraints the parametric
+     method extends: max-coupled networks of monotone, continuous, subhomogeneous maps
+     (nonnegative Möbius maps, clamped edges) have strongly polynomial least fixed points, and
+     the residual oracle behind it exists exactly when every constraint is join-preserving, so
+     the method stops at unary constraints (see the ledger below).
+   - Polynomiality of Howard's iteration count: claimed negative for the lexicographic rule
+     (Zhong–Ye 2026, a preprint lead above, reproduced computationally); the two-case rule of
+     the Howard–Nantes notes is refuted only computationally (gated family, d ≤ 8).
+   - Polynomial-time mean-payoff, parity, and simple stochastic games remain open. Finiteness
+     of two-player networks of positive affine maps is polynomial-time equivalent to
+     mean-payoff games, so a polynomial bound on the library's two-level strategy iteration
+     would settle them.
+   - No reference was found for minimum-cost (letter-weighted) distinguishing words of weighted
+     automata, or for uniqueness of fixed points in max-coupled networks of concave maps; both
+     are treated as unreferenced, not as new.
 
 1. Has anyone proved a holonomy criterion for monoid, semigroup, or groupoid gains, and with what
    extra hypothesis (injectivity, ordering, a closure step as in Shostak)?
@@ -548,6 +572,11 @@ the matching feature above) or when the claim fails.
 | One-sided k-th order germs of a max-closure in a parameter are computed by Dijkstra or Bellman–Ford over Taylor jets ordered lexicographically on the right and alternately on the left, for monotone edge maps when finitely many walks attain the closure on a one-sided neighbourhood; non-improvement at the parameter value alone is not enough | Knuth's superior functions; Karp–Orlin parametric shortest paths (linear weights); Danskin and Nesterov lexicographic derivatives (first order); Taylor-mode automatic differentiation | Arbitrary order, nonlinear monotone maps, cycles | Lean for the finite-maximum germ, the lexicographic and alternating comparisons, and monotonicity of jet transport at every order (`Maths.hasRightGerm_of_eventually_eq_sup'`, `Maths.HasLeftGerm.eventually_lt`, `Maths.HasRightGerm.toLex_le_comp`, `Maths.HasRightGerm.comp_contDiffAt`, `Maths.monotone_jetComp`) and at graph level (`Maths.hasRightGerm_closureValue_of_stable`); round bounds of the passes by proof in the note; exhaustive check with eight counterexamples (`Applications/SwitchedHybridControl/algorithms/parametric-germs.md`) |
 | Every fixed point of a max-coupled network of increasing Möbius maps on intervals is the least fixed point joined with at most n join-prime generators of three kinds (top, activation of a zero-preserving cycle with gain above 1, rays along identity holonomies); finite distributive lattice otherwise; vertexwise Möbius conjugation reduces convex maps on bounded intervals to nonnegative Möbius maps; exact counting is #P-hard | Akian–Gaubert fixed-point sets of convex nonexpansive (homogeneous) maps; max-plus eigenspace generation by critical columns (Butkovič) | Non-homogeneous Möbius maps; full enumeration including values at the top | Lean for the change of coordinates and the cycle fixed points (`Maths.ConcaveCrossing.isNonnegMobius_conj_intervalChart`, `Maths.ConcaveCrossing.IsNonnegMobius.fixedPoints_eq_of_upperRight_eq_zero`), Theorem A, the three generator kinds, the `2n` bound and the downset isomorphism (`Maths.Transport.IsConcaveOnFinite.trichotomy_of_isTightAt`, `Maths.Transport.IsConcaveOnFinite.finite_tightRaisedMajorants`, `Maths.Transport.fixedPointsOrderIsoLowerSet`, `Maths.Transport.IsConcaveOnFinite.infinite_fixedPoints_of_walkLabel`); the explicit ray start by proof in the note; exhaustive policy-and-root checker on 2,790 networks with mutation tests (`Applications/RiccatiFiltering/algorithms/mobius-fixed-levels.md`) |
 | Min-max networks on chains: every fixed point is generated by tight cycles relative to the opponent's tight strategy (not through the full operator), and fixed points are not closed under joins or meets; with concave edges, finite post-fixed points lie below pre-fixed points when every cycle composite has `h(0) > 0` or `h(y) < y` for `y > 0` (sharp cycle by cycle; the max-only hypothesis fails), giving a unique finite fixed point, a saddle point, and an exact two-level strategy iteration for Möbius maps | Yates (uniqueness when every map is positive at 0, since standard interference functions are closed under min and max); Gawlitza–Seidl strategy improvement; Adjé–Gaubert–Goubault locally minimal fixed points; Akian–Gaubert–Nussbaum uniqueness for nonexpansive maps | Cyclewise hypothesis allowing `h(0) = 0`; generation for two players | Lean for generation relative to the minimizer, the comparison, uniqueness under the cyclewise hypothesis, and the counterexample to the max-only hypothesis (`Maths.Transport.leastLaxMajorant_strategyLower_sup_tightCycleSeed`, `Maths.Transport.IsConcaveOnFinite.eq_of_minMaxBellman_eq`, `Maths.Transport.exists_minMaxBellman_two_fixedPoints`) the solver's outer ascent and inner descent, the saddle point and dual generation (`Maths.Transport.IsConcaveOnFinite.maxStrategyMinMaxIterate_eq_lfp`, `Maths.Transport.IsConcaveOnFinite.minStrategyDescentValue_eq_lfp`, `Maths.Transport.IsConcaveOnFinite.lfp_strategyPairBellmanOrderHom_saddlePoint`); exact checks on about 34,000 networks (`Applications/RiccatiFiltering/algorithms/min-max-networks.md`) |
+| Lasso formula: a finite Bellman fixed point of a concave network whose simple-cycle holonomies are positive at 0 is the greatest lasso value (a floor or a simple cycle's fixed point, carried along a walk visiting distinct vertices); hence the one-sided germs of such equilibria in a parameter are computed order by order by max-affine (right) or alternating min/max-affine (left) systems on the subgraph tight through the previous order, uniquely solvable because tight cycles contract | Directional derivatives of nonsmooth implicit functions (Scholtes; Stechlinski–Khan–Barton, SIAM J. Optim. 2018) for first order; Danskin; Krause/Yates uniqueness | Higher-order one-sided germs; regularity from tight-cycle contraction instead of an assumption; combinatorial computation | Lean for the lasso formula (`Maths.Transport.IsConcaveOnFinite.isGreatest_lassoValues`, `Maths.Transport.exists_lasso_of_bellman_eq`); germs checked to second order against exact solves (`Applications/RiccatiFiltering/algorithms/equilibrium-sensitivity.md`) |
+| Selection: among the finite fixed points of a max-coupled nonnegative Möbius network without identity holonomies, only the greatest can be linearly stable, and it is stable iff its zero set contains no activating closed walk; all others are unstable | Concave and sub-homogeneous monotone systems (Smith, Hirsch, Krause: uniqueness and attractivity of positive equilibria, limit-set trichotomy) | Max-coupled networks with zero patterns; exact criterion | Lean for the order-theoretic core and the multiplier bound (`Maths.Transport.IsConcaveOnFinite.isGreatest_of_zeroSet`, `Maths.Transport.IsConcaveOnFinite.eq_of_zeroSet`, `Maths.ConcaveCrossing.IsNonnegMobius.deriv_mobius_le`); linear stability checked against simulation (`Applications/RiccatiFiltering/algorithms/stable-equilibrium.md`) |
+| Strongly polynomial least fixed points of max-coupled networks of monotone, continuous, subhomogeneous maps (nonnegative Möbius maps, clamped edges): a residual oracle (backward Bellman–Ford from (v, ξ), n rounds) decides x*_v ≤ ξ after a positivity reduction, and Megiddo's parametric search over it gives O(n³(n+m)²) operations on p + q√r; the mirror for greatest fixed points of min-coupled networks; the oracle exists iff every constraint is join-preserving | Megiddo, Cohen–Megiddo, Hochbaum–Naor (TVPI, linear); Oldham (generalized shortest paths); Végh (concave gains, approximation only; strongly polynomial concave gains named open by Olver–Végh) | Nonlinear (Möbius, subhomogeneous) unary constraints with irrational optima | Proofs in the note, checked by one reader; exact agreement with policy iteration on 1,605 networks and mutation tests (`Applications/RiccatiFiltering/algorithms/strongly-polynomial-networks.md`) |
+| Mean-payoff games have a polynomial-size encoding into two-player networks of positive affine maps (gains 1 + εw' with a tie shift), and conversely; so finiteness there is polynomial-time equivalent to mean-payoff games, and smoothing gains λ^w changes nothing (the finiteness set is independent of λ; the λ → 1⁺ germ encodes −1/value) | Zwick–Paterson reductions; Akian–Gaubert–Guterman (tropical LP); Allamigeon–Benchimol–Gaubert–Joswig (Hahn-series simplex) | Exact encoding with O(log nW)-bit gains into the library's min-max operators | Proofs in the note; brute force over strategy pairs on 6,000 games with counterexamples to the untied and coarse variants (`Applications/RiccatiFiltering/algorithms/min-max-networks.md`) |
+| Howard's two-case rule makes at most 2N − 2 steps without creating a policy cycle; on strongly connected graphs the maximum gain rises within 2N − 1 steps, so iterations < (2N − 1)·(number of distinct simple-cycle means); O(N^{d+1}) for d distinct weight values; exponential families need Ω(N / log N) distinct weights; Howard on deterministic discounted MDPs is exactly the library's `Maths.Transport.maxStrategyIterate` on affine maps, so its strategy-count bound cannot become polynomial (conditional on Zhong–Ye) | Zhong–Ye 2026 (N − 1 bound for the lexicographic rule, preprint); Hansen–Miltersen–Zwick, Post–Ye (discounted, strongly polynomial for fixed discount) | Structural bounds for the two-case rule; a gated family forcing exponential runs of it (checked d ≤ 8, conjectured for all d); the cycle-creation bound gives at most N·(N(m_c − 1) + 1) iterations for both rules | Proofs in the note; exact reproduction of the Zhong–Ye, gated and Asadi–Chatterjee–de Raaij families (`Applications/DiscreteEventSystems/algorithms/howard-iterations.md`) |
 
 ## Formalization roadmap
 

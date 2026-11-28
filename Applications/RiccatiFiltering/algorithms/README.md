@@ -111,3 +111,22 @@ The checker compares the index against direct physical-covariance recurrence and
   are unique when every cycle composite has $h(0)>0$ or lies below the identity, which differs
   from the max-only hypothesis. Nested strategy iteration computes the fixed point exactly.
   [Implementation](min_max_networks.py), [checker](min_max_networks_check.py).
+- [Sensitivity of max-coupled Möbius equilibria](equilibrium-sensitivity.md) computes exact
+  right and left Taylor coefficients, to any order, of the equilibrium of a Yates-class network
+  whose coefficients depend polynomially on a parameter. The equilibrium is a maximum over
+  finitely many lassos with holonomy fixed points as seeds. Each coefficient is the unique
+  fixed point of a max-affine system on the options still tight, with min on the left at odd
+  orders, and the equilibrium has a kink wherever the two first-order systems differ.
+  [Implementation](equilibrium_sensitivity.py), [checker](equilibrium_sensitivity_check.py).
+- [The stable equilibrium](stable-equilibrium.md) classifies finite fixed points by the slope
+  products of their tight closed walks, using exact Bellman–Ford. At most one finite fixed
+  point is linearly stable: the greatest. It is stable exactly when its zero set holds no
+  closed walk of zero-preserving maps with gain at least one, and every other finite fixed
+  point is unstable.
+  [Implementation](stable_equilibrium.py), [checker](stable_equilibrium_check.py).
+- [Strongly polynomial least fixed points](strongly-polynomial-networks.md) solves max-coupled
+  Möbius networks in O(n³(n+m)²) exact operations on numbers p + q√r, by a positivity reduction,
+  a residual oracle and parametric search; it also covers clamped edges, min-coupled networks and a
+  strongly polynomial uniqueness decision. The min-max note's Section 4 encodes mean-payoff games
+  in polynomial size, so a polynomial bound on nested strategy iteration would solve them
+  ([encoding](mean_payoff_encoding.py), [checker](mean_payoff_encoding_check.py)).

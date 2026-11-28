@@ -66,6 +66,8 @@ public import Maths.Multitubes.MaxStrategyIteration
 public import Maths.Multitubes.MinMaxDuality
 public import Maths.Multitubes.MobiusFixedLattice
 public import Maths.Multitubes.ParametricGerm
+public import Maths.Multitubes.LassoFormula
+public import Maths.Multitubes.MobiusSelection
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationalClosure

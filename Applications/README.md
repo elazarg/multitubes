@@ -67,11 +67,15 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Individual calibration replacements](CellularSheaves/algorithms/calibration-replacement.md) | Compute the best uniform fit after any one comparison changes, and find all replacement offsets that meet a given tolerance. |
 | [Migration round trips](DataMigration/algorithms/round-trip-audit.md) | Classify every record by round-trip stability and compute the largest domain of unambiguous registry readback. |
 | [Zero-drift schedules](DiscreteEventSystems/algorithms/periodic-buffers.md) | Realize a connected circulation in compressed form and find every restart phase safe under shared calibration uncertainty. |
+| [Howard iteration counts](DiscreteEventSystems/algorithms/howard-iterations.md) | Reproduce exponential families for Howard's policy iteration on cycle-time problems and bound its iterations by cycle creations. |
 | [Cheapest distinguishing words](CoalgebraicRefinement/algorithms/cheapest-distinguishing-word.md) | Decide whether two weighted automata over the rationals are equivalent, and find a minimum-cost word they weigh differently under arbitrary nonnegative letter costs. |
 | [Population and reservoir windows](RiccatiFiltering/algorithms/concave-windows.md) | On any window of a stocked Beverton–Holt or spill-only storage log, find the peak relative to a cap profile, the first breach, and every starting level that meets all caps. |
 | [Max-coupled Möbius networks](RiccatiFiltering/algorithms/max-coupled-networks.md) | Compute the exact least fixed point when each vertex takes the worst of its incoming Riccati or Beverton–Holt predictions, and decide whether it is the only finite fixed point. |
 | [All operating points of Möbius networks](RiccatiFiltering/algorithms/mobius-fixed-levels.md) | List every fixed point of a max-coupled network of increasing Möbius maps on bounded or unbounded intervals, as joins of finitely many generators, including saturated and dormant states and continua. |
 | [Min-max Möbius networks](RiccatiFiltering/algorithms/min-max-networks.md) | Compute the unique finite equilibrium when some vertices take the worst and others the best of their incoming Riccati or Beverton–Holt predictions, or prove none exists. |
+| [Equilibrium sensitivity](RiccatiFiltering/algorithms/equilibrium-sensitivity.md) | Compute exact one-sided derivatives, to any order, of a worst-case Riccati or interference equilibrium in a parameter, and where it is not differentiable. |
+| [The stable equilibrium](RiccatiFiltering/algorithms/stable-equilibrium.md) | Among all operating points of a max-coupled Möbius network, find the only one that can be stable, and classify every other one. |
+| [Strongly polynomial worst-case equilibria](RiccatiFiltering/algorithms/strongly-polynomial-networks.md) | Compute the exact least fixed point of a max-coupled Möbius or clamped network with a number of operations polynomial in its size alone. |
 
 ## Compiled capstones
 
