@@ -42,10 +42,6 @@ run of `6 · 2^d + 3` steps persists with these weights
 
 ## Main results
 
-* `Maths.HowardIteration.cycleMean_le_of_not_hasBiasMove`: **a strategy without improving moves
-  is optimal**.
-* `Maths.HowardIteration.isRun_of_affine`, `Maths.HowardIteration.isStep_of_affine`: runs and steps
-  of positively affinely changed weights.
 * `Maths.HowardGated.mean_lt_of_isRun`, `Maths.HowardGated.mean_eq_tailMean_of_isRun`,
   `Maths.HowardGated.isGreatest_cycleMean`, `Maths.HowardGated.mean_lt_half_of_isRun`:
   **no early approximation**.
@@ -61,87 +57,6 @@ Howard's algorithm, policy iteration, lower bound, approximation, optimal gain, 
 @[expose] public section
 
 noncomputable section
-
-namespace Maths.HowardIteration
-
-open Finset Function EdgeGraph EdgeGraph.PositionalStrategy
-
-variable {V E : Type*} {G : EdgeGraph V E} {weight : E → ℝ}
-
-/-- **A strategy without improving moves is optimal.**  If a constant mean `η` and a bias `x`
-leave no vertex a move to a target of its mean whose appraisal exceeds its bias, then every
-positional strategy has cycle mean at most `η` at every vertex: every move `v → t` of weight `w`
-satisfies `w ≤ η + x v - x t`, and the biases cancel around a closed walk. -/
-theorem cycleMean_le_of_not_hasBiasMove [Fintype V] {η : ℝ} {bias : V → ℝ}
-    (h : ∀ v, ¬HasBiasMove G weight (fun _ => η) bias v) (π : G.PositionalStrategy) (v : V) :
-    π.cycleMean weight v ≤ η := by
-  have hle : ∀ edge, weight edge - η + bias (G.target edge) ≤ bias (G.source edge) := by
-    intro edge
-    by_contra hlt
-    exact h (G.source edge) ⟨edge, rfl, rfl, lt_of_not_ge hlt⟩
-  have hL : (0 : ℝ) < π.cycleLength v := by exact_mod_cast π.cycleLength_pos v
-  have hper : IsPeriodicPt π.next (π.cycleLength v) (π.cycleBase v) :=
-    isPeriodicPt_minimalPeriod π.next (π.cycleBase v)
-  have htel := sum_range_sub_iterate hper bias
-  have hterm : ∀ i ∈ range (π.cycleLength v), weight (π.playEdge (π.cycleBase v) i) ≤
-      η + (bias (π.next^[i] (π.cycleBase v)) - bias (π.next^[i + 1] (π.cycleBase v))) := by
-    intro i _
-    have h1 := hle (π.playEdge (π.cycleBase v) i)
-    have hs : G.source (π.playEdge (π.cycleBase v) i) = π.next^[i] (π.cycleBase v) :=
-      (π (π.playVertex (π.cycleBase v) i)).2
-    have ht : G.target (π.playEdge (π.cycleBase v) i) = π.next^[i + 1] (π.cycleBase v) := by
-      rw [iterate_succ_apply']
-      rfl
-    rw [hs, ht] at h1
-    linarith
-  have hsum : π.cycleWeight weight v ≤ π.cycleLength v * η := by
-    calc π.cycleWeight weight v
-        = ∑ i ∈ range (π.cycleLength v), weight (π.playEdge (π.cycleBase v) i) := rfl
-      _ ≤ ∑ i ∈ range (π.cycleLength v),
-          (η + (bias (π.next^[i] (π.cycleBase v)) - bias (π.next^[i + 1] (π.cycleBase v)))) :=
-        sum_le_sum hterm
-      _ = π.cycleLength v * η := by
-        rw [sum_add_distrib, htel, sum_const, card_range, nsmul_eq_mul]
-        ring
-  rw [cycleMean, div_le_iff₀ hL]
-  linarith
-
-section Affine
-
-variable {a c : ℝ} {choice choice' : G.PositionalStrategy}
-
-/-- The steps of the weights `a w + c`, `a > 0`, are the steps of `w` for the pair
-`((η - c) / a, x / a)`. -/
-theorem isStep_of_affine (ha : 0 < a) {mean bias : V → ℝ} :
-    IsStep (fun e => a * weight e + c) choice mean bias choice' ↔
-      IsStep weight choice (fun v => (mean v - c) / a) (fun v => bias v / a) choice' := by
-  have hm : (fun v => a * ((mean v - c) / a) + c) = mean := by
-    funext v
-    field_simp
-    ring
-  have hb : (fun v => a * (bias v / a)) = bias := by
-    funext v
-    field_simp
-  rw [← isStep_affine_iff (weight := weight) (c := c) ha, hm, hb]
-
-/-- A run of the weights `a w + c`, `a > 0`, is a run of `w` for the pairs `((η - c) / a, x / a)`
-with the same strategies. -/
-theorem isRun_of_affine (ha : 0 < a) {choice : ℕ → G.PositionalStrategy}
-    {mean bias : ℕ → V → ℝ} {n : ℕ} (h : IsRun (fun e => a * weight e + c) choice mean bias n) :
-    IsRun weight choice (fun t v => (mean t v - c) / a) (fun t v => bias t v / a) n := by
-  have hm : (fun t v => a * ((mean t v - c) / a) + c) = mean := by
-    funext t v
-    field_simp
-    ring
-  have hb : (fun t v => a * (bias t v / a)) = bias := by
-    funext t v
-    field_simp
-  rw [← isRun_affine_iff (c := c) ha, hm, hb]
-  exact h
-
-end Affine
-
-end Maths.HowardIteration
 
 namespace Maths.HowardGated
 

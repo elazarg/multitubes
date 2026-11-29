@@ -60,8 +60,6 @@ cost at least `u - 6dμ_A - 1 > 0` (`Maths.HowardGated.biasChoice_tail_head_a_la
 
 ## Main results
 
-* `Maths.HowardIteration.hasDistinctCycleMeans_of_forall_exists_iterate_eq`: a strategy whose
-  play from every vertex reaches one vertex has closed walks of distinct means.
 * `Maths.HowardGated.biasChoice_lane_of_laneBias'`, `Maths.HowardGated.biasChoice_lane_full`,
   `Maths.HowardGated.biasChoice_head_keep`: further vertex conditions of forced bias steps.
 * `Maths.HowardGated.isMeanBias_tail`, `Maths.HowardGated.hasDistinctCycleMeans_tail`: **the
@@ -82,27 +80,6 @@ Howard's algorithm, policy iteration, forced run, bias step, stationarity, binar
 @[expose] public section
 
 noncomputable section
-
-namespace Maths.HowardIteration
-
-open Function
-
-/-- **One terminal vertex.**  If the play of a positional strategy from every vertex reaches one
-vertex, any two periodic points lie on one closed walk, so the closed walks have distinct
-means. -/
-theorem hasDistinctCycleMeans_of_forall_exists_iterate_eq {V E : Type*} [Fintype V]
-    {G : EdgeGraph V E} {weight : E → ℝ} {choice : G.PositionalStrategy} (v₀ : V)
-    (h : ∀ v, ∃ m, choice.next^[m] v = v₀) : HasDistinctCycleMeans weight choice := by
-  refine hasDistinctCycleMeans_of_forall_exists_iterate fun v _ v' hv' => ?_
-  obtain ⟨m, hm⟩ := h v
-  obtain ⟨n, hn, hper⟩ := hv'
-  obtain ⟨a, ha⟩ := h v'
-  refine ⟨(n * a - a) + m, ?_⟩
-  rw [iterate_add_apply, hm, ← ha, ← iterate_add_apply,
-    Nat.sub_add_cancel (Nat.le_mul_of_pos_left a hn)]
-  exact (hper.mul_const a).eq
-
-end Maths.HowardIteration
 
 namespace Maths.HowardGated
 

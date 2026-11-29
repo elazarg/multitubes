@@ -85,53 +85,6 @@ Howard's algorithm, policy iteration, max-plus, cycle mean, bias, binary counter
 
 noncomputable section
 
-/-! ### Periodic points reached along a decreasing rank -/
-
-namespace Maths.HowardIteration
-
-open Function
-
-variable {α : Type*} {f : α → α} {P : α → Prop}
-
-/-- If a rank strictly decreases along a self-map outside a set, every point reaches the set. -/
-theorem exists_iterate_of_rank (rank : α → ℕ) (hrank : ∀ x, ¬P x → rank (f x) < rank x)
-    (x : α) : ∃ m, P (f^[m] x) := by
-  induction hx : rank x using Nat.strong_induction_on generalizing x with
-  | _ n ih =>
-    by_cases hP : P x
-    · exact ⟨0, hP⟩
-    · obtain ⟨m, hm⟩ := ih _ (hx ▸ hrank x hP) (f x) rfl
-      exact ⟨m + 1, by rwa [iterate_succ_apply]⟩
-
-/-- **Periodic points along a rank.**  If a set is closed under a self-map and a rank strictly
-decreases along the map outside it, every periodic point lies in the set. -/
-theorem mem_of_mem_periodicPts_of_rank (hP : ∀ x, P x → P (f x)) (rank : α → ℕ)
-    (hrank : ∀ x, ¬P x → rank (f x) < rank x) {x : α} (hx : x ∈ periodicPts f) : P x := by
-  obtain ⟨n, hn, hper⟩ := hx
-  obtain ⟨m, hm⟩ := exists_iterate_of_rank rank hrank x
-  have hclosed : ∀ k, P (f^[k + m] x) := by
-    intro k
-    induction k with
-    | zero => simpa using hm
-    | succ k ih =>
-      rw [show k + 1 + m = (k + m) + 1 by omega, iterate_succ_apply']
-      exact hP _ ih
-  have hmul : f^[n * m] x = x := (hper.mul_const m).eq
-  have hle : m ≤ n * m := Nat.le_mul_of_pos_left m hn
-  have := hclosed (n * m - m)
-  rwa [Nat.sub_add_cancel hle, hmul] at this
-
-/-- The closed walks of a positional strategy have distinct means when any two of its periodic
-points lie on one closed walk. -/
-theorem hasDistinctCycleMeans_of_forall_exists_iterate {V E : Type*} [Fintype V]
-    {G : EdgeGraph V E} {weight : E → ℝ} {choice : G.PositionalStrategy}
-    (h : ∀ vertex ∈ periodicPts choice.next, ∀ vertex' ∈ periodicPts choice.next,
-      ∃ k, choice.next^[k] vertex = vertex') :
-    HasDistinctCycleMeans weight choice :=
-  fun vertex hvertex vertex' hvertex' _ => h vertex hvertex vertex' hvertex'
-
-end Maths.HowardIteration
-
 namespace Maths.HowardGated
 
 open Finset Function EdgeGraph EdgeGraph.PositionalStrategy HowardIteration

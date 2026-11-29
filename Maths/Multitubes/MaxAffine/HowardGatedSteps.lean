@@ -11,9 +11,9 @@ public import Maths.Multitubes.MaxAffine.HowardGatedPassage
 /-!
 # The gated two-ring instance: forced steps, and the change of rings
 
-This file gives vertex-by-vertex criteria for a step of Howard's algorithm
-(`Maths.HowardIteration.IsStep`) to be forced, and applies them to the third step of every passage
-of the run on the gated two-ring instance (`Maths.HowardGated.runStrategy`).
+This file applies vertex-by-vertex criteria for a step of Howard's algorithm
+(`Maths.HowardIteration.IsStep`) to be forced to the third step of every passage of the run on
+the gated two-ring instance (`Maths.HowardGated.runStrategy`).
 
 **Forced steps vertex by vertex.**  For a positional strategy with a constant mean, suppose that
 at every vertex either the new strategy takes a move whose appraisal strictly exceeds that of
@@ -45,8 +45,6 @@ steps whatever choices the rule leaves open
 
 ## Main results
 
-* `Maths.HowardIteration.isStep_and_forced_of_biasChoice`,
-  `Maths.HowardIteration.isStep_and_forced_of_meanChoice`: **forced steps vertex by vertex**.
 * `Maths.HowardGated.isStep_and_forced_of_forall_biasChoice`,
   `Maths.HowardGated.isStep_and_forced_of_forall_meanChoice`: the same for shapes.
 * `Maths.HowardGated.isStep_runStrategy_three_mul_add_two`: **the third step of every passage is
@@ -60,132 +58,6 @@ Howard's algorithm, policy iteration, forced run, mean step, binary counter
 @[expose] public section
 
 noncomputable section
-
-/-! ### Forced steps vertex by vertex -/
-
-namespace Maths.HowardIteration
-
-open EdgeGraph EdgeGraph.PositionalStrategy
-
-universe uV uE
-
-variable {V : Type uV} {E : Type uE} {G : EdgeGraph V E} {weight : E → ℝ}
-  {choice choice' : G.PositionalStrategy}
-
-/-- **A forced bias step, vertex by vertex.**  For a constant mean `μ`, suppose that at every
-vertex the move of `choice'` has a strictly larger appraisal than every other move out of it, or
-`choice'` keeps the move of `choice` and no move out of the vertex has an appraisal above its
-bias.  If `choice' ≠ choice`, then `choice'` is a bias step from `choice`, and every step from
-`choice` leads to `choice'`. -/
-theorem isStep_and_forced_of_biasChoice {μ : ℝ} {bias : V → ℝ}
-    (h : IsMeanBias weight choice (fun _ => μ) bias)
-    (hv : ∀ vertex,
-      (∀ edge, G.source edge = vertex → edge ≠ (choice' vertex).1 →
-        appraisal G weight (fun _ => μ) bias edge <
-          appraisal G weight (fun _ => μ) bias (choice' vertex).1) ∨
-      (choice' vertex = choice vertex ∧ ∀ edge, G.source edge = vertex →
-        appraisal G weight (fun _ => μ) bias edge ≤ bias vertex))
-    (hne : choice' ≠ choice) :
-    IsStep weight choice (fun _ => μ) bias choice' ∧
-      ∀ choice'', IsStep weight choice (fun _ => μ) bias choice'' → choice'' = choice' := by
-  have hmove : ∀ vertex,
-      HasBiasMove G weight (fun _ => μ) bias vertex ↔ choice' vertex ≠ choice vertex := by
-    intro vertex
-    rcases hv vertex with hbest | ⟨heq, hle⟩
-    · constructor
-      · rintro ⟨edge, hedge, -, hlt⟩ heq
-        by_cases he : edge = (choice' vertex).1
-        · rw [he, heq, h.appraisal_self] at hlt
-          exact lt_irrefl _ hlt
-        · have := hbest edge hedge he
-          rw [heq, h.appraisal_self] at this
-          linarith
-      · intro hne'
-        refine ⟨(choice' vertex).1, (choice' vertex).2, rfl, ?_⟩
-        have hne'' : (choice vertex).1 ≠ (choice' vertex).1 := fun he => hne' (Subtype.ext he).symm
-        have := hbest _ (choice vertex).2 hne''
-        rwa [h.appraisal_self] at this
-    · constructor
-      · rintro ⟨edge, hedge, -, hlt⟩
-        exact absurd (hle edge hedge) (not_le.2 hlt)
-      · intro hne'
-        exact absurd heq hne'
-  have hbias : IsBiasStep weight choice (fun _ => μ) bias choice' := by
-    refine ⟨fun vertex ⟨edge, _, hlt⟩ => lt_irrefl _ hlt, ?_, fun _ _ => rfl, ?_, ?_⟩
-    · obtain ⟨vertex, hvertex⟩ : ∃ vertex, choice' vertex ≠ choice vertex := by
-        by_contra hall
-        exact hne (funext fun v => by_contra fun h => hall ⟨v, h⟩)
-      exact ⟨vertex, (hmove vertex).2 hvertex⟩
-    · intro vertex hvertex edge hedge _
-      rcases hv vertex with hbest | ⟨heq, _⟩
-      · by_cases he : edge = (choice' vertex).1
-        · rw [he]
-        · exact (hbest edge hedge he).le
-      · exact absurd heq ((hmove vertex).1 hvertex)
-    · intro vertex hvertex
-      by_contra hne'
-      exact hvertex ((hmove vertex).2 hne')
-  refine ⟨Or.inr hbias, fun choice'' hstep => ?_⟩
-  rcases hstep with hmean | hstep
-  · obtain ⟨vertex, edge, _, hlt⟩ := hmean.exists_hasMeanMove
-    exact absurd hlt (lt_irrefl μ)
-  · refine hstep.eq_of_forall (fun _ _ => rfl) (fun vertex hvertex edge hedge _ he => ?_)
-      (fun vertex hvertex => ?_)
-    · rcases hv vertex with hbest | ⟨heq, _⟩
-      · exact hbest edge hedge he
-      · exact absurd heq ((hmove vertex).1 hvertex)
-    · by_contra hne'
-      exact hvertex ((hmove vertex).2 hne')
-
-/-- **A forced mean step, vertex by vertex.**  Suppose that at every vertex the move of `choice'`
-goes to a target of larger mean and of strictly larger mean than every other move out of it, or
-`choice'` keeps the move of `choice` and no move out of the vertex goes to a target of larger
-mean.  If some vertex is of the first kind, then `choice'` is a mean step from `choice`, and every
-step from `choice` leads to `choice'`. -/
-theorem isStep_and_forced_of_meanChoice {mean bias : V → ℝ}
-    (hv : ∀ vertex,
-      (mean vertex < mean (choice'.next vertex) ∧ ∀ edge, G.source edge = vertex →
-        edge ≠ (choice' vertex).1 → mean (G.target edge) < mean (choice'.next vertex)) ∨
-      (choice' vertex = choice vertex ∧ ∀ edge, G.source edge = vertex →
-        mean (G.target edge) ≤ mean vertex))
-    (hex : ∃ vertex, mean vertex < mean (choice'.next vertex)) :
-    IsStep weight choice mean bias choice' ∧
-      ∀ choice'', IsStep weight choice mean bias choice'' → choice'' = choice' := by
-  have hmove : ∀ vertex, HasMeanMove G mean vertex ↔ mean vertex < mean (choice'.next vertex) := by
-    intro vertex
-    constructor
-    · rintro ⟨edge, hedge, hlt⟩
-      rcases hv vertex with ⟨hup, _⟩ | ⟨_, hle⟩
-      · exact hup
-      · exact absurd (hle edge hedge) (not_le.2 hlt)
-    · intro hlt
-      exact ⟨(choice' vertex).1, (choice' vertex).2, hlt⟩
-  have hfirst : ∀ vertex, HasMeanMove G mean vertex → ∀ edge, G.source edge = vertex →
-      edge ≠ (choice' vertex).1 → mean (G.target edge) < mean (choice'.next vertex) := by
-    intro vertex hvertex
-    rcases hv vertex with ⟨_, hbest⟩ | ⟨_, hle⟩
-    · exact hbest
-    · exact absurd ((hmove vertex).1 hvertex) (not_lt.2 (hle _ (choice' vertex).2))
-  have hkeep : ∀ vertex, ¬HasMeanMove G mean vertex → choice' vertex = choice vertex := by
-    intro vertex hvertex
-    rcases hv vertex with ⟨hup, _⟩ | ⟨heq, _⟩
-    · exact absurd ((hmove vertex).2 hup) hvertex
-    · exact heq
-  have hmean : IsMeanStep choice mean choice' := by
-    refine ⟨?_, fun vertex hvertex edge hedge => ?_, hkeep⟩
-    · obtain ⟨vertex, hvertex⟩ := hex
-      exact ⟨vertex, (hmove vertex).2 hvertex⟩
-    · by_cases he : edge = (choice' vertex).1
-      · rw [he]
-        rfl
-      · exact (hfirst vertex hvertex edge hedge he).le
-  refine ⟨Or.inl hmean, fun choice'' hstep => ?_⟩
-  rcases hstep with hstep | hstep
-  · exact hstep.eq_of_forall hfirst hkeep
-  · obtain ⟨vertex, hvertex⟩ := hex
-    exact absurd ((hmove vertex).2 hvertex) (hstep.not_hasMeanMove vertex)
-
-end Maths.HowardIteration
 
 namespace Maths.HowardGated
 

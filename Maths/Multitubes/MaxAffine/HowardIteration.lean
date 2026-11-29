@@ -105,6 +105,13 @@ bias (`Maths.HowardIteration.isStep_iff_of_hasDistinctCycleMeans`).
   keep the bias on the closed walks a step keeps.
 * `Maths.HowardIteration.isStep_iff_of_hasDistinctCycleMeans` and
   `Maths.HowardIteration.IsRun.of_hasDistinctCycleMeans`: **independence of the normalization**.
+* `Maths.HowardIteration.hasDistinctCycleMeans_of_forall_exists_iterate` and
+  `Maths.HowardIteration.hasDistinctCycleMeans_of_forall_exists_iterate_eq`: closed walks of
+  distinct means when any two periodic points lie on one closed walk, in particular when every
+  play reaches one vertex.
+* `Maths.HowardIteration.cycleMean_le_of_not_hasBiasMove`: **a strategy without improving moves
+  is optimal**: with a constant mean `η` and no bias move, every positional strategy has cycle
+  mean at most `η`.
 
 ## Implementation notes
 
@@ -159,6 +166,34 @@ theorem sum_range_sub_iterate {n : ℕ} {vertex : V} (hvertex : IsPeriodicPt f n
     (b : V → ℝ) : ∑ i ∈ range n, (b (f^[i] vertex) - b (f^[i + 1] vertex)) = 0 := by
   have htel := Finset.sum_range_sub' (fun i => b (f^[i] vertex)) n
   rw [htel, iterate_zero_apply, hvertex.eq, sub_self]
+
+/-- If a rank strictly decreases along a self-map outside a set, every point reaches the set. -/
+theorem exists_iterate_of_rank {P : V → Prop} (rank : V → ℕ)
+    (hrank : ∀ x, ¬P x → rank (f x) < rank x) (x : V) : ∃ m, P (f^[m] x) := by
+  induction hx : rank x using Nat.strong_induction_on generalizing x with
+  | _ n ih =>
+    by_cases hP : P x
+    · exact ⟨0, hP⟩
+    · obtain ⟨m, hm⟩ := ih _ (hx ▸ hrank x hP) (f x) rfl
+      exact ⟨m + 1, by rwa [iterate_succ_apply]⟩
+
+/-- **Periodic points along a rank.**  If a set is closed under a self-map and a rank strictly
+decreases along the map outside it, every periodic point lies in the set. -/
+theorem mem_of_mem_periodicPts_of_rank {P : V → Prop} (hP : ∀ x, P x → P (f x)) (rank : V → ℕ)
+    (hrank : ∀ x, ¬P x → rank (f x) < rank x) {x : V} (hx : x ∈ periodicPts f) : P x := by
+  obtain ⟨n, hn, hper⟩ := hx
+  obtain ⟨m, hm⟩ := exists_iterate_of_rank rank hrank x
+  have hclosed : ∀ k, P (f^[k + m] x) := by
+    intro k
+    induction k with
+    | zero => simpa using hm
+    | succ k ih =>
+      rw [show k + 1 + m = (k + m) + 1 by omega, iterate_succ_apply']
+      exact hP _ ih
+  have hmul : f^[n * m] x = x := (hper.mul_const m).eq
+  have hle : m ≤ n * m := Nat.le_mul_of_pos_left m hn
+  have := hclosed (n * m - m)
+  rwa [Nat.sub_add_cancel hle, hmul] at this
 
 variable [Fintype V]
 
@@ -868,6 +903,29 @@ def HasDistinctCycleMeans [Fintype V] (choice : G.PositionalStrategy) : Prop :=
     choice.cycleMean weight vertex = choice.cycleMean weight vertex' →
       ∃ k, choice.next^[k] vertex = vertex'
 
+/-- The closed walks of a positional strategy have distinct means when any two of its periodic
+points lie on one closed walk. -/
+theorem hasDistinctCycleMeans_of_forall_exists_iterate [Fintype V] {choice : G.PositionalStrategy}
+    (h : ∀ vertex ∈ periodicPts choice.next, ∀ vertex' ∈ periodicPts choice.next,
+      ∃ k, choice.next^[k] vertex = vertex') :
+    HasDistinctCycleMeans weight choice :=
+  fun vertex hvertex vertex' hvertex' _ => h vertex hvertex vertex' hvertex'
+
+/-- **One terminal vertex.**  If the play of a positional strategy from every vertex reaches one
+vertex, any two periodic points lie on one closed walk, so the closed walks have distinct
+means. -/
+theorem hasDistinctCycleMeans_of_forall_exists_iterate_eq [Fintype V]
+    {choice : G.PositionalStrategy} (v₀ : V)
+    (h : ∀ v, ∃ m, choice.next^[m] v = v₀) : HasDistinctCycleMeans weight choice := by
+  refine hasDistinctCycleMeans_of_forall_exists_iterate fun v _ v' hv' => ?_
+  obtain ⟨m, hm⟩ := h v
+  obtain ⟨n, hn, hper⟩ := hv'
+  obtain ⟨a, ha⟩ := h v'
+  refine ⟨(n * a - a) + m, ?_⟩
+  rw [iterate_add_apply, hm, ← ha, ← iterate_add_apply,
+    Nat.sub_add_cancel (Nat.le_mul_of_pos_left a hn)]
+  exact (hper.mul_const a).eq
+
 variable (weight) in
 /-- A bias step stays a bias step when the bias is shifted by an amount that is equal at the
 endpoints of every move between vertices of equal mean. -/
@@ -952,5 +1010,45 @@ theorem IsRun.of_hasDistinctCycleMeans [Fintype V] {choice : ℕ → G.Positiona
     IsRun weight choice mean' bias' n :=
   ⟨h', fun t ht => (isStep_iff_of_hasDistinctCycleMeans (hrun.isMeanBias t ht.le) (h' t ht.le)
     (hdistinct t ht)).1 (hrun.isStep t ht), hinherit⟩
+
+/-! ### Optimality without improving moves -/
+
+/-- **A strategy without improving moves is optimal.**  If a constant mean `η` and a bias `x`
+leave no vertex a move to a target of its mean whose appraisal exceeds its bias, then every
+positional strategy has cycle mean at most `η` at every vertex: every move `v → t` of weight `w`
+satisfies `w ≤ η + x v - x t`, and the biases cancel around a closed walk. -/
+theorem cycleMean_le_of_not_hasBiasMove [Fintype V] {η : ℝ} {bias : V → ℝ}
+    (h : ∀ v, ¬HasBiasMove G weight (fun _ => η) bias v) (π : G.PositionalStrategy) (v : V) :
+    π.cycleMean weight v ≤ η := by
+  have hle : ∀ edge, weight edge - η + bias (G.target edge) ≤ bias (G.source edge) := by
+    intro edge
+    by_contra hlt
+    exact h (G.source edge) ⟨edge, rfl, rfl, lt_of_not_ge hlt⟩
+  have hL : (0 : ℝ) < π.cycleLength v := by exact_mod_cast π.cycleLength_pos v
+  have hper : IsPeriodicPt π.next (π.cycleLength v) (π.cycleBase v) :=
+    isPeriodicPt_minimalPeriod π.next (π.cycleBase v)
+  have htel := sum_range_sub_iterate hper bias
+  have hterm : ∀ i ∈ range (π.cycleLength v), weight (π.playEdge (π.cycleBase v) i) ≤
+      η + (bias (π.next^[i] (π.cycleBase v)) - bias (π.next^[i + 1] (π.cycleBase v))) := by
+    intro i _
+    have h1 := hle (π.playEdge (π.cycleBase v) i)
+    have hs : G.source (π.playEdge (π.cycleBase v) i) = π.next^[i] (π.cycleBase v) :=
+      (π (π.playVertex (π.cycleBase v) i)).2
+    have ht : G.target (π.playEdge (π.cycleBase v) i) = π.next^[i + 1] (π.cycleBase v) := by
+      rw [iterate_succ_apply']
+      rfl
+    rw [hs, ht] at h1
+    linarith
+  have hsum : π.cycleWeight weight v ≤ π.cycleLength v * η := by
+    calc π.cycleWeight weight v
+        = ∑ i ∈ range (π.cycleLength v), weight (π.playEdge (π.cycleBase v) i) := rfl
+      _ ≤ ∑ i ∈ range (π.cycleLength v),
+          (η + (bias (π.next^[i] (π.cycleBase v)) - bias (π.next^[i + 1] (π.cycleBase v)))) :=
+        sum_le_sum hterm
+      _ = π.cycleLength v * η := by
+        rw [sum_add_distrib, htel, sum_const, card_range, nsmul_eq_mul]
+        ring
+  rw [cycleMean, div_le_iff₀ hL]
+  linarith
 
 end Maths.HowardIteration
