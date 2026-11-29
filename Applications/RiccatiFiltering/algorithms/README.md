@@ -152,6 +152,14 @@ The checker compares the index against direct physical-covariance recurrence and
   least fixed point unless a closed walk has identity holonomy; exact recovery by one max-only
   solve, a certificate by substitution, and polynomial time in the bit model conditional on a
   claimed fixed-point solver ([checker](minmax_recovery_check.py)).
+- [Strong polynomiality for two-player networks](minmax-strong-polynomiality.md): given any
+  polynomial algorithm for integer mean-payoff games, the least fixed point of a two-player
+  Möbius or affine network with any gains is computed exactly in strongly polynomial time, by
+  halving the logarithmic width of a bracket between two strategies' guarantees in an
+  infinitesimally regularized game, with cycle signs decided through small integer proxy games;
+  conversely, strongly polynomial finiteness would give such an algorithm. A written proof by
+  Codex, checked computationally with three steps argued too briefly, not formalized
+  ([checker](minmax_strong_polynomiality_check.py)).
 - [Sensitivity of min-max Möbius equilibria](minmax-sensitivity.md): one-sided germs of every order
   from contracting min-max-affine systems on tight options, with max and min swapped on the left at
   odd orders, under the hypothesis that tight cycles contract; first-order germs are mean-payoff

@@ -1,19 +1,34 @@
 # Multitubes
 
-Multitubes is a Lean 4 library for compositional data and constraints on directed multigraphs.
-It covers weighted graphs, gain graphs, and flow/circulation identities, then extends them to
-graphs whose edges carry arbitrary transformations. It studies how edge data compose along
-walks and what walks and closed walks imply about potentials, sections, inequalities, fixed points,
-and spectra.
+Multitubes is a Lean 4 library about constraints on directed multigraphs whose edges carry
+transformations. Edge data compose along walks, closed walks act by their holonomy, and a family
+of values at the vertices satisfies each edge constraint exactly, one-sidedly, or in a mixed mode.
+Weighted graphs, gain graphs, max-plus algebra and monotone fixed-point problems are special
+cases.
+
+The repository has two layers.
+
+- **The core library** formalizes this framework in the generality the mathematics needs: typed
+  walks on multigraphs, transports with arbitrary fibers and edge maps, sections and lax sections,
+  least solutions by path closure and Bellman iteration, mixed constraints, and the additive,
+  gain-graph, relational and max-affine specializations. The sections up to
+  [Using the library](#using-the-library) describe it.
+- **Results built on the core** concern networks of monotone maps, in which every vertex takes the
+  maximum, or for a second player the minimum, of maps of its predecessors. They ask which
+  equilibria exist, which are stable, how they move with a parameter, and how fast they can be
+  computed. Most are formalized in Lean, and each comes with an executable algorithm and an
+  independent checker under [`Applications/`](Applications/). [Capstone results](#capstone-results)
+  summarizes them in the library's vocabulary. [`RESULTS.md`](RESULTS.md) states them for readers
+  who do not need the framework.
+
+The Lean package is named `maths`, and its modules live under the `Maths` namespace.
+
+## From weighted and gain graphs to transports and constraints
 
 The library starts with familiar graph constructions and progressively removes their customary
 algebraic assumptions. It includes the classical group-valued gain-graph picture, but does not
 require labels to form a group, edge actions to be invertible, or even all vertices to carry the
 same type of value.
-
-The Lean package is named `maths`, and its modules live under the `Maths` namespace.
-
-## From weighted and gain graphs to transports and constraints
 
 The basic graph is a directed multigraph: edges are objects in their own right, so parallel edges
 retain their identities. Its finite walks are indexed by both endpoints, making composability
@@ -165,9 +180,9 @@ noninvertible ones. Mixed transport does not require an order merely to state or
 edge constraints. Complete lattices, adjoints, finiteness, and scalar algebra enter in separate
 theorems rather than in the definition of transport.
 
-## What is formalized
+## What the core formalizes
 
-The library includes the following theorem families.
+The core library includes the following theorem families.
 
 - **Graphs, walks, and flows.** Typed finite walks retain edge identities and encode endpoint
   compatibility. Their edge multiplicities satisfy endpoint-corrected flow conservation; closed
@@ -251,6 +266,30 @@ The library includes the following theorem families.
 Every source file begins with a module docstring listing its main definitions, results,
 assumptions, and deliberate scope. Those docstrings are the most direct API guide once you have
 chosen a topic from the table above.
+
+## Capstone results
+
+These results are built on the core and use its vocabulary.
+- [`RESULTS.md`](RESULTS.md) states each one self-contained.
+- [`PRIOR_ART.md`](PRIOR_ART.md) records the closest known results.
+- The algorithm notes under [`Applications/`](Applications/README.md) give the algorithms, proofs
+  and checkers.
+
+Status:
+- **Lean**: kernel-checked.
+- **proof + check**: a written proof together with an independent exact checker.
+- **conditional**: relies on an external theorem whose proof is not verified here.
+
+| Result | Status | Modules |
+| --- | --- | --- |
+| **Equilibrium selection.** Among the finite Bellman fixed points of a network of continuous concave nondecreasing maps without identity holonomies, only the greatest can be Lyapunov stable. It is stable exactly when no closed walk in its zero set has slope at zero above one, and it attracts every orbit positive on its support. Linearization gives exponential stability for monotone networks. | Lean | [`ConcaveSelection`](Maths/Multitubes/ConcaveSelection.lean), [`ConcaveDynamics`](Maths/Multitubes/ConcaveDynamics.lean), [`Linearization`](Maths/Multitubes/Linearization.lean), [`ConcaveLinearization`](Maths/Multitubes/ConcaveLinearization.lean) |
+| **Every fixed point of a Möbius network** is the least fixed point joined with generators of three kinds. Without live rays the fixed points correspond to the downsets of the generators and form a finite distributive lattice, and counting them is #P-hard. Top values, such as certainty in belief networks, are covered too. | Lean; hardness by proof | [`MobiusFixedLevels`](Maths/Multitubes/MobiusFixedLevels.lean), [`MobiusFixedLattice`](Maths/Multitubes/MobiusFixedLattice.lean), [`MobiusTopValues`](Maths/Multitubes/MobiusTopValues.lean), [`MobiusActivated`](Maths/Multitubes/MobiusActivated.lean) |
+| **Strongly polynomial least lax majorants** for networks of monotone, continuous, subhomogeneous unary maps such as nonnegative Möbius and clamped maps. The method is an exact decision oracle by backward relaxation plus parametric search, using O(n³(n+m)²) operations on quadratic surds. Such an oracle exists exactly when every constraint preserves joins. | Lean for the mathematics; proof + check for the operation counts | [`Subhomogeneous`](Maths/Recursion/Subhomogeneous.lean), [`BackwardRelaxation`](Maths/Multitubes/BackwardRelaxation.lean), [`SubhomogeneousNetwork`](Maths/Multitubes/SubhomogeneousNetwork.lean) |
+| **Two-player networks.** Finiteness for min-max networks of affine maps is equivalent to mean-payoff games. In logarithmic coordinates a small residual is close to the least fixed point unless a closed walk has identity holonomy; this gives exact recovery by one max-only solve and a substitution certificate. Given polynomial-time mean-payoff games, least fixed points of min-max Möbius networks are strongly polynomial. | Lean for the encoding, the gate lemma and the recovery core; proof + check; conditional | [`MeanPayoffEncoding`](Maths/Multitubes/MeanPayoffEncoding.lean), [`MeanPayoffGate`](Maths/Multitubes/MeanPayoffGate.lean), [`MinMaxRecovery`](Maths/Multitubes/MinMaxRecovery.lean) |
+| **Germs of equilibria.** Under the cycle condition, least fixed points of min-max networks have one-sided Taylor germs of every order. They are computed by order-by-order min-max affine systems, which are deterministic discounted games, with the players exchanged at odd orders on the left. First-order germs are as hard as mean-payoff games. | Lean | [`MinMaxGerm`](Maths/Multitubes/MinMaxGerm.lean), [`MinMaxGermHigher`](Maths/Multitubes/MinMaxGermHigher.lean), [`MinMaxLeastFixedPoint`](Maths/Multitubes/MinMaxLeastFixedPoint.lean), [`MinMaxStrategyGerm`](Maths/Multitubes/MinMaxStrategyGerm.lean) |
+| **Howard's algorithm.** Every admissible run of the two-case rule obeys structural bounds: at most 2N − 2 steps without creating a policy cycle, and O(N^(d+1)) iterations with d distinct weights. An exponential family refutes the 1998 conjecture of Cochet-Terrasson et al. that the number of iterations is polynomial in the number of arcs. It does so even with positive integer weights, and even for halving the optimality gap. | Lean for the bounds; proof + check for the lower bound | [`MaxAffine.HowardIteration`](Maths/Multitubes/MaxAffine/HowardIteration.lean), [`MaxAffine.HowardBounds`](Maths/Multitubes/MaxAffine/HowardBounds.lean), [note](Applications/DiscreteEventSystems/algorithms/howard-iterations.md) |
+| **Exact algebraic degree 2^k.** A cycle of k concave degree-2 rational maps can have a fixed point of algebraic degree exactly 2^k, so an exact least fixed point need not have polynomial size. | Lean | [`QuadraticFixedPointDegree`](Maths/Recursion/QuadraticFixedPointDegree.lean) |
+| **Certificates of least solutions.** A lax section above the lower data that every vertex attains by a worst-case execution (a seed value carried along a walk) is the least lax majorant. Such certificates exist for every monotone, continuous, subhomogeneous network. | Lean | [`WorstCaseExecution`](Maths/Multitubes/WorstCaseExecution.lean) |
 
 ## Using the library
 
@@ -340,10 +379,10 @@ mathlib; the Multitubes layer consumes them.
 | Directory | Contents |
 | --- | --- |
 | `Maths/Graph/` | Directed multigraphs, typed walks, walk labels, the path category and its quiver presentation, flat path functors, graph morphisms, condensation, circulations, Eulerian trails, infinite walks, and zero-charge lassos |
-| `Maths/Recursion/` | Affine, max-affine, and clamped-affine summaries, fixed points, and one-sided and two-sided reflections |
+| `Maths/Recursion/` | Affine, max-affine, and clamped-affine summaries, fixed points, and one-sided and two-sided reflections; scalar theory of concave, Möbius, subhomogeneous and piecewise-linear maps, one-sided germs, and fixed-point degrees |
 | `Maths/LinearProgramming/` | Fourier–Motzkin elimination, alternatives, standard-form LP, sparsity, and duality |
 | `Maths/Algebra/` | The join-semidirect label algebra |
-| `Maths/Multitubes/` | Generic, exact, lax, oplax, mixed, additive, finite-inequality, gain-graph, and max-affine transport |
+| `Maths/Multitubes/` | Generic, exact, lax, oplax, mixed, additive, finite-inequality, gain-graph, and max-affine transport; and, built on them, the network theory of the capstone results (concave and Möbius networks, min-max networks, germs, dynamics, Howard's algorithm) |
 
 The umbrella module [`Maths.lean`](Maths.lean) imports everything. Each group is also a separate
 Lake target: `MathsGraph`, `MathsRecursion`, `MathsLinearProgramming`, `MathsAlgebra`, and
@@ -380,7 +419,8 @@ Its public APIs may continue to evolve as the theory develops.
 [`scripts/check.sh`](scripts/check.sh) enforces a clean build with zero errors and zero warnings,
 checks that no declaration depends on `sorryAx`, resolves names promised by module docstrings,
 and checks style and dependency layering. The permitted axioms are `propext`,
-`Classical.choice`, and `Quot.sound`.
+`Classical.choice`, and `Quot.sound`. Results that rest on written proofs or external theorems
+say so in [`RESULTS.md`](RESULTS.md); nothing in the Lean build depends on them.
 
 The code follows mathlib conventions, uses mathlib's style linters, and is licensed under the
 [Apache License 2.0](LICENSE).

@@ -134,7 +134,7 @@ When $N_P$ has no identity cycle, in particular under (K), the cap and the pertu
 
 **The certificate (proved).** Suppose $\hat x$ is finite, $B(\hat x)=\hat x$, $\{\hat x>0\}=P$, and $N_P$ has no identity cycle, which Bellman–Ford on the linear edges decides. Then $\hat x=x^*$. Indeed $\hat x\ge x^*$ makes $x^*$ finite, and Proposition R with $\varepsilon=0$ makes positive finite fixed points unique. This always applies under (K) when $x^*$ is finite. The output of Algorithm A can therefore be checked exactly by substitution, whatever produced it.
 
-**Not strongly polynomial.** By E2, any method built on Proposition R needs precision $\Theta(L)$. The device of Section 9.3 of the preprint does not transfer verbatim. It splits the transition rows linearly ($B_a\le P_a$) and uses strict contraction. Here the logarithmic operator is only nonexpansive, and gain products of at least one forbid a contracting gauge. Strong polynomiality is open.
+**Not strongly polynomial.** By E2, any method built on Proposition R needs precision $\Theta(L)$. The device of Section 9.3 of the preprint does not transfer verbatim. It splits the transition rows linearly ($B_a\le P_a$) and uses strict contraction. Here the logarithmic operator is only nonexpansive, and gain products of at least one forbid a contracting gauge. Strong polynomiality is now claimed, conditionally on a polynomial-time algorithm for integer mean-payoff games (which Theorem 11 of the preprint would supply), by the [strong polynomiality note](minmax-strong-polynomiality.md): a written proof by Codex, verified computationally there, not formalized, with three steps argued too briefly. It uses no residuals. It applies the clipped update of Section 9.3 to an infinitesimally regularized game, which is a contraction in logarithmic coordinates, decides multiplicative cycle signs through small integer mean-payoff games, and counts width scales to bound the number of halvings. Residual-based methods, this note's included, still need precision $\Theta(L)$.
 
 ## Run the checks
 
@@ -182,7 +182,7 @@ Broken variants that must fail, and do:
 ## Open questions
 
 - A full proof of Lemma D, or Proposition F together with a separate treatment of identity cycles.
-- Strong polynomiality for two-player Möbius networks, and for affine networks with gains.
+- A complete proof of strong polynomiality for two-player Möbius networks, and for affine networks with gains. The [strong polynomiality note](minmax-strong-polynomiality.md) claims it given a polynomial mean-payoff algorithm, which its converse shows cannot be avoided, and three of its steps remain to be written out in full.
 - Whether the precision must be $\Theta(nL)$ or only $\Theta(L)$.
 
 ## Formalization
