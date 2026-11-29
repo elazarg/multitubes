@@ -1,12 +1,12 @@
-# CLAUDE.md
+# AGENTS.md
 
 Project guidance for Multitubes (`multitubes`).
 
 ## What this is
 
 A standalone, mathlib-idiomatic Lean library under a `Maths` umbrella. Its subject is
-compositional data and constraints on quivers: operator- and relation-labelled transition graphs,
-their walks, holonomy, sections and lax sections, and the exact, additive, finite-inequality,
+compositional data and constraints on quivers: operator- and relation-labelled transition
+graphs, their walks, holonomy, sections and lax sections, and the exact, additive, finite-inequality,
 join-semidirect, and max-affine specializations. Five groups sit under the umbrella:
 
   ```
@@ -52,6 +52,8 @@ from `Maths/Multitubes/` into any of them inverts the layering.
 - Docstrings state mathematics, not history. No mention of porting, extraction, provenance, this
   repository's own development, or other project documents; and "this file", never "this
   library".
+- Vocabulary follows `TERMINOLOGY.md`: use its canonical terms in docstrings, comments, and the
+  README, and update it in the same commit when a term is introduced or changed.
 
 ## Style is enforced by mathlib's own linters
 
@@ -66,13 +68,20 @@ through; fix the code instead.
 
 ## Invariants
 
-`scripts/check.sh` runs all of the following, and is the thing to run before committing.
-They are what the project's claims rest on, so treat a regression in any of them as a build
-failure:
+`scripts/check.sh` runs all of the following. They are what the project's claims rest on, so
+treat a regression in any of them as a build failure.
 
-1. **A rebuild from clean** ends at zero errors and zero
-   warnings. An incremental build is not evidence; nor is a build that does not reach the file
-   you changed - a new file absent from `Maths.lean` is not compiled at all.
+CI (`.github/workflows/check.yml`) runs `scripts/check.sh` on GitHub: on every push to `main` and
+on pull requests incrementally, from the previous run's cached build (`CHECK_CLEAN=0`; Lake
+rebuilds every module whose sources or dependencies changed), and from clean weekly and on manual
+dispatch. Locally there is no need to run all of it after every change: build the modules you
+touched and what imports them, run the quick checks that apply (`scripts/check-docstrings.py`
+after the audit, `scripts/check-layering.py`), and leave the rest to CI, or run `check.sh`
+deliberately before pushing a large batch.
+
+1. **The build** ends at zero errors and zero warnings, from clean in the weekly run. A build
+   that does not reach the file you changed is no evidence: a new file absent from `Maths.lean`
+   is not compiled at all.
 2. **Zero docstring drift**: every name a `## Main ...` section promises resolves against the
    compiled environment, and every other backticked `Maths.…` in a docstring resolves as a
    declaration, a namespace, or a module. Nothing in the build reads docstrings, so this is
@@ -80,8 +89,9 @@ failure:
 3. **Zero declarations depend on `sorryAx`**, checked at the kernel by `Lean.collectAxioms`. The
    only axioms used anywhere are `propext`, `Classical.choice` and `Quot.sound`.
 4. **No line exceeds 100 characters**, and no `set_option` survives in a committed file.
-5. **The layering holds**: the linear-programming group imports nothing else from the
-   project, and `FixedPointTheorems` is imported by `MaxAffine/Eigenproblem` alone.
+5. **The layering holds**: each of `Graph`, `Recursion`, `LinearProgramming` and `Algebra`
+   imports only mathlib and itself, and `FixedPointTheorems` is imported by
+   `MaxAffine/Eigenproblem` alone.
 
 ## Working rules
 

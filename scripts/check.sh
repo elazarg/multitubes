@@ -4,8 +4,11 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 status=0
 
-echo "== clean rebuild =="
-rm -rf .lake/build
+# CHECK_CLEAN=0 keeps existing build outputs (CI restores them from a cache); Lake still
+# rebuilds every module whose sources or dependencies changed.
+clean=${CHECK_CLEAN:-1}
+
+if [ "$clean" = 1 ]; then echo "== clean rebuild =="; rm -rf .lake/build; else echo "== rebuild =="; fi
 log=$(mktemp)
 scripts/check-command.sh "$log" lake build || status=1
 
@@ -15,7 +18,7 @@ while IFS= read -r app_lakefile; do
   application_count=$((application_count + 1))
   app_dir=$(dirname "$app_lakefile")
   echo "-- $app_dir"
-  rm -rf "$app_dir/.lake/build"
+  [ "$clean" = 1 ] && rm -rf "$app_dir/.lake/build"
   app_log=$(mktemp)
   (cd "$app_dir" && ../../scripts/check-command.sh "$app_log" lake build) || status=1
 done < <(find Applications -mindepth 2 -maxdepth 2 -name lakefile.toml -print | sort)

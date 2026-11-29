@@ -1,0 +1,48 @@
+# The repository invariants (scripts/check.sh), run on GitHub so that no local work waits on them.
+# Pushes and pull requests build incrementally from the previous run's cached build; the weekly
+# and manual runs rebuild from clean.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      CHECK_CLEAN: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the dependencies and the mathlib build cache
+        run: lake exe cache get
+
+      # Restored after the dependencies are cloned, so that it only adds build outputs.
+      - name: Restore the project build
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/build
+            .lake/packages/fixed-point-theorems/.lake
+            Applications/*/.lake/build
+          key: build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      - name: Check the invariants
+        run: scripts/check.sh
