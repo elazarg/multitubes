@@ -103,10 +103,9 @@ closed walks have slope at zero at most `1`.  Without the identity exclusion, a 
 `x ↦ min x (x / 2 + 1 / 2)` and lower data `0` has every point of `[0, 1]` as a fixed point, each
 Lyapunov stable and none attracting.
 
-## TODO
-
-Rates of convergence: geometric decay when every zero-set slope at zero is below `1` and the edge
-maps are Hölder at `0`, and decay slower than every geometric sequence at slope at zero exactly `1`.
+Rates of convergence are in `Maths.Multitubes.ConcaveLinearization`: geometric decay when every
+zero-set slope at zero is below `1` and the edge maps are Hölder at `0`, and decay slower than every
+geometric sequence when a zero-set slope at zero is `1`.
 
 ## References
 

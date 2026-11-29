@@ -142,13 +142,13 @@ reached by a play is read off the successor map: its base is the vertex reached 
 `Fintype.card V` moves, and its length is the minimal period of the base.  The positional value is
 a real infimum of real suprema over the finite type of positional strategies; when some vertex has
 no move there are no positional strategies and it is `0` by convention, and every result about it
-assumes that every vertex has a move.
+assumes that every vertex has a move.  The reduction of the winner at one vertex to the winners at
+all vertices, by gating every move, is in `Maths.Multitubes.MeanPayoffGate`.
 
 ## TODO
 
 * Positional determinacy, identifying the positional value with the value of the game over all
   strategies.
-* The reduction of the winner at one vertex to the winners at all vertices by gating every move.
 
 ## References
 

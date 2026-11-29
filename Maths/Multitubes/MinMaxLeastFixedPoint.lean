@@ -6,6 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Multitubes.MinMaxGerm
+public import Maths.Multitubes.MinMaxGermHigher
 
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Topology.Order.Lattice
@@ -40,7 +41,9 @@ points (`Maths.eventually_realMinMax_add_mul_le`), so they bound the least fixed
 above.  Hence the least fixed points converge to `x₀`, and by local uniqueness they coincide
 with the branch for `θ` near `θ₀`; in particular their one-sided first-order germs exist and are
 the solutions of the first-order systems (`Maths.exists_lfp_minMaxBellman_eq_branch`,
-`Maths.exists_lfp_bellman_eq_branch`).  No uniqueness of finite fixed points is assumed.
+`Maths.exists_lfp_bellman_eq_branch`).  No uniqueness of finite fixed points is assumed.  For
+`C^k` tight edge maps the germs of every order follow from those of the branch
+(`Maths.exists_lfp_minMaxBellman_higherOrderGerm`).
 
 ## Main results
 
@@ -55,6 +58,8 @@ the solutions of the first-order systems (`Maths.exists_lfp_minMaxBellman_eq_bra
 * `Maths.eventually_realMinMax_add_mul_le`: pre-fixed points above the local branch.
 * `Maths.exists_lfp_minMaxBellman_eq_branch`, `Maths.exists_lfp_bellman_eq_branch`: the least
   fixed point is the local branch, with its first-order germs.
+* `Maths.exists_lfp_minMaxBellman_higherOrderGerm`: for `C^k` tight edge maps, the least fixed point
+  has right and left germs of every order `k`, computed by the order-by-order recursion.
 
 ## Tags
 
@@ -620,6 +625,56 @@ theorem exists_lfp_bellman_eq_branch [Fintype V] [Finite E]
     (fun _ hv => absurd trivial hv) hx₀ hxs₀ hcont hstrict hcycle
   refine ⟨δr, δl, h1, ?_, rest⟩
   simpa only [not_true_eq_false] using h2
+
+/-- **The least fixed point has germs of every order.**  Under the hypotheses of
+`Maths.exists_lfp_minMaxBellman_eq_branch`, with every map of an edge tight at `x₀` of class
+`C^k` at `(x₀ (source e), θ₀)` for some `k ≥ 1` and the cycle condition stated with the partial
+derivatives `∂ₓ F e (x₀ (source e), θ₀)`, the real values of the least fixed points `xs θ` have
+right and left `k`-germs at every vertex.  Their coefficients are computed order by order: the
+order-`m + 1` coefficient is the unique solution of the min-max system on the edges tight through
+order `m`, with the players as given on the right, and on the left as given at even orders and
+exchanged at odd ones. -/
+theorem exists_lfp_minMaxBellman_higherOrderGerm [Fintype V] [Finite E] {isMax : V → Prop}
+    {T : ℝ → Transport G fun _ => ℝ≥0∞} (hmono : ∀ θ, (T θ).IsMonotone) {F : E → ℝ × ℝ → ℝ}
+    {θ₀ : ℝ} {xs : ℝ → V → ℝ≥0∞}
+    (hxs : ∀ θ, xs θ = OrderHom.lfp (minMaxBellmanOrderHom (hmono θ) isMax ⊥ ⊤))
+    (hTR : ∀ᶠ θ in 𝓝 θ₀, ∀ edge (a : ℝ), 0 ≤ a →
+      (T θ).edgeMap edge (ENNReal.ofReal a) = ENNReal.ofReal (F edge (a, θ)))
+    (hFnn : ∀ᶠ θ in 𝓝 θ₀, ∀ edge (a : ℝ), 0 ≤ a → 0 ≤ F edge (a, θ))
+    (hne : ∀ vertex, ¬isMax vertex → Nonempty (IncomingAt (G := G) vertex))
+    {x₀ : V → ℝ} (hx₀ : ∀ v, 0 ≤ x₀ v) (hxs₀ : xs θ₀ = fun v => ENNReal.ofReal (x₀ v))
+    (hcont : ∀ edge, ∀ a ∈ Icc 0 (x₀ (G.source edge)), ContinuousAt (F edge) (a, θ₀))
+    {k : ℕ} (hk : 1 ≤ k) (hreg : ∀ edge ∈ tightEdges G F θ₀ x₀,
+      ContDiffAt ℝ k (F edge) (x₀ (G.source edge), θ₀))
+    (hcycle : ∀ (vertex : V)
+      (cycle : (G.restrictEdges (tightEdges G F θ₀ x₀)).Walk vertex vertex), 0 < cycle.length →
+        walkProd (fun edge => |fderiv ℝ (F edge.1) (x₀ (G.source edge.1), θ₀) (1, 0)|) cycle < 1) :
+    (∃ a : ℕ → V → ℝ, a 0 = x₀ ∧
+      (∀ m < k, ∀ z : V → ℝ,
+        ((higherOrderTransport G F θ₀ fun v (j : Fin (m + 1)) => a j v).restrictEdges
+          (jetTightEdges G F θ₀ fun v (j : Fin (m + 1)) => a j v)).realMinMax isMax z = z ↔
+          z = a (m + 1)) ∧
+      ∀ v, HasRightGerm (fun θ => (xs θ v).toReal) θ₀ fun j : Fin (k + 1) => a j v) ∧
+    ∃ a : ℕ → V → ℝ, a 0 = x₀ ∧
+      (∀ m < k, ∀ z : V → ℝ,
+        ((higherOrderTransport G F θ₀ fun v (j : Fin (m + 1)) => a j v).restrictEdges
+          (jetTightEdges G F θ₀ fun v (j : Fin (m + 1)) => a j v)).realMinMax
+            (if Even (m + 1) then isMax else fun vertex => ¬isMax vertex) z = z ↔
+          z = a (m + 1)) ∧
+      ∀ v, HasLeftGerm (fun θ => (xs θ v).toReal) θ₀ fun j : Fin (k + 1) => a j v := by
+  have hstrict : ∀ edge ∈ tightEdges G F θ₀ x₀, HasStrictFDerivAt (F edge)
+      (fderiv ℝ (F edge) (x₀ (G.source edge), θ₀)) (x₀ (G.source edge), θ₀) :=
+    fun edge he => (hreg edge he).hasStrictFDerivAt_fderiv (by norm_cast; omega)
+  obtain ⟨-, -, -, -, U, -, hfix, hlim, -⟩ := exists_lfp_minMaxBellman_eq_branch hmono hxs hTR
+    hFnn hne hx₀ hxs₀ hcont hstrict hcycle
+  have hfix' : ∀ᶠ θ in 𝓝 θ₀, (parametricTransport G F θ).realMinMax isMax
+      (fun v => (xs θ v).toReal) = fun v => (xs θ v).toReal := hfix.mono fun _ h => h.2.1
+  have hcont0 : ∀ edge, ContinuousAt (F edge) (x₀ (G.source edge), θ₀) := fun edge =>
+    hcont edge _ ⟨hx₀ _, le_rfl⟩
+  exact ⟨exists_hasRightGerm_higherOrder_of_walkProd_lt_one k hcont0 hreg hcycle
+      (hfix'.filter_mono nhdsWithin_le_nhds) (hlim.mono_left nhdsWithin_le_nhds),
+    exists_hasLeftGerm_higherOrder_of_walkProd_lt_one k hcont0 hreg hcycle
+      (hfix'.filter_mono nhdsWithin_le_nhds) (hlim.mono_left nhdsWithin_le_nhds)⟩
 
 end Real
 

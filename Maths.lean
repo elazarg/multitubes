@@ -42,6 +42,10 @@ public import Maths.Recursion.Subhomogeneous
 public import Maths.Recursion.ConcavePiecewiseLinear
 public import Maths.Recursion.MonomialMap
 public import Maths.Recursion.LivenessRounds
+public import Maths.Recursion.UpperClampedLine
+public import Maths.Recursion.MobiusField
+public import Maths.Recursion.UnitIntervalChart
+public import Maths.Recursion.QuadraticFixedPointDegree
 
 -- Linear programming: Fourier-Motzkin elimination and standard-form duality
 public import Maths.LinearProgramming.FourierMotzkin
@@ -85,6 +89,18 @@ public import Maths.Multitubes.MinMaxLeastFixedPoint
 public import Maths.Multitubes.SingleSourceReduction
 public import Maths.Multitubes.ReciprocalConjugation
 public import Maths.Multitubes.MeanPayoffEncoding
+public import Maths.Multitubes.MeanPayoffGate
+public import Maths.Multitubes.MinMaxMixedGeneration
+public import Maths.Multitubes.DiscountedStrategyIteration
+public import Maths.Multitubes.WorstCaseExecution
+public import Maths.Multitubes.MobiusTightField
+public import Maths.Multitubes.MobiusTopValues
+public import Maths.Multitubes.MobiusActivated
+public import Maths.Multitubes.Linearization
+public import Maths.Multitubes.ConcaveLinearization
+public import Maths.Multitubes.MinMaxStrategyGerm
+public import Maths.Multitubes.MinMaxGermExamples
+public import Maths.Multitubes.MobiusTightCycle
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationalClosure
@@ -150,6 +166,9 @@ public import Maths.Multitubes.MaxAffine.Sections
 public import Maths.Multitubes.MaxAffine.Slopes
 public import Maths.Multitubes.MaxAffine.Sparse
 public import Maths.Multitubes.MaxAffine.Spectrum
+public import Maths.Multitubes.MaxAffine.ContractionVerdict
+public import Maths.Multitubes.MaxAffine.HowardIteration
+public import Maths.Multitubes.MaxAffine.HowardBounds
 
 /-!
 # Maths
