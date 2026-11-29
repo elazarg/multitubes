@@ -101,6 +101,7 @@ public import Maths.Multitubes.ConcaveLinearization
 public import Maths.Multitubes.MinMaxStrategyGerm
 public import Maths.Multitubes.MinMaxGermExamples
 public import Maths.Multitubes.MobiusTightCycle
+public import Maths.Multitubes.MinMaxRecovery
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationalClosure
