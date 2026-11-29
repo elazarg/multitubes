@@ -123,7 +123,8 @@ def main():
                       f"  -log2 eps0 {max(cols[2]):.2f}  k_req {max(cols[3]):.2f}"
                       f"  bits(x*) {max(cols[4]):.2f}   ({time.time() - t0:.0f}s)")
     print("FAILURES:", failures)
+    return failures
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(1 if main() else 0)

@@ -140,7 +140,8 @@ def main():
     print("FAILURES:", failures)
     if failures == 0:
         print("All pipeline checks passed.")
+    return failures
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(1 if main() else 0)

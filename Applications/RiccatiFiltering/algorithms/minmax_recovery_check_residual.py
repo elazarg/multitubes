@@ -333,7 +333,8 @@ def main():
     print("FAILURES:", len(FAILURES))
     if not FAILURES:
         print("All recovery checks passed.")
+    return len(FAILURES)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(1 if main() else 0)
