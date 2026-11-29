@@ -82,5 +82,6 @@ max-affine spectra, and sparse explanations still lack domain-specific endpoints
 There may be no useful conventional name for an uninstantiated concept-domain pair.
 
 A new translation should identify the domain object, comparison and orientation, the formal
-definition or adapter, and the hypotheses supporting the claimed consequence. The four
-[prose-only dossiers](CONCEPTS.md#prose-only-dossiers) remain proposed translations throughout.
+definition or adapter, and the hypotheses supporting the claimed consequence. The
+[dossiers without a Lean client](CONCEPTS.md#dossiers-without-a-lean-client) remain proposed
+translations throughout.

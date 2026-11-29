@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Check project doc references against declarations from every compiled environment."""
+"""Check project doc references against declarations from every compiled environment.
+
+Lean files: every name a `## Main ...` section promises, and every other backticked name of the
+project. Markdown files: every backticked name rooted at `Maths` or at an application package,
+against all compiled environments together.
+"""
 
 import re
 import os
@@ -12,6 +17,10 @@ SECTION = re.compile(r"^##\s+Main\s+(definitions|results|statements)\s*$", re.MU
 NEXT_HEADING = re.compile(r"^##\s+", re.MULTILINE)
 TICKED = re.compile(r"`([^`\n]+)`")
 NAME = re.compile(r"^[A-Z][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_'!?]*)+$")
+# Directories whose Markdown is not part of the project: build trees, history, local scratch.
+SKIPPED_DIRECTORIES = {".lake", ".git", "tmp"}
+# A backticked `Maths.lean` names a file, not a declaration.
+FILE_SUFFIXES = {"lean", "md", "py", "toml", "json"}
 
 
 def target(lakefile: Path) -> str:
@@ -82,15 +91,35 @@ def main():
                 if name not in resolvable:
                     dangling.append(f"{path.relative_to(ROOT)}: {name}")
 
+    every = set().union(*(resolvable for _, _, resolvable in environments))
+    roots = {module for _, module, _ in environments}
+    markdown, markdown_checked = [], 0
+    for path in sorted(ROOT.rglob("*.md")):
+        if SKIPPED_DIRECTORIES.intersection(path.relative_to(ROOT).parts):
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for name in map(str.strip, TICKED.findall(line)):
+                if not NAME.match(name) or name.split(".")[0] not in roots:
+                    continue
+                if name.rsplit(".", 1)[1] in FILE_SUFFIXES:
+                    continue
+                markdown_checked += 1
+                if name not in every:
+                    markdown.append(f"{path.relative_to(ROOT)}:{number}: {name}")
+
     print(f"index names checked        : {checked}, unresolved {len(drift)}")
     print(f"project prose references   : {prose_checked}, unresolved {len(dangling)}")
+    print(f"markdown references        : {markdown_checked}, unresolved {len(markdown)}")
     if drift:
         print("\nDRIFT — indexed name does not resolve:")
         print("\n".join("  " + item for item in sorted(set(drift))))
     if dangling:
         print("\nDANGLING — prose name does not resolve:")
         print("\n".join("  " + item for item in sorted(set(dangling))))
-    return int(bool(drift or dangling))
+    if markdown:
+        print("\nDANGLING — Markdown name does not resolve:")
+        print("\n".join("  " + item for item in markdown))
+    return int(bool(drift or dangling or markdown))
 
 
 if __name__ == "__main__":

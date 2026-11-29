@@ -55,6 +55,11 @@ def main() -> int:
         assert drift.returncode != 0, "umbrella doc drift was accepted"
         (docs / "Maths.lean").write_text(
             "/-!\n# Fixture\n## Main definitions\n* `Maths.present`\n-/\n", encoding="utf-8")
+        (docs / "NOTE.md").write_text("See `Maths.missing` in `Maths.lean`.\n", encoding="utf-8")
+        markdown_drift = run(["python3", "scripts/check-docstrings.py"],
+                             env=os.environ | {"MULTITUBES_ROOT": str(docs)})
+        assert markdown_drift.returncode != 0, "Markdown doc drift was accepted"
+        (docs / "NOTE.md").write_text("See `Maths.present` in `Maths.lean`.\n", encoding="utf-8")
 
         application = docs / "Applications" / "FixtureApp"
         application.mkdir(parents=True)

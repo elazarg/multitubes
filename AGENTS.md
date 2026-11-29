@@ -10,13 +10,18 @@ graphs, their walks, holonomy, sections and lax sections, and the exact, additiv
 join-semidirect, and max-affine specializations. Five groups sit under the umbrella:
 
   ```
-  Maths/Graph/             typed walks, circulations, Eulerian trails, infinite walks,
-                           zero-charge lassos, walk labels, condensation
-  Maths/Recursion/         affine and max-affine transfer summaries, fixed points,
-                           the Loynes and two-sided reflections
-  Maths/LinearProgramming/ Fourier-Motzkin elimination and standard-form LP duality
+  Maths/Graph/             directed multigraphs, typed walks, walk labels, the path category,
+                           condensation, circulations, Eulerian trails, infinite walks,
+                           zero-charge lassos
+  Maths/Recursion/         affine, max-affine and clamped-affine summaries, fixed points,
+                           reflections; scalar concave, Möbius, subhomogeneous and
+                           piecewise-linear maps, one-sided germs, strategy iteration
+  Maths/LinearProgramming/ Fourier-Motzkin elimination, alternatives, standard-form LP,
+                           sparsity, duality, scale covers
   Maths/Algebra/           the join-semidirect label algebra
-  Maths/Multitubes/         the theory the other four serve
+  Maths/Multitubes/        the transport theory the other four serve (exact, lax, mixed,
+                           additive, finite-inequality, gain-graph, max-affine), and the
+                           network theory built on it
   ```
 
 The first four depend on mathlib alone and not on each other. Keep it that way: a new import
@@ -27,7 +32,7 @@ from `Maths/Multitubes/` into any of them inverts the layering.
 - Toolchain: `leanprover/lean4:v4.36.0`, mathlib pinned to `v4.36.0`.
 - Root namespace is `Maths`, and namespaces stay shallow: the directory path carries the
   taxonomy, so `Maths/Graph/EdgeGraph.lean` declares `Maths.EdgeGraph`, not
-  `Maths.Graph.EdgeGraph`. Only `Maths.LinearProgramming` repeats its directory.
+  `Maths.Graph.EdgeGraph`. Only `Maths.LinearProgramming` and `Maths.FiniteInequality` repeat their directories.
 - License is Apache 2.0. Every file starts with the mathlib copyright header, verbatim:
 
   ```

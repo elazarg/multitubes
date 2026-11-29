@@ -18,10 +18,12 @@ Each feature of the library has close precedent, but no verified source combines
 - holonomy-based existence criteria for sections that specialize uniformly to the additive,
   multiplicative, max-plus, and Loynes cases.
 
-This combination is an *inference from absence* in the sources checked so far, not an
-established novelty result. See [Gaps](#gaps-and-open-questions).
+This combination is an *inference from absence* in the sources checked, not an established
+novelty result. See [Gaps](#gaps-and-open-questions).
 
-The contribution to claim is therefore *unification*, not new specializations:
+For the core library the contribution to claim is therefore *unification*, not new
+specializations (the results built on it are a separate matter, listed in
+[RESULTS.md](RESULTS.md) and in the ledger of candidate new results below):
 
 > The individual specializations are classical: balance of gain graphs, difference constraints
 > and TVPI systems, generalized networks, max-plus spectra, and constraint networks; the

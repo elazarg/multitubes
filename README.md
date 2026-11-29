@@ -126,7 +126,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Maps of the form `x ↦ max a (b + c * x)` | [`Maths.Multitubes.MaxAffine`](Maths/Multitubes/MaxAffine/Basic.lean) |
 | Finite-policy description of max-affine spectra | [`MaxAffine.PolicySpectrum`](Maths/Multitubes/MaxAffine/PolicySpectrum.lean) |
 | Reachability criteria for max-affine eigenvectors | [`MaxAffine.ReachableLowerBounds`](Maths/Multitubes/MaxAffine/ReachableLowerBounds.lean) and [`ReducibleExamples`](Maths/Multitubes/MaxAffine/ReducibleExamples.lean) |
-| Strict contractive gauges from finite cycle checks | [`MaxAffine.ContractiveGauge`](Maths/Multitubes/MaxAffine/ContractiveGauge.lean) |
+| Strict contractive gauges from finite closed-walk checks | [`MaxAffine.ContractiveGauge`](Maths/Multitubes/MaxAffine/ContractiveGauge.lean) |
 | Least max-affine radii and contractive Bellman iteration | [`MaxAffine.RadiusFixedPoint`](Maths/Multitubes/MaxAffine/RadiusFixedPoint.lean) |
 | Executable finite-state reachability | [`ProgramSemantics.FiniteReachability`](Applications/ProgramSemantics/ProgramSemantics/FiniteReachability.lean) |
 | Finite abstract analysis of infinite concrete state spaces | [`ProgramSemantics.AbstractAnalysis`](Applications/ProgramSemantics/ProgramSemantics/AbstractAnalysis.lean) |
@@ -186,15 +186,15 @@ The core library includes the following theorem families.
 
 - **Graphs, walks, and flows.** Typed finite walks retain edge identities and encode endpoint
   compatibility. Their edge multiplicities satisfy endpoint-corrected flow conservation; closed
-  walks produce circulations. Edge graphs present mathlib quivers: typed walks are quiver paths,
+  walks produce circulations. Directed multigraphs present mathlib quivers: typed walks are quiver paths,
   and the path category is mathlib's free category. The graph layer also includes Eulerian
   realization, infinite walks, zero-charge lassos, and the condensation into strongly connected
   components. Bounded potentials and walk budgets belong to the additive
   specialization.
 - **Additive potentials.** For finite edge types, potential feasibility is characterized by
   closed-walk weights under the stated ordered-cancellation assumptions. There are circulation
-  duals, strongly connected decompositions, shortest cycle witnesses, quantitative defect
-  bounds, and mixed-mode cycle and path-closure criteria.
+  duals, strongly connected decompositions, shortest closed-walk witnesses, quantitative defect
+  bounds, and mixed-mode closed-walk and path-closure criteria.
 - **Max-plus spectral theory.** The additive layer includes cycle means, Karp's formula, critical
   graphs, Kleene-star generators, subeigenvectors, and eigenvectors.
 - **Gain graphs.** Monoid-valued walk labels compose in path order. Switching acts through
@@ -251,7 +251,7 @@ The core library includes the following theorem families.
   the rank of the row-vector span plus one.
 - **Max-affine transport.** Max-affine labels are closed under composition and support path
   summaries, scalar fixed-point classifications, contraction results, gauge feasibility,
-  holonomy, duality, relaxation, cycle slack, and spectral results. On finite graphs with
+  holonomy, duality, relaxation levels and thresholds, and spectral results. On finite graphs with
   nonnegative slopes and an incoming edge at every vertex, the spectrum equals the relaxation set
   when vertices carrying constant branches or contracting closed walks reach every vertex. At the
   least level, reachable critical vertices of an optimal certificate also suffice, without strong
@@ -263,8 +263,8 @@ The core library includes the following theorem families.
   walks, zero-charge lassos, join-semidirect labels, reflected recurrences,
   Fourier–Motzkin elimination, and standard-form linear-programming duality.
 
-Every source file begins with a module docstring listing its main definitions, results,
-assumptions, and deliberate scope. Those docstrings are the most direct API guide once you have
+Every source file begins with a module docstring listing its main definitions and results,
+with implementation notes and references where they help. Those docstrings are the most direct API guide once you have
 chosen a topic from the table above.
 
 ## Capstone results
@@ -287,8 +287,8 @@ Status:
 | **Strongly polynomial least lax majorants** for networks of monotone, continuous, subhomogeneous unary maps such as nonnegative Möbius and clamped maps. The method is an exact decision oracle by backward relaxation plus parametric search, using O(n³(n+m)²) operations on quadratic surds. Such an oracle exists exactly when every constraint preserves joins. | Lean for the mathematics; proof + check for the operation counts | [`Subhomogeneous`](Maths/Recursion/Subhomogeneous.lean), [`BackwardRelaxation`](Maths/Multitubes/BackwardRelaxation.lean), [`SubhomogeneousNetwork`](Maths/Multitubes/SubhomogeneousNetwork.lean) |
 | **Two-player networks.** Finiteness for min-max networks of affine maps is equivalent to mean-payoff games. In logarithmic coordinates a small residual is close to the least fixed point unless a closed walk has identity holonomy; this gives exact recovery by one max-only solve and a substitution certificate. Given polynomial-time mean-payoff games, least fixed points of min-max Möbius networks are strongly polynomial. | Lean for the encoding, the gate lemma and the recovery core; proof + check; conditional | [`MeanPayoffEncoding`](Maths/Multitubes/MeanPayoffEncoding.lean), [`MeanPayoffGate`](Maths/Multitubes/MeanPayoffGate.lean), [`MinMaxRecovery`](Maths/Multitubes/MinMaxRecovery.lean) |
 | **Germs of equilibria.** Under the cycle condition, least fixed points of min-max networks have one-sided Taylor germs of every order. They are computed by order-by-order min-max affine systems, which are deterministic discounted games, with the players exchanged at odd orders on the left. First-order germs are as hard as mean-payoff games. | Lean | [`MinMaxGerm`](Maths/Multitubes/MinMaxGerm.lean), [`MinMaxGermHigher`](Maths/Multitubes/MinMaxGermHigher.lean), [`MinMaxLeastFixedPoint`](Maths/Multitubes/MinMaxLeastFixedPoint.lean), [`MinMaxStrategyGerm`](Maths/Multitubes/MinMaxStrategyGerm.lean) |
-| **Howard's algorithm and strategy iteration.** Every admissible run of the two-case rule obeys structural bounds: at most 2N − 2 steps without creating a policy cycle, and O(N^(d+1)) iterations with d distinct weights. An exponential family refutes the 1998 conjecture of Cochet-Terrasson et al. that the number of iterations is polynomial in the number of arcs, even with positive integer weights and even for halving the optimality gap. On the same family Howard's lexicographic rule is exponential, and so is the library's own strategy iteration for Möbius networks from its all-floor start, on affine and strictly concave Riccati maps and in its nested two-player form. | Lean for the bounds and for the refutation with its corollaries; proof + check for the lexicographic rule and the library's solvers | [`MaxAffine.HowardIteration`](Maths/Multitubes/MaxAffine/HowardIteration.lean), [`MaxAffine.HowardBounds`](Maths/Multitubes/MaxAffine/HowardBounds.lean), [`MaxAffine.HowardGatedRun`](Maths/Multitubes/MaxAffine/HowardGatedRun.lean), [`MaxAffine.HowardGatedConsequences`](Maths/Multitubes/MaxAffine/HowardGatedConsequences.lean), [note](Applications/DiscreteEventSystems/algorithms/howard-iterations.md) |
-| **Exact algebraic degree 2^k.** A cycle of k concave degree-2 rational maps can have a fixed point of algebraic degree exactly 2^k, so an exact least fixed point need not have polynomial size. | Lean | [`QuadraticFixedPointDegree`](Maths/Recursion/QuadraticFixedPointDegree.lean) |
+| **Howard's algorithm and strategy iteration.** Every admissible run of the two-case rule obeys structural bounds: at most 2N − 2 steps without creating a closed walk, and O(N^(d+1)) iterations with d distinct weights on strongly connected graphs (O(N^(d+2)) in general). An exponential family refutes the 1998 conjecture of Cochet-Terrasson et al. that the number of iterations is polynomial in the number of arcs, even with positive integer weights and even for halving the optimality gap. On the same family Howard's lexicographic rule is exponential, and so is the library's own strategy iteration for Möbius networks from its all-floor start, on affine and strictly concave Riccati maps and in its nested two-player form. | Lean for the bounds and for the refutation with its corollaries; proof + check for the lexicographic rule and the library's solvers | [`MaxAffine.HowardIteration`](Maths/Multitubes/MaxAffine/HowardIteration.lean), [`MaxAffine.HowardBounds`](Maths/Multitubes/MaxAffine/HowardBounds.lean), [`MaxAffine.HowardGatedRun`](Maths/Multitubes/MaxAffine/HowardGatedRun.lean), [`MaxAffine.HowardGatedConsequences`](Maths/Multitubes/MaxAffine/HowardGatedConsequences.lean), [note](Applications/DiscreteEventSystems/algorithms/howard-iterations.md) |
+| **Exact algebraic degree 2^k.** A closed walk through k concave degree-2 rational maps can have a fixed point of algebraic degree exactly 2^k, so an exact least fixed point need not have polynomial size. | Lean | [`QuadraticFixedPointDegree`](Maths/Recursion/QuadraticFixedPointDegree.lean) |
 | **Certificates of least solutions.** A lax section above the lower data that every vertex attains by a worst-case execution (a seed value carried along a walk) is the least lax majorant. Such certificates exist for every monotone, continuous, subhomogeneous network. | Lean | [`WorstCaseExecution`](Maths/Multitubes/WorstCaseExecution.lean) |
 
 ## Using the library
@@ -401,7 +401,8 @@ links to the algorithm derivations, Python implementations and reproduction comm
 The Lean toolchain and the matching mathlib release are pinned in `lean-toolchain` and
 `lakefile.toml`. The only additional dependency is
 [`fixed-point-theorems`](https://github.com/elazarg/fixed-point-theorems-lean4), used for
-Brouwer's theorem in the max-affine eigenproblem. No other module depends on it.
+Brouwer's theorem in the max-affine eigenproblem. Only `MaxAffine/Eigenproblem` imports it; the
+modules that need Brouwer's theorem reach it through that file.
 
 ```sh
 lake exe cache get

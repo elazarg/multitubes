@@ -213,8 +213,10 @@ Domain readings in the application packages are collected in
 | chaotic iteration, worklist | fair local relaxation | [`Multitubes/Worklist`](Maths/Multitubes/Worklist.lean) |
 | circuit (of a graph), cycle | closed walk, simple cycle | [`Graph/EdgeGraph`](Maths/Graph/EdgeGraph.lean), [`Additive/Cycles`](Maths/Multitubes/Additive/Cycles.lean) |
 | circulation, flow decomposition | circulation | [`Graph/Circulation`](Maths/Graph/Circulation.lean), [`Additive/CirculationDecomposition`](Maths/Multitubes/Additive/CirculationDecomposition.lean) |
+| clipped update, policy-width halving | clipped translation operator, strictly nonexpansive | [`Multitubes/MinMaxClippedCorrection`](Maths/Multitubes/MinMaxClippedCorrection.lean) |
 | closure operator, Moore family, least fixed point | least lax majorant | [`Multitubes/Closure`](Maths/Multitubes/Closure.lean) |
 | coboundary, tension, Kirchhoff voltage law | section of translation transport | [`Additive/Exact`](Maths/Multitubes/Additive/Exact.lean) |
+| condition number of an approximate fixed point, Thompson metric, small residual means close | residual factor, quantitative comparison | [`Multitubes/MinMaxRecovery`](Maths/Multitubes/MinMaxRecovery.lean) |
 | connection, parallel transport, holonomy, monodromy | transport, walk map, holonomy | [`Multitubes/Basic`](Maths/Multitubes/Basic.lean), [`Multitubes/ElementsGraph`](Maths/Multitubes/ElementsGraph.lean) |
 | covering graph, derived graph, graph of elements | graph of elements | [`Multitubes/ElementsGraph`](Maths/Multitubes/ElementsGraph.lean) |
 | critical columns, eigenspace generation | tight closed walk, holonomy fixed point | [`Multitubes/HolonomyGeneration`](Maths/Multitubes/HolonomyGeneration.lean) |
@@ -248,8 +250,9 @@ Domain readings in the application packages are collected in
 | lasso formula, standard interference equilibrium as a finite maximum | lasso value | [`Multitubes/LassoFormula`](Maths/Multitubes/LassoFormula.lean) |
 | least invariant radius, worst-case trace, certificate of a least solution | worst-case execution, seed value, tight seed, activating entry | [`Multitubes/WorstCaseExecution`](Maths/Multitubes/WorstCaseExecution.lean) |
 | Lindley recursion, Loynes construction, Skorokhod reflection | reflection | [`Recursion/TransferSummary`](Maths/Recursion/TransferSummary.lean), [`Recursion/LoynesConstruction`](Maths/Recursion/LoynesConstruction.lean), [`Recursion/TwoSidedReflection`](Maths/Recursion/TwoSidedReflection.lean) |
-| linear-fractional change of coordinates | interval chart | [`Recursion/MobiusConjugation`](Maths/Recursion/MobiusConjugation.lean) |
 | linear programming duality, complementary slackness | standard-form duality | [`LinearProgramming/Duality`](Maths/LinearProgramming/Duality.lean) |
+| linear-fractional change of coordinates | interval chart | [`Recursion/MobiusConjugation`](Maths/Recursion/MobiusConjugation.lean) |
+| linear-fractional map in logarithmic coordinates, elasticity | log-Möbius map, loss | [`Recursion/LogMobius`](Maths/Recursion/LogMobius.lean) |
 | local system, trivialization | trivial holonomy on a component | [`Multitubes/SCC`](Maths/Multitubes/SCC.lean) |
 | Lyapunov stability, global attraction, monotone dynamical system, right derivative at 0 | Lyapunov stable, slope at zero, activation generator | [`Multitubes/ConcaveDynamics`](Maths/Multitubes/ConcaveDynamics.lean), [`Multitubes/ConcaveGenerators`](Maths/Multitubes/ConcaveGenerators.lean) |
 | max-affine eigenvalue, spectrum | eigenvalue, relaxation level | [`MaxAffine/Spectrum`](Maths/Multitubes/MaxAffine/Spectrum.lean), [`MaxAffine/Eigenproblem`](Maths/Multitubes/MaxAffine/Eigenproblem.lean) |
@@ -265,27 +268,24 @@ Domain readings in the application packages are collected in
 | polarity | mode | [`Mixed/Basic`](Maths/Multitubes/Mixed/Basic.lean) |
 | policy iteration, Howard's algorithm, max-strategy improvement | strategy iteration, value of a strategy above a family | [`Recursion/StrategyIteration`](Maths/Recursion/StrategyIteration.lean), [`Multitubes/MaxStrategyIteration`](Maths/Multitubes/MaxStrategyIteration.lean) |
 | policy sensitivity, Danskin's theorem for min-max values | lexicographic min-max position, edges of a pair of strategies | [`Multitubes/MinMaxStrategyGerm`](Maths/Multitubes/MinMaxStrategyGerm.lean) |
+| positive root of a 2 × 2 product, error propagation on a functional graph | diagonal excess, cycle sum | [`Recursion/MobiusCycleProduct`](Maths/Recursion/MobiusCycleProduct.lean), [`Recursion/AffineCycleSum`](Maths/Recursion/AffineCycleSum.lean) |
 | quiver representation, path category | transport, path category | [`Multitubes/Category`](Maths/Multitubes/Category.lean), [`Graph/PathCategory`](Maths/Graph/PathCategory.lean) |
 | reduced cost, Johnson reweighting | defect | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
 | residual, residuated map, decision oracle, positivity reduction | upper adjoint, backward relaxation, positivity-closed set | [`Recursion/Subhomogeneous`](Maths/Recursion/Subhomogeneous.lean), [`Multitubes/BackwardRelaxation`](Maths/Multitubes/BackwardRelaxation.lean), [`Multitubes/SubhomogeneousNetwork`](Maths/Multitubes/SubhomogeneousNetwork.lean) |
 | Riccati conjugation of affine networks | Möbius chart, conjugate network | [`Multitubes/AffineMobiusConjugation`](Maths/Multitubes/AffineMobiusConjugation.lean) |
+| sensitivity analysis, directional derivative of a maximum, Danskin's theorem | right germ, alternating jet | [`Recursion/OneSidedGerm`](Maths/Recursion/OneSidedGerm.lean) |
 | Shapley equation (deterministic, discounted), mean-payoff hardness of germs | network of a discounted game, edge choice | [`Multitubes/MinMaxStrategyGerm`](Maths/Multitubes/MinMaxStrategyGerm.lean) |
 | shortest path, longest path | path closure | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean), [`Additive/Budget`](Maths/Multitubes/Additive/Budget.lean) |
-| sensitivity analysis, directional derivative of a maximum, Danskin's theorem | right germ, alternating jet | [`Recursion/OneSidedGerm`](Maths/Recursion/OneSidedGerm.lean) |
+| Siegel's lemma, small integer dependence, scales of linear forms | dependence bound, scale cover | [`LinearProgramming/ScaleCover`](Maths/LinearProgramming/ScaleCover.lean) |
 | single crossing | running composites of concave maps, single crossing | [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean), [`Recursion/ConcaveWindow`](Maths/Recursion/ConcaveWindow.lean) |
 | single-successor Min vertex | single-source reduction | [`Multitubes/SingleSourceReduction`](Maths/Multitubes/SingleSourceReduction.lean) |
 | standard interference function, concave Perron–Frobenius, max-coupled network | uniqueness of Bellman fixed points, concave on finite values | [`Multitubes/HolonomyGeneration`](Maths/Multitubes/HolonomyGeneration.lean), [`Multitubes/ConcaveBellman`](Maths/Multitubes/ConcaveBellman.lean), [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
 | storage with spill and leak, minimum of affine maps | concave piecewise-linear map | [`Recursion/ConcavePiecewiseLinear`](Maths/Recursion/ConcavePiecewiseLinear.lean) |
 | strongly connected component, condensation | strongly connected component | [`Graph/Condensation`](Maths/Graph/Condensation.lean) |
 | subeigenvector, subinvariant vector | subeigenvector | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
-| TVPI system, loop residue, two variables per inequality | lax section of max-affine transport | [`MaxAffine/Sections`](Maths/Multitubes/MaxAffine/Sections.lean), [`MaxAffine/Farkas`](Maths/Multitubes/MaxAffine/Farkas.lean) |
 | transition system, nondeterministic transition | transport, relation-labelled transport | [`Multitubes/Basic`](Maths/Multitubes/Basic.lean), [`Multitubes/Relational`](Maths/Multitubes/Relational.lean) |
+| TVPI system, loop residue, two variables per inequality | lax section of max-affine transport | [`MaxAffine/Sections`](Maths/Multitubes/MaxAffine/Sections.lean), [`MaxAffine/Farkas`](Maths/Multitubes/MaxAffine/Farkas.lean) |
+| two-player positivity reduction, certificate of a min-max least fixed point | sign operator, tight strategy | [`Multitubes/MinMaxRecovery`](Maths/Multitubes/MinMaxRecovery.lean) |
 | upper envelope of lines, convex piecewise-linear map | envelope | [`Recursion/LineEnvelope`](Maths/Recursion/LineEnvelope.lean) |
 | window peak query, prefix composites | running composite, peak time | [`Recursion/ConcaveWindow`](Maths/Recursion/ConcaveWindow.lean) |
-| Siegel's lemma, small integer dependence, scales of linear forms | dependence bound, scale cover | [`LinearProgramming/ScaleCover`](Maths/LinearProgramming/ScaleCover.lean) |
-| clipped update, policy-width halving | clipped translation operator, strictly nonexpansive | [`Multitubes/MinMaxClippedCorrection`](Maths/Multitubes/MinMaxClippedCorrection.lean) |
-| linear-fractional map in logarithmic coordinates, elasticity | log-Möbius map, loss | [`Recursion/LogMobius`](Maths/Recursion/LogMobius.lean) |
-| positive root of a 2 × 2 product, error propagation on a functional graph | diagonal excess, cycle sum | [`Recursion/MobiusCycleProduct`](Maths/Recursion/MobiusCycleProduct.lean), [`Recursion/AffineCycleSum`](Maths/Recursion/AffineCycleSum.lean) |
-| condition number of an approximate fixed point, Thompson metric, small residual means close | residual factor, quantitative comparison | [`Multitubes/MinMaxRecovery`](Maths/Multitubes/MinMaxRecovery.lean) |
-| two-player positivity reduction, certificate of a min-max least fixed point | sign operator, tight strategy | [`Multitubes/MinMaxRecovery`](Maths/Multitubes/MinMaxRecovery.lean) |
 | winning region, one vertex from all vertices (mean-payoff games) | winning set, gated game | [`Multitubes/MeanPayoffGate`](Maths/Multitubes/MeanPayoffGate.lean) |

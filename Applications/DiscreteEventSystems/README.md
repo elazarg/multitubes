@@ -52,3 +52,16 @@ balanced period. The schedule can be stored as repeated words even when the coun
 large binary integers. Given the starting stock, the restart index computes all phases
 of that period that satisfy the capacities throughout the cycle for every allowed value
 of a fixed calibration. [Construction, phase queries and checks](algorithms/periodic-buffers.md)
+
+## How many iterations Howard's algorithm needs
+
+Howard's policy iteration computes the cycle time of a timed event graph. On a gated family of
+graphs every admissible run of its two-case rule takes exactly `6 · 2^d + 3` improvements, which
+refutes the 1998 conjecture that the count is polynomial in the number of arcs; this is proved in
+Lean. The same family is exponential for the lexicographic rule and for the library's strategy
+iteration. [Lower bounds, proofs and checks](algorithms/howard-iterations.md)
+
+## Further notes
+
+- [Shared delay calendars on max-affine labels](algorithms/max-affine-calendars.md)
+- [A polynomial deadline profile for noncrossing calendars](algorithms/nested-calendars.md)

@@ -32,9 +32,10 @@ declarations. A **Proved** entry certifies those particular statements, not an e
 | [Quantitative relations](QuantitativeRelations/QuantitativeRelations/GradedTransport.lean) | Fibers carry a family of relations indexed by a grade. Each edge has a local grade; a path uses the **sum** of its edge grades. | `IsGradedMixedSectionFor.walkMap_rel_of_lax_or_exact`, its oplax analogue, and the symmetric result compose local relatedness along walks. In the metric instance, `walkMap_nndist_le` and `closedWalk_nndist_le` bound nonnegative distance by the summed grade. | **Proved** for additive grades and the nonnegative-distance instance. The package supplies no privacy interpretation, neighboring-dataset relation, randomized mechanism, divergence, or differential-privacy theorem. It also states no generic “grade zero means exact section” adapter. |
 | [Web of trust](WebOfTrust/WebOfTrust/ProvenanceTransport.lean) | Fibers are sets of evidence tokens. Provenance edges use union-preserving evidence transfers. [ThresholdPolicy.lean](WebOfTrust/WebOfTrust/ThresholdPolicy.lean) instead uses a monotone conjunctive rule that needs two tokens together and therefore does not preserve unions. | `IsSoundAssignment` is the lax closure condition. `mem_soundClosure_iff` and `soundClosure_isLeast` characterize provenance closure. `thresholdSweep_two_isLeast` proves that two finite covering sweeps reach a sound fixed assignment containing the seeds and below every such assignment. The core separately handles fair schedules under product ACC. | **Proved** for provenance, the finite threshold computation, and the core worklist theorems. “Web of trust” is an **Interpretation**. Evidence tokens do not formalize identity assurance, cryptographic validation, adversarial resistance, or probabilistic confidence. |
 
-## Prose-only dossiers
+## Dossiers without a Lean client
 
-These dossiers state plausible domain readings but currently contain no compiled Lean client.
+These dossiers state plausible domain readings but contain no compiled Lean client; some have
+Python algorithms.
 
 | Domain | Proposed dictionary | Status |
 | --- | --- | --- |
