@@ -175,6 +175,9 @@ public import Maths.Multitubes.MaxAffine.Spectrum
 public import Maths.Multitubes.MaxAffine.ContractionVerdict
 public import Maths.Multitubes.MaxAffine.HowardIteration
 public import Maths.Multitubes.MaxAffine.HowardBounds
+public import Maths.Multitubes.MaxAffine.HowardForced
+public import Maths.Multitubes.MaxAffine.HowardGated
+public import Maths.Multitubes.MaxAffine.HowardGatedBase
 
 /-!
 # Maths
