@@ -24,7 +24,7 @@ with $B_C/(1-A_C)$ read as $0$ when $B_C=0$ and $A_C\le1$, and as $\infty$ when 
 
 ## Computation
 
-The radius is computed by the [strongly polynomial solver](../../RiccatiFiltering/algorithms/strongly-polynomial-networks.md). Its edges are clamped nonnegative Möbius maps, and affine maps with caps are the case $c=0$ with no floor clamp, so Theorem T8 there applies verbatim. The solver uses $O(n^3(n+m)^2)$ exact operations on rationals of $O(nL)$ bits for $L$-bit data. Every value is rational, because with $c=0$ every critical point of the parametric search is the root of a linear equation. Corollary C6 there records that without caps this adds nothing to the known strongly polynomial algorithms for monotone TVPI systems.
+The radius is computed by the [strongly polynomial solver](../../Networks/algorithms/strongly-polynomial-networks.md). Its edges are clamped nonnegative Möbius maps, and affine maps with caps are the case $c=0$ with no floor clamp, so Theorem T8 there applies verbatim. The solver uses $O(n^3(n+m)^2)$ exact operations on rationals of $O(nL)$ bits for $L$-bit data. Every value is rational, because with $c=0$ every critical point of the parametric search is the root of a linear equation. Corollary C6 there records that without caps this adds nothing to the known strongly polynomial algorithms for monotone TVPI systems.
 
 ## Worst-case executions
 
@@ -92,7 +92,7 @@ An instance lists `modes`, `floors`, optional per-mode `saturation` caps, and `t
 
 The checker shares no code with the certificate extraction. It runs the following checks.
 
-- Every radius is compared with the lasso formula with thresholds, evaluated by brute force. This uses its own positivity support, every simple cycle from every base with its own composition of capped maps, and every simple path. Uncapped instances are also compared with the policy iteration of the [least-fixed-point note](../../RiccatiFiltering/algorithms/max-coupled-networks.md). Every radius is substituted into the demands.
+- Every radius is compared with the lasso formula with thresholds, evaluated by brute force. This uses its own positivity support, every simple cycle from every base with its own composition of capped maps, and every simple path. Uncapped instances are also compared with the policy iteration of the [least-fixed-point note](../../Networks/algorithms/max-coupled-networks.md). Every radius is substituted into the demands.
 - Every certificate is replayed from the input. The checker verifies that the path is a switching path with distinct modes and recomputes the seed. It checks soundness: a positive offset or a contraction, a valid activating entry for zero-offset activation, and for unbounded seeds an uncapped amplifying cycle with uncapped positive-gain paths. It checks the reported number of laps. The replayed value must equal the radius exactly.
 - The contraction verdict is compared with brute force over simple cycles, and every returned gauge inequality is checked.
 - The instances are random comparisons with up to 5 modes and 9 transitions, mixing zero, contracting, unit and amplifying gains, zero offsets, caps and saturation, plus contracting instances, rings of identity transitions entered from a floor, and 40 larger instances (up to 14 modes) whose certificates are replayed without brute force.

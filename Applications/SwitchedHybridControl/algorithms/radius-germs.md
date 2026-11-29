@@ -2,7 +2,7 @@
 
 When a gain, an offset or a floor of the comparison depends on a tuning parameter $\theta$, the least invariant radius $r^*(\theta)$ moves too. It has kinks where two worst-case executions tie. This note computes its exact right and left Taylor coefficients at $\theta_0$ to any order, together with the worst-case execution that attains them on each side.
 
-Two existing tools almost apply. The [one-pass parametric germs](parametric-germs.md) need finitely many walks to attain the closure, and a radius set by a contracting periodic switching cycle is reached only as a limit (its counterexample 6). The [equilibrium sensitivity](../../RiccatiFiltering/algorithms/equilibrium-sensitivity.md) recursion replaces walks by lassos, but its Yates test rejects every closed walk whose offsets all vanish. Error comparisons have such walks as a matter of course: a standby filter that only attenuates, $r\mapsto r/2$, or a disturbance that enters at second order, $r\mapsto r/2+\theta^2$. This note proves the lasso lemma and the germ recursion for affine laws under the weaker condition that every closed walk contracts. It then reuses the recursion unchanged.
+Two existing tools almost apply. The [one-pass parametric germs](parametric-germs.md) need finitely many walks to attain the closure, and a radius set by a contracting periodic switching cycle is reached only as a limit (its counterexample 6). The [equilibrium sensitivity](../../Networks/algorithms/equilibrium-sensitivity.md) recursion replaces walks by lassos, but its Yates test rejects every closed walk whose offsets all vanish. Error comparisons have such walks as a matter of course: a standby filter that only attenuates, $r\mapsto r/2$, or a disturbance that enters at second order, $r\mapsto r/2+\theta^2$. This note proves the lasso lemma and the germ recursion for affine laws under the weaker condition that every closed walk contracts. It then reuses the recursion unchanged.
 
 ## Model
 
@@ -13,7 +13,7 @@ A transition $e:u\to v$ demands $r_v\ge a_e(\theta)r_u+b_e(\theta)$, and a mode 
 
 ## The contracting lasso lemma
 
-Fix $\theta$. Condition (K) of the [min-max note](../../RiccatiFiltering/algorithms/min-max-networks.md) asks that every simple cycle composite, read from any base, satisfy $h_C(0)>0$ or $h_C(y)<y$ for all $y>0$.
+Fix $\theta$. Condition (K) of the [min-max note](../../Networks/algorithms/min-max-networks.md) asks that every simple cycle composite, read from any base, satisfy $h_C(0)>0$ or $h_C(y)<y$ for all $y>0$.
 
 **Lemma A.** Let the laws be affine with $a_e,b_e,\ell_v\ge0$.
 
@@ -28,7 +28,7 @@ Fix $\theta$. Condition (K) of the [min-max note](../../RiccatiFiltering/algorit
 
 *Proof.* (1) If $A_C<1$, then $h_C(0)=B_C>0$ or $h_C(y)=A_Cy<y$. If $A_C\ge1$, every gain on $C$ is positive, so $B_C=\sum_ib_{e_i}\prod_{j>i}a_{e_j}$ is positive at one base iff some offset on $C$ is positive, iff it is positive at every base. In that case $h_C(y)\ge y$ rules out the second alternative.
 
-(2) If some simple cycle has $A_C\ge1$, then by (1) $B_C>0$ at every base. A finite $r^*_c$ would satisfy $r^*_c\ge A_Cr^*_c+B_C>r^*_c$. Conversely, under (C) every threshold $B_C/(1-A_C)$ is finite, and the lasso formula with thresholds (T3 of the [strongly polynomial note](../../RiccatiFiltering/algorithms/strongly-polynomial-networks.md)) gives a finite $r^*$.
+(2) If some simple cycle has $A_C\ge1$, then by (1) $B_C>0$ at every base. A finite $r^*_c$ would satisfy $r^*_c\ge A_Cr^*_c+B_C>r^*_c$. Conversely, under (C) every threshold $B_C/(1-A_C)$ is finite, and the lasso formula with thresholds (T3 of the [strongly polynomial note](../../Networks/algorithms/strongly-polynomial-networks.md)) gives a finite $r^*$.
 
 (3) Each candidate is a lower bound. $\ell_s\le r^*_s$, and laxity around $C$ gives $r^*_c\ge A_Cr^*_c+B_C$, hence $r^*_c\ge B_C/(1-A_C)$ since $A_C<1$. Laxity along $P$ transports both. Conversely, $r^*$ is finite by (2), and at every mode some option attains the Bellman operator: the floor, $0$ when the floor is $0$, or a tight transition. Following chosen tight transitions backwards from $v$ either reaches a floor along distinct modes or closes a simple cycle $C$ of tight transitions with $h_C(r^*_c)=r^*_c$. Since $A_C<1$, the only fixed point is $B_C/(1-A_C)$. At a mode with $r^*_c=0$ every cycle seed is $0$, because $B_C=h_C(0)\le h_C(r^*_c)\le0$. That is why no positivity reduction is needed.
 
@@ -72,7 +72,7 @@ The loop $r\mapsto(r+1)/2$ from floor $0$ has $r^*\equiv1$, which no walk attain
 
 ## Implementation
 
-[radius_germs.py](radius_germs.py) subclasses `ParametricNetwork` of [equilibrium_sensitivity.py](../../RiccatiFiltering/algorithms/equilibrium_sensitivity.py) and overrides only its admissibility test `yates_violation`, which now decides (C) by the contraction verdict of [least_radius.py](least_radius.py). The analysis is reused unchanged: validity check, exact base solve, tight options, the systems of every order solved by strategy iteration, and Theorem B's uniqueness, which the reused `evaluate_affine` asserts on every selected cycle. The output adds the domain reading:
+[radius_germs.py](radius_germs.py) subclasses `ParametricNetwork` of [equilibrium_sensitivity.py](../../Networks/algorithms/equilibrium_sensitivity.py) and overrides only its admissibility test `yates_violation`, which now decides (C) by the contraction verdict of [least_radius.py](least_radius.py). The analysis is reused unchanged: validity check, exact base solve, tight options, the systems of every order solved by strategy iteration, and Theorem B's uniqueness, which the reused `evaluate_affine` asserts on every selected cycle. The output adds the domain reading:
 
 - the right and left coefficients of every mode, differentiability, and the order through which the sides agree;
 - an *attaining switching lasso* on each side, traced backwards through options attaining the top order. Its value function agrees with $r^*_v$ to that order, because an attaining cycle's jet is the unique fixed point of its jet holonomy, which is the jet of $B_C/(1-A_C)$;
@@ -143,7 +143,7 @@ All checks passed.
 
 ## Related work and formalization
 
-The recursion and its first-order relation to nonsmooth sensitivity analysis are discussed in the [equilibrium-sensitivity note](../../RiccatiFiltering/algorithms/equilibrium-sensitivity.md). What is added here is Lemma A, the replacement of the Yates class by (C) in Steps 1 and 3, the analysis of tight closed walks at radius $0$, and Proposition S. Karp and Orlin compute the whole profile of parametric shortest paths with weights linear in the parameter, a global computation that the local germ does not attempt. The sources checked did not state the germs of least solutions of contracting max-affine systems with zero-offset closed walks.
+The recursion and its first-order relation to nonsmooth sensitivity analysis are discussed in the [equilibrium-sensitivity note](../../Networks/algorithms/equilibrium-sensitivity.md). What is added here is Lemma A, the replacement of the Yates class by (C) in Steps 1 and 3, the analysis of tight closed walks at radius $0$, and Proposition S. Karp and Orlin compute the whole profile of parametric shortest paths with weights linear in the parameter, a global computation that the local germ does not attempt. The sources checked did not state the germs of least solutions of contracting max-affine systems with zero-offset closed walks.
 
 The germ of a finite maximum on both sides and the chain rule are formalized ([`OneSidedGerm`](../../../Maths/Recursion/OneSidedGerm.lean), [`GermComposition`](../../../Maths/Recursion/GermComposition.lean)). So is the lasso formula for concave transports whose simple-cycle holonomies are positive at $0$ ([`LassoFormula`](../../../Maths/Networks/LassoFormula.lean)). The contracting variant behind Lemma A(3), with simple-cycle holonomies positive at $0$ or contracting, is formalized as well ([`IsConcaveOnFinite.isGreatest_lassoValues_of_forall_lt`](../../../Maths/Networks/LassoFormula.lean)). The rest of Lemma A, Theorem B and Proposition S are not formalized.
 

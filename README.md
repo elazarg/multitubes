@@ -389,9 +389,10 @@ Lake target: `MathsGraph`, `MathsRecursion`, `MathsLinearProgramming`, `MathsAlg
 
 [`TERMINOLOGY.md`](TERMINOLOGY.md) fixes the vocabulary used in docstrings and in this README.
 
-[`Applications/`](Applications/) contains domain dossiers. Selected dossiers also contain
-independent downstream Lake packages; they import `Maths` without entering its module or
-dependency graph.
+[`Applications/`](Applications/) contains domain dossiers, and in
+[`Applications/Networks/`](Applications/Networks/) the network algorithms that several of them
+share. Selected dossiers also contain independent downstream Lake packages; they import `Maths`
+without entering its module or dependency graph.
 The [executable application index](Applications/README.md#executable-application-algorithms)
 links to the algorithm derivations, Python implementations and reproduction commands.
 

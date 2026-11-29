@@ -21,6 +21,12 @@ library's specializations and can live in an independent Lake package under its 
 separate client project. Max-affine transport is a specialization, not an application: queueing,
 stopping, and control are domains that can use it.
 
+## Network algorithms
+
+[Networks](Networks/) holds the algorithms for networks themselves, the computational side of
+`Maths/Networks`: exact least fixed points, all equilibria, stability and sensitivity, for one and
+two players. Several dossiers below build on them.
+
 ## Domains
 
 | Dossier | Central interpretation |
@@ -80,17 +86,17 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Howard iteration counts](DiscreteEventSystems/algorithms/howard-iterations.md) | Reproduce exponential families for Howard's policy iteration on cycle-time problems and bound its iterations by cycle creations. |
 | [Cheapest distinguishing words](CoalgebraicRefinement/algorithms/cheapest-distinguishing-word.md) | Decide whether two weighted automata over the rationals are equivalent, and find a minimum-cost word they weigh differently under arbitrary nonnegative letter costs. |
 | [Population and reservoir windows](RiccatiFiltering/algorithms/concave-windows.md) | On any window of a stocked Beverton–Holt or spill-only storage log, find the peak relative to a cap profile, the first breach, and every starting level that meets all caps. |
-| [Max-coupled Möbius networks](RiccatiFiltering/algorithms/max-coupled-networks.md) | Compute the exact least fixed point when each vertex takes the worst of its incoming Riccati or Beverton–Holt predictions, and decide whether it is the only finite fixed point. |
-| [All operating points of Möbius networks](RiccatiFiltering/algorithms/mobius-fixed-levels.md) | List every fixed point of a max-coupled network of increasing Möbius maps on bounded or unbounded intervals, as joins of finitely many generators, including saturated and dormant states and continua. |
-| [Min-max Möbius networks](RiccatiFiltering/algorithms/min-max-networks.md) | Compute the unique finite equilibrium when some vertices take the worst and others the best of their incoming Riccati or Beverton–Holt predictions, or prove none exists. |
-| [Equilibrium sensitivity](RiccatiFiltering/algorithms/equilibrium-sensitivity.md) | Compute exact one-sided derivatives, to any order, of a worst-case Riccati or interference equilibrium in a parameter, and where it is not differentiable. |
-| [The stable equilibrium](RiccatiFiltering/algorithms/stable-equilibrium.md) | Among all operating points of a max-coupled Möbius network, find the only one that can be stable, and classify every other one. |
-| [Stable equilibrium of concave networks](RiccatiFiltering/algorithms/concave-selection.md) | For max-coupled networks of arbitrary concave maps (√, exponential, log, Hill, Möbius, piecewise linear), find the only operating point that can be stable, without enumeration, and classify it by its zero set. |
-| [Strongly polynomial worst-case equilibria](RiccatiFiltering/algorithms/strongly-polynomial-networks.md) | Compute the exact least fixed point of a max-coupled Möbius or clamped network with a number of operations polynomial in its size alone. |
-| [Piecewise-linear networks](RiccatiFiltering/algorithms/piecewise-linear-networks.md) | Compute exact rational least fixed points of max-coupled networks of concave piecewise-linear maps (spill, leak, several clamps) in strongly polynomial time, and locate the line where a second minimizing input makes the problem mean-payoff hard. |
-| [Two-player recovery](RiccatiFiltering/algorithms/minmax-recovery.md) | Certify a two-player Riccati or interference equilibrium by substitution, and recover it exactly from any sufficiently accurate approximation; with a claimed polynomial fixed-point solver, compute it in polynomial time. |
-| [Two-player strong polynomiality](RiccatiFiltering/algorithms/minmax-strong-polynomiality.md) | Given a polynomial-time mean-payoff game solver, compute a two-player Riccati or interference equilibrium exactly, infinite values included, with a number of operations polynomial in the network's size alone (a written proof, checked computationally; its lemmas are in Lean). |
-| [Min-max sensitivity](RiccatiFiltering/algorithms/minmax-sensitivity.md) | Compute exact one-sided derivatives, to any order, of a two-player Riccati or interference equilibrium in a parameter. |
+| [Max-coupled Möbius networks](Networks/algorithms/max-coupled-networks.md) | Compute the exact least fixed point when each vertex takes the worst of its incoming Riccati or Beverton–Holt predictions, and decide whether it is the only finite fixed point. |
+| [All operating points of Möbius networks](Networks/algorithms/mobius-fixed-levels.md) | List every fixed point of a max-coupled network of increasing Möbius maps on bounded or unbounded intervals, as joins of finitely many generators, including saturated and dormant states and continua. |
+| [Min-max Möbius networks](Networks/algorithms/min-max-networks.md) | Compute the unique finite equilibrium when some vertices take the worst and others the best of their incoming Riccati or Beverton–Holt predictions, or prove none exists. |
+| [Equilibrium sensitivity](Networks/algorithms/equilibrium-sensitivity.md) | Compute exact one-sided derivatives, to any order, of a worst-case Riccati or interference equilibrium in a parameter, and where it is not differentiable. |
+| [The stable equilibrium](Networks/algorithms/stable-equilibrium.md) | Among all operating points of a max-coupled Möbius network, find the only one that can be stable, and classify every other one. |
+| [Stable equilibrium of concave networks](Networks/algorithms/concave-selection.md) | For max-coupled networks of arbitrary concave maps (√, exponential, log, Hill, Möbius, piecewise linear), find the only operating point that can be stable, without enumeration, and classify it by its zero set. |
+| [Strongly polynomial worst-case equilibria](Networks/algorithms/strongly-polynomial-networks.md) | Compute the exact least fixed point of a max-coupled Möbius or clamped network with a number of operations polynomial in its size alone. |
+| [Piecewise-linear networks](Networks/algorithms/piecewise-linear-networks.md) | Compute exact rational least fixed points of max-coupled networks of concave piecewise-linear maps (spill, leak, several clamps) in strongly polynomial time, and locate the line where a second minimizing input makes the problem mean-payoff hard. |
+| [Two-player recovery](Networks/algorithms/minmax-recovery.md) | Certify a two-player Riccati or interference equilibrium by substitution, and recover it exactly from any sufficiently accurate approximation; with a claimed polynomial fixed-point solver, compute it in polynomial time. |
+| [Two-player strong polynomiality](Networks/algorithms/minmax-strong-polynomiality.md) | Given a polynomial-time mean-payoff game solver, compute a two-player Riccati or interference equilibrium exactly, infinite values included, with a number of operations polynomial in the network's size alone (a written proof, checked computationally; its lemmas are in Lean). |
+| [Min-max sensitivity](Networks/algorithms/minmax-sensitivity.md) | Compute exact one-sided derivatives, to any order, of a two-player Riccati or interference equilibrium in a parameter. |
 
 ## Compiled capstones
 

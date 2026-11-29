@@ -2,7 +2,7 @@
 
 Agents endorse one another's beliefs about one proposition, such as "this key belongs to Alice" or "this claim is true". An endorsement can carry a likelihood ratio, pass through an introducer who errs, or lose strength. When endorsements run in circles, the beliefs that the network can sustain are no longer fixed by the direct evidence. A dormant echo chamber can sit at zero belief or amplify a trace of belief to a definite level. A closed walk of Bayes updates can hold certainty with no evidence behind it. This note lists **every self-consistent belief state** as a join of the least state with a downset of generators. It decides which state, if any, is a **stable equilibrium**, now including states in which some agents are certain. When every closed walk of endorsements passes through a fallible relay, it gives the **one-sided Taylor germs** of the unique equilibrium in a parameter such as an introducer's error rate. Arithmetic is exact. The generators cost at most $2n+1$ least-fixed-point solves on $n$ agents; counting the states is #P-hard, and they are listed with polynomial delay.
 
-The work is a change of coordinates followed by three existing tools. The odds chart turns every endorsement into a nonnegative Möbius map. Then the [fixed-level solver](../../RiccatiFiltering/algorithms/mobius-fixed-levels.md) gives the states, the [stability note](../../RiccatiFiltering/algorithms/stable-equilibrium.md) classifies those without certainty, and the [sensitivity solver](../../RiccatiFiltering/algorithms/equilibrium-sensitivity.md) gives the germs. Two things are new here: the linearization at certain agents in probability coordinates (Proposition 1′), and a selection theorem over all states (Theorem C). Theorem C corrects the reading "the stable state is the greatest finite fixed point": that holds only when the stable state has no certain agent.
+The work is a change of coordinates followed by three existing tools. The odds chart turns every endorsement into a nonnegative Möbius map. Then the [fixed-level solver](../../Networks/algorithms/mobius-fixed-levels.md) gives the states, the [stability note](../../Networks/algorithms/stable-equilibrium.md) classifies those without certainty, and the [sensitivity solver](../../Networks/algorithms/equilibrium-sensitivity.md) gives the germs. Two things are new here: the linearization at certain agents in probability coordinates (Proposition 1′), and a selection theorem over all states (Theorem C). Theorem C corrects the reading "the stable state is the greatest finite fixed point": that holds only when the stable state has no certain agent.
 
 ## Model
 
@@ -21,7 +21,7 @@ The four kinds of endorsement are:
 
 A closed walk of endorsements is called a *ring* in the trust readings below; the statements say *closed walk*.
 
-**Aggregation is the most persuasive chain.** An agent adopts the belief that its single most persuasive source supports. Two independent endorsers do not corroborate each other, so this is a worst-case or credulous reading rather than evidence fusion. Fusing independent evidence would multiply odds, $y_v=\prod_e L_e\,y_{u_e}$, an edge with several inputs. Proposition P11 of the [strongly polynomial note](../../RiccatiFiltering/algorithms/strongly-polynomial-networks.md) shows that lax sections below a ceiling are closed under joins exactly when every right-hand side is a maximum of single-input maps. The join-closure that every result below rests on therefore fails for fusion, and fusion lies outside this note. So do linear aggregation as in EigenTrust, cryptographic validity and Sybil resistance, as the [application README](../README.md) says.
+**Aggregation is the most persuasive chain.** An agent adopts the belief that its single most persuasive source supports. Two independent endorsers do not corroborate each other, so this is a worst-case or credulous reading rather than evidence fusion. Fusing independent evidence would multiply odds, $y_v=\prod_e L_e\,y_{u_e}$, an edge with several inputs. Proposition P11 of the [strongly polynomial note](../../Networks/algorithms/strongly-polynomial-networks.md) shows that lax sections below a ceiling are closed under joins exactly when every right-hand side is a maximum of single-input maps. The join-closure that every result below rests on therefore fails for fusion, and fusion lies outside this note. So do linear aggregation as in EigenTrust, cryptographic validity and Sybil resistance, as the [application README](../README.md) says.
 
 ## The odds chart
 
@@ -36,10 +36,10 @@ $$
 For the four kinds the entries are nonnegative, with $d-b>0$ and nonnegative determinant. The one exception is `forget` $[0,1]$, the constant $1$, which acts as evidence $1$. Moreover
 
 1. $S$ fixes $0$ exactly when $T(0)=0$, and fixes $\infty$ exactly when $T(1)=1$;
-2. on an edge with $T(0)=0$, the gain $a_S/d_S$ of the [stability note](../../RiccatiFiltering/algorithms/stable-equilibrium.md) is $T'(0)$;
+2. on an edge with $T(0)=0$, the gain $a_S/d_S$ of the [stability note](../../Networks/algorithms/stable-equilibrium.md) is $T'(0)$;
 3. on an edge with $T(1)=1$, the inverse gain $d_S/a_S$ is $T'(1)$.
 
-*Proof.* The chart has matrix $(1,0,1,1)$ and its inverse the adjugate $(1,0,-1,1)$, so $S=\mathrm{adj}(\varphi)\,M\,\varphi$ multiplies out as stated. $S(0)=b/(d-b)$ is the odds of $T(0)=b/d$, and $S(\infty)=(a+b)/(c+d-a-b)$ is the odds of $T(1)$. For (2), $\varphi'(0)=1$. For (3), $T(1)=1$ means $c+d=a+b$, so $d-a-b=-c$ and $(d-b)(a+b)=ad+b(d-a-b)=ad-bc$, which gives $T'(1)=(ad-bc)/(a+b)^2=(d-b)/(a+b)$. The general statement, including the bijection of fixed points, is Lemma 0 of the [fixed-level note](../../RiccatiFiltering/algorithms/mobius-fixed-levels.md). $\square$
+*Proof.* The chart has matrix $(1,0,1,1)$ and its inverse the adjugate $(1,0,-1,1)$, so $S=\mathrm{adj}(\varphi)\,M\,\varphi$ multiplies out as stated. $S(0)=b/(d-b)$ is the odds of $T(0)=b/d$, and $S(\infty)=(a+b)/(c+d-a-b)$ is the odds of $T(1)$. For (2), $\varphi'(0)=1$. For (3), $T(1)=1$ means $c+d=a+b$, so $d-a-b=-c$ and $(d-b)(a+b)=ad+b(d-a-b)=ad-bc$, which gives $T'(1)=(ad-bc)/(a+b)^2=(d-b)/(a+b)$. The general statement, including the bijection of fixed points, is Lemma 0 of the [fixed-level note](../../Networks/algorithms/mobius-fixed-levels.md). $\square$
 
 | Endorsement | Odds map $(a,b,c,d)$ | $T(0)$ | $T(1)$ | Class | $T'(0)$ | $T'(1)$ |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ When no ray is live, the states correspond one to one with the downsets of the g
 
 ## Stability in probability coordinates
 
-The [stability note](../../RiccatiFiltering/algorithms/stable-equilibrium.md) classifies **finite** fixed points, those with no value at $\infty$ in normal form, which here means no certain agent. On finite values the odds chart is a diffeomorphism, so multipliers of closed walks, and with them the classes, are the same in probabilities as in odds. Certainty is the top of $[0,1]$, a legitimate belief, and a ring of endorsements can hold it stably. It needs its own linearization, made in the **doubt** coordinate $z=1/y=(1-p)/p$, which is a diffeomorphism of a neighborhood of $p=1$ onto a neighborhood of $z=0$.
+The [stability note](../../Networks/algorithms/stable-equilibrium.md) classifies **finite** fixed points, those with no value at $\infty$ in normal form, which here means no certain agent. On finite values the odds chart is a diffeomorphism, so multipliers of closed walks, and with them the classes, are the same in probabilities as in odds. Certainty is the top of $[0,1]$, a legitimate belief, and a ring of endorsements can hold it stably. It needs its own linearization, made in the **doubt** coordinate $z=1/y=(1-p)/p$, which is a diffeomorphism of a neighborhood of $p=1$ onto a neighborhood of $z=0$.
 
 Fix a fixed point $y$. Let $I$ be its certain agents and $F$ the rest. Call $H$ the set of certainty-preserving endorsements between agents of $I$. Every edge of $H$ is tight, since it carries certainty to certainty. A certain agent is **supported** when it is reached along $H$ from an agent with evidence $1$ or from a closed walk of $H$ whose derivatives $T'(1)$ multiply to less than one, equivalently whose gains multiply to more than one; for Bayes updates this is $\prod L>1$. It is **weakly supported** when it is reached only from closed walks with product exactly one. It is **unsupported** otherwise. Every certain agent without evidence $1$ has a tight certainty-preserving endorsement from a certain agent, so following them backwards ends at evidence $1$ or in a closed walk of $H$. Hence the three cases exhaust the certain agents.
 
@@ -128,7 +128,7 @@ This proves (1). For (3), $y_{\mathrm{act}}$ is the join of $x^*$ with all activ
 
 ## Sensitivity of the equilibrium
 
-Every parameter, $L$, $e$, $k$, $t$, $a$ and every evidence level, may be a polynomial in a scalar $\theta$. The hypotheses of the [sensitivity note](../../RiccatiFiltering/algorithms/equilibrium-sensitivity.md), read in trust terms, are these.
+Every parameter, $L$, $e$, $k$, $t$, $a$ and every evidence level, may be a polynomial in a scalar $\theta$. The hypotheses of the [sensitivity note](../../Networks/algorithms/equilibrium-sensitivity.md), read in trust terms, are these.
 
 - **(V)** Every endorsement stays of its kind on both sides of $\theta_0$. Sufficient conditions are $L(\theta_0)>0$, $0<e(\theta_0)<1/2$, $0<k(\theta_0)<1$, and evidence in $[0,1)$ that stays nonnegative.
 - **(Y) Every closed walk of endorsements contains a fallible relay.** Equivalently, it contains an endorsement with $T(0)>0$, and no endorsement that is constantly $0$ lies on a closed walk. This is the Yates condition of the normal form, since $b_S=b$.
@@ -190,7 +190,7 @@ The generators are pairwise incomparable, so all eight downsets are states.
 | activated | $17/20,17/18,1,1,77/90,1/5$ | **stable** | certainty supported by $\prod L=3/2$ |
 | with Frank certain | $\ldots,1,1$ | unstable | Frank and Erin unsupported, $T'(1)=2$ |
 
-The other four states are unstable for the same reasons. The stability note alone would report the greatest finite state as unstable and stop there. Theorem C identifies the stable state, in which the runaway ring is certain. [`stable_equilibrium.py`](../../RiccatiFiltering/algorithms/stable_equilibrium.py) reports no stable state for this network.
+The other four states are unstable for the same reasons. The stability note alone would report the greatest finite state as unstable and stop there. Theorem C identifies the stable state, in which the runaway ring is certain. [`stable_equilibrium.py`](../../Networks/algorithms/stable_equilibrium.py) reports no stable state for this network.
 
 **Analysts.** This is the four-agent demonstration of the fixed-level note, written with trust endorsements. Its convex self-map $x/(2-x)$ is `bayes` $1/2$. There are six states. The activation $(17/20,17/18,77/90,1/10)$ is the stable state, and every state containing a certainty is unstable, because every certainty-preserving ring has $\prod L=1/2$.
 

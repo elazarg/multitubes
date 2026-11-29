@@ -27,9 +27,9 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-RICCATI = Path(__file__).resolve().parents[2] / "RiccatiFiltering" / "algorithms"
-if str(RICCATI) not in sys.path:
-    sys.path.insert(0, str(RICCATI))
+NETWORKS = Path(__file__).resolve().parents[2] / "Networks" / "algorithms"
+if str(NETWORKS) not in sys.path:
+    sys.path.insert(0, str(NETWORKS))
 
 import strongly_polynomial_networks as spn  # noqa: E402
 from max_coupled_networks import INF, Mobius, find_cycle, strong_components  # noqa: E402

@@ -97,44 +97,44 @@ The checker compares the index against direct physical-covariance recurrence and
 - [Concave window index](concave-windows.md) applies the same index to every concave
   composition-closed family, with stocked Beverton–Holt and spill-only storage logs.
   [Implementation](concave_windows.py), [checker](concave_windows_check.py).
-- [Max-coupled Möbius networks](max-coupled-networks.md) computes exact worst-case fixed points
+- [Max-coupled Möbius networks](../../Networks/algorithms/max-coupled-networks.md) computes exact worst-case fixed points
   of networks of Riccati or Beverton–Holt maps coupled by maxima.
-  [Implementation](max_coupled_networks.py), [checker](max_coupled_networks_check.py).
-- [Every fixed point of a max-coupled Möbius network](mobius-fixed-levels.md) lists all fixed
+  [Implementation](../../Networks/algorithms/max_coupled_networks.py), [checker](../../Networks/algorithms/max_coupled_networks_check.py).
+- [Every fixed point of a max-coupled Möbius network](../../Networks/algorithms/mobius-fixed-levels.md) lists all fixed
   points, including saturated ones and those of convex increasing Möbius maps on bounded
   intervals. They are joins of at most $2n$ join-prime generators, with continua only along
   cycles of linear maps with gain exactly one.
-  [Implementation](mobius_fixed_levels.py), [checker](mobius_fixed_levels_check.py).
-- [Min-max networks](min-max-networks.md) adds a minimizing player. Holonomy generation
+  [Implementation](../../Networks/algorithms/mobius_fixed_levels.py), [checker](../../Networks/algorithms/mobius_fixed_levels_check.py).
+- [Min-max networks](../../Networks/algorithms/min-max-networks.md) adds a minimizing player. Holonomy generation
   survives relative to one player's tight strategy but not through the full operator, and
   fixed points are closed under neither joins nor meets. For concave maps, finite fixed points
   are unique when every cycle composite has $h(0)>0$ or lies below the identity, which differs
   from the max-only hypothesis. Nested strategy iteration computes the fixed point exactly.
-  [Implementation](min_max_networks.py), [checker](min_max_networks_check.py).
-- [Sensitivity of max-coupled Möbius equilibria](equilibrium-sensitivity.md) computes exact
+  [Implementation](../../Networks/algorithms/min_max_networks.py), [checker](../../Networks/algorithms/min_max_networks_check.py).
+- [Sensitivity of max-coupled Möbius equilibria](../../Networks/algorithms/equilibrium-sensitivity.md) computes exact
   right and left Taylor coefficients, to any order, of the equilibrium of a Yates-class network
   whose coefficients depend polynomially on a parameter. The equilibrium is a maximum over
   finitely many lassos with holonomy fixed points as seeds. Each coefficient is the unique
   fixed point of a max-affine system on the options still tight, with min on the left at odd
   orders, and the equilibrium has a kink wherever the two first-order systems differ.
-  [Implementation](equilibrium_sensitivity.py), [checker](equilibrium_sensitivity_check.py).
-- [The stable equilibrium](stable-equilibrium.md) classifies finite fixed points by the slope
+  [Implementation](../../Networks/algorithms/equilibrium_sensitivity.py), [checker](../../Networks/algorithms/equilibrium_sensitivity_check.py).
+- [The stable equilibrium](../../Networks/algorithms/stable-equilibrium.md) classifies finite fixed points by the slope
   products of their tight closed walks, using exact Bellman–Ford. At most one finite fixed
   point is linearly stable: the greatest. It is stable exactly when its zero set holds no
   closed walk of zero-preserving maps with gain at least one, and every other finite fixed
   point is unstable.
-  [Implementation](stable_equilibrium.py), [checker](stable_equilibrium_check.py).
-- [The stable equilibrium of concave networks](concave-selection.md) extends the selection theorem
+  [Implementation](../../Networks/algorithms/stable_equilibrium.py), [checker](../../Networks/algorithms/stable_equilibrium_check.py).
+- [The stable equilibrium of concave networks](../../Networks/algorithms/concave-selection.md) extends the selection theorem
   to arbitrary continuous concave nondecreasing edge maps, smooth or not: the greatest finite fixed
   point is the least one joined with one seeded raised majorant per activation component; it is
   stable exactly when its zero-set gains are at most one, and every other finite fixed point is
-  unstable ([implementation](concave_selection.py), [checker](concave_selection_check.py)).
-- [Strongly polynomial least fixed points](strongly-polynomial-networks.md) solves max-coupled
+  unstable ([implementation](../../Networks/algorithms/concave_selection.py), [checker](../../Networks/algorithms/concave_selection_check.py)).
+- [Strongly polynomial least fixed points](../../Networks/algorithms/strongly-polynomial-networks.md) solves max-coupled
   Möbius networks in O(n³(n+m)²) exact operations on numbers p + q√r, by a positivity reduction,
   a residual oracle and parametric search; it also covers clamped edges, min-coupled networks and a
   strongly polynomial uniqueness decision. The min-max note's Section 4 encodes mean-payoff games
   in polynomial size, so a polynomial bound on nested strategy iteration over those encodings
-  would solve them ([encoding](mean_payoff_encoding.py), [checker](mean_payoff_encoding_check.py)).
+  would solve them ([encoding](../../Networks/algorithms/mean_payoff_encoding.py), [checker](../../Networks/algorithms/mean_payoff_encoding_check.py)).
   On general networks both strategy iterations are exponential in the worst case, from their
   all-floor start (the strategy-iteration lower bound of the
   [Howard note](../../DiscreteEventSystems/algorithms/howard-iterations.md)).
@@ -144,26 +144,26 @@ The checker compares the index against direct physical-covariance recurrence and
   the delay calendars is exact on Möbius labels, and the one-cause hardening tables take one forced
   sweep per cause because the envelope pass cannot carry concave labels.
   [Implementation](outage_budgets.py), [checker](outage_budgets_check.py).
-- [Strongly polynomial families](piecewise-linear-networks.md): concave piecewise-linear networks
+- [Strongly polynomial families](../../Networks/algorithms/piecewise-linear-networks.md): concave piecewise-linear networks
   have rational least fixed points in strongly polynomial time with explicit bit bounds; minima of
   Möbius maps and piecewise-Möbius maps with rational knots stay in quadratic surds. In min-max
   affine networks, minimizing vertices with one source inside their strongly connected component
   stay strongly polynomial, while two sources make finiteness mean-payoff hard
-  ([implementation](piecewise_linear_networks.py), [checker](piecewise_linear_networks_check.py)).
-- [Two-player networks from approximate fixed points](minmax-recovery.md): in logarithmic
+  ([implementation](../../Networks/algorithms/piecewise_linear_networks.py), [checker](../../Networks/algorithms/piecewise_linear_networks_check.py)).
+- [Two-player networks from approximate fixed points](../../Networks/algorithms/minmax-recovery.md): in logarithmic
   coordinates the min-max operator is nonexpansive, and a small residual means closeness to the
   least fixed point unless a closed walk has identity holonomy; exact recovery by one max-only
   solve, a certificate by substitution, and polynomial time in the bit model conditional on a
-  claimed fixed-point solver ([checker](minmax_recovery_check.py)).
-- [Strong polynomiality for two-player networks](minmax-strong-polynomiality.md): given any
+  claimed fixed-point solver ([checker](../../Networks/algorithms/minmax_recovery_check.py)).
+- [Strong polynomiality for two-player networks](../../Networks/algorithms/minmax-strong-polynomiality.md): given any
   polynomial algorithm for integer mean-payoff games, the least fixed point of a two-player
   Möbius or affine network with any gains is computed exactly in strongly polynomial time, by
   halving the logarithmic width of a bracket between two strategies' guarantees in an
   infinitesimally regularized game, with cycle signs decided through small integer proxy games;
   conversely, strongly polynomial finiteness would give such an algorithm. A written proof by
   Codex, checked computationally with three steps argued too briefly, not formalized
-  ([checker](minmax_strong_polynomiality_check.py)).
-- [Sensitivity of min-max Möbius equilibria](minmax-sensitivity.md): one-sided germs of every order
+  ([checker](../../Networks/algorithms/minmax_strong_polynomiality_check.py)).
+- [Sensitivity of min-max Möbius equilibria](../../Networks/algorithms/minmax-sensitivity.md): one-sided germs of every order
   from contracting min-max-affine systems on tight options, with max and min swapped on the left at
   odd orders, under the hypothesis that tight cycles contract; first-order germs are mean-payoff
-  hard ([implementation](minmax_sensitivity.py), [checker](minmax_sensitivity_check.py)).
+  hard ([implementation](../../Networks/algorithms/minmax_sensitivity.py), [checker](../../Networks/algorithms/minmax_sensitivity_check.py)).

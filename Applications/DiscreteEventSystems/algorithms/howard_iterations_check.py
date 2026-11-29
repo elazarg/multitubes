@@ -194,8 +194,7 @@ def part_random(rng: Random, trials: int) -> None:
 
 
 def part_discounted() -> None:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "RiccatiFiltering"
-                           / "algorithms"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "Networks" / "algorithms"))
     import max_coupled_networks as library
     start = time.time()
     d = 3

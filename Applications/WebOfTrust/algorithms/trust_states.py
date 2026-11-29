@@ -10,7 +10,7 @@ the belief carried by its most persuasive chain. An endorsement is a likelihood-
 (flip e: p -> e + (1 - 2e) p), an attenuation (discount k: p -> k p), or a mix toward a base rate
 (forget [t, a]: p -> t p + (1 - t) a). The odds chart y = p / (1 - p) turns every endorsement into
 a nonnegative Mobius map of [0, oo] (Lemma 0 of mobius-fixed-levels.md), with certainty p = 1 at
-y = oo. This module wraps three modules of the RiccatiFiltering dossier:
+y = oo. This module wraps three modules of the Networks dossier:
 
 * mobius_fixed_levels lists every self-consistent state as the join of the least state with a
   downset of generators (echo-chamber activations and certainty states);
@@ -36,7 +36,7 @@ from typing import Any
 
 # The wrapped modules live in a sibling dossier; keep that directory free of bytecode caches.
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "RiccatiFiltering" / "algorithms"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "Networks" / "algorithms"))
 
 import equilibrium_sensitivity as es  # noqa: E402
 import max_coupled_networks as mcn  # noqa: E402

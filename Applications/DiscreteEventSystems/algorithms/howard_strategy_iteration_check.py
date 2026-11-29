@@ -65,7 +65,7 @@ from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parents[1] / "RiccatiFiltering" / "algorithms")]
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "Networks" / "algorithms")]
 
 import howard_iterations as howard  # noqa: E402
 import max_coupled_networks as mx  # noqa: E402

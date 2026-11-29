@@ -14,7 +14,7 @@ bottom at unreachable points) is computed exactly over the reals, without wideni
 * guards whose meet is empty are found by monotone liveness rounds.
 
 Both networks are solved by the strongly polynomial parametric search of
-../../RiccatiFiltering/algorithms/strongly_polynomial_networks.py, which is imported unchanged.
+../../Networks/algorithms/strongly_polynomial_networks.py, which is imported unchanged.
 Every bound is a rational, a number p + q*sqrt(r) with rational p, q, r, or infinity.
 """
 
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any
 
 sys.dont_write_bytecode = True  # Leave the imported dossier's directory untouched.
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "RiccatiFiltering" / "algorithms"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "Networks" / "algorithms"))
 
 from max_coupled_networks import INF, ZERO, Mobius, Number, Surd, compare  # noqa: E402
 from strongly_polynomial_networks import Edge, Network, Stats, canonical, solve  # noqa: E402

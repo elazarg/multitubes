@@ -25,7 +25,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-import least_radius as lr  # Puts RiccatiFiltering/algorithms on sys.path.
+import least_radius as lr  # Puts Networks/algorithms on sys.path.
 import equilibrium_sensitivity as es  # noqa: E402
 
 
