@@ -39,6 +39,9 @@ public import Maths.Recursion.StrategyIteration
 public import Maths.Recursion.ConcaveWindow
 public import Maths.Recursion.NonexpansiveCrossing
 public import Maths.Recursion.Subhomogeneous
+public import Maths.Recursion.ConcavePiecewiseLinear
+public import Maths.Recursion.MonomialMap
+public import Maths.Recursion.LivenessRounds
 
 -- Linear programming: Fourier-Motzkin elimination and standard-form duality
 public import Maths.LinearProgramming.FourierMotzkin
@@ -77,6 +80,11 @@ public import Maths.Multitubes.SubhomogeneousNetwork
 public import Maths.Multitubes.ConcaveDynamics
 public import Maths.Multitubes.ConcaveGenerators
 public import Maths.Multitubes.MinMaxGerm
+public import Maths.Multitubes.MinMaxGermHigher
+public import Maths.Multitubes.MinMaxLeastFixedPoint
+public import Maths.Multitubes.SingleSourceReduction
+public import Maths.Multitubes.ReciprocalConjugation
+public import Maths.Multitubes.MeanPayoffEncoding
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationalClosure
