@@ -1181,6 +1181,44 @@ def part_table() -> None:
                 abs(float(x)) * y ** i for i, x in enumerate(integers)):
             fail(f"degree-2 example: the cycle's fixed point is not a root for k = {k}")
         rows.append(f"k={k}: degree {2 ** k}, irreducible mod {witness}")
+    # Proposition Q': k - 1 copies of f(y) = y(y + 5)/(2y + 1), then
+    # g(y) = (y^2 + 4y + 2)/(5(y + 1)).
+    # Modulo 5 the fixed-point polynomial is a unit times 2(y + 1)^n - y^n with n = 2^k, which is
+    # irreducible because T^n - 2 is.
+    f_map, g_map = (F(1, 2), F(9, 4), F(9, 8), F(1, 2)), (F(1, 5), F(3, 5), F(1, 5), F(1))
+    if not all(a > 0 and c > 0 and d > 0 and c / d <= b for a, b, c, d in (f_map, g_map)):
+        fail("Proposition Q': a map is not concave, increasing and nonnegative at 0")
+    for k in range(1, 8):
+        n = 2 ** k
+        h = ([F(0), F(1)], [F(1)])
+        for a, b, c, d in [f_map] * (k - 1) + [g_map]:
+            h = compose_rational(([b * d - c, a * d + b, a], [d, F(1)]), h)
+        fixed = trim(poly_add(h[0], [F(0)] + [-x for x in h[1]]))
+        scale = math.lcm(*(x.denominator for x in fixed))
+        integers = [int(x * scale) for x in fixed]
+        g = math.gcd(*integers)
+        integers = [x // g for x in integers]
+        if len(integers) - 1 != n or integers[-1] % 5 == 0:
+            fail(f"Proposition Q': degree is not 2^{k} modulo 5")
+        target = [(2 * math.comb(n, i) - (i == n)) % 5 for i in range(n + 1)]
+        unit = integers[-1] % 5
+        if any((x - unit * t) % 5 for x, t in zip(integers, target)):
+            fail(f"Proposition Q': the reduction mod 5 is not 2(y + 1)^n - y^n for k = {k}")
+        if not irreducible_mod(integers, 5):
+            fail(f"Proposition Q': not irreducible mod 5 for k = {k}")
+        y = 0.0
+        for _ in range(4000):
+            for a2, b2, c2, d2 in [f_map] * (k - 1) + [g_map]:
+                y = float(a2) * y + float(b2) - float(c2) / (y + float(d2))
+        if abs(sum(float(x) * y ** i for i, x in enumerate(integers))) > 1e-9 * sum(
+                abs(float(x)) * y ** i for i, x in enumerate(integers)):
+            fail(f"Proposition Q': the cycle's fixed point is not a root for k = {k}")
+    for j in range(8):
+        if not irreducible_mod([-2] + [0] * (2 ** j - 1) + [1], 5):
+            fail(f"T^(2^{j}) - 2 is not irreducible mod 5")
+        if j >= 1 and irreducible_mod([-4] + [0] * (2 ** j - 1) + [1], 5):
+            fail(f"broken variant: T^(2^{j}) - 4 passed as irreducible mod 5")
+    rows.append("Proposition Q' k<=7: degree 2^k, reduction 2(y+1)^n-y^n irreducible mod 5")
     # Monomials: the loop x >= 2 x^(1 - 2^-L) with floor 1 has x* = 2^(2^L).
     for L in (3, 5, 8, 12):
         p = 1 - F(1, 2 ** L)

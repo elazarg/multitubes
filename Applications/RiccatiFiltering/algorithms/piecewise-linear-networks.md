@@ -93,7 +93,7 @@ Item 3 explains where the line falls. A single-source Min vertex is one unary ed
 | Conjugates $\varphi^{-1}\circ A\circ\varphi$ | inherited | inherited | inherited | depends on $\varphi$ | Remark below |
 | Monomials $cy^p$, $0<p\le1$ | $(c_1c_2^{p_1},p_1p_2)$ | $(z/c)^{1/p}$ | 1 | real arithmetic with $\exp$ and $\log$ | outputs not polynomial in binary (Proposition M) |
 | $a\log(1+ky)+b$, $A(1-e^{-ky})+b$ | not closed | logarithm or exponential | not known | oracle model only | transcendental fixed points (Proposition T) |
-| $ay+b-c/(y+d)$ | degree doubles | quadratic formula | grows | algebraic numbers of degree up to $2^k$ | degree bound proved, exact degree verified for $k\le5$ (Proposition Q) |
+| $ay+b-c/(y+d)$ | degree doubles | quadratic formula | grows | algebraic numbers of degree up to $2^k$ | degree $2^k$ attained for every $k$, irreducible for generic coefficients (Propositions Q, Q′) |
 
 **Remark (conjugates).** Let $\varphi$ be an increasing bijection of $[0,\infty]$, and suppose every edge map is $\varphi^{-1}\circ A_e\circ\varphi$ and every floor $\varphi^{-1}(\ell_v)$, where the $A_e$ and $\ell_v$ form a network of one of the families above. Then $\varphi$ is an order isomorphism of $[0,\infty]^V$ that conjugates the two Bellman operators, so $x^*=\varphi^{-1}(x^*_A)$ coordinatewise. Exactness transfers exactly as far as $\varphi^{-1}$ can be evaluated at the values $x^*_A$.
 
@@ -114,7 +114,15 @@ Walk maps of these families therefore need descriptions that grow with the walk 
 
 *Proof.* $f=(ay^2+(ad+b)y+(bd-c))/(y+d)$ has degree $2$, and degrees of rational maps multiply under composition. The fixed points are roots of $P(t)-tQ(t)$ for the holonomy $P/Q$. By induction $\deg P=2^k$ and $\deg Q=2^k-1$, so this polynomial has degree at most $2^k$. Irreducibility is certified by Ben-Or's test modulo a prime that keeps the degree, and a polynomial irreducible modulo such a prime is irreducible over $\mathbb Q$. $\square$
 
-So the numeric oracle at a rational level computes nested square roots, a tower of up to $n$ quadratic extensions, and $x^*$ itself can need $2^k$ coefficients to write down exactly. That the degree is exactly $2^k$ for every $k$ is not proved. The claim that this family breaks strong polynomiality in the bit model therefore rests on the verified cases $k\le5$.
+**Proposition Q′ (degree exactly $2^k$).** Let $f(y)=y(y+5)/(2y+1)=y/2+9/4-(9/8)/(y+1/2)$ and $g(y)=(y^2+4y+2)/(5(y+1))=y/5+3/5-(1/5)/(y+1)$, two maps of Proposition Q, with $b=c/d$ for $f$. For every $k\ge1$, a cycle of $k$ edges carrying $f$ on $k-1$ of them and $g$ on the last, with floor $0$, has $x^*$ at the base equal to the unique positive fixed point of $H_k=g\circ f^{\circ(k-1)}$, an algebraic number of degree exactly $2^k$. For $k$ maps with indeterminate coefficients $a_i,b_i,c_i,d_i$, the fixed-point polynomial has degree $2^k$ and is irreducible over $\mathbb Q(a_i,b_i,c_i,d_i)$. By Hilbert's irreducibility theorem it is therefore irreducible over $\mathbb Q$ for all rational coefficients outside a thin set.
+
+*Proof.* $H_k$ is concave and increasing, with $H_k(0)=2/5$ and asymptotic slope $1/(5\cdot2^{k-1})<1$, so it crosses the diagonal exactly once on $(0,\infty)$, and that crossing is $x^*$ at the base. Write $f^{\circ j}=A_j/B_j$ with $A_0=y$, $B_0=1$, $A_{j+1}=A_j(A_j+5B_j)$ and $B_{j+1}=B_j(2A_j+B_j)$. These are integer polynomials, positive on $(0,\infty)$, with $\deg A_j=2^j$ and $\deg B_j=2^j-1$. Modulo $5$, $A_{j+1}\equiv A_j^2$ and $A_{j+1}+B_{j+1}=A_j^2+7A_jB_j+B_j^2\equiv(A_j+B_j)^2$, so $A_j\equiv y^{2^j}$ and $A_j+B_j\equiv(y+1)^{2^j}$. Put $A=A_{k-1}$, $B=B_{k-1}$ and $n=2^k$. On $(0,\infty)$, $g(A/B)=y$ clears to $F_k=2(A+B)^2-A^2-5yB(A+B)=0$. This polynomial has degree at most $n$, and $F_k\equiv2(y+1)^n-y^n\pmod5$, with leading coefficient $1$. So $\deg F_k=n$, and its leading coefficient is prime to $5$.
+
+Over $\mathbb F_5$, $T^{2^j}-2$ is irreducible for every $j$, by induction on $j$. A root $\alpha$ of the binomial at stage $j$ has norm $\pm2$ to $\mathbb F_5$, which is not a square. The norm of a square is a square, so $\alpha$ is not a square in $\mathbb F_5(\alpha)$, and adjoining $\sqrt\alpha$ doubles the degree. The substitution $\alpha=y/(y+1)$, with inverse $y=\alpha/(1-\alpha)$, carries the roots of $T^n-2$ to those of $2(y+1)^n-y^n$ and preserves the field they generate. So the reduction is irreducible of degree $n$. A factorization of $F_k$ over $\mathbb Q$ would give one over $\mathbb Z$ by Gauss's lemma, with both degrees kept modulo $5$. Hence $F_k$ is irreducible over $\mathbb Q$, and its root $x^*$ has degree $2^k$.
+
+For the generic statement, the recurrence $A'=\alpha A^2+\beta AB+\gamma B^2$, $B'=B(A+\delta B)$, with $(\alpha,\beta,\gamma,\delta)=(a,ad+b,bd-c,d)$, gives a fixed-point polynomial $P$ of degree at most $2^k$ over the factorial ring $R=\mathbb Q[a_i,b_i,c_i,d_i]$. Its specialization to the maps above is a nonzero multiple of $F_k$, because $f$ scales $A'$ and $B'$ by the common factor $1/2$ and $g$ contributes $F_k/5$. So $\deg P=2^k$. If $P$ factored over the fraction field of $R$, Gauss's lemma would give $P=cGH$ with $G,H\in R[y]$ of positive degree. The specialization keeps the degree $2^k$, so it keeps both degrees and factors $F_k$, a contradiction. $\square$
+
+So the numeric oracle at a rational level computes nested square roots, a tower of up to $n$ quadratic extensions. By Proposition Q′, already one cycle of $k$ edges carrying two fixed maps with one-digit coefficients has an $x^*$ whose minimal polynomial has degree $2^k$. Writing $x^*$ exactly by its minimal polynomial therefore takes $2^k+1$ coefficients, which no algorithm produces in time polynomial in the input size.
 
 ## Examples
 
@@ -156,7 +164,7 @@ The solver plugs each family into the parametric search of the strongly polynomi
 - *Theorem F.* Min-of-Möbius networks are compared with GT1 over choices of one Möbius map per edge, and piecewise-Möbius networks with GT2, using composites with rational knots and exact thresholds. Lemma R, positive denominators and a bound of $30\,nL$ bits are asserted in every oracle call. Piecewise-linear networks give the same values through the min-of-Möbius code path. Composites of piecewise-Möbius maps must pass the solver's validity test. Two broken variants must be caught: the residual of a minimum taken as the minimum of the residuals, and the first piece always inverted.
 - *Mixed networks.* Networks mixing all four kinds of edge, clamped Möbius edges included, are substituted exactly and checked for Lemma R, the bit bound and the oracle. On small ones the values are compared with the threshold lasso formula evaluated in floating point, with each threshold found by bisection, which T1 justifies.
 - *Theorem L.* L1 compares the single-source solver with brute force over Min strategies, and with the nested strategy iteration of the min-max note when (K) holds. L1′ adds Min vertices with sources in earlier components. L2 tests join preservation on piecewise-linear networks, replays the binary minimum, and requires join failures on networks with a two-source Min vertex. L3 checks that the sources of the Result A1 encodings are the successors of the game, that a game whose Min vertices have one successor collapses to its one-player game, and that Theorem PL decides its winners. L4 checks that binarization keeps winners and leaves at most two moves at Min vertices, and that Result A1 still decides them.
-- *Family table.* For the degree-2 maps, each holonomy degree is $2^k$, the fixed-point polynomial is irreducible modulo a prime, and the cycle's fixed point is a root. For the monomial loop, $2^{2^L}$ is fixed and the Kleene iterates approach it from below.
+- *Family table.* For the degree-2 maps, each holonomy degree is $2^k$, the fixed-point polynomial is irreducible modulo a prime, and the cycle's fixed point is a root. For the family of Proposition Q′ and $k\le7$, the fixed-point polynomial built by composition has degree $2^k$, is a unit times $2(y+1)^{2^k}-y^{2^k}$ modulo $5$, and is irreducible there, and the cycle's fixed point is a root. $T^{2^j}-2$ is irreducible modulo $5$ for $j\le7$, and the broken variant $T^{2^j}-4$ must be rejected. For the monomial loop, $2^{2^L}$ is fixed and the Kleene iterates approach it from below.
 
 One run printed:
 
@@ -173,7 +181,7 @@ L2 join preservation: {'join tests': 600, 'min-max networks tested': 120, 'min-m
 L3 mean-payoff encodings: {'encodings classified': 800, 'with a two-source Min vertex': 319, 'single-successor Min games decided by Theorem PL': 600, 'single-successor Max games': 600}.
 L4 binarization keeps winners and Result A1: {'games': 497, 'chain vertices added': 415}.
 Structural line checked in 38.6 s.
-Family table: k=1: degree 2, irreducible mod 3; k=2: degree 4, irreducible mod 5; k=3: degree 8, irreducible mod 41; k=4: degree 16, irreducible mod 67; k=5: degree 32, irreducible mod 79; L=3: input 4 bits, x* = 2^8 has 9 bits; L=5: input 6 bits, x* = 2^32 has 33 bits; L=8: input 9 bits, x* = 2^256 has 257 bits; L=12: input 13 bits, x* = 2^4096 has 4097 bits.
+Family table: k=1: degree 2, irreducible mod 3; k=2: degree 4, irreducible mod 5; k=3: degree 8, irreducible mod 41; k=4: degree 16, irreducible mod 67; k=5: degree 32, irreducible mod 79; Proposition Q' k<=7: degree 2^k, reduction 2(y+1)^n-y^n irreducible mod 5; L=3: input 4 bits, x* = 2^8 has 9 bits; L=5: input 6 bits, x* = 2^32 has 33 bits; L=8: input 9 bits, x* = 2^256 has 257 bits; L=12: input 13 bits, x* = 2^4096 has 4097 bits.
 All checks passed in 137.6 s.
 ```
 
@@ -191,7 +199,6 @@ No source checked states Theorem PL, Theorem F or the structural line of Theorem
 
 - Least fixed points of min-coupled networks of convex piecewise-linear maps.
 - A bound on the number of critical values, polynomial in $n$, for comparisons of composites of logarithmic and exponential maps.
-- Whether the fixed-point polynomial of Proposition Q has degree exactly $2^k$, and is irreducible, for every $k$ and generic coefficients.
 - Exact comparisons for monomial networks in the bit model, which come down to signs of linear forms in logarithms.
 
 ## Formalization

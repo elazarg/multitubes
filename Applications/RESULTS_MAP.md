@@ -21,7 +21,7 @@ second player, the minimum) of maps of single predecessors.
 | — concave piecewise linear (spill, leak, several clamps) | Rational, strongly polynomial with explicit bit bounds | [families](RiccatiFiltering/algorithms/piecewise-linear-networks.md) |
 | — monomials `c·y^p` | Doubly exponential values (`2^{2^L}`): not polynomial in the bit model | same |
 | — logarithms, saturating exponentials | Transcendental fixed points: oracle model only | same |
-| — concave rational maps of degree 2 | Degree doubles per edge: breaks bit-model strong polynomiality | same |
+| — concave rational maps of degree 2 | Algebraic degree exactly `2^k` on a cycle of `k` edges, for every `k`, already with two fixed maps; irreducible for generic coefficients (Proposition Q′): writing `x*` exactly takes `2^k + 1` coefficients | same |
 | Two players, minimizing vertices with one source inside their component | Strongly polynomial (single-input minima are concave piecewise-linear edges) | same |
 | Two players, a minimizing vertex with two sources | Finiteness mean-payoff hard; equivalent on positive data | [min-max networks](RiccatiFiltering/algorithms/min-max-networks.md) §4 |
 | Constraints with several inputs (sums, AND) | No residual oracle exists; general LP territory | strongly polynomial networks, obstruction P11 |
