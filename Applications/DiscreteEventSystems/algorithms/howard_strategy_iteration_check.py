@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Check Theorems H and S of howard-iterations.md in exact arithmetic.
+"""Check the lexicographic and strategy-iteration lower bounds of howard-iterations.md in exact arithmetic.
 
-Theorem H: Howard's lexicographic rule L on the gated family makes exactly 6*2^d + 3
-improvements, with a unique maximizer at every switching vertex.  Theorem S: the library's
+The lexicographic lower bound: Howard's lexicographic rule L on the gated family makes exactly 6*2^d + 3
+improvements, with a unique maximizer at every switching vertex.  The strategy-iteration lower bound: the library's
 strategy iteration (max_coupled_networks.solve), from its all-floor start, makes exactly
 6*2^d + 4 improvements on a discounted affine network of 209d vertices and on its strictly
 concave Riccati conjugate, and the nested strategy iteration (min_max_networks.solve) makes
 6*2^d + 5 outer evaluations on a two-player network under (K).  For each size d this script:
 
-  1. replays rule L on the gated family and checks every claim of the proof of Theorem H at
+  1. replays rule L on the gated family and checks every claim of the proof of the lexicographic lower bound at
      every step: the invariant after 3n improvements (opposite suffix three), the exact policy
      after each improvement of a passage, the identities (root) and (head), the gaps P_k, the
      bound on exits, the copy and carry comparisons, the growth of Z, the first-update
@@ -18,7 +18,7 @@ concave Riccati conjugate, and the nested strategy iteration (min_max_networks.s
      switching vertex has a unique maximizer, that targets compared at equal gain lie in one
      basin, and the smallest strict margin of the chosen move;
   2. checks that the rule-L word does not depend on the normalization of the bias;
-  3. checks Lemma P: on the perturbed weights the word is the same and EVERY vertex of EVERY
+  3. checks the perturbation lemma: on the perturbed weights the word is the same and EVERY vertex of EVERY
      policy, the stopping one included, has a unique lexicographic maximizer; means and biases
      move by at most 5 delta and 10 N delta; the ties of the unperturbed run are exactly the
      three classes of the proof, each kept at the incumbent; and the gate comparisons that
@@ -31,7 +31,7 @@ concave Riccati conjugate, and the nested strategy iteration (min_max_networks.s
      default k = 4d + 45 exceeds the smallest working k (46, 50, 54, 57 for d = 2..5) by at
      least 7; the proven K = 2N + 3 + ceil(log2((N + 1) W)) is also checked at the smallest
      size, and with --proven-discount at every size;
-  6. builds the network of Theorem S (installation gadget, zero floors, slopes in (0, 1),
+  6. builds the network of the strategy-iteration lower bound (installation gadget, zero floors, slopes in (0, 1),
      positive shifts) and runs the library's solvers on it, recording every evaluation: the
      first improvement installs the start policy, helpers keep their edges, every action's
      composite score is r + gamma x_u, every vertex has a unique maximizer, the policies
@@ -113,11 +113,11 @@ def basins(moves, policy) -> list[int]:
     return label  # type: ignore[return-value]
 
 
-# --- Part 1: Theorem H, claim by claim -----------------------------------------------------
+# --- Part 1: the lexicographic lower bound, claim by claim ---------------------------------
 
 
 def verify_rule_l(d: int, plant: str | None = None) -> dict:
-    """Check every claim of the proof of Theorem H along the rule-L run of size d.  With
+    """Check every claim of the proof of the lexicographic lower bound along the rule-L run of size d.  With
     `plant`, one expectation is deliberately wrong."""
     inst = Instance(d)
     moves = inst.moves
@@ -179,7 +179,7 @@ def verify_rule_l(d: int, plant: str | None = None) -> dict:
                 + [inst.head(ring, k) for k in range(inst.blocks(ring))])
 
     def exit_bound(state, ring, label):
-        """The bound on exits from the active ring, as in the proof of Theorem G."""
+        """The bound on exits from the active ring, as in the proof of the two-case lower bound."""
         _, mean, bias, walks = state
         members = set(inst.ring(ring))
         on = [v for c, _ in walks for v, _ in c if v in members]
@@ -530,7 +530,7 @@ def verify_rule_l(d: int, plant: str | None = None) -> dict:
     return st
 
 
-# --- Part 3: Lemma P, the perturbation ----------------------------------------------------
+# --- Part 3: the perturbation lemma --------------------------------------------------------
 
 
 def perturbed(inst: Instance, d: int):
@@ -623,7 +623,7 @@ def verify_perturbation(d: int, inst: Instance, trace, ties) -> dict:
 
 
 def check_gate_comparisons(d: int, inst: Instance, trace) -> list:
-    """The gate comparisons listed in the proof of Lemma P, at every evaluation of the
+    """The gate comparisons listed in the proof of the perturbation lemma, at every evaluation of the
     counting phase: B completely exiting (E), B encoded with resetting opposite roots (R),
     and B old at a gain change with complete opposite lanes (C)."""
     moves = inst.moves
@@ -904,7 +904,7 @@ PLANTS = {"suffix": "invariant suffix two instead of three",
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Check Theorems H and S of the Howard note.")
+    parser = argparse.ArgumentParser(description="Check the lexicographic and strategy-iteration lower bounds of the Howard note.")
     parser.add_argument("sizes", type=int, nargs="*")
     parser.add_argument("--large", action="store_true",
                         help="add d = 6, 7, and the solver runs at d = 5")

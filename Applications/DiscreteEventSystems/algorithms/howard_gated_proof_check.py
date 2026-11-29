@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check every intermediate claim of the proof of Theorem G of howard-iterations.md.
+"""Check every intermediate claim of the proof of the two-case lower bound of howard-iterations.md.
 
 Runs the CCGMQ rule on the gated family from its start policy with exact rationals, keeps the
 policy, means, biases and closed walks of every step, and checks the claims of the proof
@@ -14,10 +14,10 @@ against them, at every step:
   4. the six final improvements: the table of policy shapes, (tailgate), (tailhead), the
      closing advantages, stationarity and 6d rho > 8;
   5. the max-plus matrix: its duplicate moves, 146d entries, and the same run;
-  6. Corollary G1 (no early approximation): means never decrease, every mean stays below
+  6. No early approximation: means never decrease, every mean stays below
      1/(6d) for the first H = 6*2^d - 3 improvements, the final means are rho at every vertex
      and agree with Karp's algorithm, and all means first reach rho/2 at improvement H + 4;
-  7. Corollary G2 (positive integer weights): the weights Q(w + 256d) + 1, Q = d*2^(d+1), are
+  7. Positive integer weights: the weights Q(w + 256d) + 1, Q = d*2^(d+1), are
      positive integers and give the same policy sequence;
   8. that the policy sequence does not depend on the normalization of the bias;
   9. that a deliberately wrong claim (the closing advantage with m = 6d when building B) is
@@ -537,7 +537,7 @@ def verify(d: int, planted: bool = False, verbose: bool = False) -> dict:
         exit_bound(state, "B", "A", label)
         final_rows.append((s, str(mu), str(u), str(D0), str(D1), chosen, str(e_h)))
     check(6 * d * rho > 8, f"d={d}: u = 6d rho <= 8")
-    # Corollary G1: no early approximation.
+    # Corollary: no early approximation.
     H = 6 * 2 ** d - 3
     check(H == t0, f"d={d}: H != 3(2^(d+1) - 1)")
     for t in range(1, len(trace)):
@@ -648,7 +648,7 @@ def main() -> None:
               f"{float(stats['maxInternal']):.4g}, closed-lap gate gap >= "
               f"{float(stats['minGateGapClosed']):.4g}; open-lap gate equalities: "
               f"{tie_text or 'none'}.")
-    # Corollary G2: an affine change of weights to positive integers keeps the run.
+    # Corollary: an affine change of weights to positive integers keeps the run.
     begin = time.time()
     d = max(x for x in sizes if x <= 5) if min(sizes) <= 5 else min(sizes)
     moves, first_policy = gated(d)

@@ -136,7 +136,7 @@ The checker compares the index against direct physical-covariance recurrence and
   in polynomial size, so a polynomial bound on nested strategy iteration over those encodings
   would solve them ([encoding](mean_payoff_encoding.py), [checker](mean_payoff_encoding_check.py)).
   On general networks both strategy iterations are exponential in the worst case, from their
-  all-floor start (Theorem S of the
+  all-floor start (the strategy-iteration lower bound of the
   [Howard note](../../DiscreteEventSystems/algorithms/howard-iterations.md)).
 - [Worst covariance under shared outage causes](outage-budgets.md) chooses up to $K$ causes,
   such as a jammer or a relay that each remove several scans, to maximize the excess of a filter's
