@@ -187,4 +187,4 @@ Broken variants that must fail, and do:
 
 ## Formalization
 
-Nothing in this note is formalized yet. Proposition R with $\varepsilon=0$ is a uniqueness theorem for positive finite fixed points of two-player Möbius networks without identity cycles. It is stronger than uniqueness under (K) in [`MinMaxBellman`](../../../Maths/Multitubes/MinMaxBellman.lean), and is the natural first target.
+Proposition R with $\varepsilon=0$, for families positive at every vertex, is already in Lean in greater generality: two finite fixed points of the min-max Bellman operator that are positive at every vertex coincide, for any transport concave on finite values in which no closed walk has a real holonomy equal to the identity on an interval $[0,p]$ ([`Maths.Transport.IsConcaveOnFinite.eq_of_minMaxBellman_eq_of_pos`](../../../Maths/Multitubes/MinMaxBellman.lean)). For nonnegative Möbius maps that exclusion says exactly that there is no identity cycle. Not formalized: the quantitative bound of Proposition R, the two-player positivity reduction (Lemma 2), Lemmas T and S, the certificate as one statement, Lemma D, Proposition F, and the algorithm.
