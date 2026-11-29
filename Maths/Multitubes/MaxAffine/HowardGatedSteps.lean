@@ -37,16 +37,29 @@ exactly the vertices of the old ring to their exits, and it leads to the strateg
 steps whatever choices the rule leaves open
 (`Maths.HowardGated.isStep_runStrategy_three_mul_add_two`).
 
+**Ties at kept moves.**  The bias step condition allows a move that ties with the kept move.  Its
+refinement `Maths.HowardGated.BiasChoiceTie` records which ties occur: every move other than the
+kept one has a strictly smaller appraisal or lies in a given set.  The ties met along the run are
+of three kinds (`Maths.HowardGated.IsTie`): an advance into a vertex that resets, against the reset
+of a vertex that resets (`Maths.HowardGated.ResetTie`), whose appraisals differ by the mean; the
+second move of a private gate that takes its first move (`Maths.HowardGated.GateTie`); and the
+entry into lane zero from a head entering lane one, both lanes of the next block advancing
+throughout (`Maths.HowardGated.EntryTie`).
+
 ## Main definitions
 
 * `Maths.HowardGated.constAppraisal`: appraisals for a constant mean.
 * `Maths.HowardGated.BiasChoice`, `Maths.HowardGated.MeanChoice`: the vertex-by-vertex conditions
   of a forced bias step and of a forced mean step between two shapes.
+* `Maths.HowardGated.ResetTie`, `Maths.HowardGated.GateTie`, `Maths.HowardGated.EntryTie`,
+  `Maths.HowardGated.IsTie`: the ties at kept moves.
+* `Maths.HowardGated.BiasChoiceTie`: the bias step condition with its ties in a given set.
 
 ## Main results
 
 * `Maths.HowardGated.isStep_and_forced_of_forall_biasChoice`,
   `Maths.HowardGated.isStep_and_forced_of_forall_meanChoice`: the same for shapes.
+* `Maths.HowardGated.BiasChoiceTie.biasChoice`: the refinement implies the bias step condition.
 * `Maths.HowardGated.isStep_runStrategy_three_mul_add_two`: **the third step of every passage is
   forced**.
 
@@ -138,6 +151,82 @@ theorem isStep_and_forced_of_forall_biasChoice {σ σ' : Shape d} {μ : ℝ} {bi
   · obtain ⟨vertex, hvertex⟩ := hne
     intro heq
     exact hvertex (congrArg (fun choice => (choice vertex).1) heq)
+
+/-! ### Ties at kept moves -/
+
+/-- A *reset tie* of a positional strategy: the advance of a lane vertex that resets, into a lane
+vertex that resets as well.  For a constant mean its appraisal lies below that of the reset by the
+mean. -/
+def ResetTie (π : (graph d).PositionalStrategy) (e : Move d) : Prop :=
+  ∃ r k p j j', e = .advance r k p j ∧ (graph d).target e = .lane r k p j' ∧
+    (π (.lane r k p j)).1 = .reset r k p j ∧ (π (.lane r k p j')).1 = .reset r k p j'
+
+/-- A *gate tie* of a positional strategy: the second move of a private gate of a lane vertex
+that takes its first move. -/
+def GateTie (π : (graph d).PositionalStrategy) (e : Move d) : Prop :=
+  ∃ i p j, e = .laneGateMove i p j true ∧ (π (.laneGate i p j)).1 = .laneGateMove i p j false
+
+/-- An *entry tie* of a positional strategy: the entry into lane zero from a head that enters lane
+one, where both lanes of the next block advance throughout. -/
+def EntryTie (π : (graph d).PositionalStrategy) (e : Move d) : Prop :=
+  ∃ r k, e = .enter r k false ∧ (π (.head r k)).1 = .enter r k true ∧
+    ∀ q j, (π (.lane r (cyclicSucc k) q j)).1 = .advance r (cyclicSucc k) q j
+
+/-- An entry tie stays an entry tie for a strategy with the same moves at the heads that keeps
+every advance of a lane vertex. -/
+theorem EntryTie.of_imp {π π' : (graph d).PositionalStrategy} {e : Move d} (h : EntryTie π e)
+    (hhead : ∀ r k, (π' (.head r k)).1 = (π (.head r k)).1)
+    (hlane : ∀ r k q j, (π (.lane r k q j)).1 = .advance r k q j →
+      (π' (.lane r k q j)).1 = .advance r k q j) : EntryTie π' e := by
+  obtain ⟨r, k, rfl, h1, h2⟩ := h
+  exact ⟨r, k, rfl, (hhead r k).trans h1, fun q j => hlane _ _ _ _ (h2 q j)⟩
+
+/-- The ties at kept moves for a positional strategy with constant mean `μ`: reset ties and gate
+ties when `μ = 0`, and entry ties. -/
+def IsTie (μ : ℝ) (π : (graph d).PositionalStrategy) (e : Move d) : Prop :=
+  μ = 0 ∧ (ResetTie π e ∨ GateTie π e) ∨ EntryTie π e
+
+/-- The bias step condition at a vertex with its ties in `T`: the move of `σ'` has a strictly
+larger appraisal than every other move out of the vertex, or `σ'` keeps the move of `σ` and every
+other move out of the vertex has a smaller appraisal, or the same appraisal and lies in `T`. -/
+def BiasChoiceTie (T : Move d → Prop) (μ : ℝ) (bias : Vertex d → ℝ) (σ σ' : Shape d)
+    (vertex : Vertex d) : Prop :=
+  (∀ e, (graph d).source e = vertex → e ≠ σ'.move vertex →
+    constAppraisal d μ bias e < constAppraisal d μ bias (σ'.move vertex)) ∨
+  (σ'.move vertex = σ.move vertex ∧ ∀ e, (graph d).source e = vertex → e ≠ σ.move vertex →
+    constAppraisal d μ bias e < constAppraisal d μ bias (σ.move vertex) ∨
+      constAppraisal d μ bias e = constAppraisal d μ bias (σ.move vertex) ∧ T e)
+
+/-- The bias step condition with ties in a set implies the bias step condition. -/
+theorem BiasChoiceTie.biasChoice {T : Move d → Prop} {σ σ' : Shape d} {μ : ℝ}
+    {bias : Vertex d → ℝ} {vertex : Vertex d} (h : BiasChoiceTie T μ bias σ σ' vertex) :
+    BiasChoice μ bias σ σ' vertex := by
+  rcases h with h | ⟨heq, h⟩
+  · exact Or.inl h
+  · refine Or.inr ⟨heq, fun e he => ?_⟩
+    by_cases hne : e = σ.move vertex
+    · rw [hne]
+    · rcases h e he hne with h | ⟨h, -⟩
+      · exact h.le
+      · exact h.le
+
+/-- A comparison that is strict at every positive mean holds strictly, or as an equality at the
+mean `0`. -/
+theorem lt_or_eq_and_of_le_of_pos {a b μ : ℝ} {P : Prop} (hμ : 0 ≤ μ) (hle : a ≤ b)
+    (hlt : 0 < μ → a < b) (hP : μ = 0 → P) : a < b ∨ a = b ∧ P := by
+  rcases hle.lt_or_eq with h | h
+  · exact Or.inl h
+  · rcases hμ.lt_or_eq with hpos | hzero
+    · exact absurd h (hlt hpos).ne
+    · exact Or.inr ⟨h, hP hzero.symm⟩
+
+/-- The bias step condition with ties in a set holds with ties in any larger set. -/
+theorem BiasChoiceTie.mono {T T' : Move d → Prop} {σ σ' : Shape d} {μ : ℝ}
+    {bias : Vertex d → ℝ} {vertex : Vertex d} (hT : ∀ e, T e → T' e)
+    (h : BiasChoiceTie T μ bias σ σ' vertex) : BiasChoiceTie T' μ bias σ σ' vertex := by
+  rcases h with h | ⟨heq, h⟩
+  · exact Or.inl h
+  · exact Or.inr ⟨heq, fun e he hne => (h e he hne).imp_right fun h' => ⟨h'.1, hT e h'.2⟩⟩
 
 section BiasChoice
 
@@ -261,6 +350,149 @@ theorem biasChoice_headGate_keep {i : Fin d} {c : Bool}
   · exact h
   · exact h
   · exact le_rfl
+
+/-! #### The bias step condition with ties, vertex by vertex -/
+
+variable {T : Move d → Prop}
+
+/-- The bias step condition with ties at a lane vertex whose new move `m` beats its other
+moves. -/
+theorem biasChoiceTie_lane {r : Side} {k : Fin (r.size d)} {p : Bool} {j : Fin 5} {m : Move d}
+    (h' : σ'.move (.lane r k p j) = m)
+    (h1 : Move.reset r k p j ≠ m →
+      constAppraisal d μ bias (.reset r k p j) < constAppraisal d μ bias m)
+    (h2 : Move.advance r k p j ≠ m →
+      constAppraisal d μ bias (.advance r k p j) < constAppraisal d μ bias m)
+    (h3 : Move.exit r k p j ≠ m →
+      constAppraisal d μ bias (.exit r k p j) < constAppraisal d μ bias m) :
+    BiasChoiceTie T μ bias σ σ' (.lane r k p j) := by
+  refine Or.inl ?_
+  rw [h']
+  exact forall_source_eq_lane.2 ⟨h1, h2, h3⟩
+
+/-- The bias step condition with ties at a lane vertex that keeps its move `m`: every other move
+is worse, or ties and lies in `T`. -/
+theorem biasChoiceTie_lane_keep {r : Side} {k : Fin (r.size d)} {p : Bool} {j : Fin 5}
+    {m : Move d} (h' : σ'.move (.lane r k p j) = m) (h : σ.move (.lane r k p j) = m)
+    (h1 : Move.reset r k p j ≠ m →
+      constAppraisal d μ bias (.reset r k p j) < constAppraisal d μ bias m ∨
+        constAppraisal d μ bias (.reset r k p j) = constAppraisal d μ bias m ∧
+          T (.reset r k p j))
+    (h2 : Move.advance r k p j ≠ m →
+      constAppraisal d μ bias (.advance r k p j) < constAppraisal d μ bias m ∨
+        constAppraisal d μ bias (.advance r k p j) = constAppraisal d μ bias m ∧
+          T (.advance r k p j))
+    (h3 : Move.exit r k p j ≠ m →
+      constAppraisal d μ bias (.exit r k p j) < constAppraisal d μ bias m ∨
+        constAppraisal d μ bias (.exit r k p j) = constAppraisal d μ bias m ∧
+          T (.exit r k p j)) :
+    BiasChoiceTie T μ bias σ σ' (.lane r k p j) := by
+  refine Or.inr ⟨h'.trans h.symm, ?_⟩
+  rw [h]
+  exact forall_source_eq_lane.2 ⟨h1, h2, h3⟩
+
+/-- The bias step condition with ties at a head whose new move `m` beats its other moves. -/
+theorem biasChoiceTie_head {r : Side} {k : Fin (r.size d)} {m : Move d}
+    (h' : σ'.move (.head r k) = m)
+    (h1 : Move.enter r k false ≠ m →
+      constAppraisal d μ bias (.enter r k false) < constAppraisal d μ bias m)
+    (h2 : Move.enter r k true ≠ m →
+      constAppraisal d μ bias (.enter r k true) < constAppraisal d μ bias m)
+    (h3 : Move.headExit r k ≠ m →
+      constAppraisal d μ bias (.headExit r k) < constAppraisal d μ bias m) :
+    BiasChoiceTie T μ bias σ σ' (.head r k) := by
+  refine Or.inl ?_
+  rw [h']
+  exact forall_source_eq_head.2 ⟨h1, h2, h3⟩
+
+/-- The bias step condition with ties at a head whose new move enters root `q` of the next block
+and beats the other entry and the exit. -/
+theorem biasChoiceTie_head_enter {r : Side} {k : Fin (r.size d)} {q : Bool}
+    (h' : σ'.move (.head r k) = .enter r k q)
+    (h1 : constAppraisal d μ bias (.enter r k (!q)) < constAppraisal d μ bias (.enter r k q))
+    (h2 : constAppraisal d μ bias (.headExit r k) < constAppraisal d μ bias (.enter r k q)) :
+    BiasChoiceTie T μ bias σ σ' (.head r k) := by
+  cases q
+  · exact biasChoiceTie_head h' (fun h => absurd rfl h) (fun _ => h1) (fun _ => h2)
+  · exact biasChoiceTie_head h' (fun _ => h1) (fun h => absurd rfl h) (fun _ => h2)
+
+/-- The bias step condition with ties at a head whose new move is its exit, which beats both
+entries. -/
+theorem biasChoiceTie_head_exit {r : Side} {k : Fin (r.size d)}
+    (h' : σ'.move (.head r k) = .headExit r k)
+    (h1 : constAppraisal d μ bias (.enter r k false) < constAppraisal d μ bias (.headExit r k))
+    (h2 : constAppraisal d μ bias (.enter r k true) < constAppraisal d μ bias (.headExit r k)) :
+    BiasChoiceTie T μ bias σ σ' (.head r k) :=
+  biasChoiceTie_head h' (fun _ => h1) (fun _ => h2) (fun h => absurd rfl h)
+
+/-- The bias step condition with ties at a head that keeps its move `m`: every other move is
+worse, or ties and lies in `T`. -/
+theorem biasChoiceTie_head_keep {r : Side} {k : Fin (r.size d)} {m : Move d}
+    (h' : σ'.move (.head r k) = m) (h : σ.move (.head r k) = m)
+    (h1 : Move.enter r k false ≠ m →
+      constAppraisal d μ bias (.enter r k false) < constAppraisal d μ bias m ∨
+        constAppraisal d μ bias (.enter r k false) = constAppraisal d μ bias m ∧
+          T (.enter r k false))
+    (h2 : Move.enter r k true ≠ m →
+      constAppraisal d μ bias (.enter r k true) < constAppraisal d μ bias m ∨
+        constAppraisal d μ bias (.enter r k true) = constAppraisal d μ bias m ∧
+          T (.enter r k true))
+    (h3 : Move.headExit r k ≠ m →
+      constAppraisal d μ bias (.headExit r k) < constAppraisal d μ bias m ∨
+        constAppraisal d μ bias (.headExit r k) = constAppraisal d μ bias m ∧
+          T (.headExit r k)) :
+    BiasChoiceTie T μ bias σ σ' (.head r k) := by
+  refine Or.inr ⟨h'.trans h.symm, ?_⟩
+  rw [h]
+  exact forall_source_eq_head.2 ⟨h1, h2, h3⟩
+
+/-- The bias step condition with ties at the private gate of a lane vertex whose new move beats
+the other one. -/
+theorem biasChoiceTie_laneGate {i : Fin d} {p : Bool} {j : Fin 5} {c : Bool}
+    (h' : σ'.move (.laneGate i p j) = .laneGateMove i p j c)
+    (h : constAppraisal d μ bias (.laneGateMove i p j (!c)) <
+      constAppraisal d μ bias (.laneGateMove i p j c)) :
+    BiasChoiceTie T μ bias σ σ' (.laneGate i p j) := by
+  refine Or.inl ?_
+  rw [h']
+  refine forall_source_eq_laneGate.2 ⟨fun hne => ?_, fun hne => ?_⟩ <;> cases c
+  · exact absurd rfl hne
+  · exact h
+  · exact h
+  · exact absurd rfl hne
+
+/-- The bias step condition with ties at the private gate of a lane vertex that keeps its move:
+the other move is worse, or ties and lies in `T`. -/
+theorem biasChoiceTie_laneGate_keep {i : Fin d} {p : Bool} {j : Fin 5} {c : Bool}
+    (h' : σ'.move (.laneGate i p j) = .laneGateMove i p j c)
+    (hσ : σ.move (.laneGate i p j) = .laneGateMove i p j c)
+    (h : constAppraisal d μ bias (.laneGateMove i p j (!c)) <
+        constAppraisal d μ bias (.laneGateMove i p j c) ∨
+      constAppraisal d μ bias (.laneGateMove i p j (!c)) =
+        constAppraisal d μ bias (.laneGateMove i p j c) ∧ T (.laneGateMove i p j (!c))) :
+    BiasChoiceTie T μ bias σ σ' (.laneGate i p j) := by
+  refine Or.inr ⟨h'.trans hσ.symm, ?_⟩
+  rw [hσ]
+  refine forall_source_eq_laneGate.2 ⟨fun hne => ?_, fun hne => ?_⟩ <;> cases c
+  · exact absurd rfl hne
+  · exact h
+  · exact h
+  · exact absurd rfl hne
+
+/-- The bias step condition with ties at the private gate of a head whose new move beats the
+other one. -/
+theorem biasChoiceTie_headGate {i : Fin d} {c : Bool}
+    (h' : σ'.move (.headGate i) = .headGateMove i c)
+    (h : constAppraisal d μ bias (.headGateMove i (!c)) <
+      constAppraisal d μ bias (.headGateMove i c)) :
+    BiasChoiceTie T μ bias σ σ' (.headGate i) := by
+  refine Or.inl ?_
+  rw [h']
+  refine forall_source_eq_headGate.2 ⟨fun hne => ?_, fun hne => ?_⟩ <;> cases c
+  · exact absurd rfl hne
+  · exact h
+  · exact h
+  · exact absurd rfl hne
 
 end BiasChoice
 

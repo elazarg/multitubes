@@ -64,6 +64,7 @@ these vanishes, and the gates switch to `Maths.HowardGated.GateShape.ofCompleteL
 
 * `Maths.HowardGated.isLexChoice_of_biasChoice`,
   `Maths.HowardGated.isLexChoice_of_biasChoice_update`,
+  `Maths.HowardGated.isLexChoiceTie_of_biasChoiceTie`,
   `Maths.HowardGated.isStrictLexMax_of_mean_lt`,
   `Maths.HowardGated.isLexStep_and_forced_of_forall_isLexChoice`: lexicographic choices between
   shapes.
@@ -81,6 +82,10 @@ these vanishes, and the gates switch to `Maths.HowardGated.GateShape.ofCompleteL
 * `Maths.HowardGated.isLexChoice_toB`, `Maths.HowardGated.isLexChoice_toA`,
   `Maths.HowardGated.isLexChoice_lexPassageShape_two`,
   `Maths.HowardGated.isLexStep_lexPassageShape_two`: **the change of rings**.
+* `Maths.HowardGated.isLexChoiceTie_lexBaseShape`,
+  `Maths.HowardGated.isLexChoiceTie_lexPassageShape_one`,
+  `Maths.HowardGated.isLexChoiceTie_lexPassageShape_two`: the three steps with their ties: reset
+  ties and gate ties at the mean `0`, and entry ties.
 
 ## Tags
 
@@ -131,6 +136,37 @@ theorem isLexChoice_of_biasChoice_update {x : Vertex d} {L : ℝ} (hx : mean x <
     change mean e.target = μ at he
     rw [hex] at he
     exact absurd he hx.ne) _ _) (isLexChoice_of_biasChoice h)
+
+/-- A bias step condition with ties in `T`, for a constant mean, is a lexicographic choice with
+ties in `T`. -/
+theorem isLexChoiceTie_of_biasChoiceTie {T : Move d → Prop} (h : BiasChoiceTie T μ bias σ σ' v) :
+    IsLexChoiceTie (weight d) T (fun _ => μ) bias σ.strategy σ'.strategy v := by
+  rcases h with hbest | ⟨heq, hle⟩
+  · exact Or.inl (isStrictLexMax_const_iff.2 hbest)
+  · refine Or.inr ⟨Subtype.ext heq, fun e he hne => ?_⟩
+    rcases hle e he hne with h | ⟨h, hT⟩
+    · exact Or.inl (lexKey_const_lt_iff.2 h)
+    · exact Or.inr ⟨lexKey_const_eq_iff.2 h, hT⟩
+
+/-- **The moves of largest target mean, with ties**: as
+`Maths.HowardGated.isLexChoice_of_biasChoice_top`, for the conditions with ties. -/
+theorem isLexChoiceTie_of_biasChoiceTie_top {T : Move d → Prop}
+    (hle : ∀ e, (graph d).source e = v → mean e.target ≤ μ)
+    (hnext : mean (σ'.move v).target = μ) (h : BiasChoiceTie T μ bias σ σ' v) :
+    IsLexChoiceTie (weight d) T mean bias σ.strategy σ'.strategy v :=
+  isLexChoiceTie_of_top hle hnext (fun _ _ _ => rfl) (isLexChoiceTie_of_biasChoiceTie h)
+
+/-- **The moves of largest target mean, with ties and a changed bias elsewhere**: as
+`Maths.HowardGated.isLexChoice_of_biasChoice_update`, for the conditions with ties. -/
+theorem isLexChoiceTie_of_biasChoiceTie_update {T : Move d → Prop} {x : Vertex d} {L : ℝ}
+    (hx : mean x < μ) (hle : ∀ e, (graph d).source e = v → mean e.target ≤ μ)
+    (hnext : mean (σ'.move v).target = μ) (h : BiasChoiceTie T μ (update bias x L) σ σ' v) :
+    IsLexChoiceTie (weight d) T mean bias σ.strategy σ'.strategy v :=
+  isLexChoiceTie_of_top hle hnext (fun e _ he => update_of_ne (fun hex => by
+    change e.target = x at hex
+    change mean e.target = μ at he
+    rw [hex] at he
+    exact absurd he hx.ne) _ _) (isLexChoiceTie_of_biasChoiceTie h)
 
 /-- The move of `σ'` is the strict lexicographic maximizer when its target has a strictly larger
 mean than the target of every other move. -/
@@ -425,15 +461,21 @@ theorem baseMean_bounds (hd : d ≠ 0) {m : ℕ} (hm : m ≤ passages d) :
   rw [lt_div_iff₀ hpos] at this
   linarith
 
-/-- **The first step of every passage, vertex by vertex**: after `3n` steps,
-`n ≤ 2^(d+1) - 1`, the move of the strategy after `3n + 1` steps, which opens the lap of the next
-word on the other ring, is a lexicographic choice at every vertex.  For `n = 2^(d+1) - 1` the
-next word is the word of zeros, on ring `A`. -/
-theorem isLexChoice_lexBaseShape (hd : d ≠ 0) {n : ℕ} (hn : n ≤ passages d) (v : Vertex d) :
-    IsLexChoice (weight d) (fun _ => baseMean d n) (lexBaseBias d n) (lexBaseShape d n).strategy
-      (lexPassageShape d n 1).strategy v := by
+/-- The means of the encoded closed walks after the first are positive. -/
+theorem baseMean_pos (hd : d ≠ 0) {m : ℕ} (hm : m ≤ passages d) (hm0 : m ≠ 0) :
+    0 < baseMean d m := by
+  rw [baseMean_eq hd hm]
+  have : (0 : ℝ) < m := by exact_mod_cast Nat.pos_of_ne_zero hm0
+  positivity
+
+/-- **The first step of every passage, with its ties**: the only ties are reset ties at the mean
+`0` and entry ties. -/
+theorem isLexChoiceTie_lexBaseShape (hd : d ≠ 0) {n : ℕ} (hn : n ≤ passages d) (v : Vertex d) :
+    IsLexChoiceTie (weight d) (fun e => baseMean d n = 0 ∧ ResetTie (lexBaseShape d n).strategy e ∨
+        EntryTie (lexBaseShape d n).strategy e) (fun _ => baseMean d n) (lexBaseBias d n)
+      (lexBaseShape d n).strategy (lexPassageShape d n 1).strategy v := by
   obtain ⟨hμ0, hu⟩ := baseMean_bounds hd hn
-  refine isLexChoice_of_biasChoice ?_
+  refine isLexChoiceTie_of_biasChoiceTie ?_
   rcases Nat.mod_two_eq_zero_or_one n with he | ho
   · have hA : activeSide n = .a := by rw [activeSide, ite_eq_left he]
     have hs : lexSuffix n < 5 := by
@@ -441,13 +483,24 @@ theorem isLexChoice_lexBaseShape (hd : d ≠ 0) {n : ℕ} (hn : n ≤ passages d
       split_ifs <;> omega
     rw [lexBaseShape_of_even he, lexPassageShape_one_of_even he, lexBaseBias, hA]
     rw [baseMean, hA] at hu ⊢
-    exact biasChoice_open_toB_of_lt_five hd hs hu v
+    exact (biasChoiceTie_open_toB_of_lt_five hd hs hu v).mono fun e he => Or.inl he
   · have hB : activeSide n = .b := by rw [activeSide, ite_eq_right (by omega)]
     have hs : lexSuffix n = 3 := ite_eq_right (by omega)
     have hg : lexGate d n = .ofWord (word n) := ite_eq_left ho
     rw [lexBaseShape_of_odd ho, lexPassageShape_one_of_odd ho, lexBaseBias, hB, hs, hg]
-    rw [baseMean, hB] at hu hμ0 ⊢
-    exact biasChoice_open_toA_of_lt_five hd (s := 3) (by norm_num) (word_succ_of_odd ho) hμ0 hu v
+    have hpos := baseMean_pos hd hn (by omega)
+    rw [baseMean, hB] at hu hμ0 hpos ⊢
+    exact (biasChoiceTie_open_toA_of_lt_five hd (s := 3) (by norm_num) (word_succ_of_odd ho) hμ0
+      hu v).mono fun e he => Or.inr (he.resolve_left fun h => hpos.ne' h.1)
+
+/-- **The first step of every passage, vertex by vertex**: after `3n` steps,
+`n ≤ 2^(d+1) - 1`, the move of the strategy after `3n + 1` steps, which opens the lap of the next
+word on the other ring, is a lexicographic choice at every vertex.  For `n = 2^(d+1) - 1` the
+next word is the word of zeros, on ring `A`. -/
+theorem isLexChoice_lexBaseShape (hd : d ≠ 0) {n : ℕ} (hn : n ≤ passages d) (v : Vertex d) :
+    IsLexChoice (weight d) (fun _ => baseMean d n) (lexBaseBias d n) (lexBaseShape d n).strategy
+      (lexPassageShape d n 1).strategy v :=
+  (isLexChoiceTie_lexBaseShape hd hn v).isLexChoice
 
 /-- **The first step of every passage is a forced lexicographic step**: after `3n` steps,
 `n ≤ 2^(d+1) - 1`, the strategy after `3n + 1` steps is a lexicographic step, and every
@@ -466,17 +519,17 @@ theorem isLexStep_lexBaseShape (hd : d ≠ 0) {n : ℕ} (hn : n ≤ passages d) 
     refine ⟨.lane .a ⟨0, Nat.pos_of_ne_zero hd⟩ (word (n + 1) 0) 0, ?_⟩
     simp [Shape.move, pairShape, lapShape, RingShape.lap, RingShape.exits]
 
-/-- **The second step of every passage, vertex by vertex**: after `3n + 1` steps,
-`n < 2^(d+1) - 1`, the move of the strategy after `3n + 2` steps is a lexicographic choice at
-every vertex. -/
-theorem isLexChoice_lexPassageShape_one (hd : d ≠ 0) {n : ℕ} (hn : n < passages d)
+/-- **The second step of every passage, with its ties**: reset ties and gate ties at the mean
+`0`, and entry ties. -/
+theorem isLexChoiceTie_lexPassageShape_one (hd : d ≠ 0) {n : ℕ} (hn : n < passages d)
     (v : Vertex d) :
-    IsLexChoice (weight d) (fun _ => baseMean d n) (lexPassBias d n)
+    IsLexChoiceTie (weight d) (IsTie (baseMean d n) (lexPassageShape d n 1).strategy)
+      (fun _ => baseMean d n) (lexPassBias d n)
       (lexPassageShape d n 1).strategy (lexPassageShape d n 2).strategy v := by
   obtain ⟨hμ0, hu⟩ := baseMean_bounds hd hn.le
   have hu' := (baseMean_bounds hd (show n + 1 ≤ passages d by omega)).2
   have hlt := baseMean_lt_succ hd hn
-  refine isLexChoice_of_biasChoice ?_
+  refine isLexChoiceTie_of_biasChoiceTie ?_
   rcases Nat.mod_two_eq_zero_or_one n with he | ho
   · obtain ⟨h1, h2⟩ := lapMean_of_even (d := d) he
     have hs : lexSuffix n + 1 < 5 := by
@@ -487,14 +540,23 @@ theorem isLexChoice_lexPassageShape_one (hd : d ≠ 0) {n : ℕ} (hn : n < passa
     rw [← h1] at hu
     rw [← h2] at hu'
     rw [← h1, ← h2] at hlt
-    exact biasChoice_close_toB_of_lt_five hd hs hu hlt hu' v
+    exact biasChoiceTie_close_toB_of_lt_five hd hs hu hlt hu' v
   · obtain ⟨h1, h2⟩ := lapMean_of_odd (d := d) ho
     rw [lexPassageShape_one_of_odd ho, lexPassageShape_two_of_odd ho, lexPassBias,
       ite_eq_right (by omega), ← h1]
     rw [← h1] at hu hμ0
     rw [← h1, ← h2] at hlt
-    exact biasChoice_growA hd (sA := 1) (sB := 4) (by norm_num) (by norm_num) (c := true)
+    exact biasChoiceTie_growA hd (sA := 1) (sB := 4) (by norm_num) (by norm_num) (c := true)
       (word_succ_of_odd ho) hμ0 hu (.inl ⟨rfl, hlt⟩) v
+
+/-- **The second step of every passage, vertex by vertex**: after `3n + 1` steps,
+`n < 2^(d+1) - 1`, the move of the strategy after `3n + 2` steps is a lexicographic choice at
+every vertex. -/
+theorem isLexChoice_lexPassageShape_one (hd : d ≠ 0) {n : ℕ} (hn : n < passages d)
+    (v : Vertex d) :
+    IsLexChoice (weight d) (fun _ => baseMean d n) (lexPassBias d n)
+      (lexPassageShape d n 1).strategy (lexPassageShape d n 2).strategy v :=
+  (isLexChoiceTie_lexPassageShape_one hd hn v).isLexChoice
 
 /-- **The second step of every passage is a forced lexicographic step**: after `3n + 1` steps,
 `n < 2^(d+1) - 1`, the strategy after `3n + 2` steps, which closes the new lap, is a
@@ -522,14 +584,14 @@ section ChangeOfRings
 
 variable {bA bB : ℕ → Bool}
 
-/-- **The change of rings into `B`, vertex by vertex.**  With two closed laps, the one of `A` of
-smaller mean and the one of `B` with opposite suffix length two and the private gates of `bB`, the
-move of the closed lap of `B` with opposite suffix length three, every vertex of `A` exiting, is a
-lexicographic choice at every vertex: the vertices of `A` take their exits, of larger target
-mean, and the other vertices compare their moves to targets of the mean of `B` by appraisal. -/
-theorem isLexChoice_toB (hd : d ≠ 0) {sA : ℕ} (hlt : lapMean d .a bA < lapMean d .b bB)
+/-- **The change of rings into `B`, with its ties**: the ties are those of the bias step
+conditions of ring `B` and its private gates, reset ties and gate ties at the mean `0` of ring
+`B`, which does not occur along the run, and entry ties. -/
+theorem isLexChoiceTie_toB (hd : d ≠ 0) {sA : ℕ} (hlt : lapMean d .a bA < lapMean d .b bB)
     (hμ0 : 0 ≤ lapMean d .b bB) (hu : 6 * d * lapMean d .b bB < 1) (v : Vertex d) :
-    IsLexChoice (weight d) (twoLapMean d bA bB) (twoLapBias d bA sA bB 2 (.ofWord bB))
+    IsLexChoiceTie (weight d)
+      (IsTie (lapMean d .b bB) (pairShape bA sA true bB 2 true (.ofWord bB)).strategy)
+      (twoLapMean d bA bB) (twoLapBias d bA sA bB 2 (.ofWord bB))
       (pairShape bA sA true bB 2 true (.ofWord bB)).strategy
       (lapShape .b bB 3 (.ofWord bB)).strategy v := by
   have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hd
@@ -550,12 +612,13 @@ theorem isLexChoice_toB (hd : d ≠ 0) {sA : ℕ} (hlt : lapMean d .a bA < lapMe
       simp only [Move.target, twoLapMean_advanceTarget_a]
       exact hlt
     | b =>
-      refine isLexChoice_of_biasChoice_update (x := (Move.exit .b k p j).target) hlt
+      refine isLexChoiceTie_of_biasChoiceTie_update (x := (Move.exit .b k p j).target) hlt
         (forall_source_eq_lane.2 ⟨le_rfl, twoLapMean_advanceTarget_b.le, hlt.le⟩) ?_
-        (biasChoice_lane_of_laneBias (X := lapRoot d .b bB) (H := lapHead d .b bB) hσB hσB' j
-          (fun j' => by rw [update_of_ne (by simp only [Move.target]; rintro ⟨⟩)]; rfl)
+        ((biasChoiceTie_lane_of_laneBias (X := lapRoot d .b bB) (H := lapHead d .b bB) hσB hσB'
+          j (fun j' => by rw [update_of_ne (by simp only [Move.target]; rintro ⟨⟩)]; rfl)
           (by rw [update_of_ne (by simp [Move.target])]; rfl) lapRoot_eq hμ0 (by linarith)
-          (lastReward_ge _ _ _) (lastReward_ge _ _ _) (constAppraisal_update_lt _ _))
+          (lastReward_ge _ _ _) (lastReward_ge _ _ _) (constAppraisal_update_lt _ _)).mono
+          fun e he => Or.inl ⟨he.1, Or.inl he.2⟩)
       rw [Shape.move_lane_of_lap hσB']
       split_ifs
       · simp only [Move.target]
@@ -568,9 +631,9 @@ theorem isLexChoice_toB (hd : d ≠ 0) {sA : ℕ} (hlt : lapMean d .a bA < lapMe
       rw [Shape.move_head_of_exits hσA']
       exact forall_source_eq_head.2 ⟨fun _ => hlt, fun _ => hlt, fun h => absurd rfl h⟩
     | b =>
-      refine isLexChoice_of_biasChoice_update (x := (Move.headExit .b k).target) hlt
+      refine isLexChoiceTie_of_biasChoiceTie_update (x := (Move.headExit .b k).target) hlt
         (forall_source_eq_head.2 ⟨le_rfl, le_rfl, hlt.le⟩) ?_
-        (biasChoice_head_of_laneBias (X := lapRoot d .b bB) (H := lapHead d .b bB) (s := 2)
+        (biasChoiceTie_head_of_laneBias (X := lapRoot d .b bB) (H := lapHead d .b bB) (s := 2)
           hσB' (Or.inl rfl) (fun q => by rw [update_of_ne (by simp [Move.target])]; rfl)
           lapRoot_eq (by norm_num) (by linarith) (lastReward_ge _ _ _)
           (constAppraisal_update_lt _ _))
@@ -578,15 +641,135 @@ theorem isLexChoice_toB (hd : d ≠ 0) {sA : ℕ} (hlt : lapMean d .a bA < lapMe
       rfl
   | laneGate i p j =>
     have hi := i.isLt
-    refine isLexChoice_of_biasChoice_top (forall_source_eq_laneGate.2 ⟨le_rfl, le_rfl⟩) ?_ ?_
+    refine isLexChoiceTie_of_biasChoiceTie_top (forall_source_eq_laneGate.2 ⟨le_rfl, le_rfl⟩) ?_ ?_
     · simp only [Shape.move, lapShape]
       cases (GateShape.ofWord bB : GateShape d).lane i p <;> rfl
     · have hsign := gateLane_sign (s := 2) (X := lapRoot d .b bB) (H := lapHead d .b bB) i p
         (fun _ => lapRoot_eq) (by norm_num) (lapRoot_middle_sub (by omega)) hu0 hμ0
         (by linarith)
-      refine biasChoice_laneGate_keep (c := (GateShape.ofWord bB : GateShape d).lane i p) rfl
+      refine biasChoiceTie_laneGate_keep (c := (GateShape.ofWord bB : GateShape d).lane i p) rfl
         rfl ?_
       cases hc : (GateShape.ofWord bB : GateShape d).lane i p
+      · simp only [Bool.not_false]
+        rw [constAppraisal_laneGateMove_true, constAppraisal_laneGateMove_false]
+        have := hsign.2 hc
+        simp only [twoLapBias, lapLane, val_firstBlock, val_middleBlock, Fin.val_zero]
+        refine lt_or_eq_and_of_le_of_pos hμ0 (by linarith) (fun hpos => ?_) (fun h0 =>
+          Or.inl ⟨h0, Or.inr ⟨i, p, j, rfl, by simp [Shape.move, pairShape, hc]⟩⟩)
+        have := gateLane_sign_lt (s := 2) (X := lapRoot d .b bB) (H := lapHead d .b bB) i p
+          (fun _ => lapRoot_eq) (by norm_num) (lapRoot_middle_sub (by omega)) hu0 hpos
+          (by linarith) hc
+        linarith
+      · simp only [Bool.not_true]
+        rw [constAppraisal_laneGateMove_true, constAppraisal_laneGateMove_false]
+        have := hsign.1 hc
+        simp only [twoLapBias, lapLane, val_firstBlock, val_middleBlock, Fin.val_zero]
+        exact Or.inl (by linarith)
+  | headGate i =>
+    have hi := i.isLt
+    refine isLexChoiceTie_of_biasChoiceTie_top (forall_source_eq_headGate.2 ⟨le_rfl, le_rfl⟩) ?_ ?_
+    · simp only [Shape.move, lapShape]
+      cases (GateShape.ofWord bB : GateShape d).head i <;> rfl
+    · have hsign := gateHead_sign (X := lapRoot d .b bB) i (lapRoot_middle_sub (by omega)) hu0
+        (by linarith)
+      have e1 := lapHead_cyclicPred (d := d) (r := .b) (b := bB) rfl (firstBlock i)
+      have e2 := lapHead_cyclicPred (d := d) (r := .b) (b := bB) rfl (middleBlock i)
+      simp only [val_firstBlock, val_middleBlock] at e1 e2
+      refine biasChoiceTie_headGate (c := (GateShape.ofWord bB : GateShape d).head i) rfl ?_
+      cases hc : (GateShape.ofWord bB : GateShape d).head i
+      · simp only [Bool.not_false]
+        rw [constAppraisal_headGateMove_true, constAppraisal_headGateMove_false]
+        simp only [twoLapBias]
+        rw [e1, e2]
+        linarith [hsign.2 hc]
+      · simp only [Bool.not_true]
+        rw [constAppraisal_headGateMove_true, constAppraisal_headGateMove_false]
+        simp only [twoLapBias]
+        rw [e1, e2]
+        linarith [hsign.1 hc]
+
+/-- **The change of rings into `B`, vertex by vertex.**  With two closed laps, the one of `A` of
+smaller mean and the one of `B` with opposite suffix length two and the private gates of `bB`, the
+move of the closed lap of `B` with opposite suffix length three, every vertex of `A` exiting, is a
+lexicographic choice at every vertex: the vertices of `A` take their exits, of larger target
+mean, and the other vertices compare their moves to targets of the mean of `B` by appraisal. -/
+theorem isLexChoice_toB (hd : d ≠ 0) {sA : ℕ} (hlt : lapMean d .a bA < lapMean d .b bB)
+    (hμ0 : 0 ≤ lapMean d .b bB) (hu : 6 * d * lapMean d .b bB < 1) (v : Vertex d) :
+    IsLexChoice (weight d) (twoLapMean d bA bB) (twoLapBias d bA sA bB 2 (.ofWord bB))
+      (pairShape bA sA true bB 2 true (.ofWord bB)).strategy
+      (lapShape .b bB 3 (.ofWord bB)).strategy v :=
+  (isLexChoiceTie_toB hd hlt hμ0 hu v).isLexChoice
+
+/-- **The change of rings into `A`, with its ties**: the ties are those of the bias step
+conditions of ring `A`, reset ties at the mean `0` of ring `A`, which does not occur along the run;
+the private gates compare strictly. -/
+theorem isLexChoiceTie_toA (hd : d ≠ 0) (hlt : lapMean d .b bB < lapMean d .a bA)
+    (hμ0 : 0 ≤ lapMean d .b bB) (hu : 6 * d * lapMean d .b bB < 1)
+    (huA : 6 * d * lapMean d .a bA < 1) (v : Vertex d) :
+    IsLexChoiceTie (weight d)
+      (IsTie (lapMean d .a bA) (pairShape bA 2 true bB 5 true (.ofWord bB)).strategy)
+      (twoLapMean d bA bB) (twoLapBias d bA 2 bB 5 (.ofWord bB))
+      (pairShape bA 2 true bB 5 true (.ofWord bB)).strategy
+      (lapShape .a bA 3 (.ofCompleteLap bB)).strategy v := by
+  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hd
+  have hμ1 : lapMean d .b bB < 1 / 6 := by nlinarith
+  have hμA0 := lapMean_a_nonneg (d := d) (b := bA)
+  have hμA1 : lapMean d .a bA < 1 / 6 := by nlinarith
+  have hu0 : 0 ≤ 6 * (d : ℝ) * lapMean d .b bB := mul_nonneg (by positivity) hμ0
+  have hσA : (pairShape bA 2 true bB 5 true (.ofWord bB : GateShape d)).ring .a =
+      .lap bA 2 true := rfl
+  have hσA' : (lapShape .a bA 3 (.ofCompleteLap bB) : Shape d).ring .a =
+      .lap bA (2 + 1) true := by
+    simp [lapShape]
+  have hσB' : (lapShape .a bA 3 (.ofCompleteLap bB) : Shape d).ring .b = .exits := by
+    simp [lapShape]
+  cases v with
+  | lane r k p j =>
+    cases r with
+    | a =>
+      refine isLexChoiceTie_of_biasChoiceTie_update (x := (Move.exit .a k p j).target) hlt
+        (forall_source_eq_lane.2 ⟨le_rfl, twoLapMean_advanceTarget_a.le, hlt.le⟩) ?_
+        ((biasChoiceTie_lane_of_laneBias (X := lapRoot d .a bA) (H := lapHead d .a bA) hσA hσA'
+          j (fun j' => by rw [update_of_ne (by simp [Move.target])]; rfl)
+          (by rw [update_of_ne (by simp [Move.target])]; rfl) lapRoot_eq hμA0 (by linarith)
+          (lastReward_ge _ _ _) (lastReward_ge _ _ _) (constAppraisal_update_lt _ _)).mono
+          fun e he => Or.inl ⟨he.1, Or.inl he.2⟩)
+      rw [Shape.move_lane_of_lap hσA']
+      split_ifs
+      · simp only [Move.target]
+        exact twoLapMean_advanceTarget_a
+      · rfl
+    | b =>
+      refine Or.inl (isStrictLexMax_of_mean_lt ?_)
+      rw [Shape.move_lane_of_exits hσB']
+      refine forall_source_eq_lane.2 ⟨fun _ => hlt, fun _ => ?_, fun h => absurd rfl h⟩
+      simp only [Move.target, twoLapMean_advanceTarget_b]
+      exact hlt
+  | head r k =>
+    cases r with
+    | a =>
+      refine isLexChoiceTie_of_biasChoiceTie_update (x := (Move.headExit .a k).target) hlt
+        (forall_source_eq_head.2 ⟨le_rfl, le_rfl, hlt.le⟩) ?_
+        (biasChoiceTie_head_of_laneBias (X := lapRoot d .a bA) (H := lapHead d .a bA) (s := 2)
+          hσA' (Or.inl rfl) (fun q => by rw [update_of_ne (by simp [Move.target])]; rfl)
+          lapRoot_eq (by norm_num) (by linarith) (lastReward_ge _ _ _)
+          (constAppraisal_update_lt _ _))
+      rw [Shape.move_head_of_lap hσA', ite_eq_left (Or.inl rfl)]
+      rfl
+    | b =>
+      refine Or.inl (isStrictLexMax_of_mean_lt ?_)
+      rw [Shape.move_head_of_exits hσB']
+      exact forall_source_eq_head.2 ⟨fun _ => hlt, fun _ => hlt, fun h => absurd rfl h⟩
+  | laneGate i p j =>
+    have hi := i.isLt
+    refine isLexChoiceTie_of_biasChoiceTie_top (forall_source_eq_laneGate.2 ⟨le_rfl, le_rfl⟩) ?_ ?_
+    · simp only [Shape.move, lapShape]
+      cases (GateShape.ofCompleteLap bB : GateShape d).lane i p <;> rfl
+    · have hsign := gateLane_sign_complete (X := lapRoot d .b bB) (H := lapHead d .b bB) i p
+        (fun _ => lapRoot_eq) (lapRoot_middle_sub (by omega)) hu0 (by linarith)
+      refine biasChoiceTie_laneGate (c := (GateShape.ofCompleteLap bB : GateShape d).lane i p) rfl
+        ?_
+      cases hc : (GateShape.ofCompleteLap bB : GateShape d).lane i p
       · simp only [Bool.not_false]
         rw [constAppraisal_laneGateMove_true, constAppraisal_laneGateMove_false]
         have := hsign.2 hc
@@ -599,15 +782,16 @@ theorem isLexChoice_toB (hd : d ≠ 0) {sA : ℕ} (hlt : lapMean d .a bA < lapMe
         linarith
   | headGate i =>
     have hi := i.isLt
-    refine isLexChoice_of_biasChoice_top (forall_source_eq_headGate.2 ⟨le_rfl, le_rfl⟩) ?_ ?_
+    refine isLexChoiceTie_of_biasChoiceTie_top (forall_source_eq_headGate.2 ⟨le_rfl, le_rfl⟩) ?_ ?_
     · simp only [Shape.move, lapShape]
-      cases (GateShape.ofWord bB : GateShape d).head i <;> rfl
+      cases (GateShape.ofCompleteLap bB : GateShape d).head i <;> rfl
     · have hsign := gateHead_sign (X := lapRoot d .b bB) i (lapRoot_middle_sub (by omega)) hu0
         (by linarith)
       have e1 := lapHead_cyclicPred (d := d) (r := .b) (b := bB) rfl (firstBlock i)
       have e2 := lapHead_cyclicPred (d := d) (r := .b) (b := bB) rfl (middleBlock i)
       simp only [val_firstBlock, val_middleBlock] at e1 e2
-      refine biasChoice_headGate_keep (c := (GateShape.ofWord bB : GateShape d).head i) rfl rfl ?_
+      refine biasChoiceTie_headGate (c := (GateShape.ofCompleteLap bB : GateShape d).head i) rfl ?_
+      rw [GateShape.ofCompleteLap_head]
       cases hc : (GateShape.ofWord bB : GateShape d).head i
       · simp only [Bool.not_false]
         rw [constAppraisal_headGateMove_true, constAppraisal_headGateMove_false]
@@ -633,97 +817,8 @@ theorem isLexChoice_toA (hd : d ≠ 0) (hlt : lapMean d .b bB < lapMean d .a bA)
     (huA : 6 * d * lapMean d .a bA < 1) (v : Vertex d) :
     IsLexChoice (weight d) (twoLapMean d bA bB) (twoLapBias d bA 2 bB 5 (.ofWord bB))
       (pairShape bA 2 true bB 5 true (.ofWord bB)).strategy
-      (lapShape .a bA 3 (.ofCompleteLap bB)).strategy v := by
-  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hd
-  have hμ1 : lapMean d .b bB < 1 / 6 := by nlinarith
-  have hμA0 := lapMean_a_nonneg (d := d) (b := bA)
-  have hμA1 : lapMean d .a bA < 1 / 6 := by nlinarith
-  have hu0 : 0 ≤ 6 * (d : ℝ) * lapMean d .b bB := mul_nonneg (by positivity) hμ0
-  have hσA : (pairShape bA 2 true bB 5 true (.ofWord bB : GateShape d)).ring .a =
-      .lap bA 2 true := rfl
-  have hσA' : (lapShape .a bA 3 (.ofCompleteLap bB) : Shape d).ring .a =
-      .lap bA (2 + 1) true := by
-    simp [lapShape]
-  have hσB' : (lapShape .a bA 3 (.ofCompleteLap bB) : Shape d).ring .b = .exits := by
-    simp [lapShape]
-  cases v with
-  | lane r k p j =>
-    cases r with
-    | a =>
-      refine isLexChoice_of_biasChoice_update (x := (Move.exit .a k p j).target) hlt
-        (forall_source_eq_lane.2 ⟨le_rfl, twoLapMean_advanceTarget_a.le, hlt.le⟩) ?_
-        (biasChoice_lane_of_laneBias (X := lapRoot d .a bA) (H := lapHead d .a bA) hσA hσA' j
-          (fun j' => by rw [update_of_ne (by simp [Move.target])]; rfl)
-          (by rw [update_of_ne (by simp [Move.target])]; rfl) lapRoot_eq hμA0 (by linarith)
-          (lastReward_ge _ _ _) (lastReward_ge _ _ _) (constAppraisal_update_lt _ _))
-      rw [Shape.move_lane_of_lap hσA']
-      split_ifs
-      · simp only [Move.target]
-        exact twoLapMean_advanceTarget_a
-      · rfl
-    | b =>
-      refine Or.inl (isStrictLexMax_of_mean_lt ?_)
-      rw [Shape.move_lane_of_exits hσB']
-      refine forall_source_eq_lane.2 ⟨fun _ => hlt, fun _ => ?_, fun h => absurd rfl h⟩
-      simp only [Move.target, twoLapMean_advanceTarget_b]
-      exact hlt
-  | head r k =>
-    cases r with
-    | a =>
-      refine isLexChoice_of_biasChoice_update (x := (Move.headExit .a k).target) hlt
-        (forall_source_eq_head.2 ⟨le_rfl, le_rfl, hlt.le⟩) ?_
-        (biasChoice_head_of_laneBias (X := lapRoot d .a bA) (H := lapHead d .a bA) (s := 2)
-          hσA' (Or.inl rfl) (fun q => by rw [update_of_ne (by simp [Move.target])]; rfl)
-          lapRoot_eq (by norm_num) (by linarith) (lastReward_ge _ _ _)
-          (constAppraisal_update_lt _ _))
-      rw [Shape.move_head_of_lap hσA', ite_eq_left (Or.inl rfl)]
-      rfl
-    | b =>
-      refine Or.inl (isStrictLexMax_of_mean_lt ?_)
-      rw [Shape.move_head_of_exits hσB']
-      exact forall_source_eq_head.2 ⟨fun _ => hlt, fun _ => hlt, fun h => absurd rfl h⟩
-  | laneGate i p j =>
-    have hi := i.isLt
-    refine isLexChoice_of_biasChoice_top (forall_source_eq_laneGate.2 ⟨le_rfl, le_rfl⟩) ?_ ?_
-    · simp only [Shape.move, lapShape]
-      cases (GateShape.ofCompleteLap bB : GateShape d).lane i p <;> rfl
-    · have hsign := gateLane_sign_complete (X := lapRoot d .b bB) (H := lapHead d .b bB) i p
-        (fun _ => lapRoot_eq) (lapRoot_middle_sub (by omega)) hu0 (by linarith)
-      refine biasChoice_laneGate (c := (GateShape.ofCompleteLap bB : GateShape d).lane i p) rfl ?_
-      cases hc : (GateShape.ofCompleteLap bB : GateShape d).lane i p
-      · simp only [Bool.not_false]
-        rw [constAppraisal_laneGateMove_true, constAppraisal_laneGateMove_false]
-        have := hsign.2 hc
-        simp only [twoLapBias, lapLane, val_firstBlock, val_middleBlock, Fin.val_zero]
-        linarith
-      · simp only [Bool.not_true]
-        rw [constAppraisal_laneGateMove_true, constAppraisal_laneGateMove_false]
-        have := hsign.1 hc
-        simp only [twoLapBias, lapLane, val_firstBlock, val_middleBlock, Fin.val_zero]
-        linarith
-  | headGate i =>
-    have hi := i.isLt
-    refine isLexChoice_of_biasChoice_top (forall_source_eq_headGate.2 ⟨le_rfl, le_rfl⟩) ?_ ?_
-    · simp only [Shape.move, lapShape]
-      cases (GateShape.ofCompleteLap bB : GateShape d).head i <;> rfl
-    · have hsign := gateHead_sign (X := lapRoot d .b bB) i (lapRoot_middle_sub (by omega)) hu0
-        (by linarith)
-      have e1 := lapHead_cyclicPred (d := d) (r := .b) (b := bB) rfl (firstBlock i)
-      have e2 := lapHead_cyclicPred (d := d) (r := .b) (b := bB) rfl (middleBlock i)
-      simp only [val_firstBlock, val_middleBlock] at e1 e2
-      refine biasChoice_headGate (c := (GateShape.ofCompleteLap bB : GateShape d).head i) rfl ?_
-      rw [GateShape.ofCompleteLap_head]
-      cases hc : (GateShape.ofWord bB : GateShape d).head i
-      · simp only [Bool.not_false]
-        rw [constAppraisal_headGateMove_true, constAppraisal_headGateMove_false]
-        simp only [twoLapBias]
-        rw [e1, e2]
-        linarith [hsign.2 hc]
-      · simp only [Bool.not_true]
-        rw [constAppraisal_headGateMove_true, constAppraisal_headGateMove_false]
-        simp only [twoLapBias]
-        rw [e1, e2]
-        linarith [hsign.1 hc]
+      (lapShape .a bA 3 (.ofCompleteLap bB)).strategy v :=
+  (isLexChoiceTie_toA hd hlt hμ0 hu huA v).isLexChoice
 
 end ChangeOfRings
 
@@ -740,11 +835,12 @@ theorem lexBaseShape_succ_of_odd {n : ℕ} (ho : n % 2 = 1) :
   rw [lexBaseShape_of_even (by omega), lexSuffix, ite_eq_right (by omega), lexGate,
     ite_eq_right (by omega), ite_eq_right (by omega), Nat.add_sub_cancel]
 
-/-- **The change of rings, vertex by vertex**: after `3n + 2` steps, `n < 2^(d+1) - 1`, the move
-of the strategy after `3n + 3` steps is a lexicographic choice at every vertex. -/
-theorem isLexChoice_lexPassageShape_two (hd : d ≠ 0) {n : ℕ} (hn : n < passages d)
+/-- **The change of rings, with its ties**: reset ties and gate ties at the mean `0` of the new
+ring, which does not occur, and entry ties. -/
+theorem isLexChoiceTie_lexPassageShape_two (hd : d ≠ 0) {n : ℕ} (hn : n < passages d)
     (v : Vertex d) :
-    IsLexChoice (weight d) (passMean d n) (lexPassBias' d n) (lexPassageShape d n 2).strategy
+    IsLexChoiceTie (weight d) (IsTie (baseMean d (n + 1)) (lexPassageShape d n 2).strategy)
+      (passMean d n) (lexPassBias' d n) (lexPassageShape d n 2).strategy
       (lexBaseShape d (n + 1)).strategy v := by
   have hlt := baseMean_lt_succ hd hn
   obtain ⟨hμ0, hu⟩ := baseMean_bounds hd hn.le
@@ -753,14 +849,22 @@ theorem isLexChoice_lexPassageShape_two (hd : d ≠ 0) {n : ℕ} (hn : n < passa
   · obtain ⟨h1, h2⟩ := lapMean_of_even (d := d) he
     rw [lexPassageShape_two_of_even he, lexBaseShape_succ_of_even he, passMean, lexPassBias',
       ite_eq_left he, ite_eq_left he]
-    rw [← h2] at hμ0' hu'
-    exact isLexChoice_toB hd (by rw [h1, h2]; exact hlt) hμ0' hu' v
+    rw [← h2] at hμ0' hu' ⊢
+    exact isLexChoiceTie_toB hd (by rw [h1, h2]; exact hlt) hμ0' hu' v
   · obtain ⟨h1, h2⟩ := lapMean_of_odd (d := d) ho
     rw [lexPassageShape_two_of_odd ho, lexBaseShape_succ_of_odd ho, passMean, lexPassBias',
       ite_eq_right (by omega), ite_eq_right (by omega)]
     rw [← h1] at hμ0 hu
-    rw [← h2] at hu'
-    exact isLexChoice_toA hd (by rw [h1, h2]; exact hlt) hμ0 hu hu' v
+    rw [← h2] at hu' ⊢
+    exact isLexChoiceTie_toA hd (by rw [h1, h2]; exact hlt) hμ0 hu hu' v
+
+/-- **The change of rings, vertex by vertex**: after `3n + 2` steps, `n < 2^(d+1) - 1`, the move
+of the strategy after `3n + 3` steps is a lexicographic choice at every vertex. -/
+theorem isLexChoice_lexPassageShape_two (hd : d ≠ 0) {n : ℕ} (hn : n < passages d)
+    (v : Vertex d) :
+    IsLexChoice (weight d) (passMean d n) (lexPassBias' d n) (lexPassageShape d n 2).strategy
+      (lexBaseShape d (n + 1)).strategy v :=
+  (isLexChoiceTie_lexPassageShape_two hd hn v).isLexChoice
 
 /-- **The change of rings is a forced lexicographic step**: after `3n + 2` steps,
 `n < 2^(d+1) - 1`, the strategy after `3n + 3` steps, in which every lane vertex and head of the

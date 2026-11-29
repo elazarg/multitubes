@@ -49,6 +49,12 @@ Without a lexicographic move there is no step (`Maths.HowardIteration.not_isLexS
 of forced steps is the only run (`Maths.HowardIteration.IsLexRun.eq_of_forced`,
 `Maths.HowardIteration.IsLexRun.length_eq_of_forced`).
 
+**Ties at kept moves.**  A *lexicographic choice with ties in `T`*
+(`Maths.HowardIteration.IsLexChoiceTie`) records which moves may tie with a kept move: every other
+move has a strictly smaller key or lies in `T`
+(`Maths.HowardIteration.IsLexChoiceTie.lexKey_lt_or`).  A perturbation of the weights that breaks
+those ties in favour of the kept moves keeps the step and makes it strict.
+
 **Comparison with the two-case rule.**  When no vertex has a move to a target of larger mean, in
 particular at a strategy of constant mean, a lexicographic step is exactly a bias step
 (`Maths.HowardIteration.isLexStep_iff_isBiasStep`), hence exactly a step of the two-case rule
@@ -66,6 +72,7 @@ walks have different means: there the two-case rule makes only the mean switches
 * `Maths.HowardIteration.IsStrictLexMax`, `Maths.HowardIteration.IsKeptLexMax` and
   `Maths.HowardIteration.IsLexChoice`: the move of a new strategy at a vertex is the strict
   lexicographic maximizer, or the current move kept at the largest key.
+* `Maths.HowardIteration.IsLexChoiceTie`: a lexicographic choice whose ties lie in a given set.
 
 ## Main results
 
@@ -79,6 +86,9 @@ walks have different means: there the two-case rule makes only the mean switches
   maximizer.
 * `Maths.HowardIteration.isLexChoice_of_top`: the comparison among the moves of largest target
   mean.
+* `Maths.HowardIteration.IsLexChoiceTie.isLexChoice`,
+  `Maths.HowardIteration.IsLexChoiceTie.lexKey_lt_or`,
+  `Maths.HowardIteration.isLexChoiceTie_of_top`: lexicographic choices with ties.
 * `Maths.HowardIteration.not_isLexStep`: **stationarity**.
 * `Maths.HowardIteration.IsLexChoice.congr`: a lexicographic choice depends only on the moves at
   its vertex.
@@ -178,6 +188,16 @@ def IsLexChoice (mean bias : V → ℝ) (choice choice' : G.PositionalStrategy) 
     Prop :=
   IsStrictLexMax weight mean bias choice' vertex ∨
     IsKeptLexMax weight mean bias choice choice' vertex
+
+/-- The move of `choice'` at a vertex is a *lexicographic choice with ties in `T`* from `choice`:
+the strict lexicographic maximizer, or the move of `choice` kept, every other move out of the
+vertex having a smaller key, or the same key and lying in `T`. -/
+def IsLexChoiceTie (T : E → Prop) (mean bias : V → ℝ) (choice choice' : G.PositionalStrategy)
+    (vertex : V) : Prop :=
+  IsStrictLexMax weight mean bias choice' vertex ∨
+    choice' vertex = choice vertex ∧ ∀ edge, G.source edge = vertex → edge ≠ (choice vertex).1 →
+      lexKey G weight mean bias edge < lexKey G weight mean bias (choice vertex).1 ∨
+        lexKey G weight mean bias edge = lexKey G weight mean bias (choice vertex).1 ∧ T edge
 
 end Definitions
 
@@ -472,6 +492,87 @@ theorem isLexChoice_of_top {μ : ℝ} {bias' : V → ℝ} {vertex : V}
     · rw [hkey edge hedge hmean, hsel, heq]
       exact hmax edge hedge
 
+/-! ### Lexicographic choices with ties in a set -/
+
+/-- A lexicographic choice with ties in `T` implies a lexicographic choice. -/
+theorem IsLexChoiceTie.isLexChoice {T : E → Prop} {vertex : V}
+    (h : IsLexChoiceTie weight T mean bias choice choice' vertex) :
+    IsLexChoice weight mean bias choice choice' vertex := by
+  rcases h with h | ⟨heq, h⟩
+  · exact Or.inl h
+  · refine Or.inr ⟨heq, fun edge hedge => ?_⟩
+    by_cases hne : edge = (choice vertex).1
+    · rw [hne]
+    · rcases h edge hedge hne with h | ⟨h, -⟩
+      · exact h.le
+      · exact h.le
+
+/-- A lexicographic choice with ties in a set is one with ties in any larger set. -/
+theorem IsLexChoiceTie.mono {T T' : E → Prop} {vertex : V} (hT : ∀ edge, T edge → T' edge)
+    (h : IsLexChoiceTie weight T mean bias choice choice' vertex) :
+    IsLexChoiceTie weight T' mean bias choice choice' vertex := by
+  rcases h with h | ⟨heq, h⟩
+  · exact Or.inl h
+  · exact Or.inr ⟨heq, fun edge hedge hne =>
+      (h edge hedge hne).imp_right fun h' => ⟨h'.1, hT edge h'.2⟩⟩
+
+/-- **The comparisons of a lexicographic choice with ties.**  Every move other than the move of
+`choice'` has a smaller key, or the same key, lies in `T`, and the move is kept. -/
+theorem IsLexChoiceTie.lexKey_lt_or {T : E → Prop} {vertex : V}
+    (h : IsLexChoiceTie weight T mean bias choice choice' vertex) {edge : E}
+    (hedge : G.source edge = vertex) (hne : edge ≠ (choice' vertex).1) :
+    lexKey G weight mean bias edge < lexKey G weight mean bias (choice' vertex).1 ∨
+      lexKey G weight mean bias edge = lexKey G weight mean bias (choice' vertex).1 ∧ T edge ∧
+        choice' vertex = choice vertex := by
+  rcases h with h | ⟨heq, h⟩
+  · exact Or.inl (h edge hedge hne)
+  · rw [heq] at hne
+    rw [heq]
+    exact (h edge hedge hne).imp_right fun h' => ⟨h'.1, h'.2, rfl⟩
+
+/-- A lexicographic choice with ties depends only on the moves of the two strategies at its
+vertex. -/
+theorem IsLexChoiceTie.congr {T : E → Prop} {choice₁ choice₁' : G.PositionalStrategy} {vertex : V}
+    (h : choice vertex = choice₁ vertex) (h' : choice' vertex = choice₁' vertex)
+    (hc : IsLexChoiceTie weight T mean bias choice choice' vertex) :
+    IsLexChoiceTie weight T mean bias choice₁ choice₁' vertex := by
+  simpa only [IsLexChoiceTie, IsStrictLexMax, h, h'] using hc
+
+/-- **The moves of largest target mean, with ties.**  As
+`Maths.HowardIteration.isLexChoice_of_top`, for lexicographic choices with ties in a set. -/
+theorem isLexChoiceTie_of_top {T : E → Prop} {μ : ℝ} {bias' : V → ℝ} {vertex : V}
+    (hle : ∀ edge, G.source edge = vertex → mean (G.target edge) ≤ μ)
+    (hnext : mean (choice'.next vertex) = μ)
+    (hagree : ∀ edge, G.source edge = vertex → mean (G.target edge) = μ →
+      bias' (G.target edge) = bias (G.target edge))
+    (h : IsLexChoiceTie weight T (fun _ => μ) bias' choice choice' vertex) :
+    IsLexChoiceTie weight T mean bias choice choice' vertex := by
+  have hkey : ∀ edge, G.source edge = vertex → mean (G.target edge) = μ →
+      lexKey G weight mean bias edge = lexKey G weight (fun _ => μ) bias' edge := by
+    intro edge hedge hmean
+    unfold lexKey appraisal
+    rw [hmean, hagree edge hedge hmean]
+  have hsel : lexKey G weight mean bias (choice' vertex).1 =
+      lexKey G weight (fun _ => μ) bias' (choice' vertex).1 :=
+    hkey _ (choice' vertex).2 hnext
+  have hlow : ∀ edge, mean (G.target edge) < μ →
+      lexKey G weight mean bias edge < lexKey G weight mean bias (choice' vertex).1 := by
+    intro edge hlt
+    rw [lexKey_lt_lexKey_iff]
+    exact Or.inl (hlt.trans_eq hnext.symm)
+  rcases h with hbest | ⟨heq, hmax⟩
+  · refine Or.inl fun edge hedge hne => ?_
+    rcases (hle edge hedge).lt_or_eq with hlt | hmean
+    · exact hlow edge hlt
+    · rw [hkey edge hedge hmean, hsel]
+      exact hbest edge hedge hne
+  · refine Or.inr ⟨heq, fun edge hedge hne => ?_⟩
+    rw [← heq]
+    rcases (hle edge hedge).lt_or_eq with hlt | hmean
+    · exact Or.inl (hlow edge hlt)
+    · rw [hkey edge hedge hmean, hsel, heq]
+      exact hmax edge hedge hne
+
 /-- **Stationarity.**  With no mean move and no bias move there is no lexicographic step. -/
 theorem not_isLexStep (hmean : ∀ vertex, ¬HasMeanMove G mean vertex)
     (hbias : ∀ vertex, ¬HasBiasMove G weight mean bias vertex) :
@@ -564,6 +665,33 @@ theorem isLexChoice_update_iff {x w : V} {c : ℝ}
     · exact Or.inr ⟨heq, fun e he => by
         rw [hkey e he, hkey _ (choice w).2]
         exact h e he⟩
+
+/-- A lexicographic choice with ties at a vertex does not see the bias at a vertex that none of
+its moves enters. -/
+theorem isLexChoiceTie_update_iff {T : E → Prop} {x w : V} {c : ℝ}
+    (hx : ∀ edge, G.source edge = w → G.target edge ≠ x) :
+    IsLexChoiceTie weight T mean (Function.update bias x c) choice choice' w ↔
+      IsLexChoiceTie weight T mean bias choice choice' w := by
+  have hkey : ∀ edge, G.source edge = w →
+      lexKey G weight mean (Function.update bias x c) edge = lexKey G weight mean bias edge := by
+    intro edge hedge
+    simp only [lexKey, appraisal, Function.update_of_ne (hx edge hedge)]
+  simp only [IsLexChoiceTie, IsStrictLexMax]
+  constructor
+  · rintro (h | ⟨heq, h⟩)
+    · exact Or.inl fun e he hne => by
+        rw [← hkey e he, ← hkey _ (choice' w).2]
+        exact h e he hne
+    · exact Or.inr ⟨heq, fun e he hne => by
+        rw [← hkey e he, ← hkey _ (choice w).2]
+        exact h e he hne⟩
+  · rintro (h | ⟨heq, h⟩)
+    · exact Or.inl fun e he hne => by
+        rw [hkey e he, hkey _ (choice' w).2]
+        exact h e he hne
+    · exact Or.inr ⟨heq, fun e he hne => by
+        rw [hkey e he, hkey _ (choice w).2]
+        exact h e he hne⟩
 
 end Update
 
@@ -695,6 +823,18 @@ theorem isStrictLexMax_const_iff {μ : ℝ} {vertex : V} :
         appraisal G weight (fun _ => μ) bias edge <
           appraisal G weight (fun _ => μ) bias (choice' vertex).1 := by
   simp only [IsStrictLexMax, lexKey_lt_lexKey_iff, lt_irrefl, true_and, false_or]
+
+/-- At a constant mean the keys compare as the appraisals. -/
+theorem lexKey_const_lt_iff {μ : ℝ} {edge edge' : E} :
+    lexKey G weight (fun _ => μ) bias edge < lexKey G weight (fun _ => μ) bias edge' ↔
+      appraisal G weight (fun _ => μ) bias edge < appraisal G weight (fun _ => μ) bias edge' := by
+  simp only [lexKey_lt_lexKey_iff, lt_irrefl, true_and, false_or]
+
+/-- At a constant mean two keys agree exactly when the appraisals agree. -/
+theorem lexKey_const_eq_iff {μ : ℝ} {edge edge' : E} :
+    lexKey G weight (fun _ => μ) bias edge = lexKey G weight (fun _ => μ) bias edge' ↔
+      appraisal G weight (fun _ => μ) bias edge = appraisal G weight (fun _ => μ) bias edge' := by
+  simp only [lexKey, toLex_inj, Prod.mk.injEq, true_and]
 
 /-- At a constant mean the move kept at the largest key is the move of largest appraisal. -/
 theorem isKeptLexMax_const_iff {μ : ℝ} {vertex : V} :

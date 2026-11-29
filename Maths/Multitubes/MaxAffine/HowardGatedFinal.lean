@@ -53,6 +53,9 @@ heads of `A` but the last.
   walks.
 * `Maths.HowardGated.biasChoice_switch_of_lt_five`: the heads of `B` switch, for any opposite
   suffix length below `5` of `A`.
+* `Maths.HowardGated.biasChoiceTie_stay`, `Maths.HowardGated.biasChoiceTie_switch_of_lt_five`,
+  `Maths.HowardGated.biasChoiceTie_complete`, `Maths.HowardGated.biasChoiceTie_switchA`: the final
+  steps with their ties, entry ties at the heads of `B` entering the first group.
 * `Maths.HowardGated.isStep_runStrategy_passages`, `Maths.HowardGated.isStep_finalStrategy`:
   **the six final steps are forced**.
 * `Maths.HowardGated.not_hasBiasMove_finalStrategy`,
@@ -142,6 +145,24 @@ theorem biasChoice_openA_ring (hd : d ≠ 0) {sA sB : ℕ} (hsA : sA < 5) {σ' :
       (pairShape b' sA false b sB true (.ofWord b)) σ' (.head .a k) :=
   biasChoice_growA_ring hd hsA hσ' hb' hopp hμ0 hu (.inr ⟨rfl, hlt⟩)
 
+/-- **Ring `A` while its open lap grows and stays open, with its ties**: the statement of
+`Maths.HowardGated.biasChoice_openA_ring` with ties only at the mean `0`, which are reset ties. -/
+theorem biasChoiceTie_openA_ring (hd : d ≠ 0) {sA sB : ℕ} (hsA : sA < 5) {σ' : Shape d}
+    (hσ' : σ'.ring .a = .lap b' (sA + 1) false)
+    (hb' : ∀ i, b' i = if zerosBelow b i = 0 then !b i else b i)
+    (hopp : ∀ i : Fin (Side.a.size d), buildRoot d b sB i (!b' i) < buildTop d b i - 7)
+    (hμ0 : 0 ≤ lapMean d .b b) (hu : 6 * d * lapMean d .b b < 1)
+    (hlt : lapMean d .a b' < lapMean d .b b) :
+    (∀ k p j, BiasChoiceTie (fun e => lapMean d .b b = 0 ∧
+        ResetTie (pairShape b' sA false b sB true (.ofWord b)).strategy e)
+      (lapMean d .b b) (openBiasA d b' sA b sB (.ofWord b) (lastHeadA d b))
+      (pairShape b' sA false b sB true (.ofWord b)) σ' (.lane .a k p j)) ∧
+    ∀ k, BiasChoiceTie (fun e => lapMean d .b b = 0 ∧
+        ResetTie (pairShape b' sA false b sB true (.ofWord b)).strategy e)
+      (lapMean d .b b) (openBiasA d b' sA b sB (.ofWord b) (lastHeadA d b))
+      (pairShape b' sA false b sB true (.ofWord b)) σ' (.head .a k) :=
+  biasChoiceTie_growA_ring hd hsA hσ' hb' hopp hμ0 hu (.inr ⟨rfl, hlt⟩)
+
 /-- **The open lap of `A` grows and stays open**: under the hypotheses of
 `Maths.HowardGated.biasChoice_openA_ring`, with resetting opposite roots in `B`, the bias step
 condition from `pairShape b' sA false b sB true (GateShape.ofWord b)` to
@@ -155,6 +176,18 @@ theorem biasChoice_stay (hd : d ≠ 0) {sA sB : ℕ} (hsA : sA < 5) (hsB : sB < 
       (pairShape b' sA false b sB true (.ofWord b))
       (pairShape b' (sA + 1) false b (sB + 1) true (.ofWord b)) v :=
   biasChoice_growA hd hsA hsB hb' hμ0 hu (.inr ⟨rfl, hlt⟩) v
+
+/-- **The open lap of `A` grows and stays open, with its ties**: the statement of
+`Maths.HowardGated.biasChoice_stay` with ties only at the mean `0`, reset ties and gate ties. -/
+theorem biasChoiceTie_stay (hd : d ≠ 0) {sA sB : ℕ} (hsA : sA < 5) (hsB : sB < 5)
+    (hb' : ∀ i, b' i = if zerosBelow b i = 0 then !b i else b i)
+    (hμ0 : 0 ≤ lapMean d .b b) (hu : 6 * d * lapMean d .b b < 1)
+    (hlt : lapMean d .a b' < lapMean d .b b) (v : Vertex d) :
+    BiasChoiceTie (IsTie (lapMean d .b b) (pairShape b' sA false b sB true (.ofWord b)).strategy)
+      (lapMean d .b b) (openBiasA d b' sA b sB (.ofWord b) (lastHeadA d b))
+      (pairShape b' sA false b sB true (.ofWord b))
+      (pairShape b' (sA + 1) false b (sB + 1) true (.ofWord b)) v :=
+  biasChoiceTie_growA hd hsA hsB hb' hμ0 hu (.inr ⟨rfl, hlt⟩) v
 
 end Stay
 
@@ -210,16 +243,16 @@ theorem lastReward_b_true_lt_false {m : ℕ} (hm : 2 * d ≤ m) (hm' : m < 3 * d
   simp only [lastReward, h1, h2, ite_true, ite_false]
   linarith
 
-/-- **The heads of `B` switch, for any opposite suffix length `sA < 5` of `A`**: when `b` is the
-word of ones and `b'` the next word, of smaller mean on `A`, the bias step condition from
-`pairShape b' sA false b 5 true (GateShape.ofWord b)`, whose lanes of `B` are complete, to
-`tailShape b' (sA + 1) GateShape.second` holds at every vertex. -/
-theorem biasChoice_switch_of_lt_five (hd : d ≠ 0) {sA : ℕ} (hsA : sA < 5)
+/-- **The heads of `B` switch, with their ties**: under the hypotheses of
+`Maths.HowardGated.biasChoice_switch_of_lt_five` the bias step condition holds with ties that are
+entry ties at the heads of `B` entering the first group, or occur at the mean `0`. -/
+theorem biasChoiceTie_switch_of_lt_five (hd : d ≠ 0) {sA : ℕ} (hsA : sA < 5)
     (hones : ∀ i, i < d → b i = true)
     (hb' : ∀ i, b' i = if zerosBelow b i = 0 then !b i else b i)
     (hμ0 : 0 ≤ lapMean d .b b) (hu : 6 * d * lapMean d .b b < 1)
     (hlt : lapMean d .a b' < lapMean d .b b) (v : Vertex d) :
-    BiasChoice (lapMean d .b b) (openBiasA d b' sA b 5 (.ofWord b) (lastHeadA d b))
+    BiasChoiceTie (IsTie (lapMean d .b b) (pairShape b' sA false b 5 true (.ofWord b)).strategy)
+      (lapMean d .b b) (openBiasA d b' sA b 5 (.ofWord b) (lastHeadA d b))
       (pairShape b' sA false b 5 true (.ofWord b)) (tailShape b' (sA + 1) .second) v := by
   have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hd
   have hμ1 : lapMean d .b b < 1 / 6 := by nlinarith
@@ -249,16 +282,16 @@ theorem biasChoice_switch_of_lt_five (hd : d ≠ 0) {sA : ℕ} (hsA : sA < 5)
   have hlane5 : ∀ (k : ℕ) (q : Bool) (j : ℕ), lapLane d .b b 5 k q j =
       lapHead d .b b k + lastReward d .b k q - (5 - j) * lapMean d .b b := fun k q j =>
     laneBias_five lapRoot_eq
-  obtain ⟨hal, hah⟩ := biasChoice_openA_ring (b := b) (b' := b') (sB := 5) hd
+  obtain ⟨hal, hah⟩ := biasChoiceTie_openA_ring (b := b) (b' := b') (sB := 5) hd
     hsA (σ' := tailShape b' (sA + 1) .second) rfl hb'
     (fun i => buildRoot_lt_of_ones hones hb' hu i) hμ0 hu hlt
   cases v with
   | lane r k p j =>
     cases r with
-    | a => exact hal k p j
+    | a => exact (hal k p j).mono (fun e he => Or.inl ⟨he.1, Or.inl he.2⟩)
     | b =>
       have hk : (k : ℕ) < 3 * d := k.isLt
-      refine biasChoice_lane_full j (H := lapHead d .b b k)
+      refine biasChoiceTie_lane_full j (H := lapHead d .b b k)
         (Shape.move_lane_of_tailRingB rfl k p j) (fun j' => hlane5 _ _ _) rfl hμ0
         (by linarith) (hrB _ _) ?_
       rw [constAppraisal_exit_b]
@@ -273,7 +306,7 @@ theorem biasChoice_switch_of_lt_five (hd : d ≠ 0) {sA : ℕ} (hsA : sA < 5)
       linarith
   | head r k =>
     cases r with
-    | a => exact hah k
+    | a => exact (hah k).mono (fun e he => Or.inl ⟨he.1, Or.inl he.2⟩)
     | b =>
       have hk : (k : ℕ) < 3 * d := k.isLt
       have hk' : (k : ℝ) + 1 ≤ 3 * d := by exact_mod_cast hk
@@ -305,16 +338,20 @@ theorem biasChoice_switch_of_lt_five (hd : d ≠ 0) {sA : ℕ} (hsA : sA < 5)
           have hsz : Side.b.size d = 3 * d := rfl
           rw [val_cyclicSucc]
           split_ifs <;> omega
-        refine biasChoice_head_keep (m := .enter .b k true) ?_ hσ ?_ le_rfl ?_
+        refine biasChoiceTie_head_keep (m := .enter .b k true) ?_ hσ (fun _ => ?_)
+          (fun h => absurd rfl h) (fun _ => Or.inl ?_)
         · rw [Shape.move_head_of_tailRingB rfl, decide_tail_eq_true hc]
         · rw [henter, henter]
-          linarith [lastReward_b_false_le_true (d := d) hsk2]
+          refine (show _ ≤ _ by
+            linarith [lastReward_b_false_le_true (d := d) hsk2]).lt_or_eq.imp_right
+              fun h => ⟨h, Or.inr ⟨.b, k, rfl, hσ, fun q j => ?_⟩⟩
+          rw [Shape.strategy_apply, Shape.move_lane_of_lap rfl, ite_eq_left (Or.inr (by omega))]
         · rw [henter]
           linarith [hexit, hrB ((cyclicSucc k : Fin (Side.b.size d)) : ℕ) true]
       · have hsucc : ((cyclicSucc k : Fin (Side.b.size d)) : ℕ) = k + 1 := by
           rw [val_cyclicSucc, ite_eq_left (show (k : ℕ) + 1 < Side.b.size d by
             simp only [Side.size_b]; omega)]
-        refine biasChoice_head_enter (q := false) ?_ ?_ ?_
+        refine biasChoiceTie_head_enter (q := false) ?_ ?_ ?_
         · rw [Shape.move_head_of_tailRingB rfl,
             decide_tail_eq_false (k := (k : ℕ)) (by omega) (by omega)]
         · rw [henter, henter, Bool.not_false, hsucc]
@@ -332,7 +369,7 @@ theorem biasChoice_switch_of_lt_five (hd : d ≠ 0) {sA : ℕ} (hsA : sA < 5)
     have hr1 : lastReward d .b (d + i) p ≤ 0 := by
       rw [lastReward_b_middle hi]
       cases p <;> norm_num
-    refine biasChoice_laneGate (c := true) rfl ?_
+    refine biasChoiceTie_laneGate (c := true) rfl ?_
     simp only [Bool.not_true]
     rw [constAppraisal_laneGateMove_true, constAppraisal_laneGateMove_false]
     simp only [openBiasA, val_firstBlock, val_middleBlock, Fin.val_zero]
@@ -346,13 +383,26 @@ theorem biasChoice_switch_of_lt_five (hd : d ≠ 0) {sA : ℕ} (hsA : sA < 5)
     have e1 := lapHead_cyclicPred (d := d) (r := .b) (b := b) rfl (firstBlock i)
     have e2 := lapHead_cyclicPred (d := d) (r := .b) (b := b) rfl (middleBlock i)
     simp only [val_firstBlock, val_middleBlock] at e1 e2
-    refine biasChoice_headGate (c := true) rfl ?_
+    refine biasChoiceTie_headGate (c := true) rfl ?_
     simp only [Bool.not_true]
     rw [constAppraisal_headGateMove_true, constAppraisal_headGateMove_false]
     simp only [openBiasA]
     rw [e1, e2]
     push_cast at hdiff
     linarith
+
+/-- **The heads of `B` switch, for any opposite suffix length `sA < 5` of `A`**: when `b` is the
+word of ones and `b'` the next word, of smaller mean on `A`, the bias step condition from
+`pairShape b' sA false b 5 true (GateShape.ofWord b)`, whose lanes of `B` are complete, to
+`tailShape b' (sA + 1) GateShape.second` holds at every vertex. -/
+theorem biasChoice_switch_of_lt_five (hd : d ≠ 0) {sA : ℕ} (hsA : sA < 5)
+    (hones : ∀ i, i < d → b i = true)
+    (hb' : ∀ i, b' i = if zerosBelow b i = 0 then !b i else b i)
+    (hμ0 : 0 ≤ lapMean d .b b) (hu : 6 * d * lapMean d .b b < 1)
+    (hlt : lapMean d .a b' < lapMean d .b b) (v : Vertex d) :
+    BiasChoice (lapMean d .b b) (openBiasA d b' sA b 5 (.ofWord b) (lastHeadA d b))
+      (pairShape b' sA false b 5 true (.ofWord b)) (tailShape b' (sA + 1) .second) v :=
+  (biasChoiceTie_switch_of_lt_five hd hsA hones hb' hμ0 hu hlt v).biasChoice
 
 /-- **The heads of `B` switch**: when `b` is the word of ones and `b'` the next word, of smaller
 mean on `A`, the bias step condition from `pairShape b' 3 false b 5 true (GateShape.ofWord b)`,
@@ -650,11 +700,12 @@ theorem isStep_runStrategy_passages (hd : d ≠ 0) :
   exact isStep_and_forced_of_forall_biasChoice (isMeanBias_lapShape .b _ _ _)
     (biasChoice_open_toA hd hb' hμ0 hu) (exists_move_ne_open_toA hd)
 
-/-- **The steps after `3P + 4` steps**: the last suffix of `A` completes and the private gates
-become final. -/
-theorem biasChoice_complete (hd : 2 ≤ d) (a : ℕ → Bool) (v : Vertex d) :
-    BiasChoice (tailMean d) (tailBias d a 4 .second (tailLast d 8)) (tailShape a 4 .second)
-      (tailShape a 5 (.final d)) v := by
+/-- **The steps after `3P + 4` steps, with their ties**: the only ties are entry ties at the
+heads of `B` entering the first group. -/
+theorem biasChoiceTie_complete (hd : 2 ≤ d) (a : ℕ → Bool) (v : Vertex d) :
+    BiasChoiceTie (IsTie (tailMean d) (tailShape a 4 .second).strategy) (tailMean d)
+      (tailBias d a 4 .second (tailLast d 8)) (tailShape a 4 .second) (tailShape a 5 (.final d))
+      v := by
   have hd0 : d ≠ 0 := by omega
   have he8 : (8 : ℝ) ≤ 6 * d + 8 := by
     have : (0 : ℝ) ≤ d := Nat.cast_nonneg _
@@ -664,26 +715,34 @@ theorem biasChoice_complete (hd : 2 ≤ d) (a : ℕ → Bool) (v : Vertex d) :
   | lane r k p j =>
     cases r with
     | a =>
-      refine biasChoice_tail_lane_a (by norm_num) (fun i p => (laneScore_second i p).le)
+      refine biasChoiceTie_tail_lane_a (by norm_num) (fun i p => (laneScore_second i p).le)
         (fun k p j => ?_) k p j
       rw [Shape.move_lane_of_lap hσ'a, ite_eq_left (Or.inr (by omega))]
-    | b => exact biasChoice_tail_lane_b hd0 he8 rfl k p j
+    | b => exact biasChoiceTie_tail_lane_b hd0 he8 rfl k p j
   | head r k =>
     cases r with
     | a =>
       by_cases hk : (k : ℕ) + 1 < d
-      · exact biasChoice_tail_head_a_keep (by norm_num) headScore_second hσ'a k hk
-      · exact biasChoice_tail_head_a_last hd0 headScore_second hσ'a k
+      · exact biasChoiceTie_tail_head_a_keep (by norm_num) headScore_second hσ'a k hk
+      · exact biasChoiceTie_tail_head_a_last hd0 headScore_second hσ'a k
           (by have := k.isLt; simp only [Side.size_a] at this; omega)
-    | b => exact biasChoice_tail_head_b hd0 he8 rfl k
-  | laneGate i p j => exact biasChoice_tail_laneGate hd _ rfl i p j
-  | headGate i => exact biasChoice_tail_headGate hd _ rfl i
+    | b => exact (biasChoiceTie_tail_head_b hd0 he8 rfl k).mono (fun e he => Or.inr he)
+  | laneGate i p j => exact biasChoiceTie_tail_laneGate hd _ rfl i p j
+  | headGate i => exact biasChoiceTie_tail_headGate hd _ rfl i
 
-/-- **The heads of `A` switch to lane one**, from the tail shape of `a` with complete lanes and
-final gates to that of a word `a'` whose bits `1, …, d - 1` are one. -/
-theorem biasChoice_switchA (hd : 2 ≤ d) (a a' : ℕ → Bool)
+/-- **The steps after `3P + 4` steps**: the last suffix of `A` completes and the private gates
+become final. -/
+theorem biasChoice_complete (hd : 2 ≤ d) (a : ℕ → Bool) (v : Vertex d) :
+    BiasChoice (tailMean d) (tailBias d a 4 .second (tailLast d 8)) (tailShape a 4 .second)
+      (tailShape a 5 (.final d)) v :=
+  (biasChoiceTie_complete hd a v).biasChoice
+
+/-- **The heads of `A` switch to lane one, with their ties**: the only ties are entry ties at
+the heads of `B` entering the first group. -/
+theorem biasChoiceTie_switchA (hd : 2 ≤ d) (a a' : ℕ → Bool)
     (ha' : ∀ i, 0 < i → i < d → a' i = true) (v : Vertex d) :
-    BiasChoice (tailMean d) (tailBias d a 5 (.final d) (tailLast d (6 * d * tailMean d)))
+    BiasChoiceTie (IsTie (tailMean d) (tailShape a 5 (.final d)).strategy) (tailMean d)
+      (tailBias d a 5 (.final d) (tailLast d (6 * d * tailMean d)))
       (tailShape a 5 (.final d)) (tailShape a' 5 (.final d)) v := by
   have hd0 : d ≠ 0 := by omega
   have he8 : 6 * (d : ℝ) * tailMean d ≤ 6 * d + 8 := by
@@ -695,19 +754,27 @@ theorem biasChoice_switchA (hd : 2 ≤ d) (a a' : ℕ → Bool)
   | lane r k p j =>
     cases r with
     | a =>
-      refine biasChoice_tail_lane_a (by norm_num) (laneScore_final_le hd) (fun k p j => ?_) k p j
+      refine biasChoiceTie_tail_lane_a (by norm_num) (laneScore_final_le hd) (fun k p j => ?_) k p j
       rw [Shape.move_lane_of_lap hσ'a, ite_eq_left (Or.inr (by omega))]
-    | b => exact biasChoice_tail_lane_b hd0 he8 rfl k p j
+    | b => exact biasChoiceTie_tail_lane_b hd0 he8 rfl k p j
   | head r k =>
     cases r with
     | a =>
       by_cases hk : (k : ℕ) + 1 < d
-      · exact biasChoice_tail_head_a_switch headScore_final hσ'a ha' k hk
-      · exact biasChoice_tail_head_a_last hd0 headScore_final hσ'a k
+      · exact biasChoiceTie_tail_head_a_switch headScore_final hσ'a ha' k hk
+      · exact biasChoiceTie_tail_head_a_last hd0 headScore_final hσ'a k
           (by have := k.isLt; simp only [Side.size_a] at this; omega)
-    | b => exact biasChoice_tail_head_b hd0 he8 rfl k
-  | laneGate i p j => exact biasChoice_tail_laneGate hd _ rfl i p j
-  | headGate i => exact biasChoice_tail_headGate hd _ rfl i
+    | b => exact (biasChoiceTie_tail_head_b hd0 he8 rfl k).mono (fun e he => Or.inr he)
+  | laneGate i p j => exact biasChoiceTie_tail_laneGate hd _ rfl i p j
+  | headGate i => exact biasChoiceTie_tail_headGate hd _ rfl i
+
+/-- **The heads of `A` switch to lane one**, from the tail shape of `a` with complete lanes and
+final gates to that of a word `a'` whose bits `1, …, d - 1` are one. -/
+theorem biasChoice_switchA (hd : 2 ≤ d) (a a' : ℕ → Bool)
+    (ha' : ∀ i, 0 < i → i < d → a' i = true) (v : Vertex d) :
+    BiasChoice (tailMean d) (tailBias d a 5 (.final d) (tailLast d (6 * d * tailMean d)))
+      (tailShape a 5 (.final d)) (tailShape a' 5 (.final d)) v :=
+  (biasChoiceTie_switchA hd a a' ha' v).biasChoice
 
 /-- **The final steps are forced**: for `1 ≤ s ≤ 5` every step from the strategy after `3P + s`
 steps leads to the strategy after `3P + s + 1` steps, and it is a step. -/

@@ -25,7 +25,10 @@ determinant is `g`, so for `g > 0` and `λ b < 1 - g` the conjugate map is stric
 and strictly concave on `[0, ∞)` (`Maths.Transport.strictMonoOn_mobius_affineConjMatrix`,
 `Maths.Transport.strictConcaveOn_mobius_affineConjMatrix`); the choice `λ = 1 / (2 S)` with
 `S (1 - g e) > b e` gives both
-(`Maths.Transport.strictMonoOn_and_strictConcaveOn_affineConjMatrix_inv_two_mul`).
+(`Maths.Transport.strictMonoOn_and_strictConcaveOn_affineConjMatrix_inv_two_mul`).  A matrix with
+positive entries and positive determinant `AD > BC` is a positive multiple of a Riccati matrix
+`!![r g, r q; g, q + r]`, with `r = A / C`, `k = r / (D - B / r)`, `g = k C` and `q = k B / r`, and
+a common factor does not change the Möbius map (`Maths.Transport.exists_riccati_of_pos`).
 
 The *conjugate network* (`Maths.Transport.chartConjugate`) has these Möbius maps, extended to
 `[0, ∞]`, and the floors `h (ℓ v)` (`Maths.Transport.chartLower`); zero floors stay zero
@@ -56,6 +59,9 @@ at every family the run visits (`Maths.Transport.IsHowardRule.chartRule_chartFam
 ## Main results
 
 * `Maths.Transport.mobius_affineConjMatrix_mobiusChart`: **the conjugation identity**.
+* `Maths.Transport.exists_riccati_of_pos`: **the Riccati normal form**: a matrix with positive
+  off-diagonal entries, a positive upper left entry and a positive determinant has the Möbius map
+  of a Riccati matrix `!![r g, r q; g, q + r]` with `g, q, r > 0`.
 * `Maths.Transport.isNonnegMobius_affineConjMatrix`,
   `Maths.Transport.strictMonoOn_mobius_affineConjMatrix`,
   `Maths.Transport.strictConcaveOn_mobius_affineConjMatrix`, and
@@ -75,11 +81,6 @@ at every family the run visits (`Maths.Transport.IsHowardRule.chartRule_chartFam
 The conjugate network is defined for every rate, slope and shift, through
 `Maths.Transport.ennrealExtension`; only its values on the chart of the box enter the results,
 which hold whatever it does elsewhere.
-
-## TODO
-
-* The normal form of a positive matrix with positive determinant as a multiple of a Riccati
-  matrix.
 
 ## Tags
 
@@ -276,6 +277,37 @@ theorem strictMonoOn_and_strictConcaveOn_affineConjMatrix_inv_two_mul {bound : �
     nlinarith
   exact ⟨strictMonoOn_mobius_affineConjMatrix hrate.le hslope hshift hkey.le (by linarith),
     strictConcaveOn_mobius_affineConjMatrix hrate hslope hshift hkey⟩
+
+/-- **The Riccati normal form.**  A matrix `!![A, B; C, D]` with `A, B, C > 0` and positive
+determinant `AD - BC`, so that `D > 0` too, has the Möbius map of the Riccati matrix
+`!![r g, r q; g, q + r]` for some `g, q, r > 0`: with `r = A / C` and `k = r / (D - B / r)`, the
+matrix is `k⁻¹` times the Riccati matrix of `g = k C` and `q = k B / r`. -/
+theorem exists_riccati_of_pos {M : Matrix (Fin 2) (Fin 2) ℝ} (h00 : 0 < M 0 0) (h01 : 0 < M 0 1)
+    (h10 : 0 < M 1 0) (hdet : M 0 1 * M 1 0 < M 0 0 * M 1 1) :
+    ∃ g q r : ℝ, 0 < g ∧ 0 < q ∧ 0 < r ∧ mobius M = mobius !![r * g, r * q; g, q + r] := by
+  set A := M 0 0
+  set B := M 0 1
+  set C := M 1 0
+  set D := M 1 1
+  set r := A / C with hr_def
+  have hr : 0 < r := div_pos h00 h10
+  have hrC : r * C = A := div_mul_cancel₀ A h10.ne'
+  have hDr : 0 < D - B / r := by
+    rw [hr_def, div_div_eq_mul_div, sub_pos, div_lt_iff₀ h00]
+    linarith
+  set k := r / (D - B / r) with hk_def
+  have hk : 0 < k := div_pos hr hDr
+  have hkr : k * (D - B / r) = r := div_mul_cancel₀ r hDr.ne'
+  refine ⟨k * C, k * B / r, r, mul_pos hk h10, div_pos (mul_pos hk h01) hr, hr,
+    funext fun x => ?_⟩
+  have e1 : r * (k * C) * x + r * (k * B / r) = k * (A * x + B) := by
+    rw [← hrC]
+    field_simp
+  have e2 : k * C * x + (k * B / r + r) = k * (C * x + D) := by
+    linear_combination (-1 : ℝ) * hkr
+  change (A * x + B) / (C * x + D) =
+    (r * (k * C) * x + r * (k * B / r)) / (k * C * x + (k * B / r + r))
+  rw [e1, e2, mul_div_mul_left _ _ hk.ne']
 
 /-! ### The chart on `[0, ∞]` -/
 

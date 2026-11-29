@@ -52,6 +52,8 @@ after `3P + 5` steps of the two-case rule.
   after `3P + 3` steps**.
 * `Maths.HowardGated.isLexChoice_fromExcept`, `Maths.HowardGated.isLexStep_fromExcept`: **the
   step after `3P + 4` steps**.
+* `Maths.HowardGated.isLexChoiceTie_toExcept`, `Maths.HowardGated.isLexChoiceTie_fromExcept`: the
+  two steps with their ties, entry ties at the heads of `B`.
 
 ## Tags
 
@@ -156,14 +158,14 @@ theorem hasDistinctCycleMeans_lexExcept (hd : d ≠ 0) (k : Fin (Side.a.size d))
 
 /-! ### The step after `3P + 3` steps -/
 
-/-- **The lanes of `A` with opposite suffix length three at the end of the run**: every vertex
-but a root of lane one in the last block, where the comparison differs, keeps advancing, starts
-advancing or keeps resetting, when every lane gate scores at most `e`. -/
-theorem biasChoice_tail_lane_a_three {a : ℕ → Bool} {g : GateShape d} {e : ℝ}
+/-- **The lanes of `A` with opposite suffix length three at the end of the run, strictly**: the
+statement of `Maths.HowardGated.biasChoice_tail_lane_a_three` with ties in any set, since the
+mean `ρ` is positive. -/
+theorem biasChoiceTie_tail_lane_a_three {T : Move d → Prop} {a : ℕ → Bool} {g : GateShape d} {e : ℝ}
     (hle : ∀ i p, laneScore d g i p ≤ e) {σ' : Shape d} (hσ' : σ'.ring .a = .lap a 4 false)
     (k : Fin (Side.a.size d)) (p : Bool) (j : Fin 5)
     (hv : p = a k ∨ 1 ≤ (j : ℕ) ∨ (k : ℕ) + 1 < d) :
-    BiasChoice (tailMean d) (tailBias d a 3 g (tailLast d e)) (tailShape a 3 g) σ'
+    BiasChoiceTie T (tailMean d) (tailBias d a 3 g (tailLast d e)) (tailShape a 3 g) σ'
       (.lane .a k p j) := by
   have hk : (k : ℕ) < d := k.isLt
   have hρ0 := tailMean_pos (d := d)
@@ -173,10 +175,11 @@ theorem biasChoice_tail_lane_a_three {a : ℕ → Bool} {g : GateShape d} {e : �
   have hH := tail_openHead_ge (a := a) (e := e) k hk
   have hr := selReward_a_nonneg (d := d) (b := a) k
   have hrp := lastReward_a_nonneg (d := d) k p
-  refine biasChoice_lane_of_laneBias' (b := a) (s := 3) (X := openRoot d .a a (tailMean d)
+  refine (biasChoiceTie_lane_of_laneBias' (b := a) (s := 3) (X := openRoot d .a a (tailMean d)
     (tailLast d e)) (H := openHead d .a a (tailMean d) (tailLast d e)) j
     (Shape.move_lane_of_lap rfl k p j) (Shape.move_lane_of_lap hσ' k p j) (fun _ => rfl) rfl
-    openRoot_eq hρ0.le hρ1.le (lastReward_ge _ _ _) (le_trans (by norm_num) hr) ?_
+    openRoot_eq hρ0.le hρ1.le (lastReward_ge _ _ _) (le_trans (by norm_num) hr) ?_).mono
+    fun _ h => absurd h hρ0.ne'
   rw [tail_exit_a, openRoot_eq]
   have := hle k p
   split_ifs with h1 h2
@@ -190,14 +193,23 @@ theorem biasChoice_tail_lane_a_three {a : ℕ → Bool} {g : GateShape d} {e : �
     have hH' := tail_openHead_gt (a := a) (e := e) k hk1
     linarith
 
-/-- **The step after `3P + 3` steps, vertex by vertex**: from the tail shape of the word of zeros
-with opposite suffix length three and the second moves of the gates, the move of
-`lexExceptStrategy` is a lexicographic choice at every vertex; at the exceptional root the exit
-is the strict lexicographic maximizer. -/
-theorem isLexChoice_toExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k : ℕ) + 1 = d)
+/-- **The lanes of `A` with opposite suffix length three at the end of the run**: every vertex
+but a root of lane one in the last block, where the comparison differs, keeps advancing, starts
+advancing or keeps resetting, when every lane gate scores at most `e`. -/
+theorem biasChoice_tail_lane_a_three {a : ℕ → Bool} {g : GateShape d} {e : ℝ}
+    (hle : ∀ i p, laneScore d g i p ≤ e) {σ' : Shape d} (hσ' : σ'.ring .a = .lap a 4 false)
+    (k : Fin (Side.a.size d)) (p : Bool) (j : Fin 5)
+    (hv : p = a k ∨ 1 ≤ (j : ℕ) ∨ (k : ℕ) + 1 < d) :
+    BiasChoice (tailMean d) (tailBias d a 3 g (tailLast d e)) (tailShape a 3 g) σ'
+      (.lane .a k p j) :=
+  (biasChoiceTie_tail_lane_a_three (T := fun _ => True) hle hσ' k p j hv).biasChoice
+
+/-- **The step after `3P + 3` steps, with its ties**: entry ties at the heads of `B`. -/
+theorem isLexChoiceTie_toExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k : ℕ) + 1 = d)
     (v : Vertex d) :
-    IsLexChoice (weight d) (fun _ => tailMean d)
-      (tailBias d (word (passages d + 1)) 3 .second (tailLast d 8))
+    IsLexChoiceTie (weight d)
+      (IsTie (tailMean d) (tailShape (word (passages d + 1)) 3 .second).strategy)
+      (fun _ => tailMean d) (tailBias d (word (passages d + 1)) 3 .second (tailLast d 8))
       (tailShape (word (passages d + 1)) 3 .second).strategy (lexExceptStrategy d k) v := by
   have hd0 : d ≠ 0 := by omega
   have hρ0 := tailMean_pos (d := d)
@@ -237,7 +249,7 @@ theorem isLexChoice_toExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k :
     · change constAppraisal d _ _ _ < constAppraisal d _ _ _
       rw [hadv, hexit, tailLast, hk1]
       linarith
-  · refine IsLexChoice.congr rfl (update_of_ne hv _ _).symm (isLexChoice_of_biasChoice
+  · refine IsLexChoiceTie.congr rfl (update_of_ne hv _ _).symm (isLexChoiceTie_of_biasChoiceTie
       (σ' := tailShape (word (passages d + 1)) 4 (.final d)) ?_)
     have he8 : (8 : ℝ) ≤ 6 * d + 8 := by
       have : (0 : ℝ) ≤ d := Nat.cast_nonneg _
@@ -248,7 +260,7 @@ theorem isLexChoice_toExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k :
     | lane r k' p j =>
       cases r with
       | a =>
-        refine biasChoice_tail_lane_a_three (fun i p => (laneScore_second i p).le) hσ'a k' p j ?_
+        refine biasChoiceTie_tail_lane_a_three (fun i p => (laneScore_second i p).le) hσ'a k' p j ?_
         by_cases hp : p = word (passages d + 1) k'
         · exact Or.inl hp
         · have hp' : p = true := by
@@ -264,17 +276,28 @@ theorem isLexChoice_toExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k :
             simp only [Side.size_a] at *
             omega
           · exact Or.inr (Or.inl (by omega))
-      | b => exact biasChoice_tail_lane_b hd0 he8 rfl k' p j
+      | b => exact biasChoiceTie_tail_lane_b hd0 he8 rfl k' p j
     | head r k' =>
       cases r with
       | a =>
         by_cases hk' : (k' : ℕ) + 1 < d
-        · exact biasChoice_tail_head_a_keep (by norm_num) headScore_second hσ'a k' hk'
-        · exact biasChoice_tail_head_a_last hd0 headScore_second hσ'a k'
+        · exact biasChoiceTie_tail_head_a_keep (by norm_num) headScore_second hσ'a k' hk'
+        · exact biasChoiceTie_tail_head_a_last hd0 headScore_second hσ'a k'
             (by have := k'.isLt; simp only [Side.size_a] at this; omega)
-      | b => exact biasChoice_tail_head_b hd0 he8 rfl k'
-    | laneGate i p j => exact biasChoice_tail_laneGate hd _ rfl i p j
-    | headGate i => exact biasChoice_tail_headGate hd _ rfl i
+      | b => exact (biasChoiceTie_tail_head_b hd0 he8 rfl k').mono fun e he => Or.inr he
+    | laneGate i p j => exact biasChoiceTie_tail_laneGate hd _ rfl i p j
+    | headGate i => exact biasChoiceTie_tail_headGate hd _ rfl i
+
+/-- **The step after `3P + 3` steps, vertex by vertex**: from the tail shape of the word of zeros
+with opposite suffix length three and the second moves of the gates, the move of
+`lexExceptStrategy` is a lexicographic choice at every vertex; at the exceptional root the exit
+is the strict lexicographic maximizer. -/
+theorem isLexChoice_toExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k : ℕ) + 1 = d)
+    (v : Vertex d) :
+    IsLexChoice (weight d) (fun _ => tailMean d)
+      (tailBias d (word (passages d + 1)) 3 .second (tailLast d 8))
+      (tailShape (word (passages d + 1)) 3 .second).strategy (lexExceptStrategy d k) v :=
+  (isLexChoiceTie_toExcept hd k hk v).isLexChoice
 
 /-- **The step after `3P + 3` steps is a forced lexicographic step.** -/
 theorem isLexStep_toExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k : ℕ) + 1 = d) :
@@ -294,12 +317,11 @@ theorem isLexStep_toExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k : �
 
 /-! ### The step after `3P + 4` steps -/
 
-/-- **The step after `3P + 4` steps, vertex by vertex**: from `lexExceptStrategy`, the move of the
-tail shape of the word of zeros with complete lanes and final gates is a lexicographic choice at
-every vertex. -/
-theorem isLexChoice_fromExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k : ℕ) + 1 = d)
+/-- **The step after `3P + 4` steps, with its ties**: entry ties at the heads of `B`. -/
+theorem isLexChoiceTie_fromExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k : ℕ) + 1 = d)
     (v : Vertex d) :
-    IsLexChoice (weight d) (fun _ => tailMean d) (lexExceptBias d k) (lexExceptStrategy d k)
+    IsLexChoiceTie (weight d) (IsTie (tailMean d) (lexExceptStrategy d k)) (fun _ => tailMean d)
+      (lexExceptBias d k) (lexExceptStrategy d k)
       (tailShape (word (passages d + 1)) 5 (.final d)).strategy v := by
   have hd0 : d ≠ 0 := by omega
   have hρ0 := tailMean_pos (d := d)
@@ -322,17 +344,33 @@ theorem isLexChoice_fromExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k
     simp only [lexExceptBias, update_self, weight, tailBias, Fin.val_zero]
     ring
   -- the transfer from the tail shapes at the vertices whose moves avoid the exceptional root
+  -- the entry ties of the tail shape are entry ties of the strategy
+  have hentry : ∀ e, EntryTie (tailShape (word (passages d + 1)) 4 (.final d)).strategy e →
+      EntryTie (lexExceptStrategy d k) e := fun e he =>
+    he.of_imp (fun r k' => by simp [lexExceptStrategy]) fun r k' q j hadv => by
+      by_cases hx : (Vertex.lane r k' q j : Vertex d) = .lane .a k true 0
+      · rw [hx, Shape.strategy_apply, Shape.move_lane_of_lap rfl] at hadv
+        simp only [bitPos_a, hzero k k.isLt, Bool.true_eq_false, false_or, Fin.val_zero,
+          zero_add] at hadv
+        split_ifs at hadv with h5
+        omega
+      · simp only [lexExceptStrategy]
+        rw [update_of_ne hx]
+        exact hadv
   have htransfer : ∀ w, w ≠ .lane .a k true 0 →
       (∀ e, (graph d).source e = w → (graph d).target e ≠ .lane .a k true 0) →
-      BiasChoice (tailMean d)
+      BiasChoiceTie (EntryTie (tailShape (word (passages d + 1)) 4 (.final d)).strategy)
+        (tailMean d)
         (tailBias d (word (passages d + 1)) 4 (.final d) (tailLast d (6 * d * tailMean d)))
         (tailShape (word (passages d + 1)) 4 (.final d))
         (tailShape (word (passages d + 1)) 5 (.final d)) w →
-      IsLexChoice (weight d) (fun _ => tailMean d) (lexExceptBias d k) (lexExceptStrategy d k)
+      IsLexChoiceTie (weight d) (IsTie (tailMean d) (lexExceptStrategy d k))
+        (fun _ => tailMean d) (lexExceptBias d k) (lexExceptStrategy d k)
         (tailShape (word (passages d + 1)) 5 (.final d)).strategy w := by
     intro w hw hx hbc
-    exact (isLexChoice_update_iff hx).2
-      ((isLexChoice_of_biasChoice hbc).congr (update_of_ne hw _ _).symm rfl)
+    exact ((isLexChoiceTie_update_iff hx).2
+      ((isLexChoiceTie_of_biasChoiceTie hbc).congr (update_of_ne hw _ _).symm rfl)).mono
+        fun e he => Or.inr (hentry e he)
   cases v with
   | lane r k' p j =>
     cases r with
@@ -381,7 +419,7 @@ theorem isLexChoice_fromExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k
           rw [hexit, hadv, hgate, tailLast, hk1]
           push_cast at hls ⊢
           linarith
-      · refine htransfer _ hv (fun e he => ?_) (biasChoice_tail_lane_a (by norm_num)
+      · refine htransfer _ hv (fun e he => ?_) (biasChoiceTie_tail_lane_a (by norm_num)
           (laneScore_final_le hd) (fun k p j => by
             rw [Shape.move_lane_of_lap hσ'a, ite_eq_left (Or.inr (by omega))]) k' p j)
         revert e
@@ -398,9 +436,11 @@ theorem isLexChoice_fromExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k
       have hk' : (k' : ℕ) < 3 * d := k'.isLt
       have hk'' : (k' : ℝ) + 1 ≤ 3 * d := by exact_mod_cast hk'
       have hj : (j : ℝ) ≤ 4 := by exact_mod_cast (show (j : ℕ) ≤ 4 by omega)
-      refine (isLexChoice_of_biasChoice (σ := tailShape (word (passages d + 1)) 4 (.final d))
-        ?_).congr (update_of_ne (by intro h; cases h) _ _).symm rfl
-      refine biasChoice_lane_full j (H := tailHead d k') (Shape.move_lane_of_tailRingB rfl k' p j)
+      refine (isLexChoiceTie_of_biasChoiceTie
+        (σ := tailShape (word (passages d + 1)) 4 (.final d)) ?_).congr
+        (update_of_ne (by intro h; cases h) _ _).symm rfl
+      refine biasChoiceTie_lane_full j (H := tailHead d k')
+        (Shape.move_lane_of_tailRingB rfl k' p j)
         (fun j' => by
           simp only [lexExceptBias]
           rw [update_of_ne (by intro h; cases h)]
@@ -443,8 +483,9 @@ theorem isLexChoice_fromExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k
           rw [val_cyclicSucc] at this
           split_ifs at this <;> omega
         have hk1' : (k' : ℕ) + 1 < d := by omega
-        refine (isLexChoice_of_biasChoice (σ := tailShape (word (passages d + 1)) 4 (.final d))
-          ?_).congr (update_of_ne (by intro h; cases h) _ _).symm rfl
+        refine (isLexChoiceTie_of_biasChoiceTie
+          (σ := tailShape (word (passages d + 1)) 4 (.final d)) ?_).congr
+          (update_of_ne (by intro h; cases h) _ _).symm rfl
         have hsucc : (cyclicSucc k' : ℕ) = k' + 1 := by
           rw [val_cyclicSucc, ite_eq_left (by simpa using hk1')]
         have henter_false : constAppraisal d (tailMean d) (lexExceptBias d k)
@@ -459,7 +500,7 @@ theorem isLexChoice_fromExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k
           simp only [tailBias, hsucc]
           rw [h2, bitPos_a, hzero _ (by omega)]
           simp only [Fin.val_zero]
-        refine biasChoice_head_enter (q := false) ?_ ?_ ?_
+        refine biasChoiceTie_head_enter (q := false) ?_ ?_ ?_
         · rw [Shape.move_head_of_lap hσ'a, ite_eq_left (Or.inr (by simpa using hk1')), bitPos_a,
             hsucc, hzero _ (by omega)]
         · rw [henter_false, constAppraisal_enter, hsk]
@@ -488,24 +529,34 @@ theorem isLexChoice_fromExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k
           injection h with _ h2
           exact hsk h2
         · by_cases hk' : (k' : ℕ) + 1 < d
-          · exact biasChoice_tail_head_a_keep (by norm_num) headScore_final hσ'a k' hk'
-          · exact biasChoice_tail_head_a_last hd0 headScore_final hσ'a k'
+          · exact biasChoiceTie_tail_head_a_keep (by norm_num) headScore_final hσ'a k' hk'
+          · exact biasChoiceTie_tail_head_a_last hd0 headScore_final hσ'a k'
               (by have := k'.isLt; simp only [Side.size_a] at this; omega)
     | b =>
-      refine htransfer _ (by intro h; cases h) (fun e he => ?_) (biasChoice_tail_head_b hd0 he8
-        rfl k')
+      refine htransfer _ (by intro h; cases h) (fun e he => ?_) (biasChoiceTie_tail_head_b hd0
+        he8 rfl k')
       revert e
       exact forall_source_eq_head.2 ⟨(by intro h; cases h), (by intro h; cases h),
         (by intro h; cases h)⟩
   | laneGate i p j =>
-    refine htransfer _ (by intro h; cases h) (fun e he => ?_) (biasChoice_tail_laneGate hd _ rfl
-      i p j)
+    refine htransfer _ (by intro h; cases h) (fun e he => ?_) (biasChoiceTie_tail_laneGate hd _
+      rfl i p j)
     revert e
     exact forall_source_eq_laneGate.2 ⟨(by intro h; cases h), (by intro h; cases h)⟩
   | headGate i =>
-    refine htransfer _ (by intro h; cases h) (fun e he => ?_) (biasChoice_tail_headGate hd _ rfl i)
+    refine htransfer _ (by intro h; cases h) (fun e he => ?_)
+      (biasChoiceTie_tail_headGate hd _ rfl i)
     revert e
     exact forall_source_eq_headGate.2 ⟨(by intro h; cases h), (by intro h; cases h)⟩
+
+/-- **The step after `3P + 4` steps, vertex by vertex**: from `lexExceptStrategy`, the move of the
+tail shape of the word of zeros with complete lanes and final gates is a lexicographic choice at
+every vertex. -/
+theorem isLexChoice_fromExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k : ℕ) + 1 = d)
+    (v : Vertex d) :
+    IsLexChoice (weight d) (fun _ => tailMean d) (lexExceptBias d k) (lexExceptStrategy d k)
+      (tailShape (word (passages d + 1)) 5 (.final d)).strategy v :=
+  (isLexChoiceTie_fromExcept hd k hk v).isLexChoice
 
 /-- **The step after `3P + 4` steps is a forced lexicographic step.** -/
 theorem isLexStep_fromExcept (hd : 2 ≤ d) (k : Fin (Side.a.size d)) (hk : (k : ℕ) + 1 = d) :

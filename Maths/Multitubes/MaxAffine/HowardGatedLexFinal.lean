@@ -46,6 +46,10 @@ the strategy after `3P + 4` steps.
 * `Maths.HowardGated.isLexChoice_finalShape_five`, `Maths.HowardGated.isLexStep_finalShape_five`,
   `Maths.HowardGated.not_isLexStep_finalShape_six`: **the last step and the stationarity of the
   last strategy**.
+* `Maths.HowardGated.isLexChoiceTie_lexFinalShape`,
+  `Maths.HowardGated.isLexChoiceTie_finalShape_five`,
+  `Maths.HowardGated.isLexChoiceTie_finalShape_six`: the same with their ties, entry ties at the
+  heads of `B`.
 
 ## Tags
 
@@ -124,21 +128,30 @@ theorem hasDistinctCycleMeans_lexFinalShape (hd : d ≠ 0) {s : ℕ} :
   · rw [lexFinalShape, ite_eq_right hs]
     exact hasDistinctCycleMeans_tail hd
 
+/-- **The steps after `3P + 1` and `3P + 2` steps, with their ties**: entry ties at the heads of
+`B`, and ties at the mean `0`, which does not occur. -/
+theorem isLexChoiceTie_lexFinalShape (hd : d ≠ 0) {s : ℕ} (hs1 : 1 ≤ s) (hs2 : s ≤ 2)
+    (v : Vertex d) :
+    IsLexChoiceTie (weight d) (IsTie (lexFinalMean d s) (lexFinalShape d s).strategy)
+      (fun _ => lexFinalMean d s) (lexFinalBias d s)
+      (lexFinalShape d s).strategy (lexFinalShape d (s + 1)).strategy v := by
+  obtain ⟨hones, hb', hμ0, hu, hlt⟩ := final_data hd
+  refine isLexChoiceTie_of_biasChoiceTie ?_
+  rw [lexFinalShape, lexFinalMean, lexFinalBias, ite_eq_left hs2, ite_eq_left hs2,
+    ite_eq_left hs2]
+  rcases (show s = 1 ∨ s = 2 by omega) with rfl | rfl
+  · rw [lexFinalShape, ite_eq_left (by norm_num)]
+    exact biasChoiceTie_stay hd (sA := 1) (sB := 4) (by norm_num) (by norm_num) hb' hμ0 hu hlt v
+  · rw [lexFinalShape, ite_eq_right (by norm_num)]
+    exact biasChoiceTie_switch_of_lt_five hd (sA := 2) (by norm_num) hones hb' hμ0 hu hlt v
+
 /-- **The steps after `3P + 1` and `3P + 2` steps, vertex by vertex**: the move of the next
 strategy is a lexicographic choice at every vertex. -/
 theorem isLexChoice_lexFinalShape (hd : d ≠ 0) {s : ℕ} (hs1 : 1 ≤ s) (hs2 : s ≤ 2)
     (v : Vertex d) :
     IsLexChoice (weight d) (fun _ => lexFinalMean d s) (lexFinalBias d s)
-      (lexFinalShape d s).strategy (lexFinalShape d (s + 1)).strategy v := by
-  obtain ⟨hones, hb', hμ0, hu, hlt⟩ := final_data hd
-  refine isLexChoice_of_biasChoice ?_
-  rw [lexFinalShape, lexFinalMean, lexFinalBias, ite_eq_left hs2, ite_eq_left hs2,
-    ite_eq_left hs2]
-  rcases (show s = 1 ∨ s = 2 by omega) with rfl | rfl
-  · rw [lexFinalShape, ite_eq_left (by norm_num)]
-    exact biasChoice_stay hd (sA := 1) (sB := 4) (by norm_num) (by norm_num) hb' hμ0 hu hlt v
-  · rw [lexFinalShape, ite_eq_right (by norm_num)]
-    exact biasChoice_switch_of_lt_five hd (sA := 2) (by norm_num) hones hb' hμ0 hu hlt v
+      (lexFinalShape d s).strategy (lexFinalShape d (s + 1)).strategy v :=
+  (isLexChoiceTie_lexFinalShape hd hs1 hs2 v).isLexChoice
 
 /-- **The steps after `3P + 1` and `3P + 2` steps are forced lexicographic steps.** -/
 theorem isLexStep_lexFinalShape (hd : d ≠ 0) {s : ℕ} (hs1 : 1 ≤ s) (hs2 : s ≤ 2) :
@@ -157,13 +170,21 @@ theorem isLexStep_lexFinalShape (hd : d ≠ 0) {s : ℕ} (hs1 : 1 ≤ s) (hs2 : 
     split_ifs <;> rfl
   exact exists_move_ne_of_lap_a hd hσ hσ' (by omega) hb0
 
+/-- **The last step, with its ties**: entry ties at the heads of `B`. -/
+theorem isLexChoiceTie_finalShape_five (hd : 2 ≤ d) (v : Vertex d) :
+    IsLexChoiceTie (weight d) (IsTie (finalMean d 5) (finalShape d 5).strategy)
+      (fun _ => finalMean d 5) (finalBias d 5) (finalShape d 5).strategy
+      (finalShape d 6).strategy v := by
+  rw [finalMean_of_four_le (by norm_num), finalBias_five, finalShape_five, finalShape_six]
+  exact isLexChoiceTie_of_biasChoiceTie
+    (biasChoiceTie_switchA hd _ _ (fun i _ hi => word_passages hi) v)
+
 /-- **The last step, vertex by vertex**: after `3P + 5` steps the heads of `A` but the last switch
 to lane one, and the move of the last strategy is a lexicographic choice at every vertex. -/
 theorem isLexChoice_finalShape_five (hd : 2 ≤ d) (v : Vertex d) :
     IsLexChoice (weight d) (fun _ => finalMean d 5) (finalBias d 5) (finalShape d 5).strategy
-      (finalShape d 6).strategy v := by
-  rw [finalMean_of_four_le (by norm_num), finalBias_five, finalShape_five, finalShape_six]
-  exact isLexChoice_of_biasChoice (biasChoice_switchA hd _ _ (fun i _ hi => word_passages hi) v)
+      (finalShape d 6).strategy v :=
+  (isLexChoiceTie_finalShape_five hd v).isLexChoice
 
 /-- **The last step is a forced lexicographic step**: after `3P + 5` steps the mean is constant,
 so the lexicographic steps are the steps of the two-case rule. -/
@@ -176,6 +197,17 @@ theorem isLexStep_finalShape_five (hd : 2 ≤ d) :
   rw [runStrategy_final (by norm_num), show 3 * passages d + 5 + 1 = 3 * passages d + 6 by ring,
     runStrategy_final (by norm_num)] at h
   exact ⟨isLexStep_const_iff.2 h.1, fun choice' hstep => h.2 choice' (isLexStep_const_iff.1 hstep)⟩
+
+/-- **The last strategy, vertex by vertex, with its ties**: at every vertex of the strategy after
+`3P + 6` steps every other move has a smaller key, or ties with the move of the strategy in an entry
+tie at a head of `B`. -/
+theorem isLexChoiceTie_finalShape_six (hd : 2 ≤ d) (v : Vertex d) :
+    IsLexChoiceTie (weight d) (IsTie (finalMean d 6) (finalShape d 6).strategy)
+      (fun _ => finalMean d 6) (finalBias d 6) (finalShape d 6).strategy
+      (finalShape d 6).strategy v := by
+  rw [finalMean_of_four_le (by norm_num), finalBias_six, finalShape_six]
+  exact isLexChoiceTie_of_biasChoiceTie
+    (biasChoiceTie_switchA hd _ _ (fun i _ hi => word_passages hi) v)
 
 /-- **The last strategy admits no lexicographic step**: after `3P + 6` steps the mean is constant
 and no vertex has an improving appraisal. -/

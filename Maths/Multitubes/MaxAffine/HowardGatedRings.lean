@@ -54,11 +54,14 @@ the lane vertices of ring `A`, which exit through them, prefer the lanes of the 
 
 * `Maths.HowardGated.biasChoice_lane_of_laneBias`, `Maths.HowardGated.biasChoice_head_of_laneBias`,
   `Maths.HowardGated.biasChoice_build`: the comparisons inside a ring.
+* `Maths.HowardGated.biasChoiceTie_lane_of_laneBias`,
+  `Maths.HowardGated.biasChoiceTie_head_of_laneBias`, `Maths.HowardGated.biasChoiceTie_build`: the
+  same with their ties, reset ties at the mean `0` and none otherwise.
 * `Maths.HowardGated.testBit_succ_eq`: the carry rule.
 * `Maths.HowardGated.sum_selReward_b_Ico`, `Maths.HowardGated.lapRoot_middle_sub`: the difference
   of the selected roots of `B` across one group.
 * `Maths.HowardGated.gateLane_sign`, `Maths.HowardGated.gateHead_sign`: the private gates of a word
-  pick their better move.
+  pick their better move, strictly at a positive mean (`Maths.HowardGated.gateLane_sign_lt`).
 * `Maths.HowardGated.buildRoot_carry`, `Maths.HowardGated.buildRoot_lt`,
   `Maths.HowardGated.gateHeadBias_ofWord`, `Maths.HowardGated.buildTop_mono`: the root values of
   ring `A` while it builds a lap.
@@ -164,11 +167,11 @@ section Ring
 
 variable {σ σ' : Shape d} {μ : ℝ} {bias : Vertex d → ℝ}
 
-/-- **A lane vertex of a lap in a bias step.**  If the lanes of ring `r` follow `laneBias` with
-opposite suffix length `s` under `σ` and opposite suffix length `s + 1` under `σ'`, the bias step
-condition holds at the lane vertex `(p, j)` of block `k`, provided its exit is worse than its
-advance on the selected lane and worse than its reset on the opposite lane. -/
-theorem biasChoice_lane_of_laneBias {r : Side} {b : ℕ → Bool} {s : ℕ} {c c' : Bool}
+/-- **A lane vertex of a lap in a bias step, with its ties.**  Under the hypotheses of
+`Maths.HowardGated.biasChoice_lane_of_laneBias`, the bias step condition holds with ties only at
+the mean `0`, and these are reset ties: an advance into a resetting vertex loses `μ` against the
+reset. -/
+theorem biasChoiceTie_lane_of_laneBias {r : Side} {b : ℕ → Bool} {s : ℕ} {c c' : Bool}
     {X H : ℕ → ℝ} (hσ : σ.ring r = .lap b s c) (hσ' : σ'.ring r = .lap b (s + 1) c')
     {k : Fin (r.size d)} {p : Bool} (j : Fin 5)
     (hlane : ∀ j' : Fin 5, bias (.lane r k p j') = laneBias d μ X H r b s k p j')
@@ -177,7 +180,7 @@ theorem biasChoice_lane_of_laneBias {r : Side} {b : ℕ → Bool} {s : ℕ} {c c
     (hr' : -16 ≤ selReward d r b k)
     (hexit : constAppraisal d μ bias (.exit r k p j) <
       if p = b (bitPos d r k) then X k + j * μ else H k - 24 - μ) :
-    BiasChoice μ bias σ σ' (.lane r k p j) := by
+    BiasChoiceTie (fun e => μ = 0 ∧ ResetTie σ.strategy e) μ bias σ σ' (.lane r k p j) := by
   have hj := j.isLt
   have hj4 : (j : ℝ) ≤ 4 := by exact_mod_cast (show (j : ℕ) ≤ 4 by omega)
   have hjμ : (j : ℝ) * μ ≤ 4 * μ := mul_le_mul_of_nonneg_right hj4 hμ
@@ -195,7 +198,7 @@ theorem biasChoice_lane_of_laneBias {r : Side} {b : ℕ → Bool} {s : ℕ} {c c
         push_cast
         ring
     rw [ite_eq_left hp] at hexit
-    refine biasChoice_lane (m := .advance r k p j) ?_ (fun _ => ?_) (fun h => absurd rfl h)
+    refine biasChoiceTie_lane (m := .advance r k p j) ?_ (fun _ => ?_) (fun h => absurd rfl h)
       (fun _ => ?_)
     · rw [Shape.move_lane_of_lap hσ', ite_eq_left (Or.inl hp)]
     · rw [hres, hadv, hX]
@@ -215,7 +218,7 @@ theorem biasChoice_lane_of_laneBias {r : Side} {b : ℕ → Bool} {s : ℕ} {c c
         · rw [hhead, show (j : ℕ) = 4 by omega]
           push_cast
           ring
-      refine biasChoice_lane (m := .advance r k p j) ?_ (fun _ => ?_) (fun h => absurd rfl h)
+      refine biasChoiceTie_lane (m := .advance r k p j) ?_ (fun _ => ?_) (fun h => absurd rfl h)
         (fun _ => ?_)
       · rw [Shape.move_lane_of_lap hσ', ite_eq_left (Or.inr hs)]
       · rw [hres, hadv]
@@ -226,13 +229,71 @@ theorem biasChoice_lane_of_laneBias {r : Side} {b : ℕ → Bool} {s : ℕ} {c c
         rw [constAppraisal_advance, dite_eq_left (by omega), hlane, laneBias, ite_eq_right hp]
         rw [ite_eq_right (by change ¬5 ≤ (j : ℕ) + 1 + s; omega)]
         ring
-      refine biasChoice_lane_keep (m := .reset r k p j) ?_ ?_ le_rfl ?_ ?_
+      have hj4 : (j : ℕ) + 1 < 5 := by omega
+      refine biasChoiceTie_lane_keep (m := .reset r k p j) ?_ ?_ (fun h => absurd rfl h)
+        (fun _ => ?_) (fun _ => Or.inl ?_)
       · rw [Shape.move_lane_of_lap hσ', ite_eq_right (not_or.2 ⟨hp, hs⟩)]
       · rw [Shape.move_lane_of_lap hσ, ite_eq_right (not_or.2 ⟨hp, by omega⟩)]
-      · rw [hres, hadv]
-        linarith
+      · rcases hμ.lt_or_eq with hpos | hzero
+        · left
+          rw [hres, hadv]
+          linarith
+        · right
+          refine ⟨by rw [hres, hadv, ← hzero]; ring, hzero.symm, r, k, p, j, ⟨(j : ℕ) + 1, hj4⟩,
+            rfl, ?_, ?_, ?_⟩
+          · change advanceTarget r k p j = _
+            rw [advanceTarget, dite_eq_left hj4]
+          · rw [Shape.strategy_apply, Shape.move_lane_of_lap hσ,
+              ite_eq_right (not_or.2 ⟨hp, by omega⟩)]
+          · rw [Shape.strategy_apply, Shape.move_lane_of_lap hσ,
+              ite_eq_right (not_or.2 ⟨hp, by simp only; omega⟩)]
       · rw [hres]
         linarith
+
+/-- **A lane vertex of a lap in a bias step.**  If the lanes of ring `r` follow `laneBias` with
+opposite suffix length `s` under `σ` and opposite suffix length `s + 1` under `σ'`, the bias step
+condition holds at the lane vertex `(p, j)` of block `k`, provided its exit is worse than its
+advance on the selected lane and worse than its reset on the opposite lane. -/
+theorem biasChoice_lane_of_laneBias {r : Side} {b : ℕ → Bool} {s : ℕ} {c c' : Bool}
+    {X H : ℕ → ℝ} (hσ : σ.ring r = .lap b s c) (hσ' : σ'.ring r = .lap b (s + 1) c')
+    {k : Fin (r.size d)} {p : Bool} (j : Fin 5)
+    (hlane : ∀ j' : Fin 5, bias (.lane r k p j') = laneBias d μ X H r b s k p j')
+    (hhead : bias (.head r k) = H k) (hX : X k = H k + selReward d r b k - 5 * μ)
+    (hμ : 0 ≤ μ) (hμ1 : μ ≤ 1) (hr : -16 ≤ lastReward d r k p)
+    (hr' : -16 ≤ selReward d r b k)
+    (hexit : constAppraisal d μ bias (.exit r k p j) <
+      if p = b (bitPos d r k) then X k + j * μ else H k - 24 - μ) :
+    BiasChoice μ bias σ σ' (.lane r k p j) :=
+  (biasChoiceTie_lane_of_laneBias hσ hσ' j hlane hhead hX hμ hμ1 hr hr' hexit).biasChoice
+
+/-- **A head of a lap in a bias step, strictly.**  Under the hypotheses of
+`Maths.HowardGated.biasChoice_head_of_laneBias` the new move beats the other moves strictly, so
+the bias step condition holds with ties in any set. -/
+theorem biasChoiceTie_head_of_laneBias {T : Move d → Prop} {r : Side} {b : ℕ → Bool}
+    {s s' : ℕ} {c' : Bool}
+    {X H : ℕ → ℝ} (hσ' : σ'.ring r = .lap b s' c') {k : Fin (r.size d)}
+    (hc : c' = true ∨ (k : ℕ) + 1 < r.size d)
+    (hlane : ∀ q : Bool,
+      bias (.lane r (cyclicSucc k) q 0) = laneBias d μ X H r b s (cyclicSucc k) q 0)
+    (hX : X (cyclicSucc k) = H (cyclicSucc k) + selReward d r b (cyclicSucc k) - 5 * μ)
+    (hs : s < 5) (hμ1 : μ ≤ 1) (hr : -16 ≤ selReward d r b (cyclicSucc k))
+    (hexit : constAppraisal d μ bias (.headExit r k) < X (cyclicSucc k) - μ) :
+    BiasChoiceTie T μ bias σ σ' (.head r k) := by
+  have hsel : constAppraisal d μ bias (.enter r k (b (bitPos d r (cyclicSucc k)))) =
+      X (cyclicSucc k) - μ := by
+    rw [constAppraisal_enter, hlane, laneBias, ite_eq_left rfl]
+    push_cast
+    ring
+  have hopp : constAppraisal d μ bias (.enter r k (!b (bitPos d r (cyclicSucc k)))) =
+      H (cyclicSucc k) - 24 - 2 * μ := by
+    rw [constAppraisal_enter, hlane, laneBias, ite_eq_right (by simp), ite_eq_right (by omega)]
+    ring
+  refine biasChoiceTie_head_enter (q := b (bitPos d r (cyclicSucc k))) ?_ ?_ ?_
+  · rw [Shape.move_head_of_lap hσ', ite_eq_left hc]
+  · rw [hsel, hopp, hX]
+    linarith
+  · rw [hsel]
+    exact hexit
 
 /-- **A head of a lap in a bias step.**  If the head of block `k` enters the selected root of the
 next block under `σ'`, where the lanes follow `laneBias` with opposite suffix length `s < 5`, and
@@ -245,29 +306,14 @@ theorem biasChoice_head_of_laneBias {r : Side} {b : ℕ → Bool} {s s' : ℕ} {
     (hX : X (cyclicSucc k) = H (cyclicSucc k) + selReward d r b (cyclicSucc k) - 5 * μ)
     (hs : s < 5) (hμ1 : μ ≤ 1) (hr : -16 ≤ selReward d r b (cyclicSucc k))
     (hexit : constAppraisal d μ bias (.headExit r k) < X (cyclicSucc k) - μ) :
-    BiasChoice μ bias σ σ' (.head r k) := by
-  have hsel : constAppraisal d μ bias (.enter r k (b (bitPos d r (cyclicSucc k)))) =
-      X (cyclicSucc k) - μ := by
-    rw [constAppraisal_enter, hlane, laneBias, ite_eq_left rfl]
-    push_cast
-    ring
-  have hopp : constAppraisal d μ bias (.enter r k (!b (bitPos d r (cyclicSucc k)))) =
-      H (cyclicSucc k) - 24 - 2 * μ := by
-    rw [constAppraisal_enter, hlane, laneBias, ite_eq_right (by simp), ite_eq_right (by omega)]
-    ring
-  refine biasChoice_head_enter (q := b (bitPos d r (cyclicSucc k))) ?_ ?_ ?_
-  · rw [Shape.move_head_of_lap hσ', ite_eq_left hc]
-  · rw [hsel, hopp, hX]
-    linarith
-  · rw [hsel]
-    exact hexit
+    BiasChoice μ bias σ σ' (.head r k) :=
+  (biasChoiceTie_head_of_laneBias (σ := σ) (T := fun _ => True) hσ' hc hlane hX hs hμ1 hr
+    hexit).biasChoice
 
-/-- **A ring builds a lap.**  If every lane vertex and head of ring `r` exits under `σ`, its lane
-vertex `(p, j)` of block `k` has bias `Z_k^p + j` and its head bias `Z_k + 24 - μ`, where
-`Z_k = Z_k^(b_k)` and the opposite root lies more than `7` below, and `Z` grows by more than `24`
-from each block to the next but not at the wrap, then the bias step condition towards the open lap
-of `b` with opposite suffix length one holds at every lane vertex and head of `r`. -/
-theorem biasChoice_build {r : Side} {b : ℕ → Bool}
+/-- **A ring builds a lap, strictly.**  Under the hypotheses of `Maths.HowardGated.biasChoice_build`
+every new move beats the other moves strictly, so the bias step condition holds with ties in any
+set. -/
+theorem biasChoiceTie_build {T : Move d → Prop} {r : Side} {b : ℕ → Bool}
     (h : IsMeanBias (weight d) σ.strategy (fun _ => μ) bias)
     (hσ : σ.ring r = .exits) (hσ' : σ'.ring r = .lap b 1 false)
     (Zp : Fin (r.size d) → Bool → ℝ) (Z : Fin (r.size d) → ℝ)
@@ -278,8 +324,8 @@ theorem biasChoice_build {r : Side} {b : ℕ → Bool}
     (hgrow : ∀ k : Fin (r.size d), (k : ℕ) + 1 < r.size d → Z k + 24 < Z (cyclicSucc k))
     (hwrap : ∀ k : Fin (r.size d), (k : ℕ) + 1 = r.size d → Z (cyclicSucc k) < Z k + 24)
     (hμ : 0 ≤ μ) (hμ1 : μ < 1) (hr : ∀ (k : Fin (r.size d)) p, -16 ≤ lastReward d r k p) :
-    (∀ k p j, BiasChoice μ bias σ σ' (.lane r k p j)) ∧
-      ∀ k, BiasChoice μ bias σ σ' (.head r k) := by
+    (∀ k p j, BiasChoiceTie T μ bias σ σ' (.lane r k p j)) ∧
+      ∀ k, BiasChoiceTie T μ bias σ σ' (.head r k) := by
   have hexit : ∀ k p j, constAppraisal d μ bias (.exit r k p j) = Zp k p + j := by
     intro k p j
     have := h.appraisal_self (.lane r k p j)
@@ -318,7 +364,7 @@ theorem biasChoice_build {r : Side} {b : ℕ → Bool}
       ring
     by_cases hp : p = b (bitPos d r k)
     · have hz : Zp k p = Z k := by rw [hp, hsel]
-      refine biasChoice_lane (m := .advance r k p j) ?_ (fun _ => ?_) (fun h => absurd rfl h)
+      refine biasChoiceTie_lane (m := .advance r k p j) ?_ (fun _ => ?_) (fun h => absurd rfl h)
         (fun _ => ?_)
       · rw [Shape.move_lane_of_lap hσ', ite_eq_left (Or.inl hp)]
       · rw [hres]
@@ -335,7 +381,7 @@ theorem biasChoice_build {r : Side} {b : ℕ → Bool}
           linarith
     · have hz := hopp k p hp
       by_cases h4 : (j : ℕ) + 1 < 5
-      · refine biasChoice_lane (m := .reset r k p j) ?_ (fun h => absurd rfl h) (fun _ => ?_)
+      · refine biasChoiceTie_lane (m := .reset r k p j) ?_ (fun h => absurd rfl h) (fun _ => ?_)
           (fun _ => ?_)
         · rw [Shape.move_lane_of_lap hσ', ite_eq_right (not_or.2 ⟨hp, by omega⟩)]
         · rw [hres, hadv h4]
@@ -344,7 +390,7 @@ theorem biasChoice_build {r : Side} {b : ℕ → Bool}
         · rw [hres, hexit]
           have : (j : ℝ) ≤ 3 := by exact_mod_cast (show (j : ℕ) ≤ 3 by omega)
           linarith
-      · refine biasChoice_lane (m := .advance r k p j) ?_ (fun _ => ?_) (fun h => absurd rfl h)
+      · refine biasChoiceTie_lane (m := .advance r k p j) ?_ (fun _ => ?_) (fun h => absurd rfl h)
           (fun _ => ?_)
         · rw [Shape.move_lane_of_lap hσ', ite_eq_left (Or.inr (by omega))]
         · rw [hres, hadv4 h4]
@@ -358,19 +404,41 @@ theorem biasChoice_build {r : Side} {b : ℕ → Bool}
       simp only [Fin.val_zero, CharP.cast_eq_zero]
       ring
     by_cases hlt : (k : ℕ) + 1 < r.size d
-    · refine biasChoice_head_enter (q := b (bitPos d r (cyclicSucc k))) ?_ ?_ ?_
+    · refine biasChoiceTie_head_enter (q := b (bitPos d r (cyclicSucc k))) ?_ ?_ ?_
       · rw [Shape.move_head_of_lap hσ', ite_eq_left (Or.inr hlt)]
       · rw [hent, hent, hsel]
         linarith [hopp (cyclicSucc k) (!b (bitPos d r (cyclicSucc k))) (by simp)]
       · rw [hhexit, hent, hsel]
         linarith [hgrow k hlt]
     · have hlast : (k : ℕ) + 1 = r.size d := by omega
-      refine biasChoice_head_exit ?_ ?_ ?_
+      refine biasChoiceTie_head_exit ?_ ?_ ?_
       · rw [Shape.move_head_of_lap hσ', ite_eq_right (by simp [hlt])]
       · rw [hent, hhexit]
         linarith [hle (cyclicSucc k) false, hwrap k hlast]
       · rw [hent, hhexit]
         linarith [hle (cyclicSucc k) true, hwrap k hlast]
+
+/-- **A ring builds a lap.**  If every lane vertex and head of ring `r` exits under `σ`, its lane
+vertex `(p, j)` of block `k` has bias `Z_k^p + j` and its head bias `Z_k + 24 - μ`, where
+`Z_k = Z_k^(b_k)` and the opposite root lies more than `7` below, and `Z` grows by more than `24`
+from each block to the next but not at the wrap, then the bias step condition towards the open lap
+of `b` with opposite suffix length one holds at every lane vertex and head of `r`. -/
+theorem biasChoice_build {r : Side} {b : ℕ → Bool}
+    (h : IsMeanBias (weight d) σ.strategy (fun _ => μ) bias)
+    (hσ : σ.ring r = .exits) (hσ' : σ'.ring r = .lap b 1 false)
+    (Zp : Fin (r.size d) → Bool → ℝ) (Z : Fin (r.size d) → ℝ)
+    (hlane : ∀ k p (j : Fin 5), bias (.lane r k p j) = Zp k p + j)
+    (hhead : ∀ k, bias (.head r k) = Z k + 24 - μ)
+    (hsel : ∀ k, Zp k (b (bitPos d r k)) = Z k)
+    (hopp : ∀ (k : Fin (r.size d)) (p : Bool), p ≠ b (bitPos d r k) → Zp k p < Z k - 7)
+    (hgrow : ∀ k : Fin (r.size d), (k : ℕ) + 1 < r.size d → Z k + 24 < Z (cyclicSucc k))
+    (hwrap : ∀ k : Fin (r.size d), (k : ℕ) + 1 = r.size d → Z (cyclicSucc k) < Z k + 24)
+    (hμ : 0 ≤ μ) (hμ1 : μ < 1) (hr : ∀ (k : Fin (r.size d)) p, -16 ≤ lastReward d r k p) :
+    (∀ k p j, BiasChoice μ bias σ σ' (.lane r k p j)) ∧
+      ∀ k, BiasChoice μ bias σ σ' (.head r k) :=
+  have h' := biasChoiceTie_build (T := fun _ => True) h hσ hσ' Zp Z hlane hhead hsel hopp hgrow
+    hwrap hμ hμ1 hr
+  ⟨fun k p j => (h'.1 k p j).biasChoice, fun k => (h'.2 k).biasChoice⟩
 
 end Ring
 
@@ -650,6 +718,52 @@ theorem gateLane_sign {b : ℕ → Bool} {s : ℕ} {μ u : ℝ} {X H : ℕ → �
           exact h1 ⟨by rw [← hbi]; exact hp, by omega⟩
         have : (2 : ℝ) ≤ zerosBelow b i := by exact_mod_cast this
         linarith
+
+/-- **The lane gates of a word pick their better move strictly at a positive mean.**  Under the
+hypotheses of `Maths.HowardGated.gateLane_sign` and `0 < μ`, the first move is strictly better
+when the gate of the word `b` takes it: the margin is at least `u + 4μ`. -/
+theorem gateLane_sign_lt {b : ℕ → Bool} {s : ℕ} {μ u : ℝ} {X H : ℕ → ℝ} (i : Fin d) (p : Bool)
+    (hX : ∀ k, X k = H k + selReward d .b b k - 5 * μ) (hs : s < 5)
+    (hdiff : X (d + i) - X i = u + 16 * zerosBelow b i)
+    (hu : 0 ≤ u) (hμ : 0 < μ) (hsmall : u + 4 * μ < 16) :
+    (GateShape.ofWord b : GateShape d).lane i p = false →
+      8 + laneBias d μ X H .b b s i (!p) 0 < laneBias d μ X H .b b s (d + i) p 0 := by
+  have hi := i.isLt
+  have hX1 := hX (d + i)
+  have hX2 := hX i
+  rw [selReward_b_middle hi] at hX1
+  rw [selReward_b_of_lt hi] at hX2
+  have hz := zerosBelow_succ b i
+  simp only [GateShape.ofWord, laneBias, bitPos_b_middle hi, bitPos_b_of_lt hi,
+    decide_eq_false_iff_not]
+  have hz0 : (0 : ℝ) ≤ zerosBelow b i := Nat.cast_nonneg _
+  by_cases hp : p = b i
+  · have hnp : (!p) ≠ b i := by rw [hp]; simp
+    rw [ite_eq_left hp, ite_eq_right hnp, ite_eq_right (by omega)]
+    intro _
+    push_cast
+    linarith
+  · have hnp : (!p) = b i := by
+      cases p <;> cases hbi : b i <;> simp_all
+    rw [ite_eq_right hp, ite_eq_left hnp, ite_eq_right (by omega)]
+    push_cast
+    cases hbi : b i
+    · rw [hbi] at hX1 hz
+      simp only [Bool.false_eq_true, ite_false] at hX1 hz
+      intro h1
+      have : 1 ≤ zerosBelow b i := by
+        by_contra h2
+        exact h1 ⟨by rw [← hbi]; exact hp, by omega⟩
+      have : (1 : ℝ) ≤ zerosBelow b i := by exact_mod_cast this
+      linarith
+    · rw [hbi] at hX1 hz
+      simp only [ite_true, add_zero] at hX1 hz
+      intro h1
+      have : 2 ≤ zerosBelow b i := by
+        by_contra h2
+        exact h1 ⟨by rw [← hbi]; exact hp, by omega⟩
+      have : (2 : ℝ) ≤ zerosBelow b i := by exact_mod_cast this
+      linarith
 
 /-- **The head gates of a word pick their better move**: with `X_(d+i) - X_i = u + 16 z_i` and
 `0 ≤ u < 8`, the head of `B_(d+i-1)`, of bias `X_(d+i) - μ`, beats the head of `B_(i-1)`, of bias

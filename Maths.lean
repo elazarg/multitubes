@@ -195,6 +195,9 @@ public import Maths.Multitubes.MaxAffine.HowardGatedFinal
 public import Maths.Multitubes.MaxAffine.HowardGatedLexFinal
 public import Maths.Multitubes.MaxAffine.HowardGatedLexTail
 public import Maths.Multitubes.MaxAffine.HowardGatedLexRun
+public import Maths.Multitubes.MaxAffine.HowardPerturbation
+public import Maths.Multitubes.MaxAffine.HowardGatedPerturbation
+public import Maths.Multitubes.MaxAffine.HowardGatedStrategyIteration
 public import Maths.Multitubes.MaxAffine.HowardGatedRun
 public import Maths.Multitubes.MaxAffine.HowardGatedConsequences
 
