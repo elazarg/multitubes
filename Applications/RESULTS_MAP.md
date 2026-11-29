@@ -5,8 +5,8 @@ applies across the application packages, and where it stops. Novelty claims and 
 known results are tracked in [PRIOR_ART.md](../PRIOR_ART.md) ("Candidate new results").
 
 Status: **Lean** — kernel-checked; **proof + check** — written proof and an independent exact or
-exhaustive checker in the repository; **check** — checker only; **lead** — an external claim
-reproduced computationally, its proof not verified here.
+exhaustive checker in the repository; **check** — checker only; **lead** — an external claim whose
+proof is not verified here (reproduced computationally where the row says so).
 
 ## The complexity line
 
@@ -23,11 +23,11 @@ second player, the minimum) of maps of single predecessors.
 | — logarithms, saturating exponentials | Transcendental fixed points: oracle model only | same |
 | — concave rational maps of degree 2 | Algebraic degree exactly `2^k` on a cycle of `k` edges, for every `k`, already with two fixed maps; irreducible for generic coefficients (Proposition Q′): writing `x*` exactly takes `2^k + 1` coefficients | same; Lean ([`QuadraticFixedPointDegree`](../Maths/Recursion/QuadraticFixedPointDegree.lean)) |
 | Two players, minimizing vertices with one source inside their component | Strongly polynomial (single-input minima are concave piecewise-linear edges) | same |
-| Two players, a minimizing vertex with two sources | Finiteness mean-payoff hard; equivalent on positive data | [min-max networks](RiccatiFiltering/algorithms/min-max-networks.md) §4; Lean with the positional value in place of the game value ([`MeanPayoffEncoding`](../Maths/Multitubes/MeanPayoffEncoding.lean), [`MeanPayoffGate`](../Maths/Multitubes/MeanPayoffGate.lean)) |
-| Constraints with several inputs (sums, AND) | No residual oracle exists; general LP territory | strongly polynomial networks, obstruction P11 |
+| Two players, a minimizing vertex with two sources | Finiteness polynomial-time equivalent to mean-payoff games on positive data; if the 2026 strongly polynomial games claim holds (lead), finiteness is polynomial, and the fixed point is strongly polynomial when every slope is below `1` or a contractive gauge exists (deterministic discounted games); values with gain products of at least `1` and nonlinear (Möbius) edges: open | [min-max networks](RiccatiFiltering/algorithms/min-max-networks.md) §4; Lean with the positional value in place of the game value ([`MeanPayoffEncoding`](../Maths/Multitubes/MeanPayoffEncoding.lean), [`MeanPayoffGate`](../Maths/Multitubes/MeanPayoffGate.lean)) |
+| Constraints with several inputs (sums, AND) | No residual oracle exists. Affine right-hand sides are linear programs, strongly polynomial if the 2026 strongly polynomial LP claim holds (lead); nonlinear: open | strongly polynomial networks, obstruction P11 |
 | Maps that are not subhomogeneous (negative shifts on expanding loops) | The oracle fails | same, counterexample N1 |
-| Strategy (policy) iteration on these networks | Exponential worst case (Zhong–Ye, lead; reproduced) | [Howard iterations](DiscreteEventSystems/algorithms/howard-iterations.md) |
-| First-order germs of two-player equilibria | Mean-payoff hard | [min-max sensitivity](RiccatiFiltering/algorithms/minmax-sensitivity.md); discounted games as first-order systems: Lean ([`MinMaxStrategyGerm`](../Maths/Multitubes/MinMaxStrategyGerm.lean)); the Zwick–Paterson rounding from mean-payoff games: proof |
+| Strategy (policy) iteration on these networks | Exponential worst case (Zhong–Ye, lead; reproduced); the problems themselves are claimed strongly polynomial by other means (2026 LP and games preprint, lead) | [Howard iterations](DiscreteEventSystems/algorithms/howard-iterations.md) |
+| First-order germs of two-player equilibria | Equivalent to deterministic discounted games (Proposition H and the gauge rescaling); mean-payoff hard, and strongly polynomial given the equilibrium if the 2026 games claim holds (lead) | [min-max sensitivity](RiccatiFiltering/algorithms/minmax-sensitivity.md); discounted games as first-order systems: Lean ([`MinMaxStrategyGerm`](../Maths/Multitubes/MinMaxStrategyGerm.lean)); the Zwick–Paterson rounding from mean-payoff games: proof |
 
 The separating fact: in a one-player network of unary monotone maps the map from floors to the
 least fixed point preserves joins, and a binary minimum does not (Lean:

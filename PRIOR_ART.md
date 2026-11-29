@@ -197,6 +197,32 @@ library's switching, balance, and frustration results in the group case only.
   first-return times (Akian–Gaubert, [arXiv:1310.4953](https://arxiv.org/abs/1310.4953));
   Friedmann proved exponential lower bounds for switch-all and switch-best rules on parity and
   related games ([thesis](https://edoc.ub.uni-muenchen.de/13294/1/Friedmann_Oliver.pdf)).
+- **[lead]** OpenAI, *Strongly polynomial linear programming* (preprint, November 24, 2026,
+  [README](https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/README.md)), with the companion
+  *Superpolynomial graph diameter of simple polytopes*, which disproves the polynomial Hirsch
+  conjecture (both reported in [Kalai's blog](https://gilkalai.wordpress.com/2026/11/28/the-polynomial-hirsch-conjecture-is-false-and-other-big-news-on-linear-programming)).
+  Read here: abstracts, introductions, and the statements of Theorems 1, 8 and 11; proofs not
+  verified. Theorem 1 claims a deterministic strongly polynomial algorithm for linear programming
+  with real coefficients, with intermediate bit lengths polynomial on rational data (the README
+  reports a Lean formalization of the rational case). Theorem 11 claims exact values and optimal
+  positional policies for turn-based discounted and (priority) mean-payoff games: strongly
+  polynomial on deterministic arenas even with arbitrary real rewards and discount factors, and
+  polynomial in the bit size with rational transition probabilities; mean-payoff, parity and
+  simple stochastic games would then be in polynomial time. Theorem 8 approximates the fixed point
+  of a max-norm contraction of rate 1 − 2^−b, given by an evaluation oracle, to within 2^−k in bit
+  time polynomial in n, b, k. Consequences for the library, all conditional on these theorems:
+  two-player networks of affine maps with slopes below 1 are deterministic discounted games
+  (floors and ceilings are stopping moves), so their fixed points are strongly polynomial, and so
+  are those with a contractive gauge on all edges, after rescaling; finiteness of two-player
+  networks of positive affine maps becomes polynomial (Result A2 rounds logarithms, so not
+  strongly); germs of every order of two-player equilibria become strongly polynomial once the
+  equilibrium is known, since each order's system is a deterministic discounted game after the
+  gauge rescaling (the converse of Proposition H); and least fixed points of monotone affine
+  systems with several variables per right-hand side, being linear programs, become strongly
+  polynomial. Unaffected: the one-player nonlinear families (Möbius, clamped, piecewise Möbius,
+  concave piecewise linear), whose least fixed points are not optima of convex programs in the
+  natural variables (N5 of the strongly polynomial note); the exact-arithmetic results; and the
+  lower bounds for Howard's rules, which concern those rules, not the problems.
 - **[verified]** Least solutions of systems built from maxima of monotone concave maps are
   computed exactly by max-strategy improvement (Gawlitza–Seidl), with implicit SMT-driven
   strategies in Gawlitza–Monniaux ([arXiv:1101.2812](https://arxiv.org/abs/1101.2812)); for
@@ -517,7 +543,8 @@ Open questions:
 0. *Algorithmic open problems the library's certificates bear on.*
    - A strongly polynomial algorithm for least fixed points of monotone affine systems with
      several variables per right-hand side (beyond TVPI, Leontief with two nonzeros per column,
-     and fixed-discount MDPs) remains open. For nonlinear *unary* constraints the parametric
+     and fixed-discount MDPs) was open; it follows from the strongly polynomial linear
+     programming lead above, if that holds. For nonlinear *unary* constraints the parametric
      method extends: max-coupled networks of monotone, continuous, subhomogeneous maps
      (nonnegative Möbius maps, clamped edges) have strongly polynomial least fixed points, and
      the residual oracle behind it exists exactly when every constraint is join-preserving, so
@@ -525,10 +552,12 @@ Open questions:
    - Polynomiality of Howard's iteration count: claimed negative for the lexicographic rule
      (Zhong–Ye 2026, a preprint lead above, reproduced computationally); the two-case rule of
      the Howard–Nantes notes is refuted only computationally (gated family, d ≤ 8).
-   - Polynomial-time mean-payoff, parity, and simple stochastic games remain open. Finiteness
-     of two-player networks of positive affine maps is polynomial-time equivalent to
-     mean-payoff games, so a polynomial bound on the library's two-level strategy iteration
-     would settle them.
+   - Polynomial-time mean-payoff, parity, and simple stochastic games were open and are claimed
+     by the strongly polynomial linear programming lead above. Finiteness of two-player
+     networks of positive affine maps is polynomial-time equivalent to mean-payoff games, so it
+     becomes polynomial if that claim holds. Still open either way: two-player networks of
+     nonlinear maps (Möbius, concave), and the values of two-player affine networks whose
+     closed walks may have gain products of at least one.
    - No reference was found for minimum-cost (letter-weighted) distinguishing words of weighted
      automata, or for uniqueness of fixed points in max-coupled networks of concave maps; both
      are treated as unreferenced, not as new.
