@@ -88,6 +88,7 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Stable equilibrium of concave networks](RiccatiFiltering/algorithms/concave-selection.md) | For max-coupled networks of arbitrary concave maps (√, exponential, log, Hill, Möbius, piecewise linear), find the only operating point that can be stable, without enumeration, and classify it by its zero set. |
 | [Strongly polynomial worst-case equilibria](RiccatiFiltering/algorithms/strongly-polynomial-networks.md) | Compute the exact least fixed point of a max-coupled Möbius or clamped network with a number of operations polynomial in its size alone. |
 | [Piecewise-linear networks](RiccatiFiltering/algorithms/piecewise-linear-networks.md) | Compute exact rational least fixed points of max-coupled networks of concave piecewise-linear maps (spill, leak, several clamps) in strongly polynomial time, and locate the line where a second minimizing input makes the problem mean-payoff hard. |
+| [Two-player recovery](RiccatiFiltering/algorithms/minmax-recovery.md) | Certify a two-player Riccati or interference equilibrium by substitution, and recover it exactly from any sufficiently accurate approximation; with a claimed polynomial fixed-point solver, compute it in polynomial time. |
 | [Min-max sensitivity](RiccatiFiltering/algorithms/minmax-sensitivity.md) | Compute exact one-sided derivatives, to any order, of a two-player Riccati or interference equilibrium in a parameter. |
 
 ## Compiled capstones

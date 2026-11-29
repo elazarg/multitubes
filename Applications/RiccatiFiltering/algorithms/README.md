@@ -147,6 +147,11 @@ The checker compares the index against direct physical-covariance recurrence and
   affine networks, minimizing vertices with one source inside their strongly connected component
   stay strongly polynomial, while two sources make finiteness mean-payoff hard
   ([implementation](piecewise_linear_networks.py), [checker](piecewise_linear_networks_check.py)).
+- [Two-player networks from approximate fixed points](minmax-recovery.md): in logarithmic
+  coordinates the min-max operator is nonexpansive, and a small residual means closeness to the
+  least fixed point unless a closed walk has identity holonomy; exact recovery by one max-only
+  solve, a certificate by substitution, and polynomial time in the bit model conditional on a
+  claimed fixed-point solver ([checker](minmax_recovery_check.py)).
 - [Sensitivity of min-max Möbius equilibria](minmax-sensitivity.md): one-sided germs of every order
   from contracting min-max-affine systems on tight options, with max and min swapped on the left at
   odd orders, under the hypothesis that tight cycles contract; first-order germs are mean-payoff

@@ -202,7 +202,7 @@ No source checked states Theorem PL, Theorem F or the structural line of Theorem
 - Least fixed points of min-coupled networks of convex piecewise-linear maps.
 - A bound on the number of critical values, polynomial in $n$, for comparisons of composites of logarithmic and exponential maps.
 - Exact comparisons for monomial networks in the bit model, which come down to signs of linear forms in logarithms.
-- Two-player networks with two-source Min vertices beyond the reach of discounted games: affine maps whose closed walks can have gain products of at least one, and Möbius maps. If the 2026 claim on discounted games holds, these are the remaining questions on the far side of the line.
+- Strongly polynomial algorithms for two-player networks with two-source Min vertices beyond the reach of discounted games: affine maps whose closed walks can have gain products of at least one, and Möbius maps. They are polynomial in the bit model conditionally on Theorem 8 of the 2026 preprint ([recovery note](minmax-recovery.md)).
 - Approximation for logarithmic and exponential networks, whose fixed points are transcendental (Proposition T). Theorem 8 of the same preprint claims the fixed point of a max-norm contraction to within $2^{-k}$ in bit time polynomial in $n$, $b$, $k$ for rate $1-2^{-b}$; it would apply to such networks that admit a contractive gauge.
 
 ## Formalization
