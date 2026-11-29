@@ -183,6 +183,10 @@ public import Maths.Multitubes.MaxAffine.HowardGatedSteps
 public import Maths.Multitubes.MaxAffine.HowardGatedRings
 public import Maths.Multitubes.MaxAffine.HowardGatedOpen
 public import Maths.Multitubes.MaxAffine.HowardGatedClose
+public import Maths.Multitubes.MaxAffine.HowardGatedTail
+public import Maths.Multitubes.MaxAffine.HowardGatedFinal
+public import Maths.Multitubes.MaxAffine.HowardGatedRun
+public import Maths.Multitubes.MaxAffine.HowardGatedConsequences
 
 /-!
 # Maths
