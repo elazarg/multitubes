@@ -178,6 +178,7 @@ public import Maths.Multitubes.MaxAffine.Sparse
 public import Maths.Multitubes.MaxAffine.Spectrum
 public import Maths.Multitubes.MaxAffine.ContractionVerdict
 public import Maths.Multitubes.MaxAffine.HowardIteration
+public import Maths.Multitubes.MaxAffine.HowardLexicographic
 public import Maths.Multitubes.MaxAffine.HowardBounds
 public import Maths.Multitubes.MaxAffine.HowardDiscount
 public import Maths.Multitubes.MaxAffine.HowardForced
@@ -188,8 +189,12 @@ public import Maths.Multitubes.MaxAffine.HowardGatedSteps
 public import Maths.Multitubes.MaxAffine.HowardGatedRings
 public import Maths.Multitubes.MaxAffine.HowardGatedOpen
 public import Maths.Multitubes.MaxAffine.HowardGatedClose
+public import Maths.Multitubes.MaxAffine.HowardGatedLex
 public import Maths.Multitubes.MaxAffine.HowardGatedTail
 public import Maths.Multitubes.MaxAffine.HowardGatedFinal
+public import Maths.Multitubes.MaxAffine.HowardGatedLexFinal
+public import Maths.Multitubes.MaxAffine.HowardGatedLexTail
+public import Maths.Multitubes.MaxAffine.HowardGatedLexRun
 public import Maths.Multitubes.MaxAffine.HowardGatedRun
 public import Maths.Multitubes.MaxAffine.HowardGatedConsequences
 

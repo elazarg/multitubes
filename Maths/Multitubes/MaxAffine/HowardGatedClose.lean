@@ -40,7 +40,8 @@ mean of the new lap on `A` and `μ_B` that of the closed lap on `B`: the last he
 lap when `μ_B < μ_A` and keeps its exit when `μ_A < μ_B`, the closing move then losing
 `6d (μ_B - μ_A) > 0` (`Maths.HowardGated.biasChoice_growA_ring`,
 `Maths.HowardGated.biasChoice_growA`).  The second step of a passage is the case `s_A = 1`,
-`s_B = 3`, `μ_B < μ_A`.
+`s_B = 3`, `μ_B < μ_A`.  While ring `B` is built, the argument likewise works for any opposite
+suffix length `s < 5` of ring `A` (`Maths.HowardGated.biasChoice_close_toB_of_lt_five`).
 
 ## Main results
 
@@ -50,6 +51,8 @@ lap when `μ_B < μ_A` and keeps its exit when `μ_A < μ_B`, the closing move t
   condition while ring `A` is built, whether its lap closes or stays open.
 * `Maths.HowardGated.biasChoice_close_toB`, `Maths.HowardGated.biasChoice_close_toA`: the bias step
   condition at every vertex.
+* `Maths.HowardGated.biasChoice_close_toB_of_lt_five`: the same while ring `B` is built, for every
+  opposite suffix length `s < 5` of ring `A`.
 * `Maths.HowardGated.isStep_runStrategy_three_mul_add_one`: **the second step of every passage is
   forced**.
 
@@ -250,12 +253,13 @@ theorem openBiasB_headGate_lt (hd : d ≠ 0) (hu : 6 * d * lapMean d .a b < 1) (
   · exact hfirst
   · exact hmiddle
 
-/-- **The second step while ring `B` is built**: the bias step condition from
-`pairShape b s true b 1 false GateShape.opening` to
+/-- **The second step while ring `B` is built, for any opposite suffix length `s < 5`**: the
+bias step condition from `pairShape b s true b 1 false GateShape.opening` to
 `pairShape b (s + 1) true b 2 true (GateShape.ofWord b)` holds at every vertex, when the mean of
 the lap of `b` on `B` exceeds that on `A`. -/
-theorem biasChoice_close_toB (hd : d ≠ 0) (hs : s ≤ 3) (hu : 6 * d * lapMean d .a b < 1)
-    (hlt : lapMean d .a b < lapMean d .b b) (hu' : 6 * d * lapMean d .b b < 1) (v : Vertex d) :
+theorem biasChoice_close_toB_of_lt_five (hd : d ≠ 0) (hs : s < 5)
+    (hu : 6 * d * lapMean d .a b < 1) (hlt : lapMean d .a b < lapMean d .b b)
+    (hu' : 6 * d * lapMean d .b b < 1) (v : Vertex d) :
     BiasChoice (lapMean d .a b) (openBiasB d b s b 1 .opening (lastHeadB d b))
       (pairShape b s true b 1 false .opening)
       (pairShape b (s + 1) true b 2 true (.ofWord b)) v := by
@@ -491,6 +495,17 @@ theorem biasChoice_close_toB (hd : d ≠ 0) (hs : s ≤ 3) (hu : 6 * d * lapMean
         simp only [openBiasB]
         rw [hmid, hfirst]
         linarith [hsign.1 hc]
+
+/-- **The second step while ring `B` is built**: the bias step condition from
+`pairShape b s true b 1 false GateShape.opening` to
+`pairShape b (s + 1) true b 2 true (GateShape.ofWord b)` holds at every vertex, when the mean of
+the lap of `b` on `B` exceeds that on `A`. -/
+theorem biasChoice_close_toB (hd : d ≠ 0) (hs : s ≤ 3) (hu : 6 * d * lapMean d .a b < 1)
+    (hlt : lapMean d .a b < lapMean d .b b) (hu' : 6 * d * lapMean d .b b < 1) (v : Vertex d) :
+    BiasChoice (lapMean d .a b) (openBiasB d b s b 1 .opening (lastHeadB d b))
+      (pairShape b s true b 1 false .opening)
+      (pairShape b (s + 1) true b 2 true (.ofWord b)) v :=
+  biasChoice_close_toB_of_lt_five hd (by omega) hu hlt hu' v
 
 /-- While ring `B` is built, the second step changes the last head of `B`. -/
 theorem exists_move_ne_close_toB (hd : d ≠ 0) :
