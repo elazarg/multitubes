@@ -38,6 +38,7 @@ public import Maths.Recursion.GermComposition
 public import Maths.Recursion.StrategyIteration
 public import Maths.Recursion.ConcaveWindow
 public import Maths.Recursion.NonexpansiveCrossing
+public import Maths.Recursion.Subhomogeneous
 
 -- Linear programming: Fourier-Motzkin elimination and standard-form duality
 public import Maths.LinearProgramming.FourierMotzkin
@@ -71,6 +72,11 @@ public import Maths.Multitubes.ParametricGerm
 public import Maths.Multitubes.LassoFormula
 public import Maths.Multitubes.MobiusSelection
 public import Maths.Multitubes.ConcaveSelection
+public import Maths.Multitubes.BackwardRelaxation
+public import Maths.Multitubes.SubhomogeneousNetwork
+public import Maths.Multitubes.ConcaveDynamics
+public import Maths.Multitubes.ConcaveGenerators
+public import Maths.Multitubes.MinMaxGerm
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationalClosure
