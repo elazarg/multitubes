@@ -72,4 +72,6 @@ A short search found no treatment of budgeted common-cause scenario selection ov
 
 ## Formalization
 
-The envelope algebra is formalized: envelopes are monotone and convex, closed under maxima and composition with at most `|h|·|f|` composite lines, a nonnegative-slope max-affine summary is one, `min(5, x)` is not, and the exchange of a family of monotone suffixes with a maximum over prefixes holds ([`LineEnvelope`](../../../Maths/Recursion/LineEnvelope.lean)).
+The envelope algebra is formalized: envelopes are monotone and convex, closed under maxima and composition with at most `|h|·|f|` composite lines, a nonnegative-slope max-affine summary is one, `min(5, x)` is not, and the exchange of a family of monotone suffixes with a maximum over prefixes holds ([`LineEnvelope`](../../../Maths/Recursion/LineEnvelope.lean): composition, `Maths.LineEnvelope.IsEnvelope.comp`; the minimum, `Maths.LineEnvelope.not_isEnvelope_min`; the exchange, `Maths.LineEnvelope.sup'_product_eq_sup'_apply_sup'`). The sweep and its exactness are not formalized.
+
+**Status.** This note is one of the smaller applied results of [result 15](../../../RESULTS.md#result-15) of the results list. **[proof + check](../../../RESULTS.md#status-tags)** for budgeted scenario selection under max-merges, exact for any nondecreasing stage maps, with the backward pass extended to max-affine maps by envelopes of lines: the checker above enumerates every allowed scenario on 654 small instances and replays the three counterexamples. **Lean** for the envelopes, the declarations above.

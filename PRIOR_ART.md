@@ -206,8 +206,8 @@ library's switching, balance, and frustration results in the group case only.
   related games ([thesis](https://edoc.ub.uni-muenchen.de/13294/1/Friedmann_Oliver.pdf)).
 - **[lead]** OpenAI, *Strongly polynomial linear programming* (preprint, November 24, 2026,
   [README](https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/README.md)), with the companion
-  *Superpolynomial graph diameter of simple polytopes*, which disproves the polynomial Hirsch
-  conjecture (both reported in [Kalai's blog](https://gilkalai.wordpress.com/2026/11/28/the-polynomial-hirsch-conjecture-is-false-and-other-big-news-on-linear-programming)).
+  November 2026 preprint *Superpolynomial graph diameter of simple polytopes*, which disproves
+  the polynomial Hirsch conjecture (both reported in [Kalai's blog](https://gilkalai.wordpress.com/2026/11/28/the-polynomial-hirsch-conjecture-is-false-and-other-big-news-on-linear-programming)).
   Read here: abstracts, introductions, and the statements of Theorems 1, 8 and 11; proofs not
   verified. Theorem 1 claims a deterministic strongly polynomial algorithm for linear programming
   with real coefficients, with intermediate bit lengths polynomial on rational data (the README
@@ -227,9 +227,11 @@ library's switching, balance, and frustration results in the group case only.
   equilibrium is known, since each order's system is a deterministic discounted game after the
   gauge rescaling (the converse of Proposition H of the min-max sensitivity note,
   [result 13](RESULTS.md#result-13)); least fixed points of two-player networks of Möbius maps,
-  and of affine maps with any gains, become strongly polynomial through Theorem 11
-  ([result 6](RESULTS.md#result-6)); and least fixed points of monotone affine systems with
-  several variables per right-hand side, being linear programs, become strongly polynomial.
+  and of affine maps with any gains, become polynomial in the bit model through Theorem 8, by
+  exact recovery from an approximate fixed point ([result 5](RESULTS.md#result-5)), and strongly
+  polynomial through Theorem 11 ([result 6](RESULTS.md#result-6)); and least fixed points of
+  monotone affine systems with several variables per right-hand side, being linear programs,
+  become strongly polynomial.
   Unaffected: the one-player nonlinear families (Möbius, clamped, piecewise Möbius, concave
   piecewise linear), whose least fixed points are not optima of convex programs in the natural
   variables (counterexample N5 of the strongly polynomial note; [results 2](RESULTS.md#result-2)
@@ -612,8 +614,8 @@ Open questions:
 
 A ledger of results that a literature search did not find stated elsewhere. "Unreferenced"
 means only that: each entry names the closest known result and the extra generality claimed. Its
-status, and the Lean declarations it rests on, are recorded in [RESULTS.md](RESULTS.md), which
-the Status column links to; for an entry that RESULTS.md does not cover, the column gives the
+status is recorded in [RESULTS.md](RESULTS.md), which the Status column links to, and its Lean
+declarations in the Formalization section of its note; for an entry that RESULTS.md does not cover, the column gives the
 [legend's](RESULTS.md#status-tags) tags and links to the note. An entry leaves the ledger when a reference turns up (record it under
 the matching feature above) or when the claim fails.
 

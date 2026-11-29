@@ -111,8 +111,9 @@ deliberately before pushing a large batch.
   than `List.head` with a nonemptiness proof) usually beats forcing the original.
 - Put a declaration where a reader would look for it, not where it was first needed. A statement
   mentioning only walks belongs in the walk calculus even if only one specialization uses it.
-- A result's status and its Lean declarations live in `RESULTS.md`, tagged with its legend, and
-  in detail in the Formalization section of the result's note. The README,
-  `Applications/RESULTS_MAP.md` and the ledger in `PRIOR_ART.md` link to the result's anchor
-  (`RESULTS.md#result-N`) rather than restate its status. When a status changes, update
-  `RESULTS.md` and the note in the same commit.
+- `RESULTS.md` is for readers in or near each field: a short statement per result and a
+  one-line status, with no Lean names. The detailed status and the Lean declarations live in the
+  Formalization section of the result's note. The README, `Applications/RESULTS_MAP.md` and the
+  ledger in `PRIOR_ART.md` link to the result's anchor (`RESULTS.md#result-N`) rather than
+  restate its status. When a status changes, update the note and `RESULTS.md` in the same
+  commit.

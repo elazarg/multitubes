@@ -4,8 +4,8 @@ What the theory of transports on chains establishes, which algorithms rest on it
 applies across the application packages, and where it stops. Novelty claims and their closest
 known results are tracked in [PRIOR_ART.md](../PRIOR_ART.md) ("Candidate new results").
 
-The status of each result, and the Lean declarations it rests on, are recorded in
-[RESULTS.md](../RESULTS.md); a row that restates one of its results links to that result instead
+The status of each result is recorded in [RESULTS.md](../RESULTS.md), and its Lean declarations
+in its note's Formalization section; a row that restates one of its results links to that result instead
 of repeating its status. The tags used here, such as **Lean** and **lead**, are those of its
 [legend](../RESULTS.md#status-tags).
 

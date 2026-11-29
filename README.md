@@ -275,8 +275,8 @@ These results are built on the core and use its vocabulary.
 - The algorithm notes under [`Applications/`](Applications/README.md) give the algorithms, proofs
   and checkers.
 
-The status of each result, part by part, and the Lean declarations it rests on are recorded in
-[`RESULTS.md`](RESULTS.md#status-tags), which each row below links to.
+Each row links to its statement and status in [`RESULTS.md`](RESULTS.md#status-tags); the
+Lean declarations are listed in the Formalization section of the result's note.
 
 | Result | Modules |
 | --- | --- |
