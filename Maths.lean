@@ -77,6 +77,7 @@ public import Maths.Multitubes.CheapestWitness
 public import Maths.Multitubes.WeightedSeeds
 public import Maths.Multitubes.MobiusFixedLevels
 public import Maths.Multitubes.MaxStrategyIteration
+public import Maths.Multitubes.MaxStrategyHowardRule
 public import Maths.Multitubes.MinMaxDuality
 public import Maths.Multitubes.MobiusFixedLattice
 public import Maths.Multitubes.ParametricGerm
@@ -96,6 +97,9 @@ public import Maths.Multitubes.MeanPayoffEncoding
 public import Maths.Multitubes.MeanPayoffGate
 public import Maths.Multitubes.MinMaxMixedGeneration
 public import Maths.Multitubes.DiscountedStrategyIteration
+public import Maths.Multitubes.DiscountedValue
+public import Maths.Multitubes.DiscountedSubdivision
+public import Maths.Multitubes.AffineMobiusConjugation
 public import Maths.Multitubes.WorstCaseExecution
 public import Maths.Multitubes.MobiusTightField
 public import Maths.Multitubes.MobiusTopValues
@@ -175,6 +179,7 @@ public import Maths.Multitubes.MaxAffine.Spectrum
 public import Maths.Multitubes.MaxAffine.ContractionVerdict
 public import Maths.Multitubes.MaxAffine.HowardIteration
 public import Maths.Multitubes.MaxAffine.HowardBounds
+public import Maths.Multitubes.MaxAffine.HowardDiscount
 public import Maths.Multitubes.MaxAffine.HowardForced
 public import Maths.Multitubes.MaxAffine.HowardGated
 public import Maths.Multitubes.MaxAffine.HowardGatedBase
