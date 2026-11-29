@@ -46,6 +46,9 @@ public import Maths.Recursion.UpperClampedLine
 public import Maths.Recursion.MobiusField
 public import Maths.Recursion.UnitIntervalChart
 public import Maths.Recursion.QuadraticFixedPointDegree
+public import Maths.Recursion.AffineCycleSum
+public import Maths.Recursion.LogMobius
+public import Maths.Recursion.MobiusCycleProduct
 
 -- Linear programming: Fourier-Motzkin elimination and standard-form duality
 public import Maths.LinearProgramming.FourierMotzkin
@@ -53,6 +56,7 @@ public import Maths.LinearProgramming.CertificateCheck
 public import Maths.LinearProgramming.StandardForm
 public import Maths.LinearProgramming.Duality
 public import Maths.LinearProgramming.NormalizedFarkas
+public import Maths.LinearProgramming.ScaleCover
 
 -- Transport: the structural theory
 public import Maths.Multitubes.Basic
@@ -102,6 +106,7 @@ public import Maths.Multitubes.MinMaxStrategyGerm
 public import Maths.Multitubes.MinMaxGermExamples
 public import Maths.Multitubes.MobiusTightCycle
 public import Maths.Multitubes.MinMaxRecovery
+public import Maths.Multitubes.MinMaxClippedCorrection
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationalClosure

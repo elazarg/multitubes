@@ -133,7 +133,7 @@ A checker reruns them, with seven deliberately broken variants that must fail. T
 - running the parametric search through the ellipsoid and the external mean-payoff oracle;
 - the size accounting through nested corrections.
 
-The mathematical lemmas are candidates for Lean; the operation counts are not, since the library has no cost model. Conditional on a polynomial-time mean-payoff algorithm. Details: [minmax-strong-polynomiality.md](Applications/RiccatiFiltering/algorithms/minmax-strong-polynomiality.md).
+Lean holds the mathematical lemmas: the scale cover, the clipped correction, the loss bounds of log-Möbius maps, the small-error cycle argument, and the cycle-product inequalities. It does not hold how the proof assembles them, nor the operation counts; the library has no cost model. Conditional on a polynomial-time mean-payoff algorithm. Details: [minmax-strong-polynomiality.md](Applications/RiccatiFiltering/algorithms/minmax-strong-polynomiality.md).
 
 ### 7. Howard's policy iteration for max-plus spectral problems
 
