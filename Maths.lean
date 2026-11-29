@@ -178,6 +178,11 @@ public import Maths.Multitubes.MaxAffine.HowardBounds
 public import Maths.Multitubes.MaxAffine.HowardForced
 public import Maths.Multitubes.MaxAffine.HowardGated
 public import Maths.Multitubes.MaxAffine.HowardGatedBase
+public import Maths.Multitubes.MaxAffine.HowardGatedPassage
+public import Maths.Multitubes.MaxAffine.HowardGatedSteps
+public import Maths.Multitubes.MaxAffine.HowardGatedRings
+public import Maths.Multitubes.MaxAffine.HowardGatedOpen
+public import Maths.Multitubes.MaxAffine.HowardGatedClose
 
 /-!
 # Maths

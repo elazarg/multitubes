@@ -133,8 +133,11 @@ The checker compares the index against direct physical-covariance recurrence and
   Möbius networks in O(n³(n+m)²) exact operations on numbers p + q√r, by a positivity reduction,
   a residual oracle and parametric search; it also covers clamped edges, min-coupled networks and a
   strongly polynomial uniqueness decision. The min-max note's Section 4 encodes mean-payoff games
-  in polynomial size, so a polynomial bound on nested strategy iteration would solve them
-  ([encoding](mean_payoff_encoding.py), [checker](mean_payoff_encoding_check.py)).
+  in polynomial size, so a polynomial bound on nested strategy iteration over those encodings
+  would solve them ([encoding](mean_payoff_encoding.py), [checker](mean_payoff_encoding_check.py)).
+  On general networks both strategy iterations are exponential in the worst case, from their
+  all-floor start (Theorem S of the
+  [Howard note](../../DiscreteEventSystems/algorithms/howard-iterations.md)).
 - [Worst covariance under shared outage causes](outage-budgets.md) chooses up to $K$ causes,
   such as a jammer or a relay that each remove several scans, to maximize the excess of a filter's
   or fusion center's variance over checkpoint caps, for every budget at once. The forward sweep of

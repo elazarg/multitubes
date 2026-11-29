@@ -135,7 +135,7 @@ A checker reruns them, with seven deliberately broken variants that must fail. T
 
 Lean holds the mathematical lemmas: the scale cover, the clipped correction, the loss bounds of log-Möbius maps, the small-error cycle argument, and the cycle-product inequalities. It does not hold how the proof assembles them, nor the operation counts; the library has no cost model. Conditional on a polynomial-time mean-payoff algorithm. Details: [minmax-strong-polynomiality.md](Applications/RiccatiFiltering/algorithms/minmax-strong-polynomiality.md).
 
-### 7. Howard's policy iteration for max-plus spectral problems
+### 7. Howard's policy iteration for max-plus spectral problems, and the library's strategy iteration
 
 **Statement.** Take Howard's algorithm with the two-case rule of Cochet-Terrasson, Cohen, Gaubert, McGettrick and Quadrat, on a graph with $N$ vertices. For *every* admissible run, whatever choices it makes:
 
@@ -145,7 +145,7 @@ Lean holds the mathematical lemmas: the scale cover, the clipped correction, the
 - if the weights take $d$ distinct values, then $m_c\le\binom{N+d}{d}$, which gives $O(N^{d+1})$ iterations (strongly connected) or $O(N^{d+2})$;
 - any family that needs $e^{cN}$ iterations uses $\Omega(N/\log N)$ distinct weights.
 
-Howard's algorithm on deterministic discounted problems is exactly a max-strategy iteration whose general bound is the number of strategies.
+Howard's algorithm on deterministic discounted problems is exactly a max-strategy iteration whose general bound is the number of strategies. By the theorem on the lexicographic rule below, that bound cannot be replaced by a polynomial.
 
 **Theorem: the conjecture of Cochet-Terrasson et al. is false.** A gated variant of the Zhong–Ye family has $55d$ vertices, at most three moves per vertex and $E=146d$ finite matrix entries. For every $d\ge2$, from a fixed admissible start, *every* admissible run of the two-case rule takes exactly $6\cdot2^d+3$ improvements, which is $6\cdot2^{E/146}+3$. The algorithm allows an arbitrary initial policy (its Algorithm 4.4), so the worst-case number of iterations is not polynomial in $E$, contrary to the authors' 1998 conjecture. The proof tracks one encoded cycle every three improvements, then six closing improvements.
 
@@ -154,6 +154,20 @@ Two corollaries strengthen it:
 - **No early approximation.** Along every admissible run, every vertex's mean stays below $1/(6d)$ for the first $6\cdot2^d-3$ improvements. The optimal mean is $(16+\varepsilon)/18>8/9$ at every vertex. So even halving the initial optimality gap takes exponentially many improvements. This follows from the proof's invariant, since the encoded cycles have means $n/(12d\cdot2^d)$, and from the fact that means never decrease.
 - **Positive integer weights, input length.** Runs of the two-case rule are unchanged under $w\mapsto aw+b$ with $a>0$: means become $a\eta+b$ and biases $ax$. Scaling by $d\,2^{d+1}$ and shifting therefore gives strictly positive integer weights of $O(d)$ bits. The input then has length $L=O(d^2)$, so the number of improvements is $2^{\Omega(\sqrt L)}$: not polynomial in the binary input length either.
 
+**Theorem: the lexicographic rule and the library's strategy iteration are exponential.** On the same gated family, Howard's lexicographic rule makes exactly $6\cdot2^d+3$ improvements for every $d\ge2$, and every switching vertex has a unique best move. (Under this rule every vertex switches, maximizing target gain and then appraisal.) The route to the library's solvers takes three steps:
+
+- **Perturbation.** Perturbing the weights by $\delta=1/(1000N^3)$ keeps the whole run and makes every maximizer unique.
+- **Discount.** One discount $\gamma=1-2^{-K}$ with $K=O(d)$ then reproduces the run for discounted Howard.
+- **Start.** Helper vertices make the all-floor start install the start policy.
+
+Hence, for every $d\ge2$:
+
+- **One player.** From its all-floor start, the library's strategy iteration for max-coupled Möbius networks makes exactly $6\cdot2^d+4$ improvements, for every tie-breaking, on an affine network with $209d$ vertices, $308d$ edges, zero floors, slopes in $(0,1)$, positive shifts and $O(d)$-bit coefficients.
+- **Riccati maps.** The same holds on a network of the same size whose maps are all strictly concave Riccati maps.
+- **Two players.** The nested two-player solver makes $6\cdot2^d+5$ outer evaluations on a strongly connected affine network under (K) with $55d$ Min vertices, and on a variant in which the minimizer's best responses change.
+
+None of this uses Zhong and Ye's lemmas. Discounting the gated family directly fails for every discount: at the start, a reset and an advance tie under the lexicographic rule, but their discounted values are $-24$ and $-24\gamma$.
+
 Some consequences are immediate:
 
 - Since *every* admissible run has the same length, randomized or history-dependent tie-breaking does not help.
@@ -161,10 +175,12 @@ Some consequences are immediate:
 
 Some do not follow:
 
-- There is no transfer to discounted Howard, to other strategy-iteration rules, or to simplex rules: a transfer must preserve the run, and this rule freezes bias improvements whenever a gain improvement exists.
-- One exact tie occurs, at the first passage, so robustness under small perturbations of the weights is open.
+- The run of the two-case rule itself does not transfer to discounted Howard, to other strategy-iteration rules or to simplex rules: a transfer must preserve the run, and this rule freezes bias improvements whenever a gain improvement exists. The lexicographic rule's run on the same family does transfer, by the theorem above.
+- One exact tie occurs, at the first passage, so robustness of the two-case run under small perturbations of the weights is open.
 
-**Status.** Lean for the upper bounds, stated with the cycle means reached by positional strategies, a subset of the simple-cycle means. The lower bound is a written proof, checked; the proof is by Codex. Every intermediate claim (the invariant, the switches of each step, the bias identities and bounds, the gate comparisons, the closing table) holds exactly along the actual runs for $2\le d\le8$. The counts are reproduced, with every switch forced, for $2\le d\le10$ (3,075 and 6,147 at $d=9$ and $10$) in both the multigraph and the max-plus matrix. Not formalized. Zhong and Ye's exponential family for the lexicographic rule, a 2026 preprint, was reproduced exactly. Details: [howard-iterations.md](Applications/DiscreteEventSystems/algorithms/howard-iterations.md).
+**Status.** Lean for the upper bounds, stated with the cycle means reached by positional strategies, a subset of the simple-cycle means. The lower bound is a written proof, checked; the proof is by Codex. Every intermediate claim (the invariant, the switches of each step, the bias identities and bounds, the gate comparisons, the closing table) holds exactly along the actual runs for $2\le d\le8$. The counts are reproduced, with every switch forced, for $2\le d\le10$ (3,075 and 6,147 at $d=9$ and $10$) in both the multigraph and the max-plus matrix. Lean holds the instance, the run's strategies, the forced-run criterion, and every step of every passage, each proved to be forced. So the exponential prefix of $3(2^{d+1}-1)$ improvements is kernel-checked. The six closing steps and the assembly into the exact count are not yet formalized.
+
+The lexicographic and strategy-iteration theorem is a written proof, checked; the proof is by Codex. Every claim of the proof and of the perturbation lemma holds exactly along the runs for $2\le d\le7$. Discounted Howard follows the perturbed run, with a unique maximizer everywhere, at $\gamma=1-2^{-(4d+45)}$ for $2\le d\le7$ and at the proven $K$ for $d=2$. The library's solvers, run on the constructed networks for $2\le d\le5$, make exactly the stated counts along the predicted strategies, with a unique best edge at every step (`howard_strategy_iteration_check.py`). Not formalized. Zhong and Ye's exponential family for the lexicographic rule, a 2026 preprint, was reproduced exactly. Details: [howard-iterations.md](Applications/DiscreteEventSystems/algorithms/howard-iterations.md).
 
 ### 8. Exact interval analysis without widening
 
