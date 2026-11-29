@@ -5,10 +5,10 @@ Authors: Elazar Gershuni
 -/
 module
 
-public import Maths.Multitubes.FiniteInequality.Arithmetic
+public import Maths.LinearProgramming.FiniteInequality.Arithmetic
 public import Maths.Multitubes.MaxAffine.Duality
 
-import Maths.Multitubes.FiniteInequality.Sparse
+import Maths.LinearProgramming.FiniteInequality.Sparse
 
 /-!
 # Rational data for max-affine transport

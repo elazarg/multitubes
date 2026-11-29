@@ -5,10 +5,10 @@ Authors: Elazar Gershuni
 -/
 module
 
-public import Maths.Multitubes.FiniteInequality.Sparse
+public import Maths.LinearProgramming.FiniteInequality.Sparse
 public import Maths.Multitubes.MaxAffine.Duality
 
-import Maths.Multitubes.FiniteInequality.Arithmetic
+import Maths.LinearProgramming.FiniteInequality.Arithmetic
 import Mathlib.Analysis.Convex.Radon
 
 /-!

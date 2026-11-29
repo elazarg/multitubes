@@ -7,7 +7,7 @@ module
 
 public import Maths.Multitubes.MaxAffine.Farkas
 
-import Maths.Multitubes.FiniteInequality.Quantitative
+import Maths.LinearProgramming.FiniteInequality.Quantitative
 
 /-!
 # Quantitative and recession duality for finite max-affine transport

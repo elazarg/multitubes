@@ -6,33 +6,40 @@ Project guidance for Multitubes (`multitubes`).
 
 A standalone, mathlib-idiomatic Lean library under a `Maths` umbrella. Its subject is
 compositional data and constraints on quivers: operator- and relation-labelled transition
-graphs, their walks, holonomy, sections and lax sections, and the exact, additive, finite-inequality,
-join-semidirect, and max-affine specializations. Five groups sit under the umbrella:
+graphs, their walks, holonomy, sections and lax sections, with their exact, additive,
+finite-inequality, join-semidirect and max-affine specializations, and the theory of networks
+built on them. Six groups sit under the umbrella:
 
   ```
   Maths/Graph/             directed multigraphs, typed walks, walk labels, the path category,
                            condensation, circulations, Eulerian trails, infinite walks,
-                           zero-charge lassos
+                           zero-charge lassos, positional strategies
   Maths/Recursion/         affine, max-affine and clamped-affine summaries, fixed points,
                            reflections; scalar concave, Möbius, subhomogeneous and
                            piecewise-linear maps, one-sided germs, strategy iteration
   Maths/LinearProgramming/ Fourier-Motzkin elimination, alternatives, standard-form LP,
-                           sparsity, duality, scale covers
+                           sparsity, duality, scale covers, finite-inequality certificates
   Maths/Algebra/           the join-semidirect label algebra
   Maths/Multitubes/        the transport theory the other four serve (exact, lax, mixed,
-                           additive, finite-inequality, gain-graph, max-affine), and the
-                           network theory built on it
+                           relational, additive, gain-graph, max-affine)
+  Maths/Networks/          networks built on it: one and two players, concave, Möbius
+                           and subhomogeneous maps, germs, dynamics, mean-payoff games;
+                           StrategyIteration/ holds strategy iteration and Howard's algorithm
   ```
 
-The first four depend on mathlib alone and not on each other. Keep it that way: a new import
-from `Maths/Multitubes/` into any of them inverts the layering.
+The first four depend on mathlib alone and not on each other, and `Maths/Multitubes/` does not
+depend on `Maths/Networks/`. Keep it that way: an import from a higher group into a lower one
+inverts the layering. A file belongs in `Networks` when its subject is a Bellman operator, its
+fixed points, or strategies for it, and in `Multitubes` when it is about transports and their
+sections.
 
 ## Conventions
 
 - Toolchain: `leanprover/lean4:v4.36.0`, mathlib pinned to `v4.36.0`.
 - Root namespace is `Maths`, and namespaces stay shallow: the directory path carries the
   taxonomy, so `Maths/Graph/EdgeGraph.lean` declares `Maths.EdgeGraph`, not
-  `Maths.Graph.EdgeGraph`. Only `Maths.LinearProgramming` and `Maths.FiniteInequality` repeat their directories.
+  `Maths.Graph.EdgeGraph`. Only `Maths.LinearProgramming` and `Maths.FiniteInequality` repeat a
+  directory name.
 - License is Apache 2.0. Every file starts with the mathlib copyright header, verbatim:
 
   ```
@@ -95,8 +102,8 @@ deliberately before pushing a large batch.
    only axioms used anywhere are `propext`, `Classical.choice` and `Quot.sound`.
 4. **No line exceeds 100 characters**, and no `set_option` survives in a committed file.
 5. **The layering holds**: each of `Graph`, `Recursion`, `LinearProgramming` and `Algebra`
-   imports only mathlib and itself, and `FixedPointTheorems` is imported by
-   `MaxAffine/Eigenproblem` alone.
+   imports only mathlib and itself, `Multitubes` imports nothing from `Networks`, and
+   `FixedPointTheorems` is imported by `MaxAffine/Eigenproblem` alone.
 
 ## Working rules
 

@@ -20,6 +20,7 @@ public import Maths.Graph.Circulation
 public import Maths.Graph.EulerianTrail
 public import Maths.Graph.InfiniteWalk
 public import Maths.Graph.ZeroChargeLasso
+public import Maths.Graph.PositionalStrategy
 
 -- Scalar recursions
 public import Maths.Recursion.TransferSummary
@@ -58,6 +59,15 @@ public import Maths.LinearProgramming.Duality
 public import Maths.LinearProgramming.NormalizedFarkas
 public import Maths.LinearProgramming.ScaleCover
 
+-- Linear programming: finite inequality certificates
+public import Maths.LinearProgramming.FiniteInequality.Arithmetic
+public import Maths.LinearProgramming.FiniteInequality.Basic
+public import Maths.LinearProgramming.FiniteInequality.CertificateCheck
+public import Maths.LinearProgramming.FiniteInequality.Parametric
+public import Maths.LinearProgramming.FiniteInequality.Quantitative
+public import Maths.LinearProgramming.FiniteInequality.Sparse
+public import Maths.LinearProgramming.FiniteInequality.OptimalCertificate
+
 -- Transport: the structural theory
 public import Maths.Multitubes.Basic
 public import Maths.Multitubes.Mixed.Basic
@@ -70,47 +80,8 @@ public import Maths.Multitubes.Category
 public import Maths.Multitubes.Closure
 public import Maths.Multitubes.Worklist
 public import Maths.Multitubes.FilteredClosure
-public import Maths.Multitubes.HolonomyGeneration
-public import Maths.Multitubes.ConcaveBellman
-public import Maths.Multitubes.MinMaxBellman
 public import Maths.Multitubes.CheapestWitness
 public import Maths.Multitubes.WeightedSeeds
-public import Maths.Multitubes.MobiusFixedLevels
-public import Maths.Multitubes.MaxStrategyIteration
-public import Maths.Multitubes.MaxStrategyHowardRule
-public import Maths.Multitubes.MinMaxDuality
-public import Maths.Multitubes.MobiusFixedLattice
-public import Maths.Multitubes.ParametricGerm
-public import Maths.Multitubes.LassoFormula
-public import Maths.Multitubes.MobiusSelection
-public import Maths.Multitubes.ConcaveSelection
-public import Maths.Multitubes.BackwardRelaxation
-public import Maths.Multitubes.SubhomogeneousNetwork
-public import Maths.Multitubes.ConcaveDynamics
-public import Maths.Multitubes.ConcaveGenerators
-public import Maths.Multitubes.MinMaxGerm
-public import Maths.Multitubes.MinMaxGermHigher
-public import Maths.Multitubes.MinMaxLeastFixedPoint
-public import Maths.Multitubes.SingleSourceReduction
-public import Maths.Multitubes.ReciprocalConjugation
-public import Maths.Multitubes.MeanPayoffEncoding
-public import Maths.Multitubes.MeanPayoffGate
-public import Maths.Multitubes.MinMaxMixedGeneration
-public import Maths.Multitubes.DiscountedStrategyIteration
-public import Maths.Multitubes.DiscountedValue
-public import Maths.Multitubes.DiscountedSubdivision
-public import Maths.Multitubes.AffineMobiusConjugation
-public import Maths.Multitubes.WorstCaseExecution
-public import Maths.Multitubes.MobiusTightField
-public import Maths.Multitubes.MobiusTopValues
-public import Maths.Multitubes.MobiusActivated
-public import Maths.Multitubes.Linearization
-public import Maths.Multitubes.ConcaveLinearization
-public import Maths.Multitubes.MinMaxStrategyGerm
-public import Maths.Multitubes.MinMaxGermExamples
-public import Maths.Multitubes.MobiusTightCycle
-public import Maths.Multitubes.MinMaxRecovery
-public import Maths.Multitubes.MinMaxClippedCorrection
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationalClosure
@@ -124,15 +95,6 @@ public import Maths.Multitubes.Switching
 public import Maths.Multitubes.Symmetric
 public import Maths.Multitubes.Frustration
 public import Maths.Multitubes.ElementsGraph
-
--- Transport: finite inequality certificates
-public import Maths.Multitubes.FiniteInequality.Arithmetic
-public import Maths.Multitubes.FiniteInequality.Basic
-public import Maths.Multitubes.FiniteInequality.CertificateCheck
-public import Maths.Multitubes.FiniteInequality.Parametric
-public import Maths.Multitubes.FiniteInequality.Quantitative
-public import Maths.Multitubes.FiniteInequality.Sparse
-public import Maths.Multitubes.FiniteInequality.OptimalCertificate
 
 -- Transport: additive specialization and max-plus spectra
 public import Maths.Multitubes.Additive.Budget
@@ -177,50 +139,101 @@ public import Maths.Multitubes.MaxAffine.Slopes
 public import Maths.Multitubes.MaxAffine.Sparse
 public import Maths.Multitubes.MaxAffine.Spectrum
 public import Maths.Multitubes.MaxAffine.ContractionVerdict
-public import Maths.Multitubes.MaxAffine.HowardIteration
-public import Maths.Multitubes.MaxAffine.HowardLexicographic
-public import Maths.Multitubes.MaxAffine.HowardBounds
-public import Maths.Multitubes.MaxAffine.HowardDiscount
-public import Maths.Multitubes.MaxAffine.HowardForced
-public import Maths.Multitubes.MaxAffine.HowardGated
-public import Maths.Multitubes.MaxAffine.HowardGatedBase
-public import Maths.Multitubes.MaxAffine.HowardGatedPassage
-public import Maths.Multitubes.MaxAffine.HowardGatedSteps
-public import Maths.Multitubes.MaxAffine.HowardGatedRings
-public import Maths.Multitubes.MaxAffine.HowardGatedOpen
-public import Maths.Multitubes.MaxAffine.HowardGatedClose
-public import Maths.Multitubes.MaxAffine.HowardGatedLex
-public import Maths.Multitubes.MaxAffine.HowardGatedTail
-public import Maths.Multitubes.MaxAffine.HowardGatedFinal
-public import Maths.Multitubes.MaxAffine.HowardGatedLexFinal
-public import Maths.Multitubes.MaxAffine.HowardGatedLexTail
-public import Maths.Multitubes.MaxAffine.HowardGatedLexRun
-public import Maths.Multitubes.MaxAffine.HowardPerturbation
-public import Maths.Multitubes.MaxAffine.HowardGatedPerturbation
-public import Maths.Multitubes.MaxAffine.HowardGatedStrategyIteration
-public import Maths.Multitubes.MaxAffine.HowardGatedRun
-public import Maths.Multitubes.MaxAffine.HowardGatedConsequences
+
+-- Networks: Bellman operators of one and two players
+public import Maths.Networks.HolonomyGeneration
+public import Maths.Networks.ConcaveBellman
+public import Maths.Networks.MinMaxBellman
+public import Maths.Networks.MobiusFixedLevels
+public import Maths.Networks.MinMaxDuality
+public import Maths.Networks.MobiusFixedLattice
+public import Maths.Networks.ParametricGerm
+public import Maths.Networks.LassoFormula
+public import Maths.Networks.MobiusSelection
+public import Maths.Networks.ConcaveSelection
+public import Maths.Networks.BackwardRelaxation
+public import Maths.Networks.SubhomogeneousNetwork
+public import Maths.Networks.ConcaveDynamics
+public import Maths.Networks.ConcaveGenerators
+public import Maths.Networks.MinMaxGerm
+public import Maths.Networks.MinMaxGermHigher
+public import Maths.Networks.MinMaxLeastFixedPoint
+public import Maths.Networks.SingleSourceReduction
+public import Maths.Networks.ReciprocalConjugation
+public import Maths.Networks.MeanPayoffEncoding
+public import Maths.Networks.MeanPayoffGate
+public import Maths.Networks.MinMaxMixedGeneration
+public import Maths.Networks.AffineMobiusConjugation
+public import Maths.Networks.WorstCaseExecution
+public import Maths.Networks.MobiusTightField
+public import Maths.Networks.MobiusTopValues
+public import Maths.Networks.MobiusActivated
+public import Maths.Networks.Linearization
+public import Maths.Networks.ConcaveLinearization
+public import Maths.Networks.MinMaxStrategyGerm
+public import Maths.Networks.MinMaxGermExamples
+public import Maths.Networks.MobiusTightCycle
+public import Maths.Networks.MinMaxRecovery
+public import Maths.Networks.MinMaxClippedCorrection
+
+-- Networks: strategy iteration and Howard's algorithm
+public import Maths.Networks.StrategyIteration.MaxStrategyIteration
+public import Maths.Networks.StrategyIteration.MaxStrategyHowardRule
+public import Maths.Networks.StrategyIteration.DiscountedStrategyIteration
+public import Maths.Networks.StrategyIteration.DiscountedValue
+public import Maths.Networks.StrategyIteration.DiscountedSubdivision
+public import Maths.Networks.StrategyIteration.HowardIteration
+public import Maths.Networks.StrategyIteration.HowardLexicographic
+public import Maths.Networks.StrategyIteration.HowardBounds
+public import Maths.Networks.StrategyIteration.HowardDiscount
+public import Maths.Networks.StrategyIteration.HowardForced
+public import Maths.Networks.StrategyIteration.HowardGated
+public import Maths.Networks.StrategyIteration.HowardGatedBase
+public import Maths.Networks.StrategyIteration.HowardGatedPassage
+public import Maths.Networks.StrategyIteration.HowardGatedSteps
+public import Maths.Networks.StrategyIteration.HowardGatedRings
+public import Maths.Networks.StrategyIteration.HowardGatedOpen
+public import Maths.Networks.StrategyIteration.HowardGatedClose
+public import Maths.Networks.StrategyIteration.HowardGatedLex
+public import Maths.Networks.StrategyIteration.HowardGatedTail
+public import Maths.Networks.StrategyIteration.HowardGatedFinal
+public import Maths.Networks.StrategyIteration.HowardGatedLexFinal
+public import Maths.Networks.StrategyIteration.HowardGatedLexTail
+public import Maths.Networks.StrategyIteration.HowardGatedLexRun
+public import Maths.Networks.StrategyIteration.HowardPerturbation
+public import Maths.Networks.StrategyIteration.HowardGatedPerturbation
+public import Maths.Networks.StrategyIteration.HowardGatedStrategyIteration
+public import Maths.Networks.StrategyIteration.HowardGatedRun
+public import Maths.Networks.StrategyIteration.HowardGatedConsequences
 
 /-!
 # Maths
 
-This umbrella imports the whole library.  Five groups sit under it.  The first four depend on
-mathlib alone and on nothing else here; the fifth consumes all four.
+This umbrella imports the whole library.  Six groups sit under it.  The first four depend on
+mathlib alone and on nothing else here; `Maths.Multitubes` consumes them, and `Maths.Networks`
+builds on all five.
 
 `Maths.Graph` is the combinatorics of directed multigraphs with edge identities: typed walks,
 monoid labels and sums of walks, strongly connected components, flow conservation for walk edge
-multiplicities, Eulerian trails, infinite walks, and zero-charge lassos.  `Maths.Recursion` is
-the scalar theory of affine and max-affine transfer summaries: their monoid completion, fixed
-points, the Loynes and two-sided reflections, and the cyclic and inverse-coordinate estimates.
-`Maths.LinearProgramming` is the theorem of the alternative by Fourier-Motzkin elimination
-together with standard-form linear programming -- feasibility, optimality, extreme-point
-sparsity, and duality.  `Maths.Algebra` carries the join-semidirect label algebra.
+multiplicities, Eulerian trails, infinite walks, zero-charge lassos, and positional strategies
+with their plays.  `Maths.Recursion` is the scalar theory of affine and max-affine transfer
+summaries: their monoid completion, fixed points, the Loynes and two-sided reflections, and the
+cyclic and inverse-coordinate estimates.  `Maths.LinearProgramming` is the theorem of the
+alternative by Fourier-Motzkin elimination together with standard-form linear programming --
+feasibility, optimality, extreme-point sparsity, and duality -- and the normalized certificates
+of finite inequality systems.  `Maths.Algebra` carries the join-semidirect label algebra.
 
 `Maths.Multitubes` is the theory the other four serve: operator-labelled transition
 graphs, their walks, holonomy, exact, lax, oplax, and mixed-polarity sections, with categorical and
 strongly connected normal forms, complete-lattice closure, gain-graph switching and balance,
-additive cycle and circulation duality with its max-plus spectral theory, finite inequality
-certificates, and max-affine transport.
+additive cycle and circulation duality with its max-plus spectral theory, and max-affine
+transport.
+
+`Maths.Networks` is the theory of Bellman operators of transports on chains, with one player
+taking maxima and possibly a second taking minima: generation of fixed points by holonomy fixed
+points, uniqueness, selection and stability for concave, Möbius and subhomogeneous edge maps,
+one-sided germs of fixed points, mean-payoff games, and strategy iteration with the lower bounds
+for Howard's algorithm.
 
 Import `Maths.Multitubes.Basic` when only the structural walk semantics -- the
 computational graph, walks, holonomy, and sections -- are required.

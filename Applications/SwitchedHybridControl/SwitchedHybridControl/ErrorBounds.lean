@@ -6,7 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import SwitchedHybridControl.Control
-public import Maths.Multitubes.FiniteInequality.Sparse
+public import Maths.LinearProgramming.FiniteInequality.Sparse
 
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases

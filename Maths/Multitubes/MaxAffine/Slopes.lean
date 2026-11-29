@@ -9,7 +9,7 @@ public import Maths.Multitubes.Additive.Exact
 public import Maths.Multitubes.MaxAffine.Duality
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-import Maths.Multitubes.FiniteInequality.Quantitative
+import Maths.LinearProgramming.FiniteInequality.Quantitative
 
 /-!
 # Recession regimes and slope gauges for max-affine transport

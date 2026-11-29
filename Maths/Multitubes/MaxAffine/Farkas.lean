@@ -8,7 +8,7 @@ module
 public import Maths.Multitubes.MaxAffine.Basic
 public import Mathlib.Data.Fintype.Sum
 
-import Maths.Multitubes.FiniteInequality.Basic
+import Maths.LinearProgramming.FiniteInequality.Basic
 
 /-!
 # Lax sections at mixed slopes: the cyclewise test fails, the linear test does not

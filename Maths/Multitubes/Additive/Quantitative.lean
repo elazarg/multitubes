@@ -6,7 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Multitubes.Additive.Potentials
-public import Maths.Multitubes.FiniteInequality.Quantitative
+public import Maths.LinearProgramming.FiniteInequality.Quantitative
 
 /-!
 # Exact quantitative duality for additive transport

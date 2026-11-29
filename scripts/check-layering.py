@@ -2,10 +2,12 @@
 """Check the reusable library's foundation and external dependency boundaries.
 
 1. Each of Graph, Recursion, LinearProgramming, and Algebra imports only mathlib and itself.
-2. `FixedPointTheorems` is imported by `MaxAffine/Eigenproblem` alone. Downstream spectral files
+2. Multitubes, the transport theory, imports nothing from Networks, the theory of Bellman
+   operators built on it.
+3. `FixedPointTheorems` is imported by `MaxAffine/Eigenproblem` alone. Downstream spectral files
    reach Brouwer transitively through that single entry point.
 
-Both are stated as facts in `README.md` and `AGENTS.md`; this turns them into checks. The
+All three are stated as facts in `README.md` and `AGENTS.md`; this turns them into checks. The
 script keys on directory and file names rather than on the root namespace, so it gives the same
 answer before and after a move of the tree under a different umbrella.
 
@@ -22,6 +24,9 @@ ROOT = Path(os.environ.get("MULTITUBES_ROOT", Path(__file__).resolve().parent.pa
 
 # The four foundations must remain mutually independent and depend only on mathlib.
 FOUNDATIONS = {"Graph", "Recursion", "LinearProgramming", "Algebra"}
+
+# The transport theory and the network theory built on it: the first never imports the second.
+LOWER, UPPER = "Multitubes", "Networks"
 
 # The only file permitted to reach for a fixed-point theorem.
 BROUWER_ALLOWED = {("MaxAffine", "Eigenproblem")}
@@ -48,6 +53,7 @@ def main():
     failures = []
     foundation_seen = {group: 0 for group in FOUNDATIONS}
     brouwer_seen = 0
+    lower_seen = 0
 
     for path in files:
         parts = path.relative_to(ROOT).with_suffix("").parts
@@ -65,7 +71,15 @@ def main():
                         f"{path.relative_to(ROOT)}: {group} foundation imports {imp}"
                     )
 
-        # (2) Brouwer is confined
+        # (2) the transport theory does not import the network theory
+        if len(parts) > 2 and parts[1] == LOWER:
+            lower_seen += 1
+            for imp in internal:
+                imported_parts = imp.split(".")
+                if len(imported_parts) > 1 and imported_parts[1] == UPPER:
+                    failures.append(f"{path.relative_to(ROOT)}: {LOWER} imports {imp}")
+
+        # (3) Brouwer is confined
         if any(i.split(".")[0] == "FixedPointTheorems" for i in imports):
             brouwer_seen += 1
             if tuple(parts[-2:]) not in BROUWER_ALLOWED:
@@ -78,6 +92,7 @@ def main():
     print(f"files scanned     : {len(files)}")
     for group in sorted(FOUNDATIONS):
         print(f"{group:18}: {foundation_seen[group]} files, closed under project imports")
+    print(f"{LOWER:18}: {lower_seen} files, none importing {UPPER}")
     print(f"FixedPointTheorems: {brouwer_seen} importers")
 
     if failures:
@@ -85,7 +100,7 @@ def main():
         for f in failures:
             print("  " + f)
         return 1
-    print("\nOK — foundation and Brouwer boundaries hold")
+    print("\nOK — foundation, network and Brouwer boundaries hold")
     return 0
 
 

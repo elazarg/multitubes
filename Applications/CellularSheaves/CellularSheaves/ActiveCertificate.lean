@@ -6,7 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import CellularSheaves.OptimalTolerance
-public import Maths.Multitubes.FiniteInequality.OptimalCertificate
+public import Maths.LinearProgramming.FiniteInequality.OptimalCertificate
 
 /-!
 # Sparse active certificates for optimal sensor tolerance

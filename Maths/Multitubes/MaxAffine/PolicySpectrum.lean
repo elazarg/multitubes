@@ -6,7 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Multitubes.MaxAffine.LeastEigenvalue
-public import Maths.Multitubes.FiniteInequality.Parametric
+public import Maths.LinearProgramming.FiniteInequality.Parametric
 
 /-!
 # Finite-policy description of the max-affine spectrum

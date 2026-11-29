@@ -6,7 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import CellularSheaves.GraphSheaf
-public import Maths.Multitubes.FiniteInequality.CertificateCheck
+public import Maths.LinearProgramming.FiniteInequality.CertificateCheck
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Logic.Equiv.Fin.Basic
 

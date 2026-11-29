@@ -53,7 +53,8 @@ rev = "v4.36.0"
 
 # One target per group, each buildable alone. Separate targets do not restrict imports
 # between groups: `scripts/check-layering.py` checks that Graph, Recursion,
-# LinearProgramming and Algebra import only mathlib and themselves.
+# LinearProgramming and Algebra import only mathlib and themselves, and that Multitubes does
+# not import Networks.
 [[lean_lib]]
 name = "MathsGraph"
 globs = ["Maths.Graph.+"]
@@ -73,6 +74,10 @@ globs = ["Maths.Algebra.+"]
 [[lean_lib]]
 name = "MathsMultitubes"
 globs = ["Maths.Multitubes.+"]
+
+[[lean_lib]]
+name = "MathsNetworks"
+globs = ["Maths.Networks.+"]
 
 # The umbrella, importing all of the above.
 [[lean_lib]]

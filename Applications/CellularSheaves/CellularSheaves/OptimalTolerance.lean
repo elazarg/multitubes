@@ -6,8 +6,8 @@ Authors: Elazar Gershuni
 module
 
 public import CellularSheaves.SensorNetwork
-public import Maths.Multitubes.FiniteInequality.Quantitative
-public import Maths.Multitubes.FiniteInequality.Parametric
+public import Maths.LinearProgramming.FiniteInequality.Quantitative
+public import Maths.LinearProgramming.FiniteInequality.Parametric
 
 import Mathlib.Topology.Order.Monotone
 import Mathlib.Algebra.BigOperators.Field

@@ -37,6 +37,13 @@ def main() -> int:
         layered = run(["python3", "scripts/check-layering.py"],
                       env=os.environ | {"MULTITUBES_ROOT": str(fixture)})
         assert layered.returncode != 0, "cross-foundation import was accepted"
+        (source / "Bad.lean").unlink()
+        transport = fixture / "Maths" / "Multitubes"
+        transport.mkdir(parents=True)
+        (transport / "Bad.lean").write_text("import Maths.Networks.Bad\n", encoding="utf-8")
+        inverted = run(["python3", "scripts/check-layering.py"],
+                       env=os.environ | {"MULTITUBES_ROOT": str(fixture)})
+        assert inverted.returncode != 0, "transport importing the network theory was accepted"
 
         docs = temp / "docs"
         (docs / ".lake" / "audit").mkdir(parents=True)
