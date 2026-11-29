@@ -359,7 +359,7 @@ theorem eq_runStrategy_of_isRun_intWeight (hd : 2 ≤ d)
   rw [intWeight_eq] at hrun
   exact eq_runStrategy_of_isRun hd (isRun_of_affine (gatedScale_pos (by omega)) hrun) hstart
 
-/-- **Theorem G with positive integer weights**: for `d ≥ 2` every run of the weights
+/-- **The forced run with positive integer weights**: for `d ≥ 2` every run of the weights
 `Q (w + 256d) + 1` from the start strategy whose last strategy admits no step has exactly
 `6 · 2^d + 3` steps. -/
 theorem length_eq_of_isRun_intWeight (hd : 2 ≤ d) {choice : ℕ → (graph d).PositionalStrategy}

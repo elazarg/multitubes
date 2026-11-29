@@ -400,7 +400,7 @@ theorem eq_runStrategy_of_isRun (hd : 2 ≤ d) {choice : ℕ → (graph d).Posit
     (fun t ht => hasDistinctCycleMeans_run (by omega) ht) (fun t ht => (isStep_run hd ht).2)
     (not_isStep_runStrategy_runLength hd) (hstart.trans runStrategy_zero.symm)
 
-/-- **Theorem G: an exponential forced run.**  For `d ≥ 2`, every run of Howard's algorithm from
+/-- **An exponential forced run.**  For `d ≥ 2`, every run of Howard's algorithm from
 the start strategy of the gated two-ring instance whose last strategy admits no step has exactly
 `6 · 2^d + 3` steps, whatever choices the rule leaves open and whatever normalization of the bias
 it uses. -/
