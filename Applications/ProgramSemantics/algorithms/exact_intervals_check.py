@@ -6,16 +6,20 @@ Every interval reported by the analysis is checked as follows.
 * Exact substitution: the reported boxes are a fixed point of the classical interval equations,
   with an exact arithmetic of p + q*sqrt(r) written for this checker.
 * Leastness, three ways: an independent pipeline (its own encoding, its own liveness rounds,
-  and the lasso formulas T3 and T9 evaluated by brute force with numeric thresholds); floating
-  Kleene iteration of the interval equations; and, on programs with integer slopes at least 1, a
-  saturation solver in the style of Su and Wagner over the integers.
+  and the lasso formulas T3 and T9 evaluated by brute force with numeric thresholds, or T3 on
+  the two-sheet network when the program has a decreasing update); floating Kleene iteration of
+  the interval equations; and, on programs with integer slopes at least 1, a saturation solver
+  in the style of Su and Wagner over the integers.
 * Concrete executions: random runs in exact rationals stay inside the intervals, and on programs
   without guards, runs built from the maximizing lassos approach every bound.  The examples
   carry hand-built witness runs that attain or approach their bounds.
 * Lemma R of the strongly polynomial note holds on every solve.
-* Four broken variants must be caught: no positivity reduction, an oracle without the
-  stabilization test, a mirror that ignores lower-guard clamps, and clamps without liveness
-  rounds.  The program-level forms of N1, the negative-slope loop and P11 are replayed.
+* Decreasing updates: targeted cases with stated intervals, random programs with at least one
+  decreasing update, and, without them, the doubled network solved whole against its sheets.
+* Five broken variants must be caught: no positivity reduction, an oracle without the
+  stabilization test, a reciprocal sheet that ignores lower-guard clamps, clamps without
+  liveness rounds, and decreasing updates without crossed edges.  The program-level forms of
+  N1, the negative-slope loop and P11 are replayed.
 
 Any failure exits with status 1.
 
@@ -29,6 +33,7 @@ import sys
 import time
 from collections import Counter
 from fractions import Fraction as F
+from functools import cache
 from random import Random
 
 sys.dont_write_bytecode = True
@@ -97,7 +102,8 @@ def cmp(first, second) -> int:
 
 
 def apply_mobius(m, x):
-    """T(x) for T = (a, b, c, d) and x = (p, q, r) or None (infinity), exactly."""
+    """T(x) for T = (a, b, c, d) and x = (p, q, r) or None (infinity), exactly, with the
+    continuous extension: T(oo) is the limit, and T(0) = oo when d = 0."""
     a, b, c, d = m
     if x is None:
         if c > 0:
@@ -105,6 +111,8 @@ def apply_mobius(m, x):
         return None if a > 0 else (b / d, F(0), F(0))
     p, q, r = x
     if q == 0 or r == 0:
+        if c * p + d == 0:
+            return None
         return ((a * p + b) / (c * p + d), F(0), F(0))
     tp, tq, bp, bq = a * p + b, a * q, c * p + d, c * q
     if bq == 0:
@@ -125,6 +133,24 @@ def mobius_of(statement) -> tuple[F, F, F, F]:
     return (F(m.a), F(m.b), F(m.c), F(m.d))
 
 
+@cache
+def float_mobius(statement) -> tuple[float, float, float, float]:
+    return tuple(float(v) for v in mobius_of(statement))
+
+
+@cache
+def is_decreasing(statement) -> bool:
+    """An update (a y + b)/(c y + d) with b c > a d, read off its coefficients."""
+    if statement.kind != "assign":
+        return False
+    a, b, c, d = mobius_of(statement)
+    return b * c > a * d
+
+
+def has_decreasing(program) -> bool:
+    return any(is_decreasing(e.statement) for e in program.edges)
+
+
 # --- Random programs -----------------------------------------------------------------------
 
 SLOPES = [F(0), F(1, 4), F(1, 2), F(3, 4), F(1), F(1), F(3, 2), F(2), F(3)]
@@ -136,7 +162,26 @@ def number(value: F) -> str:
     return str(value)
 
 
-def random_statement(rng: Random, variables, guards: bool, mobius: bool, integer: bool) -> str:
+def decreasing_update(rng: Random, target: str, source: str) -> str:
+    """target := (a y + b)/(c y + d) with b c > a d, often with d = 0, in the accepted spellings
+    `b/y`, `b/(c*y + d)`, `(a*y + b)/(c*y)` and `(a*y + b)/(c*y + d)`."""
+    while True:
+        a = F(rng.randint(0, 4), rng.randint(1, 3))
+        b = F(rng.randint(1, 4), rng.randint(1, 2))
+        c = F(rng.randint(1, 3), rng.randint(1, 2))
+        d = F(0) if rng.random() < 0.35 else F(rng.randint(1, 4), rng.randint(1, 2))
+        if b * c > a * d:
+            break
+    top = number(b) if a == 0 else f"({number(a)}*{source} + {number(b)})"
+    if d == 0:
+        bottom = source if c == 1 else f"({number(c)}*{source})"
+    else:
+        bottom = f"({number(c)}*{source} + {number(d)})"
+    return f"{target} := {top}/{bottom}"
+
+
+def random_statement(rng: Random, variables, guards: bool, mobius: bool, integer: bool,
+                     decreasing: bool = False) -> str:
     roll = rng.random()
     if roll < 0.12:
         return "skip"
@@ -156,6 +201,8 @@ def random_statement(rng: Random, variables, guards: bool, mobius: bool, integer
     target, source = rng.choice(variables), rng.choice(variables)
     if integer:
         return f"{target} := {rng.choice([1, 1, 2, 3])}*{source} + {rng.randint(0, 3)}"
+    if decreasing and rng.random() < 0.4:
+        return decreasing_update(rng, target, source)
     if mobius and roll < 0.58:
         while True:
             a, b = F(rng.randint(0, 6), rng.randint(1, 3)), F(rng.randint(0, 4), rng.randint(1, 2))
@@ -170,7 +217,7 @@ def random_statement(rng: Random, variables, guards: bool, mobius: bool, integer
 
 
 def random_program(rng: Random, max_points: int, max_variables: int, guards: bool = True,
-                   mobius: bool = True, integer: bool = False) -> str:
+                   mobius: bool = True, integer: bool = False, decreasing: bool = False) -> str:
     count = rng.randint(2, max_points)
     variables = VARIABLES[:rng.randint(1, max_variables)]
     lines = []
@@ -184,11 +231,12 @@ def random_program(rng: Random, max_points: int, max_variables: int, guards: boo
     rng.shuffle(arcs)
     lines.append("entry p0")
     for u, v in arcs:
-        lines.append(f"p{u} -> p{v}: {random_statement(rng, variables, guards, mobius, integer)}")
+        statement = random_statement(rng, variables, guards, mobius, integer, decreasing)
+        lines.append(f"p{u} -> p{v}: {statement}")
     return "\n".join(lines)
 
 
-def loop_program(rng: Random, integer: bool) -> str:
+def loop_program(rng: Random, integer: bool, decreasing: bool = False) -> str:
     """Two guarded loops in sequence or nested, with a back edge between them: the shape of the
     examples, with random updates and constants."""
     variables = VARIABLES[:2]
@@ -198,7 +246,7 @@ def loop_program(rng: Random, integer: bool) -> str:
         lines.append(f"var {x} in [{number(lo)}, {number(lo + rng.randint(0, 3))}]")
 
     def update() -> str:
-        return random_statement(rng, variables, False, not integer, integer)
+        return random_statement(rng, variables, False, not integer, integer, decreasing)
 
     def guard(x: str) -> str:
         if integer:
@@ -209,7 +257,7 @@ def loop_program(rng: Random, integer: bool) -> str:
     def body(x: str) -> str:  # An update of the guarded variable.
         if integer:
             return f"{x} := {rng.choice([1, 1, 2])}*{x} + {rng.randint(1, 3)}"
-        return random_statement(rng, [x], False, True, False)
+        return random_statement(rng, [x], False, True, False, decreasing)
     x, y = rng.choice([("x", "y"), ("y", "x"), ("x", "x")])
     lines += ["entry e", "e -> h1: skip", f"h1 -> b1: {guard(x)}", f"b1 -> h1: {body(x)}",
               f"h1 -> h2: {update()}", f"h2 -> b2: {guard(y)}", f"b2 -> h2: {body(y)}",
@@ -233,6 +281,8 @@ def exact_transfer(statement, box):
     new = dict(box)
     if statement.kind == "assign":
         lo, hi = box[statement.source]
+        if is_decreasing(statement):
+            lo, hi = hi, lo
         m = mobius_of(statement)
         new[statement.target] = (apply_mobius(m, lo), apply_mobius(m, hi))
         return new
@@ -288,6 +338,8 @@ def float_map(m, low, high, t: float) -> float:
         y = a / c if c > 0 else (INFTY if a > 0 else b / d)
     elif c > 0 and t > 1e100:  # Avoid overflow to inf/inf on huge finite inputs.
         y = (a + b / t) / (c + d / t)
+    elif c * t + d == 0:  # t = 0 and d = 0, so b > 0: T(0) = oo.
+        y = INFTY
     else:
         y = (a * t + b) / (c * t + d)
     y = max(low, y)
@@ -322,6 +374,9 @@ class FloatNet:
                     self.edges.append((index[edge.source, z], index[edge.target, z],
                                        (1.0, 0.0, 0.0, 1.0), 0.0, None, k))
         self.index = index
+
+    def point(self, v: int) -> str:
+        return self.vertices[v][0]
 
     def apply(self, k: int, t: float) -> float:
         _, _, m, low, high, _ = self.edges[k]
@@ -379,6 +434,59 @@ class FloatNet:
                 if not flags[t] and (flags[s] or float_map(m, low, high, INFTY) < INFTY):
                     flags[t] = changed = True
         return {v for v, flag in enumerate(flags) if flag}
+
+
+def recip(t: float) -> float:
+    return INFTY if t == 0 else 0.0 if t == INFTY else 1 / t
+
+
+class DoubledFloatNet(FloatNet):
+    """The interval equations on two sheets, in floats: vertex ("U", p, x) carries the upper end
+    of x at p and ("R", p, x) the reciprocal of its lower end.  An increasing update has its map
+    on U and the conjugate z -> 1/T(1/z) on R; a decreasing one sends R to U by y -> T(1/y) and
+    U to R by y -> 1/T(y).  A guard [L, K] clamps U to [L, K] and R to [1/K, 1/L]."""
+
+    def __init__(self, program, reached, live_indices):
+        self.vertices = [(sheet, p, x) for sheet in "UR" for p in reached
+                         for x in program.variables]
+        index = {v: i for i, v in enumerate(self.vertices)}
+        self.floors = [0.0] * len(self.vertices)
+        for x, (lo, hi) in program.initial.items():
+            self.floors[index["U", program.entry, x]] = INFTY if hi is None else float(hi)
+            self.floors[index["R", program.entry, x]] = recip(float(lo))
+        identity = (1.0, 0.0, 0.0, 1.0)
+        self.edges = []
+        for k in live_indices:
+            edge = program.edges[k]
+            s = edge.statement
+            for z in program.variables:
+                p, q = edge.source, edge.target
+                if s.kind == "assign" and s.target == z:
+                    y = s.source
+                    a, b, c, d = float_mobius(s)
+                    if is_decreasing(s):
+                        self.edges += [(index["R", p, y], index["U", q, z], (b, a, d, c),
+                                        0.0, None, k),
+                                       (index["U", p, y], index["R", q, z], (c, d, a, b),
+                                        0.0, None, k)]
+                        continue
+                    conjugate = (d, c, b, a) if a > 0 else (0.0, recip(b / d), 0.0, 1.0)
+                    self.edges += [(index["U", p, y], index["U", q, z], (a, b, c, d),
+                                    0.0, None, k),
+                                   (index["R", p, y], index["R", q, z], conjugate, 0.0, None, k)]
+                elif s.kind == "assume" and s.target == z:
+                    low, high = float(s.low), None if s.high is None else float(s.high)
+                    self.edges += [(index["U", p, z], index["U", q, z], identity, low, high, k),
+                                   (index["R", p, z], index["R", q, z], identity,
+                                    0.0 if high is None else recip(high),
+                                    None if low == 0 else 1 / low, k)]
+                else:
+                    self.edges += [(index[sheet, p, z], index[sheet, q, z], identity, 0.0, None,
+                                    k) for sheet in "UR"]
+        self.index = index
+
+    def point(self, v: int) -> str:
+        return self.vertices[v][1]
 
 
 def threshold_up(h) -> float:
@@ -497,6 +605,42 @@ def float_meets(statement, lo: float, hi: float, counts: Counter | None) -> bool
     return low <= high + TOLERANCE * (1 + abs(high) if high != INFTY else 1)
 
 
+def doubled_rounds(program, counts: Counter | None = None):
+    """The liveness rounds on the two-sheet network, evaluated by the lasso formula T3."""
+    enabled: set[int] = set()
+    while True:
+        reached, live = float_reachable(program, enabled)
+        net = DoubledFloatNet(program, reached, live)
+        values, lassos = lasso_upper(net)
+
+        def bounds(p, x):
+            return recip(values[net.index["R", p, x]]), values[net.index["U", p, x]]
+        found = {k for k, e in enumerate(program.edges)
+                 if e.statement.kind == "assume" and e.source in reached
+                 and float_meets(e.statement, *bounds(e.source, e.statement.target), counts)}
+        if found == enabled:
+            return reached, live, net, values, lassos
+        enabled = found
+
+
+def doubled_pipeline_problems(analysis, reference) -> list[str]:
+    reached, live, net, values, _ = reference
+    if reached != analysis.reached or sorted(live) != sorted(live_indices(analysis)):
+        return [f"reached {analysis.reached} / live {sorted(live_indices(analysis))} against "
+                f"the two-sheet lasso pipeline's {reached} / {sorted(live)}"]
+    problems = []
+    for p in reached:
+        for x in analysis.program.variables:
+            lo, hi = analysis.interval(p, x)
+            if not close(to_float(hi), values[net.index["U", p, x]]):
+                problems.append(f"{p}.{x}: upper {to_float(hi)} against the lasso formula "
+                                f"{values[net.index['U', p, x]]}")
+            if not close(recip(to_float(lo)), values[net.index["R", p, x]]):
+                problems.append(f"{p}.{x}: lower {to_float(lo)} against the lasso formula "
+                                f"{recip(values[net.index['R', p, x]])}")
+    return problems
+
+
 def independent_rounds(program, counts: Counter | None = None):
     """The liveness rounds, with both networks evaluated by the lasso formulas."""
     enabled: set[int] = set()
@@ -543,8 +687,10 @@ def float_transfer(statement, box):
         return box
     new = dict(box)
     if statement.kind == "assign":
-        m = tuple(float(v) for v in mobius_of(statement))
+        m = float_mobius(statement)
         lo, hi = box[statement.source]
+        if is_decreasing(statement):
+            lo, hi = hi, lo
         new[statement.target] = (float_map(m, 0.0, None, lo), float_map(m, 0.0, None, hi))
         return new
     lo, hi = box[statement.target]
@@ -730,7 +876,8 @@ def integer_problems(analysis, boxes) -> list[str]:
 
 
 def apply_concrete(statement, state):
-    """One concrete step in exact rationals; None when a guard blocks."""
+    """One concrete step in exact rationals and INFTY; None when a guard blocks.  Updates are
+    extended continuously to [0, oo]: 1/0 = oo and T(oo) is the limit at infinity."""
     if statement.kind == "skip":
         return state
     if statement.kind == "assume":
@@ -738,11 +885,21 @@ def apply_concrete(statement, state):
         if value < statement.low or (statement.high is not None and value > statement.high):
             return None
         return state
-    m = statement.mapping
+    a, b, c, d = mobius_of(statement)
     new = dict(state)
     y = state[statement.source]
-    new[statement.target] = (m.a * y + m.b) / (m.c * y + m.d)
+    if y == INFTY:
+        new[statement.target] = a / c if c > 0 else INFTY if a > 0 else b / d
+    elif c * y + d == 0:
+        new[statement.target] = INFTY
+    else:
+        new[statement.target] = (a * y + b) / (c * y + d)
     return new
+
+
+def concrete(value):
+    """A concrete value as an exact number: None for infinity."""
+    return None if value == INFTY else (F(value), F(0), F(0))
 
 
 def random_state(rng: Random, program, corner: str | None = None):
@@ -770,7 +927,7 @@ def soundness_problems(analysis, rng: Random, runs: int, steps: int, counts: Cou
             return
         for x, value in state.items():
             lo, hi = analysis.interval(point, x)
-            if cmp(lo, (value, F(0), F(0))) > 0 or cmp((value, F(0), F(0)), hi) > 0:
+            if cmp(lo, concrete(value)) > 0 or cmp(concrete(value), hi) > 0:
                 problems.append(f"{point}.{x} = {value} outside [{lo}, {hi}]")
     for run in range(runs):
         state = random_state(rng, program, ["lo", "hi", None][run % 3])
@@ -798,7 +955,7 @@ def run_floats(program, state, edges) -> dict | None:
                     statement.high is not None and value > float(statement.high) + 1e-12):
                 return None
         elif statement.kind == "assign":
-            m = tuple(float(v) for v in mobius_of(statement))
+            m = float_mobius(statement)
             state = dict(state)
             state[statement.target] = float_map(m, 0.0, None, state[statement.source])
     return state
@@ -825,7 +982,7 @@ def cfg_path(program, live, start: str, goal: str) -> list[int] | None:
 
 def positive_prefix(program, net: FloatNet, live, u: int) -> list[int] | None:
     """A run from the entry, started at the upper corner, with a positive value at vertex u."""
-    entry_vertices = {net.index[program.entry, x] for x in program.variables}
+    entry_vertices = {v for v in range(len(net.vertices)) if net.point(v) == program.entry}
     parent: dict = {}
     queue = []
     for v in entry_vertices:
@@ -834,7 +991,7 @@ def positive_prefix(program, net: FloatNet, live, u: int) -> list[int] | None:
             queue.append(v)
     for k, (s, t, m, low, high, cfg) in enumerate(net.edges):
         if t not in parent and float_map(m, low, high, 0.0) > 0:
-            prefix = cfg_path(program, live, program.entry, net.vertices[s][0])
+            prefix = cfg_path(program, live, program.entry, net.point(s))
             if prefix is not None:
                 parent[t] = ("seed", prefix + [cfg])
                 queue.append(t)
@@ -902,6 +1059,53 @@ def approach_problems(analysis, reference, counts: Counter, assert_all: bool) ->
     return problems
 
 
+def doubled_approach_problems(analysis, reference, counts: Counter,
+                              assert_all: bool) -> list[str]:
+    """Runs built from the maximizing lassos of the two-sheet network approach every bound: on
+    U the value itself, on R its reciprocal, from below.  A lasso may start on either sheet, so
+    each run is tried from the upper and from the lower corner."""
+    program = analysis.program
+    reached, live, net, values, lassos = reference
+    corners = [{x: 1e15 if hi is None else float(hi) for x, (lo, hi) in program.initial.items()},
+               {x: float(lo) for x, (lo, hi) in program.initial.items()}]
+    problems = []
+    for v, (sheet, p, x) in enumerate(net.vertices):
+        u, cycle, walk = lassos[v]
+        if cycle is None:
+            prefix, loop = cfg_path(program, live, program.entry, net.point(u)), []
+        else:
+            prefix = positive_prefix(program, net, live, u)
+            loop = [net.edges[k][5] for k in cycle]
+        if prefix is None:
+            problems.append(f"{sheet}.{p}.{x}: no run reaches the lasso base")
+            continue
+        tail = [net.edges[k][5] for k in walk]
+        results = []
+        for turns in ((0,) if not loop else (1, 30, 300, 3000)):
+            ends = [run_floats(program, dict(corner), prefix + loop * turns + tail)
+                    for corner in corners]
+            coordinates = [state[x] if sheet == "U" else recip(state[x])
+                           for state in ends if state is not None]
+            if coordinates:
+                results.append(max(coordinates))
+        target = values[v]
+        if not results:
+            ok = False
+        elif target == INFTY:
+            ok = max(results) > 1e8 or results[-1] > results[0] + 1
+        else:
+            gaps = [max(0.0, target - r) for r in results]
+            ok = min(gaps) <= 1e-6 * (1 + target)
+            if not ok and len(gaps) == 4 and gaps[3] <= gaps[2] / 5 \
+                    and gaps[3] <= 1e-2 * (1 + target):
+                ok = True
+                counts["bounds approached slowly"] += 1
+        counts["bounds approached" if ok else "bounds not approached"] += 1
+        if not ok and assert_all:
+            problems.append(f"{sheet}.{p}.{x}: bound {target} not approached; runs {results}")
+    return problems
+
+
 # --- One program through every check -------------------------------------------------------
 
 
@@ -919,7 +1123,7 @@ def input_bits(program) -> int:
 
 
 def check_program(text: str, label: str, rng: Random, counts: Counter, integer: bool = False,
-                  lasso_limit: int = 8) -> None:
+                  lasso_limit: int = 8, doubled_limit: int = 5) -> None:
     program = parse_program(text)
     analysis = analyze(program, track_fields=True)
     stats = analysis.stats
@@ -949,13 +1153,24 @@ def check_program(text: str, label: str, rng: Random, counts: Counter, integer: 
             fail(f"{label}: integer saturation disagrees: {problems[:3]}\n{text}")
         counts["integer saturation agrees"] += 1
     size = len(analysis.reached) * len(program.variables)
-    if size <= lasso_limit and len(analysis.live) * len(program.variables) <= 2 * lasso_limit:
+    guard_free = all(e.statement.kind != "assume" for e in program.edges)
+    if has_decreasing(program):
+        if size <= doubled_limit and \
+                len(analysis.live) * len(program.variables) <= 2 * doubled_limit:
+            reference = doubled_rounds(program, counts)
+            problems = doubled_pipeline_problems(analysis, reference)
+            if problems:
+                fail(f"{label}: two-sheet lasso pipeline disagrees: {problems[:3]}\n{text}")
+            counts["two-sheet lasso formula agrees"] += 1
+            problems = doubled_approach_problems(analysis, reference, counts, guard_free)
+            if problems:
+                fail(f"{label}: {problems[:3]}\n{text}")
+    elif size <= lasso_limit and len(analysis.live) * len(program.variables) <= 2 * lasso_limit:
         reference = independent_rounds(program, counts)
         problems = pipeline_problems(analysis, reference)
         if problems:
             fail(f"{label}: lasso pipeline disagrees: {problems[:3]}\n{text}")
         counts["lasso formulas agree"] += 1
-        guard_free = all(e.statement.kind != "assume" for e in program.edges)
         problems = approach_problems(analysis, reference, counts, assert_all=guard_free)
         if problems:
             fail(f"{label}: {problems[:3]}\n{text}")
@@ -976,6 +1191,8 @@ STATED = {
     "guard at the limit": {"head.x": ("0", "6"), "exit.x": ("6", "6")},
     "dead guard": {"head.x": ("1", "1"), "body.x": None},
     "dormant loop": {"head.x": ("0", "0"), "exit.y": ("1", "1")},
+    "continued fraction": {"head.x": ("1", PHI), "mid.x": (PHI, "2")},
+    "alternating limit": {"head.x": ("0", "1"), "mid.x": ("1", "2"), "exit.x": ("1", "1")},
 }
 
 # Witness runs: (start state, edge sequence as (edges, repetitions) blocks, point, variable,
@@ -990,26 +1207,39 @@ WITNESSES = {
                      ({"x": F(160, 81), "y": 0}, [([0], 1), ([1, 2, 5], 4), ([1, 2], 1)],
                       "inner", "y", F(20)),
                      ({"x": 1, "y": 0}, [([0, 1, 2], 1), ([3, 4], 40)], "inner", "y", PHI)],
+    "continued fraction": [({"x": 1}, [([0], 1), ([1, 2], 40)], "head", "x", PHI),
+                           ({"x": 1}, [([0], 1), ([1, 2], 40), ([1], 1)], "mid", "x", PHI),
+                           ({"x": 1}, [([0, 1], 1)], "mid", "x", F(2))],
+    "alternating limit": [({"x": 0}, [([0], 1), ([1, 2], 40)], "head", "x", F(1)),
+                          ({"x": 0}, [([0], 1), ([1, 2], 40), ([1], 1)], "mid", "x", F(1)),
+                          ({"x": 0}, [([0, 1], 1)], "mid", "x", F(2))],
 }
 
 
-def stated(value) -> tuple:
+def stated(value) -> tuple | None:
+    if value == "inf":
+        return None
     return (F(value), F(0), F(0)) if isinstance(value, str) else value
+
+
+def check_stated(name: str, analysis, expected: dict) -> None:
+    """Each stated interval exactly; None marks an unreachable point, "inf" an infinite end."""
+    for key, interval in expected.items():
+        p, x = key.split(".")
+        got = analysis.interval(p, x)
+        if interval is None:
+            if got is not None:
+                fail(f"{name}: {key} should be unreachable")
+            continue
+        if got is None or cmp(got[0], stated(interval[0])) or cmp(got[1], stated(interval[1])):
+            fail(f"{name}: {key} is {got}, expected {interval}")
 
 
 def part_examples(counts: Counter) -> None:
     for name, text in EXAMPLES.items():
         program = parse_program(text)
         analysis = analyze(program, track_fields=True)
-        for key, expected in STATED[name].items():
-            p, x = key.split(".")
-            got = analysis.interval(p, x)
-            if expected is None:
-                if got is not None:
-                    fail(f"{name}: {key} should be unreachable")
-                continue
-            if got is None or cmp(got[0], stated(expected[0])) or cmp(got[1], stated(expected[1])):
-                fail(f"{name}: {key} is {got}, expected {expected}")
+        check_stated(name, analysis, STATED[name])
         for start, blocks, p, x, bound in WITNESSES.get(name, []):
             state = {k: F(v) for k, v in start.items()}
             point, best = program.entry, None
@@ -1043,6 +1273,15 @@ def part_examples(counts: Counter) -> None:
     dead = parse_program(EXAMPLES["dead guard"])
     if projection_analysis(dead).interval("head", "x")[1] is not ei.INF:
         fail("clamps without liveness rounds should give an infinite bound on the dead guard")
+    alternating = parse_program(EXAMPLES["alternating limit"])
+    if ei.kleene(alternating, 200)[0]["exit"] is not None:
+        fail("Kleene iteration reached the exit of the alternating limit")
+    for name, head in (("continued fraction", (1, 2)), ("alternating limit", (0, 2))):
+        program = parse_program(EXAMPLES[name])
+        if ei.kleene(program, 200)[1] is not None:
+            fail(f"Kleene iteration stabilized on the {name}")
+        if ei.widen_narrow(program)["head"]["x"] != head:
+            fail(f"widening and narrowing do not give {head} on the {name}")
     print(f"Examples give their stated intervals, witnesses attain or approach them, and every "
           f"check passes on them: {dict(counts)}.")
 
@@ -1076,6 +1315,94 @@ def part_integer(rng: Random, quick: bool) -> None:
           f"({time.time() - start:.1f} s): {dict(counts)}; saturations {dict(SATURATIONS)}.")
 
 
+# --- Decreasing updates --------------------------------------------------------------------
+
+PSI = (F(-1, 2), F(1, 2), F(5))  # (sqrt 5 - 1)/2, the fixed point of y -> 1/(1 + y)
+DECREASING_CASES = {
+    "reciprocal loop": ("""
+        var x in [0, 0]
+        entry -> head: skip
+        head -> head: x := 1/(1 + x)
+        head -> exit: skip
+    """, {"head.x": ("0", "1"), "exit.x": ("0", "1")}),
+    "reciprocal loop, two steps per turn": ("""
+        var x in [0, 0]
+        entry -> head: skip
+        head -> mid: x := 1/(1 + x)
+        mid -> head: x := 1/(1 + x)
+    """, {"head.x": ("0", PSI), "mid.x": (PSI, "1")}),
+    "x := 1/y": ("""
+        var x in [0, 0]
+        var y in [0, 2]
+        entry -> a: x := 1/y
+        a -> b: y := (2*x + 1)/x
+        b -> c: assume y <= 3
+        c -> d: x := 1/y
+    """, {"a.x": ("1/2", "inf"), "b.y": ("2", "4"), "c.y": ("2", "3"), "d.x": ("1/3", "1/2")}),
+    "x := 1/0": ("""
+        var x in [1, 1]
+        var y in [0, 0]
+        entry -> a: x := 1/y
+        a -> b: y := (x + 1)/x
+    """, {"a.x": ("inf", "inf"), "b.y": ("1", "1")}),
+}
+
+
+def whole_problems(analysis) -> list[str]:
+    """The doubled network solved in one piece gives the bounds of the separate sheets."""
+    program = analysis.program
+    doubled = ei.doubled_network(program, analysis.reached, analysis.live)
+    values = spn.solve(doubled.network(list(range(2 * doubled.count)))).values
+    problems = []
+    for (p, x), i in ei.vertex_index(program, analysis.reached).items():
+        lo, hi = analysis.interval(p, x)
+        if cmp(values[i], hi) or cmp(ei.reciprocal(values[doubled.count + i]), lo):
+            problems.append(f"{p}.{x}: [{lo}, {hi}] against the whole network")
+    return problems
+
+
+def decreasing_program(rng: Random, points: int, variables: int, guards: bool) -> str:
+    """A random program with at least one decreasing update."""
+    while True:
+        text = random_program(rng, points, variables, guards, True, decreasing=True)
+        if has_decreasing(parse_program(text)):
+            return text
+
+
+def part_decreasing(quick: bool) -> None:
+    rng = Random(20261130)
+    counts: Counter = Counter()
+    start = time.time()
+    for name, (text, expected) in DECREASING_CASES.items():
+        check_stated(name, analyze(parse_program(text)), expected)
+        check_program(text, name, Random(7), counts)
+    # The alternating limit: every head iterate T(T(x)) = 2(x + 1)/(x + 3) from 0 is below 1.
+    x = F(0)
+    for _ in range(60):
+        x = 2 * (x + 1) / (x + 3)
+        if x >= 1:
+            fail("an iterate of the alternating limit reached 1")
+    plan = [(48, 3, 2, True), (24, 3, 2, False), (15, 5, 3, True)]
+    if quick:
+        plan = [(n // 3, *rest) for n, *rest in plan]
+    for count, points, variables, guards in plan:
+        for k in range(count):
+            check_program(decreasing_program(rng, points, variables, guards),
+                          f"decreasing program {k}", rng, counts)
+    for k in range(7 if quick else 15):
+        check_program(loop_program(rng, integer=False, decreasing=True),
+                      f"decreasing loop program {k}", rng, counts)
+    texts = [t for t in EXAMPLES.values() if not has_decreasing(parse_program(t))]
+    texts += [random_program(rng, 4, 2) for _ in range(5 if quick else 15)]
+    for text in texts:
+        problems = whole_problems(analyze(parse_program(text)))
+        if problems:
+            fail(f"solving the doubled network whole disagrees: {problems[:3]}\n{text}")
+        counts["whole network agrees"] += 1
+    print(f"Decreasing updates pass every check, and without them the doubled network solved "
+          f"whole agrees with its two sheets ({time.time() - start:.1f} s): {dict(counts)}.")
+
+
 # --- Broken variants -----------------------------------------------------------------------
 
 
@@ -1102,11 +1429,15 @@ def without_reduction(net):
     return net, list(range(len(net.vertices)))
 
 
-def chart_edge_without_floor(source, target, mapping, low, name):
-    return original_chart_edge(source, target, mapping, F(0), name)
+def reciprocal_edge_without_cap(source, target, mapping, low, name):
+    return original_reciprocal_edge(source, target, mapping, F(0), name)
 
 
-original_chart_edge = ei.chart_edge
+original_reciprocal_edge = ei.reciprocal_edge
+
+
+def no_crossed_edges(upper, lower, upper_target, lower_target, mapping, name):
+    return []
 
 
 def detected(text: str, integer: bool, variant) -> bool:
@@ -1140,23 +1471,29 @@ def part_mutations(rng: Random, quick: bool) -> None:
         "M2, oracle without the stabilization test": patched(spn, "oracle",
                                                              oracle_without_stabilization,
                                                              analyze),
-        "M3, mirror ignoring lower-guard clamps": patched(ei, "chart_edge",
-                                                          chart_edge_without_floor, analyze),
+        "M3, reciprocal sheet ignoring lower-guard clamps": patched(
+            ei, "reciprocal_edge", reciprocal_edge_without_cap, analyze),
         "M4, clamps without liveness rounds": projection_analysis,
+        "M5, decreasing updates without crossed edges": patched(ei, "crossed_edges",
+                                                                no_crossed_edges, analyze),
     }
     texts = [(t, False) for t in EXAMPLES.values()]
     for _ in range(40 if quick else 120):
         texts.append((random_program(rng, 3, 2, True, True), False))
     for _ in range(15 if quick else 40):
         texts.append((random_program(rng, 4, 2, True, False, integer=True), True))
+    crossed = [(decreasing_program(rng, 3, 2, True), False) for _ in range(10 if quick else 24)]
+    texts += crossed
     report = []
     for label, variant in variants.items():
-        caught = sum(detected(text, integer, variant) for text, integer in texts)
+        # M5 changes nothing without a decreasing update, so it runs on those programs alone.
+        chosen = crossed if label.startswith("M5") else texts
+        caught = sum(detected(text, integer, variant) for text, integer in chosen)
         if caught == 0:
             fail(f"{label} went undetected")
-        report.append(f"{label}: caught on {caught}/{len(texts)} programs")
+        report.append(f"{label}: caught on {caught}/{len(chosen)} programs")
     # The correct analysis is never flagged by the same detector.
-    if any(detected(text, integer, analyze) for text, integer in texts[:30]):
+    if any(detected(text, integer, analyze) for text, integer in texts[:30] + crossed[:10]):
         fail("the detector flags the correct analysis")
     print(". ".join(report) + ".")
 
@@ -1187,12 +1524,17 @@ def part_limits() -> None:
         "sum of two variables (P11, N3)": "var x in [0, 1]\nvar y in [0, 1]\na -> b: x := x + y",
         "guard between two variables": "var x in [0, 1]\nvar y in [0, 1]\na -> b: assume x <= y",
     }
+    rejected["increasing update undefined at 0"] = "var x in [0, 1]\na -> b: x := (2*x)/(x)"
     for label, text in rejected.items():
         try:
             parse_program(text)
         except ProgramError:
             continue
         fail(f"the parser accepted a program with a {label}")
+    for update in ("1/x", "(x + 1)/x", "2/(1 + x)", "(x + 2)/(3*x + 1)"):
+        statement = parse_program(f"var x in [0, 1]\na -> b: x := {update}").edges[0].statement
+        if not is_decreasing(statement):
+            fail(f"the parser did not read x := {update} as a decreasing update")
     # N1 as a program: x = 1/2; while (*) { x := 2x - 1; assume x >= 0 }.  The reachable values
     # are 1/2 and 0, the upper network is x >= max(1/2, max(0, 2x - 1)) with least fixed point
     # 1/2, and the oracle at level 2 does not stabilize within n = 1 round.
@@ -1220,8 +1562,9 @@ def part_limits() -> None:
     # x >= y + z have no common upper bound below the ceiling.
     if max(1, 0) + max(0, 1) <= 1:
         fail("N3 replay")
-    print("Limits: the parser rejects negative shifts, negative slopes, sums and two-variable "
-          "guards; the N1 and negative-slope oracles fail to stabilize (upper bounds "
+    print("Limits: the parser accepts decreasing updates with nonnegative coefficients and rejects "
+          "negative shifts, negative slopes, sums, two-variable guards and increasing updates "
+          "undefined at 0; the N1 and negative-slope oracles fail to stabilize (upper bounds "
           f"{', '.join(str(x) for x in uppers[:4])}, ...); N3 has no greatest lax section.")
 
 
@@ -1232,6 +1575,7 @@ def main() -> None:
     part_examples(Counter())
     part_random(rng, quick)
     part_integer(rng, quick)
+    part_decreasing(quick)
     part_mutations(rng, quick)
     part_limits()
     print(f"All checks passed ({time.time() - start:.1f} s).")

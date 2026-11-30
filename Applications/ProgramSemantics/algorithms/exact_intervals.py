@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Exact interval analysis without widening for programs with unary monotone updates.
+"""Exact interval analysis without widening for programs with unary Mobius updates.
 
 A program is a control-flow graph.  Each edge carries `skip`, a unary update
-x := a*y + b or x := (a*y + b)/(c*y + d) with nonnegative coefficients, or a guard comparing
-one variable with a constant.  Every variable starts in a given interval at the entry point.
-The least fixed point of the classical interval equations (hull at merge points, meet at guards,
-bottom at unreachable points) is computed exactly over the reals, without widening:
+x := a*y + b or x := (a*y + b)/(c*y + d) with nonnegative coefficients, increasing (a*d >= b*c,
+d > 0) or decreasing (b*c > a*d, where d = 0 is allowed), or a guard comparing one variable with
+a constant.  Every variable starts in a given interval at the entry point.  The least fixed point
+of the classical interval equations (hull at merge points, meet at guards, bottom at unreachable
+points) is computed exactly over the reals, without widening:
 
-* upper bounds are the least fixed point of a max-coupled network of clamped nonnegative Mobius
-  maps with one vertex per (program point, variable);
-* lower bounds are the greatest fixed point of the min-coupled mirror network, solved through
-  the reciprocal chart y -> 1/y, which turns it into a max-coupled clamped network;
+* an interval [l, u] is encoded by the pair (u, 1/l), which turns hulls into coordinatewise
+  maxima, so the interval equations become one max-coupled network of clamped nonnegative Mobius
+  maps on two sheets: an upper sheet for upper ends and a reciprocal sheet for reciprocals of
+  lower ends, with one vertex per (program point, variable) on each;
+* an increasing update stays on its sheet, with the reversed matrix on the reciprocal sheet, and
+  a decreasing update crosses from each sheet to the other;
+* without decreasing updates the sheets are disjoint: the upper network, and the reciprocal
+  transport of the min-coupled lower network, which are solved separately;
 * guards whose meet is empty are found by monotone liveness rounds.
 
-Both networks are solved by the strongly polynomial parametric search of
+The network is solved by the strongly polynomial parametric search of
 ../../Networks/algorithms/strongly_polynomial_networks.py, which is imported unchanged.
 Every bound is a rational, a number p + q*sqrt(r) with rational p, q, r, or infinity.
 """
@@ -44,13 +49,41 @@ TOP = "<top>"                        # The vertex that carries infinite initial 
 
 
 @dataclass(frozen=True, slots=True)
+class Decreasing:
+    """y -> (a*y + b)/(c*y + d) on [0, oo] with a, b, c, d >= 0 and b*c > a*d, so b, c > 0.
+
+    Strictly decreasing from T(0) = b/d (oo when d = 0) to T(oo) = a/c; normalized to c = 1.
+    With J(y) = 1/y, the maps T o J and J o T are nonnegative Mobius maps.
+    """
+
+    a: Fraction
+    b: Fraction
+    c: Fraction
+    d: Fraction
+
+    @classmethod
+    def make(cls, a: Fraction, b: Fraction, c: Fraction, d: Fraction) -> Decreasing:
+        if min(a, b, c, d) < 0 or b * c <= a * d:
+            raise ValueError("a decreasing update needs a, b, c, d >= 0 and b*c > a*d")
+        return cls(a / c, b / c, Fraction(1), d / c)
+
+    def from_reciprocal(self) -> Mobius:
+        """T o J, from the reciprocal of a lower end to an upper end: the matrix (b, a, d, c)."""
+        return Mobius.make(self.b, self.a, self.d, self.c)
+
+    def to_reciprocal(self) -> Mobius:
+        """J o T, from an upper end to the reciprocal of a lower end: the matrix (c, d, a, b)."""
+        return Mobius.make(self.c, self.d, self.a, self.b)
+
+
+@dataclass(frozen=True, slots=True)
 class Statement:
     """skip; target := mapping(source); or assume low <= target <= high (high None: no cap)."""
 
     kind: str
     target: str | None = None
     source: str | None = None
-    mapping: Mobius | None = None
+    mapping: Mobius | Decreasing | None = None
     low: Fraction = Fraction(0)
     high: Fraction | None = None
 
@@ -79,6 +112,9 @@ class ProgramError(ValueError):
 RATIONAL = r"\d+(?:\.\d+)?(?:/\d+)?"
 NAME = r"[A-Za-z_][A-Za-z0-9_]*"
 TERM = re.compile(rf"^(?:({RATIONAL})\s*\*\s*)?({NAME})(?:\s*/\s*({RATIONAL}))?$|^({RATIONAL})$")
+# (e1)/(e2), with the parentheses optional around a single term above and a variable below.
+QUOTIENT = re.compile(rf"(?:\((?P<top>.*)\)|(?P<term>{RATIONAL}|(?:{RATIONAL}\s*\*\s*)?{NAME}))"
+                      rf"\s*/\s*(?:\((?P<bottom>.*)\)|(?P<name>{NAME}))")
 
 
 def rational(text: str) -> Fraction:
@@ -114,9 +150,10 @@ def linear(text: str) -> tuple[Fraction, str | None, Fraction]:
 
 def parse_update(target: str, text: str) -> Statement:
     text = text.strip()
-    match = re.fullmatch(r"\((.*)\)\s*/\s*\((.*)\)", text)
+    match = QUOTIENT.fullmatch(text)
     if match:
-        (a, top, b), (c, bottom, d) = linear(match.group(1)), linear(match.group(2))
+        (a, top, b) = linear(match.group("top") or match.group("term"))
+        (c, bottom, d) = linear(match.group("bottom") or match.group("name"))
         if top and bottom and top != bottom:
             raise ProgramError(f"{text!r} reads two variables; only unary updates are allowed")
         source = top or bottom or target
@@ -124,10 +161,14 @@ def parse_update(target: str, text: str) -> Statement:
         a, source, b = linear(text)
         c, d = Fraction(0), Fraction(1)
         source = source or target
-    try:
+    mapping: Mobius | Decreasing
+    if b * c > a * d:
+        mapping = Decreasing.make(a, b, c, d)
+    elif d == 0:
+        raise ProgramError(f"{text!r} is undefined at 0: an increasing update needs d > 0, and "
+                           "only a decreasing one (b*c > a*d) may have d = 0")
+    else:
         mapping = Mobius.make(a, b, c, d)
-    except ValueError as error:
-        raise ProgramError(f"{text!r} is not a nonnegative Mobius map: {error}") from None
     return Statement("assign", target=target, source=source, mapping=mapping)
 
 
@@ -212,8 +253,8 @@ def parse_program(source: str) -> Program:
 # --- Encoding ------------------------------------------------------------------------------
 
 
-def edge_maps(program: Program, edge: CfgEdge) -> list[tuple[str, str, Mobius, Fraction,
-                                                             Fraction | None]]:
+def edge_maps(program: Program, edge: CfgEdge) -> list[tuple[str, str, Mobius | Decreasing,
+                                                             Fraction, Fraction | None]]:
     """One (read variable, written variable, T, L, K) per variable: the clamped map
     min(K, max(L, T(y))) of the edge on that variable.  Unassigned variables get identities."""
     s = edge.statement
@@ -231,6 +272,13 @@ def edge_maps(program: Program, edge: CfgEdge) -> list[tuple[str, str, Mobius, F
 def clamp(value: Fraction, low: Fraction, high: Fraction | None) -> Fraction:
     value = max(low, value)
     return value if high is None else min(high, value)
+
+
+def inverse(value: Fraction | None) -> Fraction | None:
+    """J(v) = 1/v on rational data, with None standing for infinity: J(0) = oo, J(oo) = 0."""
+    if value is None:
+        return Fraction(0)
+    return None if value == 0 else 1 / value
 
 
 def add_top(names: list[str], floors: list[Fraction], edges: list[Edge],
@@ -251,60 +299,85 @@ def vertex_index(program: Program, reached: list[str]) -> dict[tuple[str, str], 
                                                 for x in program.variables)}
 
 
-def upper_network(program: Program, reached: list[str], live: list[CfgEdge]) -> Network:
-    """x_(q,x) >= min(K, max(L, T(x_(p,y)))) for each live edge; floors hi_x at the entry."""
-    index = vertex_index(program, reached)
-    names = [f"{p}.{x}" for p, x in index]
-    floors = [Fraction(0)] * len(names)
-    infinite = []
-    for x, (_, hi) in program.initial.items():
-        if hi is None:
-            infinite.append(index[program.entry, x])
-        else:
-            floors[index[program.entry, x]] = hi
-    edges = []
-    for edge in live:
-        for y, x, mapping, low, high in edge_maps(program, edge):
-            edges.append(Edge(index[edge.source, y], index[edge.target, x], mapping,
-                              edge.text, low, high))
-    add_top(names, floors, edges, infinite)
-    return Network(names, edges, floors)
-
-
-def chart_edge(source: int, target: int, mapping: Mobius, low: Fraction, name: str) -> Edge:
-    """The min-coupled edge max(L, T(y)) read in the chart z = 1/y: min(1/L, T^(1/z)), where
-    T^(z) = (d z + c)/(b z + a) is the map of the reversed matrix (a > 0)."""
+def reciprocal_edge(source: int, target: int, mapping: Mobius, low: Fraction, name: str) -> Edge:
+    """The lower end max(L, T(l)) of an increasing edge on the reciprocal sheet: z = 1/l goes to
+    min(1/L, J T J(z)), where J T J(z) = (d z + c)/(b z + a) is the map of the reversed matrix
+    (a > 0).  The cap K of the edge becomes the floor 1/K at the target."""
     flipped = Mobius.make(mapping.d, mapping.c, mapping.b, mapping.a)
     return Edge(source, target, flipped, name, Fraction(0), 1 / low if low > 0 else None)
 
 
-def mirror_chart(program: Program, reached: list[str], live: list[CfgEdge]) -> Network:
-    """The lower-bound network x_(q,x) <= min(K, max(L, T(x_(p,y)))), ceilings lo_x at the entry,
-    in the reciprocal chart.  The cap K of a min-coupled edge is a ceiling at its target, and a
-    constant map is a ceiling; the floor L becomes the cap 1/L of a max-coupled edge."""
+def crossed_edges(upper: int, lower: int, upper_target: int, lower_target: int,
+                  mapping: Decreasing, name: str) -> list[Edge]:
+    """x := T(y) with T decreasing: the upper end of x is T(l_y) = (T o J)(1/l_y), and the
+    reciprocal of its lower end is J(T(u_y)).  Each edge goes from one sheet to the other."""
+    return [Edge(lower, upper_target, mapping.from_reciprocal(), name),
+            Edge(upper, lower_target, mapping.to_reciprocal(), name)]
+
+
+@dataclass
+class Doubled:
+    """The interval equations as one max-coupled network.  Vertex i < count is the upper end of
+    the i-th (point, variable) pair and vertex count + i the reciprocal of its lower end; the
+    vertices in `infinite` have an infinite floor."""
+
+    names: list[str]
+    floors: list[Fraction]
+    infinite: set[int]
+    edges: list[Edge]
+    count: int
+
+    def crossed(self) -> bool:
+        return any((e.source < self.count) != (e.target < self.count) for e in self.edges)
+
+    def network(self, keep: list[int]) -> Network:
+        """The subnetwork on the vertices `keep`, with the extra vertex for infinite floors."""
+        position = {v: i for i, v in enumerate(keep)}
+        names = [self.names[v] for v in keep]
+        floors = [Fraction(0) if v in self.infinite else self.floors[v] for v in keep]
+        edges = [Edge(position[e.source], position[e.target], e.mapping, e.name, e.floor, e.cap)
+                 for e in self.edges if e.source in position and e.target in position]
+        add_top(names, floors, edges, [position[v] for v in keep if v in self.infinite])
+        return Network(names, edges, floors)
+
+
+def doubled_network(program: Program, reached: list[str], live: list[CfgEdge]) -> Doubled:
+    """Upper sheet: u_(q,x) >= min(K, max(L, T(u_(p,y)))) for increasing T, floors hi_x at the
+    entry.  Reciprocal sheet: the same edges conjugated by J, floors 1/lo_x at the entry; a cap K
+    is the floor 1/K at the target and a constant T = kappa the floor 1/kappa there.  A decreasing
+    T gives the two crossed edges instead."""
     index = vertex_index(program, reached)
-    names = [f"{p}.{x}" for p, x in index]
-    ceilings: list[Fraction | None] = [None] * len(names)  # None: infinity
+    count = len(index)
+    names = [f"{p}.{x}" for p, x in index] + [f"1/{p}.{x}" for p, x in index]
+    floors = [Fraction(0)] * (2 * count)
+    infinite: set[int] = set()
 
-    def lower_ceiling(vertex: int, value: Fraction) -> None:
-        if ceilings[vertex] is None or value < ceilings[vertex]:
-            ceilings[vertex] = value
+    def raise_floor(vertex: int, value: Fraction | None) -> None:
+        if value is None:
+            infinite.add(vertex)
+        elif value > floors[vertex]:
+            floors[vertex] = value
 
-    for x, (lo, _) in program.initial.items():
-        lower_ceiling(index[program.entry, x], lo)
+    for x, (lo, hi) in program.initial.items():
+        raise_floor(index[program.entry, x], hi)
+        raise_floor(count + index[program.entry, x], inverse(lo))
     edges = []
     for edge in live:
         for y, x, mapping, low, high in edge_maps(program, edge):
-            source, target = index[edge.source, y], index[edge.target, x]
+            upper, lower = index[edge.source, y], count + index[edge.source, y]
+            upper_target, lower_target = index[edge.target, x], count + index[edge.target, x]
+            if isinstance(mapping, Decreasing):
+                edges.extend(crossed_edges(upper, lower, upper_target, lower_target, mapping,
+                                           edge.text))
+                continue
+            edges.append(Edge(upper, upper_target, mapping, edge.text, low, high))
             if high is not None:
-                lower_ceiling(target, high)
+                raise_floor(lower_target, inverse(high))
             if mapping.a == 0:
-                lower_ceiling(target, clamp(mapping.b / mapping.d, low, high))
+                raise_floor(lower_target, inverse(clamp(mapping.b / mapping.d, low, high)))
             else:
-                edges.append(chart_edge(source, target, mapping, low, edge.text))
-    floors = [Fraction(0) if c is None else 1 / c if c > 0 else Fraction(0) for c in ceilings]
-    add_top(names, floors, edges, [v for v, c in enumerate(ceilings) if c == 0])
-    return Network(names, edges, floors)
+                edges.append(reciprocal_edge(lower, lower_target, mapping, low, edge.text))
+    return Doubled(names, floors, infinite, edges, count)
 
 
 def reciprocal(value: Number) -> Number:
@@ -326,16 +399,22 @@ def merge_stats(total: Stats, part: Stats) -> None:
 def solve_bounds(program: Program, reached: list[str], live: list[CfgEdge],
                  stats: Stats) -> tuple[dict[tuple[str, str], Number],
                                         dict[tuple[str, str], Number]]:
-    """Upper bounds: least fixed point of the max-coupled network.  Lower bounds: greatest fixed
-    point of the min-coupled network, the reciprocal of the chart's least fixed point."""
+    """Upper bounds and reciprocals of lower bounds: the least fixed point of the doubled
+    network.  Without crossed edges its two sheets are disjoint and are solved one at a time."""
+    doubled = doubled_network(program, reached, live)
+    count = doubled.count
+    parts = ([list(range(2 * count))] if doubled.crossed() else
+             [list(range(count)), list(range(count, 2 * count))])
+    values: list[Number] = [ZERO] * (2 * count)
+    for keep in parts:
+        part = Stats(track_fields=stats.track_fields)
+        solution = solve(doubled.network(keep), part).values
+        merge_stats(stats, part)
+        for i, v in enumerate(keep):
+            values[v] = solution[i]
     index = vertex_index(program, reached)
-    up, down = Stats(track_fields=stats.track_fields), Stats(track_fields=stats.track_fields)
-    upper = solve(upper_network(program, reached, live), up).values
-    chart = solve(mirror_chart(program, reached, live), down).values
-    merge_stats(stats, up)
-    merge_stats(stats, down)
-    return ({key: upper[i] for key, i in index.items()},
-            {key: reciprocal(chart[i]) for key, i in index.items()})
+    return ({key: values[i] for key, i in index.items()},
+            {key: reciprocal(values[count + i]) for key, i in index.items()})
 
 
 # --- Liveness rounds -----------------------------------------------------------------------
@@ -383,8 +462,8 @@ class Analysis:
 def analyze(program: Program, track_fields: bool = False) -> Analysis:
     """The least fixed point of the interval equations.
 
-    Each round solves both networks on the points reached through unguarded edges and the guard
-    edges already known to be live, then enables every guard edge from a reached point whose
+    Each round solves the doubled network on the points reached through unguarded edges and the
+    guard edges already known to be live, then enables every guard edge from a reached point whose
     meet is nonempty.  Bounds only widen from round to round, so the enabled set only grows and
     at most one round more than the number of guard edges is needed.  With `track_fields`, the
     solver records how its numbers arise (Lemma R of the strongly polynomial note).
@@ -420,15 +499,18 @@ def projection_analysis(program: Program, track_fields: bool = False) -> Analysi
 
 # --- Baselines: Kleene iteration and widening with narrowing -------------------------------
 
-Box = dict[str, tuple[Fraction, Any]] | None  # upper endpoints may be float('inf')
+Box = dict[str, tuple[Any, Any]] | None  # endpoints are rationals or float('inf')
 INFINITY = float("inf")
 
 
-def apply_exact(mapping: Mobius, value: Any) -> Any:
+def apply_exact(mapping: Mobius | Decreasing, value: Any) -> Any:
+    """T(value) with the continuous extension: T(oo) the limit, T(0) = oo when d = 0."""
     if value == INFINITY:
         if mapping.c > 0:
             return mapping.a / mapping.c
         return INFINITY if mapping.a > 0 else mapping.b / mapping.d
+    if mapping.c * value + mapping.d == 0:
+        return INFINITY
     return (mapping.a * value + mapping.b) / (mapping.c * value + mapping.d)
 
 
@@ -438,6 +520,8 @@ def transfer(statement: Statement, box: Box) -> Box:
     new = dict(box)
     if statement.kind == "assign":
         lo, hi = box[statement.source]
+        if isinstance(statement.mapping, Decreasing):
+            lo, hi = hi, lo
         new[statement.target] = (apply_exact(statement.mapping, lo),
                                  apply_exact(statement.mapping, hi))
         return new
@@ -601,6 +685,22 @@ EXAMPLES: dict[str, str] = {
         entry -> head: skip
         head -> head: x := (2*x)/(x + 1)
         head -> exit: y := 4*x + 1
+    """,
+    "continued fraction": """
+        # while (*) { x := 1 + 1/x; x := 1 + 1/x }: decreasing updates with d = 0
+        var x in [1, 1]
+        entry -> head: skip
+        head -> mid: x := (x + 1)/x
+        mid -> head: x := (x + 1)/x
+    """,
+    "alternating limit": """
+        # while (*) { x := 2/(1 + x); x := 2/(1 + x) }, then assume x >= 1: every run stays
+        # below 1 at the head, but the interval [0, 1] meets the guard
+        var x in [0, 0]
+        entry -> head: skip
+        head -> mid: x := 2/(1 + x)
+        mid -> head: x := 2/(1 + x)
+        head -> exit: assume x >= 1
     """,
 }
 
