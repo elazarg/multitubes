@@ -156,6 +156,7 @@ public import Maths.Networks.BackwardRelaxation
 public import Maths.Networks.SubhomogeneousNetwork
 public import Maths.Networks.ClampedMobius
 public import Maths.Networks.ClampedMobiusHeight
+public import Maths.Networks.MinSubhomogeneousNetwork
 public import Maths.Networks.ClosedWalkThreshold
 public import Maths.Networks.EdgeRetuning
 public import Maths.Networks.ConcaveDynamics

@@ -51,16 +51,21 @@ of the map at `⊥`.
 
 * `Maths.Subhomogeneous.IsSubhomogeneous`: `h (c * y) ≤ c * h y` for every finite `c ≥ 1`.
 * `Maths.Subhomogeneous.threshold`: the infimum of the positive pre-fixed points.
+* `Maths.Subhomogeneous.upperThreshold`: the supremum of the finite post-fixed points.
 * `Maths.Subhomogeneous.upperAdjoint`: the map `z ↦ sSup {y | f y ≤ z}`.
 
 ## Main results
 
+* `Maths.Subhomogeneous.IsSubhomogeneous.reciprocal`: the reciprocal conjugate `z ↦ (f z⁻¹)⁻¹`
+  of a subhomogeneous map is subhomogeneous.
 * `Maths.Subhomogeneous.IsSubhomogeneous.comp`, `Maths.Subhomogeneous.IsSubhomogeneous.sup`,
   `Maths.Subhomogeneous.IsSubhomogeneous.const_inf`: closure under composition, binary maxima,
   and clamps from above.
 * `Maths.Subhomogeneous.isSubhomogeneous_of_ofReal`: maps agreeing on finite values with a
   concave, nondecreasing self-map of `[0, ∞)` are subhomogeneous, in particular nonnegative
   Möbius maps (`Maths.Subhomogeneous.isSubhomogeneous_of_isNonnegMobius`).
+* `Maths.Subhomogeneous.inv_threshold_reciprocal`: the upper threshold is the reciprocal of the
+  threshold of the reciprocal conjugate.
 * `Maths.Subhomogeneous.IsSubhomogeneous.isUpperSet`: positive pre-fixed points form an up-set.
 * `Maths.Subhomogeneous.IsSubhomogeneous.lt_apply_iff_lt_threshold` and
   `Maths.Subhomogeneous.IsSubhomogeneous.apply_le_iff_threshold_le`: **the threshold theorem**.
@@ -143,6 +148,27 @@ theorem const_sup (hf : IsSubhomogeneous f) (L : ℝ≥0∞) :
     IsSubhomogeneous fun y => L ⊔ f y :=
   (isSubhomogeneous_const L).sup hf
 
+/-- **The reciprocal conjugate of a subhomogeneous map is subhomogeneous.**  For finite `c ≥ 1`,
+subhomogeneity at `c⁻¹ y` gives `f y ≤ c f (c⁻¹ y)`, which inverts to the inequality for
+`z ↦ (f z⁻¹)⁻¹`. -/
+theorem reciprocal (hf : IsSubhomogeneous f) : IsSubhomogeneous fun z => (f z⁻¹)⁻¹ := by
+  intro c hc hctop z
+  have hc0 : c ≠ 0 := (zero_lt_one.trans_le hc).ne'
+  have hcinv : c * c⁻¹ = 1 := ENNReal.mul_inv_cancel hc0 hctop
+  have hkey : f z⁻¹ ≤ c * f (c⁻¹ * z⁻¹) := by
+    have := hf c hc hctop (c⁻¹ * z⁻¹)
+    rwa [← mul_assoc, hcinv, one_mul] at this
+  have hmul : (c * z)⁻¹ = c⁻¹ * z⁻¹ := ENNReal.mul_inv (Or.inl hc0) (Or.inl hctop)
+  have hrhs : c * (f z⁻¹)⁻¹ = (c⁻¹ * f z⁻¹)⁻¹ := by
+    rw [ENNReal.mul_inv (Or.inl (ENNReal.inv_ne_zero.2 hctop)) (Or.inl (ENNReal.inv_ne_top.2 hc0)),
+      inv_inv]
+  change (f (c * z)⁻¹)⁻¹ ≤ c * (f z⁻¹)⁻¹
+  rw [hmul, hrhs]
+  refine ENNReal.inv_le_inv.2 ?_
+  calc c⁻¹ * f z⁻¹ ≤ c⁻¹ * (c * f (c⁻¹ * z⁻¹)) := mul_le_mul_right hkey _
+    _ = f (c⁻¹ * z⁻¹) := by
+        rw [← mul_assoc, ENNReal.inv_mul_cancel hc0 hctop, one_mul]
+
 end IsSubhomogeneous
 
 /-- A map concave on `[0, ∞)` and nonnegative at `0` satisfies `f (c * y) ≤ c * f y` for
@@ -196,6 +222,22 @@ is always one, it is `∞` exactly when the map exceeds the identity at every po
 input. -/
 def threshold (h : ℝ≥0∞ → ℝ≥0∞) : ℝ≥0∞ :=
   sInf {t | 0 < t ∧ h t ≤ t}
+
+/-- The *upper threshold* of a map of `[0, ∞]`: the supremum of its finite post-fixed points
+`t ≤ h t`. -/
+def upperThreshold (h : ℝ≥0∞ → ℝ≥0∞) : ℝ≥0∞ :=
+  sSup {t | t ≠ ∞ ∧ t ≤ h t}
+
+/-- **The upper threshold is the reciprocal of the threshold of the reciprocal conjugate.** -/
+theorem inv_threshold_reciprocal (h : ℝ≥0∞ → ℝ≥0∞) :
+    (threshold fun z => (h z⁻¹)⁻¹)⁻¹ = upperThreshold h := by
+  rw [threshold, ENNReal.inv_sInf, upperThreshold]
+  refine le_antisymm (iSup₂_le fun a ha => le_sSup ⟨?_, ?_⟩) (sSup_le fun t ht => ?_)
+  · exact ENNReal.inv_ne_top.2 ha.1.ne'
+  · exact ENNReal.inv_le_iff_inv_le.1 ha.2
+  · refine le_iSup₂_of_le t⁻¹ ⟨ENNReal.inv_pos.2 ht.1, ?_⟩ (by rw [inv_inv])
+    simp only [inv_inv]
+    exact ENNReal.inv_le_inv.2 ht.2
 
 variable {h : ℝ≥0∞ → ℝ≥0∞} {t z : ℝ≥0∞}
 
