@@ -6,6 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Networks.ClampedMobius
+public import Maths.Networks.MinMaxDuality
 public import Maths.Recursion.LivenessRounds
 
 /-!
@@ -52,6 +53,23 @@ pre-fixed point of the equations, and the upper and reciprocal lower ends of `X*
 section of the network of any set of guards live at `X*`.  Only monotonicity of the updates is
 used.
 
+**Two networks without nonincreasing updates.**  When no update is nonincreasing, no network edge
+crosses the sheets, and the two ends obey separate systems.  The *upper network*
+(`ProgramSemantics.ExactIntervals.Program.upperNetwork`) is max-coupled, with the nondecreasing
+updates and the clamps of the guards on its edges and the upper ends of the entry intervals as
+floors; its least lax majorant gives the upper ends `U_S`.  The *lower network*
+(`ProgramSemantics.ExactIntervals.Program.lowerNetwork`) carries the same maps, min-coupled, with
+the lower ends of the entry intervals as upper data; its greatest oplax section below them, the
+least lax majorant of its order dual, gives the lower ends `D_S`
+(`ProgramSemantics.ExactIntervals.Program.lowerEnds`,
+`ProgramSemantics.ExactIntervals.Program.le_lowerEnds`).  If every guard has `L ≤ K`, the upper
+sheet of the doubled network carries `U_S` and the reciprocal sheet `D_S⁻¹`
+(`ProgramSemantics.ExactIntervals.Program.ends_eq_of_isAnti_eq_false`): the reciprocal sheet
+conjugates the lower network by `y ↦ y⁻¹`, since `(min K (max L r⁻¹))⁻¹ = min L⁻¹ (max K⁻¹ r)`
+(`ProgramSemantics.ExactIntervals.inv_clamp_inv`).  So the doubled network gives the abstract value
+of the two networks (`ProgramSemantics.ExactIntervals.Program.solve_eq_solveTwo`), and the rounds
+on the two networks compute `X*` (`ProgramSemantics.ExactIntervals.Program.solveTwo_rounds_eq_lfp`).
+
 **Möbius programs.**  Let every nondecreasing update be the extension of a nonnegative Möbius
 matrix with rational entries, every nonincreasing update `T y = (a y + b) / (c y + d)` be
 `y ↦ T' y⁻¹` for the extension `T'` of the rational matrix `!![b, a; d, c]` with `b > 0`, and
@@ -72,6 +90,13 @@ reversed matrix of `T'`.  So every end of every interval of `X*` is `∞` or `p 
 * `ProgramSemantics.ExactIntervals.Program.network`: the doubled network of a set of guards.
 * `ProgramSemantics.ExactIntervals.Program.solve`: the abstract value it gives.
 * `ProgramSemantics.ExactIntervals.Program.live`: the guards live at an abstract value.
+* `ProgramSemantics.ExactIntervals.Program.upperNetwork`,
+  `ProgramSemantics.ExactIntervals.Program.lowerNetwork`: the two networks of a program without
+  nonincreasing updates.
+* `ProgramSemantics.ExactIntervals.Program.upperEnds`,
+  `ProgramSemantics.ExactIntervals.Program.lowerEnds`, and
+  `ProgramSemantics.ExactIntervals.Program.solveTwo`: their least lax majorant, greatest oplax
+  section, and the abstract value they give.
 * `ProgramSemantics.ExactIntervals.Program.IsRationalMobius`: programs with rational Möbius data.
 
 ## Main results
@@ -85,6 +110,11 @@ reversed matrix of `T'`.  So every end of every interval of `X*` is `∞` or `p 
 * `ProgramSemantics.ExactIntervals.Program.solve_le_lfp`: a set of guards live at the least
   solution gives a value below it.
 * `ProgramSemantics.ExactIntervals.Program.solve_rounds_eq_lfp`: **exactness of the rounds**.
+* `ProgramSemantics.ExactIntervals.Program.ends_eq_of_isAnti_eq_false` and
+  `ProgramSemantics.ExactIntervals.Program.solve_eq_solveTwo`: **without nonincreasing updates the
+  doubled network is the two networks** (Theorem D(4)).
+* `ProgramSemantics.ExactIntervals.Program.solveTwo_rounds_eq_lfp`: the rounds on the two networks
+  compute the least solution (Theorem L).
 * `ProgramSemantics.ExactIntervals.Program.exists_clampedMobius_edgeMap`: the doubled network of a
   Möbius program is a clamped Möbius network.
 * `ProgramSemantics.ExactIntervals.Program.lfp_eq_top_or`: **the bounds of a Möbius program are
@@ -287,6 +317,91 @@ theorem transfer_mono (st : Statement X) : Monotone (transfer st) := by
     exact monotone_netMap st x s (sheet_mono h _ _)
   · rw [transfer_eq_bot hb]
     exact bot_le
+
+/-! ### Statements without nonincreasing updates -/
+
+/-- Whether a statement is a nonincreasing update. -/
+def Statement.isAnti : Statement X → Bool
+  | .assignAnti .. => true
+  | _ => false
+
+/-- The variable that the network edge of a statement into `x` reads. -/
+def readVar (st : Statement X) (x : X) : X :=
+  (readFrom st x true).1
+
+/-- The map of the edge of the lower network of a statement into `x`: a nondecreasing update `T`
+or the clamp `min K (max L ·)` of a guard on the variable it writes, the identity otherwise.  The
+lower network is meant for statements other than nonincreasing updates. -/
+def lowerMap : Statement X → X → ℝ≥0∞ → ℝ≥0∞
+  | .assign x' _ T _, x => if x = x' then T else id
+  | .guard x' L K, x => if x = x' then clamp L K else id
+  | _, _ => id
+
+theorem monotone_lowerMap (st : Statement X) (x : X) : Monotone (lowerMap st x) := by
+  cases st with
+  | assign x' y T hT =>
+      simp only [lowerMap]
+      split_ifs
+      · exact hT
+      · exact monotone_id
+  | guard x' L K =>
+      simp only [lowerMap]
+      split_ifs
+      · exact monotone_clamp L K
+      · exact monotone_id
+  | skip => exact monotone_id
+  | assignAnti x' y T hT => exact monotone_id
+
+/-- Without a nonincreasing update, an edge reads the sheet it writes. -/
+theorem readFrom_eq_of_isAnti_eq_false {st : Statement X} (hst : st.isAnti = false) (x : X)
+    (s : Bool) : readFrom st x s = (readVar st x, s) := by
+  cases st with
+  | assign x' y T hT =>
+      by_cases hx : x = x' <;> simp [readFrom, readVar, hx]
+  | assignAnti x' y T hT => simp [Statement.isAnti] at hst
+  | skip => rfl
+  | guard x' L K => rfl
+
+/-- The reciprocal of the clamp of a reciprocal: `(min K (max L r⁻¹))⁻¹ = min L⁻¹ (max K⁻¹ r)`
+for `L ≤ K`. -/
+theorem inv_clamp_inv {L K : ℝ≥0∞} (hLK : L ≤ K) (r : ℝ≥0∞) :
+    (clamp L K r⁻¹)⁻¹ = min L⁻¹ (max K⁻¹ r) := by
+  have hKL : K⁻¹ ≤ L⁻¹ := ENNReal.inv_le_inv.2 hLK
+  unfold clamp
+  rcases le_total r⁻¹ L with h | h
+  · have hr : L⁻¹ ≤ r := ENNReal.inv_le_iff_inv_le.2 h
+    rw [max_eq_left h, min_eq_right hLK, max_eq_right (hKL.trans hr), min_eq_left hr]
+  · rcases le_total r⁻¹ K with h' | h'
+    · have hr : r ≤ L⁻¹ := ENNReal.le_inv_iff_le_inv.1 h
+      have hr' : K⁻¹ ≤ r := ENNReal.inv_le_iff_inv_le.2 h'
+      rw [max_eq_right h, min_eq_right h', inv_inv, max_eq_right hr', min_eq_right hr]
+    · have hr : r ≤ K⁻¹ := ENNReal.le_inv_iff_le_inv.1 h'
+      rw [max_eq_right h, min_eq_left h', max_eq_left hr, min_eq_right hKL]
+
+/-- **The reciprocal sheet conjugates the lower map.**  Without a nonincreasing update, and for a
+guard with `L ≤ K`, the map of the reciprocal sheet is `r ↦ (E r⁻¹)⁻¹` for the lower map `E`. -/
+theorem netMap_false_eq {st : Statement X} (hst : st.isAnti = false)
+    (hguard : ∀ x L K, st = .guard x L K → L ≤ K) (x : X) (r : ℝ≥0∞) :
+    netMap st x false r = (lowerMap st x r⁻¹)⁻¹ := by
+  cases st with
+  | assign x' y T hT =>
+      by_cases hx : x = x' <;> simp [netMap, lowerMap, hx]
+  | assignAnti x' y T hT => simp [Statement.isAnti] at hst
+  | skip => simp [netMap, lowerMap]
+  | guard x' L K =>
+      by_cases hx : x = x'
+      · simp only [netMap, lowerMap, hx, ↓reduceIte, Bool.false_eq_true]
+        exact (inv_clamp_inv (hguard x' L K rfl) r).symm
+      · simp [netMap, lowerMap, hx]
+
+/-- The map of the upper sheet is the upper map: the update or the clamp of the guard. -/
+theorem netMap_true_eq_lowerMap {st : Statement X} (hst : st.isAnti = false) (x : X) :
+    netMap st x true = lowerMap st x := by
+  cases st with
+  | assign x' y T hT => by_cases hx : x = x' <;> simp [netMap, lowerMap, hx]
+  | assignAnti x' y T hT => simp [Statement.isAnti] at hst
+  | skip => rfl
+  | guard x' L K => by_cases hx : x = x' <;> simp [netMap, lowerMap, hx]
 
 /-- An interval program: a control-flow graph with an entry point, a statement on every edge,
 and the interval `[lo x, hi x]` of every variable at the entry. -/
@@ -544,6 +659,223 @@ theorem solve_rounds_eq_lfp :
       OrderHom.lfp prog.equations :=
   LivenessRounds.solve_rounds_card_eq_lfp prog.equations prog.monotone_solve prog.monotone_live
     (fun _ hS => prog.equations_solve_le hS) (fun _ hS => prog.solve_le_lfp hS)
+
+/-! ### Two separate networks without nonincreasing updates -/
+
+/-- The graph of the upper and the lower network: a vertex for every point and variable, and an
+edge from the point and variable that the statement of an edge reads into every variable at its
+target. -/
+def halfGraph : EdgeGraph (P × X) (E × X) where
+  source n := (prog.graph.source n.1, readVar (prog.statement n.1) n.2)
+  target n := (prog.graph.target n.1, n.2)
+
+open scoped Classical in
+/-- The upper network of a set of enabled guards, max-coupled: a nondecreasing update `T` or the
+clamp of a guard on the variable it writes.  Disabled edges carry the constant `0`. -/
+def upperNetwork (S : Finset prog.Guard) : Transport prog.halfGraph fun _ => ℝ≥0∞ where
+  edgeMap n :=
+    if prog.Reached S (prog.graph.source n.1) ∧ prog.Allowed S n.1 then
+      lowerMap (prog.statement n.1) n.2
+    else fun _ => 0
+
+open scoped Classical in
+/-- The lower network of a set of enabled guards, min-coupled, with the same maps.  Disabled edges
+carry the constant `∞`. -/
+def lowerNetwork (S : Finset prog.Guard) : Transport prog.halfGraph fun _ => ℝ≥0∞ where
+  edgeMap n :=
+    if prog.Reached S (prog.graph.source n.1) ∧ prog.Allowed S n.1 then
+      lowerMap (prog.statement n.1) n.2
+    else fun _ => ⊤
+
+omit [Fintype E] in
+theorem isMonotone_upperNetwork (S : Finset prog.Guard) : (prog.upperNetwork S).IsMonotone := by
+  intro n
+  simp only [upperNetwork]
+  split_ifs
+  · exact monotone_lowerMap _ _
+  · exact monotone_const
+
+omit [Fintype E] in
+theorem isMonotone_lowerNetwork (S : Finset prog.Guard) : (prog.lowerNetwork S).IsMonotone := by
+  intro n
+  simp only [lowerNetwork]
+  split_ifs
+  · exact monotone_lowerMap _ _
+  · exact monotone_const
+
+open scoped Classical in
+/-- The floors of the upper network: the upper ends of the entry intervals at the entry. -/
+def upperFloors (v : P × X) : ℝ≥0∞ :=
+  if v.1 = prog.entry then prog.hi v.2 else 0
+
+open scoped Classical in
+/-- The upper data of the lower network: the lower ends of the entry intervals at the entry, and
+`∞` elsewhere. -/
+def lowerData (v : P × X) : ℝ≥0∞ :=
+  if v.1 = prog.entry then prog.lo v.2 else ⊤
+
+/-- The upper ends `U_S`: the least lax majorant of the upper network above its floors. -/
+def upperEnds (S : Finset prog.Guard) : P × X → ℝ≥0∞ :=
+  (prog.upperNetwork S).leastLaxMajorant prog.upperFloors
+
+/-- The lower ends `D_S`: the greatest oplax section of the lower network below its upper data,
+the least lax majorant of its order dual. -/
+def lowerEnds (S : Finset prog.Guard) (v : P × X) : ℝ≥0∞ :=
+  OrderDual.ofDual ((prog.lowerNetwork S).orderDual.leastLaxMajorant
+    (fun w => OrderDual.toDual (prog.lowerData w)) v)
+
+omit [Fintype E] in
+/-- The lower ends lie below the upper data. -/
+theorem lowerEnds_le_lowerData (S : Finset prog.Guard) (v : P × X) :
+    prog.lowerEnds S v ≤ prog.lowerData v :=
+  le_leastLaxMajorant (T := (prog.lowerNetwork S).orderDual)
+    (fun w => OrderDual.toDual (prog.lowerData w)) v
+
+omit [Fintype E] in
+/-- The lower ends are an oplax section of the lower network. -/
+theorem isOplaxSection_lowerEnds (S : Finset prog.Guard) :
+    (prog.lowerNetwork S).IsOplaxSection (prog.lowerEnds S) := fun n =>
+  isLaxSection_leastLaxMajorant (prog.isMonotone_lowerNetwork S).orderDual _ n
+
+omit [Fintype E] in
+/-- **The lower ends are the greatest oplax section below the upper data.** -/
+theorem le_lowerEnds (S : Finset prog.Guard) {family : P × X → ℝ≥0∞}
+    (hdata : family ≤ prog.lowerData) (hfamily : (prog.lowerNetwork S).IsOplaxSection family) :
+    family ≤ prog.lowerEnds S := fun v =>
+  leastLaxMajorant_le (T := (prog.lowerNetwork S).orderDual)
+    (family := fun w => OrderDual.toDual (family w)) (fun w => hdata w) (fun n => hfamily n) v
+
+open scoped Classical in
+/-- The abstract value `Φ(S)` of the two networks: the lower and upper ends at the reached
+points, `⊥` elsewhere. -/
+def solveTwo (S : Finset prog.Guard) (p : P) : Box X :=
+  if prog.Reached S p then
+    (True, fun x => prog.upperEnds S (p, x), fun x => (prog.lowerEnds S (p, x))⁻¹)
+  else ⊥
+
+omit [Fintype E] in
+/-- **Without nonincreasing updates the doubled network separates.**  If no statement is a
+nonincreasing update and every guard has `L ≤ K`, the upper sheet of the doubled network carries
+the upper ends of the upper network and the reciprocal sheet the reciprocals of the lower ends of
+the lower network: `U(p, x) = U_S(p, x)` and `R(p, x) = D_S(p, x)⁻¹`. -/
+theorem ends_eq_of_isAnti_eq_false (hanti : ∀ e, (prog.statement e).isAnti = false)
+    (hguard : ∀ e x L K, prog.statement e = .guard x L K → L ≤ K) (S : Finset prog.Guard)
+    (p : P) (x : X) :
+    prog.ends S (p, x, true) = prog.upperEnds S (p, x) ∧
+      prog.ends S (p, x, false) = (prog.lowerEnds S (p, x))⁻¹ := by
+  have hread := fun e x s => readFrom_eq_of_isAnti_eq_false (hanti e) x s
+  have hfalse := fun e => netMap_false_eq (hanti e) (hguard e)
+  have htrue := fun e => netMap_true_eq_lowerMap (hanti e)
+  have hlax := prog.ends_isLaxSection S
+  set F : P × X × Bool → ℝ≥0∞ := fun v =>
+    if v.2.2 then prog.upperEnds S (v.1, v.2.1) else (prog.lowerEnds S (v.1, v.2.1))⁻¹ with hF
+  -- the doubled network lies below the two networks
+  have hle : prog.ends S ≤ F := by
+    refine leastLaxMajorant_le (fun v => ?_) fun n => ?_
+    · obtain ⟨q, y, s⟩ := v
+      simp only [floors, hF]
+      by_cases hq : q = prog.entry
+      · subst hq
+        cases s
+        · simp only [↓reduceIte, Bool.false_eq_true]
+          exact ENNReal.inv_le_inv.2 ((prog.lowerEnds_le_lowerData S _).trans (by
+            simp [lowerData]))
+        · simp only [↓reduceIte]
+          exact (le_of_eq (by simp [upperFloors])).trans
+            (le_leastLaxMajorant prog.upperFloors (prog.entry, y))
+      · simp [hq]
+    · obtain ⟨e, y, s⟩ := n
+      change (prog.network S).edgeMap (e, y, s)
+          (F (prog.graph.source e, readFrom (prog.statement e) y s)) ≤ F (prog.graph.target e, y, s)
+      rw [hread e y s, network_edgeMap]
+      split_ifs with hen
+      · cases s
+        · simp only [hF, Bool.false_eq_true, ↓reduceIte]
+          rw [hfalse e y, inv_inv]
+          refine ENNReal.inv_le_inv.2 ?_
+          have := prog.isOplaxSection_lowerEnds S (e, y)
+          simp only [lowerNetwork, ite_eq_left hen] at this
+          exact this
+        · simp only [hF, ↓reduceIte]
+          rw [htrue e y]
+          have := isLaxSection_leastLaxMajorant (prog.isMonotone_upperNetwork S)
+            prog.upperFloors (e, y)
+          simp only [upperNetwork, ite_eq_left hen] at this
+          exact this
+      · exact zero_le
+  -- the upper sheet lies above the upper network
+  have hup : prog.upperEnds S ≤ fun v => prog.ends S (v.1, v.2, true) := by
+    refine leastLaxMajorant_le (fun v => ?_) fun n => ?_
+    · refine le_trans ?_ (le_leastLaxMajorant prog.floors (v.1, v.2, true))
+      simp only [upperFloors, floors]
+      split_ifs <;> simp
+    · obtain ⟨e, y⟩ := n
+      have := hlax (e, y, true)
+      change (prog.network S).edgeMap (e, y, true)
+          (prog.ends S (prog.graph.source e, readFrom (prog.statement e) y true)) ≤ _ at this
+      rw [hread e y true, network_edgeMap] at this
+      change (prog.upperNetwork S).edgeMap (e, y)
+          (prog.ends S (prog.graph.source e, readVar (prog.statement e) y, true)) ≤ _
+      simp only [upperNetwork]
+      split_ifs with hen
+      · rw [ite_eq_left hen, htrue e y] at this
+        exact this
+      · exact zero_le
+  -- the reciprocal sheet lies above the reciprocal of the lower network
+  have hdown : (fun v => (prog.ends S (v.1, v.2, false))⁻¹) ≤ prog.lowerEnds S := by
+    refine prog.le_lowerEnds S (fun v => ?_) fun n => ?_
+    · simp only [lowerData]
+      split_ifs with hq
+      · refine ENNReal.inv_le_iff_inv_le.2 ((le_of_eq ?_).trans
+          (le_leastLaxMajorant prog.floors (v.1, v.2, false)))
+        simp [floors, hq]
+      · exact le_top
+    · obtain ⟨e, y⟩ := n
+      have := hlax (e, y, false)
+      change (prog.network S).edgeMap (e, y, false)
+          (prog.ends S (prog.graph.source e, readFrom (prog.statement e) y false)) ≤ _ at this
+      rw [hread e y false, network_edgeMap] at this
+      change (prog.ends S (prog.graph.target e, y, false))⁻¹ ≤ (prog.lowerNetwork S).edgeMap (e, y)
+          (prog.ends S (prog.graph.source e, readVar (prog.statement e) y, false))⁻¹
+      simp only [lowerNetwork]
+      split_ifs with hen
+      · rw [ite_eq_left hen, hfalse e y] at this
+        exact ENNReal.inv_le_iff_inv_le.2 this
+      · exact le_top
+  refine ⟨le_antisymm ?_ (hup (p, x)), le_antisymm ?_ ?_⟩
+  · simpa [hF] using hle (p, x, true)
+  · simpa [hF] using hle (p, x, false)
+  · exact ENNReal.inv_le_iff_inv_le.2 (hdown (p, x))
+
+omit [Fintype E] in
+/-- **Theorem D(4): without nonincreasing updates the doubled network gives the two networks.**
+If no statement is a nonincreasing update and every guard has `L ≤ K`, the solution of the doubled
+network is the abstract value `Φ(S)` of the upper and lower networks. -/
+theorem solve_eq_solveTwo (hanti : ∀ e, (prog.statement e).isAnti = false)
+    (hguard : ∀ e x L K, prog.statement e = .guard x L K → L ≤ K) (S : Finset prog.Guard) :
+    prog.solve S = prog.solveTwo S := by
+  funext p
+  by_cases hp : prog.Reached S p
+  · simp only [solve, solveTwo, hp, ↓reduceIte]
+    congr 2
+    · funext x
+      exact (prog.ends_eq_of_isAnti_eq_false hanti hguard S p x).1
+    · funext x
+      exact (prog.ends_eq_of_isAnti_eq_false hanti hguard S p x).2
+  · simp [solve, solveTwo, hp]
+
+/-- **Theorem L: rounds on the two networks.**  If no statement is a nonincreasing update and every
+guard has `L ≤ K`, then starting with no guard enabled and enabling at each round the guards live
+at the abstract value of the upper and lower networks, after as many rounds as there are guards
+that value is the least solution of the interval equations. -/
+theorem solveTwo_rounds_eq_lfp (hanti : ∀ e, (prog.statement e).isAnti = false)
+    (hguard : ∀ e x L K, prog.statement e = .guard x L K → L ≤ K) :
+    prog.solveTwo (LivenessRounds.rounds prog.solveTwo prog.live (Fintype.card prog.Guard)) =
+      OrderHom.lfp prog.equations := by
+  have h : prog.solveTwo = prog.solve :=
+    funext fun S => (prog.solve_eq_solveTwo hanti hguard S).symm
+  rw [h]
+  exact prog.solve_rounds_eq_lfp
 
 end Program
 
