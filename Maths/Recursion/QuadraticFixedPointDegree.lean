@@ -5,6 +5,7 @@ Authors: Elazar Gershuni
 -/
 module
 
+public import Maths.Recursion.ConcaveCrossing
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Basic.Real.Basic
@@ -569,34 +570,6 @@ theorem concaveOn_quadraticRationalMap (a b : ℝ) {c d : ℝ} (hc : 0 ≤ c) (h
   have hb : s * b + t * b = b := by rw [← add_mul, hst, one_mul]
   linarith
 
-/-- A concave map followed by a concave map that is monotone on a set containing its image is
-concave. -/
-theorem concaveOn_comp {s t : Set ℝ} {f g : ℝ → ℝ} (hg : ConcaveOn ℝ t g) (hg' : MonotoneOn g t)
-    (hf : ConcaveOn ℝ s f) (hst : Set.MapsTo f s t) : ConcaveOn ℝ s (g ∘ f) :=
-  ⟨hf.1, fun _ hx _ hy _ _ ha hb hab =>
-    (hg.2 (hst hx) (hst hy) ha hb hab).trans
-      (hg' (hg.1 (hst hx) (hst hy) ha hb hab) (hst (hf.1 hx hy ha hb hab))
-        (hf.2 hx hy ha hb hab))⟩
-
-/-- A map concave on `[0, ∞)` and positive at `0` has at most one positive fixed point. -/
-theorem eq_of_isFixedPt_of_concaveOn {h : ℝ → ℝ} (hconc : ConcaveOn ℝ (Set.Ici 0) h)
-    (h0 : 0 < h 0) {y z : ℝ} (hy : 0 < y) (hz : 0 < z) (hhy : h y = y) (hhz : h z = z) :
-    y = z := by
-  have key : ∀ y z : ℝ, 0 < y → y < z → h y = y → h z = z → False := by
-    intro y z hy hyz hhy hhz
-    have hz : 0 < z := hy.trans hyz
-    have ht0 : 0 < y / z := div_pos hy hz
-    have ht1 : y / z < 1 := (div_lt_one hz).2 hyz
-    have := hconc.2 (Set.mem_Ici.2 le_rfl) (Set.mem_Ici.2 hz.le) (sub_nonneg.2 ht1.le) ht0.le
-      (sub_add_cancel 1 (y / z))
-    simp only [smul_eq_mul, mul_zero, zero_add] at this
-    rw [hhz, div_mul_cancel₀ y hz.ne', hhy] at this
-    nlinarith [mul_pos (sub_pos.2 ht1) h0]
-  rcases lt_trichotomy y z with hyz | hyz | hyz
-  · exact (key y z hy hyz hhy hhz).elim
-  · exact hyz
-  · exact (key z y hz hyz hhz hhy).elim
-
 /-! ### Fixed points of `H_k` as roots of `F_k` -/
 
 /-- `f y = y (y + 5) / (2 y + 1)` for `y ≥ 0`. -/
@@ -714,7 +687,8 @@ theorem concaveOn_stepMap_iterate (j : ℕ) : ConcaveOn ℝ (Set.Ici 0) stepMap^
   | zero => exact concaveOn_id (convex_Ici 0)
   | succ j ih =>
     rw [Function.iterate_succ']
-    exact concaveOn_comp (concaveOn_quadraticRationalMap _ _ (by norm_num) (by norm_num))
+    exact ConcaveCrossing.concaveOn_comp
+      (concaveOn_quadraticRationalMap _ _ (by norm_num) (by norm_num))
       (strictMonoOn_quadraticRationalMap _ (by norm_num) (by norm_num) (by norm_num)).monotoneOn
       ih (mapsTo_stepMap.iterate j)
 
@@ -725,7 +699,7 @@ theorem strictMonoOn_holonomy (k : ℕ) : StrictMonoOn (holonomy k) (Set.Ici 0) 
 
 /-- `H_k` is concave on `[0, ∞)`. -/
 theorem concaveOn_holonomy (k : ℕ) : ConcaveOn ℝ (Set.Ici 0) (holonomy k) :=
-  concaveOn_comp (concaveOn_quadraticRationalMap _ _ (by norm_num) (by norm_num))
+  ConcaveCrossing.concaveOn_comp (concaveOn_quadraticRationalMap _ _ (by norm_num) (by norm_num))
     (strictMonoOn_quadraticRationalMap _ (by norm_num) (by norm_num) (by norm_num)).monotoneOn
     (concaveOn_stepMap_iterate _) (mapsTo_stepMap.iterate _)
 
@@ -815,7 +789,7 @@ theorem existsUnique_fixedPoint (k : ℕ) : ∃! y : ℝ, 0 < y ∧ holonomy k y
     · rw [← h] at hFy; exact absurd hFy hF0.ne'
   refine ⟨y, ⟨hy0, (aeval_fixedPointPoly_eq_zero_iff k hy0.le).1 hFy⟩, ?_⟩
   rintro z ⟨hz, hHz⟩
-  refine eq_of_isFixedPt_of_concaveOn (concaveOn_holonomy k) ?_ hz hy0 hHz
+  refine ConcaveCrossing.eq_of_isFixedPt (concaveOn_holonomy k) ?_ hz.le hy0.le hHz
     ((aeval_fixedPointPoly_eq_zero_iff k hy0.le).1 hFy)
   rw [holonomy_zero]
   norm_num

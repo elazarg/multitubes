@@ -682,11 +682,6 @@ def toTransferMatrix : TransferSummary.AffineSummary →* Matrix (Fin 2) (Fin 2)
     toTransferMatrix f = InverseCoordinate.affineTransferMatrix f.slope f.shift := rfl
 
 /-! ### The expansivity trichotomy -/
-theorem le_coe_unbotD (b : WithBot ℝ) (d : ℝ) : b ≤ ((b.unbotD d : ℝ) : WithBot ℝ) := by
-  cases b with
-  | bot => exact bot_le
-  | coe e => simp
-
 /-- **The expansivity trichotomy.**  A label admits a pre-fixed point exactly
 when its slope is below one, or equals one with nonpositive shift, or exceeds
 one with the floor below the fixed point of its affine branch.  The condition
@@ -719,14 +714,15 @@ theorem exists_apply_le_self_iff (f : Label) :
     · have hpos : 0 < 1 - f.slope := by linarith
       refine ⟨max (f.floor.unbotD 0) (f.shift / (1 - f.slope)), ?_⟩
       rw [apply_le_iff]
-      refine ⟨(le_coe_unbotD f.floor 0).trans (WithBot.coe_le_coe.mpr (le_max_left _ _)), ?_⟩
+      refine ⟨(WithBot.le_coe_unbotD f.floor 0).trans
+        (WithBot.coe_le_coe.mpr (le_max_left _ _)), ?_⟩
       have hge := (div_le_iff₀ hpos).mp (le_max_right (f.floor.unbotD 0)
         (f.shift / (1 - f.slope)))
       simp only [affinePart]
       nlinarith
     · refine ⟨f.floor.unbotD 0, ?_⟩
       rw [apply_le_iff]
-      refine ⟨le_coe_unbotD f.floor 0, ?_⟩
+      refine ⟨WithBot.le_coe_unbotD f.floor 0, ?_⟩
       simp only [affinePart, heq]
       linarith
     · have hne : f.slope - 1 ≠ 0 := by intro hcon; linarith

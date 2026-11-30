@@ -328,9 +328,7 @@ variable {bound : ℝ}
 /-- Values in the box `[0, S]` are finite, with real part at most `S`. -/
 theorem toReal_le_of_le_ofReal (hbound : 0 ≤ bound) {value : ℝ≥0∞}
     (hvalue : value ≤ ENNReal.ofReal bound) : value ≠ ∞ ∧ value.toReal ≤ bound :=
-  ⟨ne_top_of_le_ne_top ENNReal.ofReal_ne_top hvalue,
-    (ENNReal.toReal_le_toReal (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hvalue)
-      ENNReal.ofReal_ne_top).2 hvalue |>.trans_eq (ENNReal.toReal_ofReal hbound)⟩
+  ⟨ne_top_of_le_ne_top ENNReal.ofReal_ne_top hvalue, ENNReal.toReal_le_of_le_ofReal hbound hvalue⟩
 
 /-- On the box `[0, S]` with `λ S < 1` and `λ ≥ 0`, the chart is order-reflecting and
 order-preserving. -/

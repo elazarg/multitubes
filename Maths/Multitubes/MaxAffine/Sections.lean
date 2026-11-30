@@ -190,7 +190,7 @@ theorem exists_const_isLaxSection_of_slope_lt_one [Finite E] {label : E → Labe
     max ((label e).floor.unbotD 0) ((label e).shift / (1 - (label e).slope))
   refine ⟨bound, fun e => ?_⟩
   have hfloor : (label e).floor ≤ ((bound : ℝ) : WithBot ℝ) :=
-    (Label.le_coe_unbotD _ 0).trans
+    (WithBot.le_coe_unbotD _ 0).trans
       (WithBot.coe_le_coe.mpr ((le_max_left _ _).trans (hbound e)))
   have hfix : (label e).shift / (1 - (label e).slope) ≤ bound :=
     (le_max_right _ _).trans (hbound e)
@@ -254,7 +254,7 @@ theorem exists_isLaxSection_iff_forall_cycle_shift_nonpos [Finite E]
     · have := hbase.le e
       change base (G.source e) + lift + (label e).shift ≤ base (G.target e) + lift
       linarith
-    · refine (Label.le_coe_unbotD _ 0).trans (WithBot.coe_le_coe.mpr ?_)
+    · refine (WithBot.le_coe_unbotD _ 0).trans (WithBot.coe_le_coe.mpr ?_)
       have := hlift e
       change (label e).floor.unbotD 0 ≤ base (G.target e) + lift
       linarith

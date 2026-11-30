@@ -151,36 +151,30 @@ end IsConcaveRun
 
 /-! ### Window peak -/
 
-/-- A nonempty finite window has a time at which `t ↦ P t x` is largest. -/
-theorem exists_isPeak (P : ℕ → ℝ → ℝ) {s : Finset ℕ} (hs : s.Nonempty) (x : ℝ) :
-    ∃ i, i ∈ s ∧ ∀ j ∈ s, P j x ≤ P i x := by
-  obtain ⟨i, hi, hmax⟩ := s.exists_max_image (fun j => P j x) hs
-  exact ⟨i, hi, hmax⟩
-
 open scoped Classical in
 /-- The *peak time* of a nonempty finite window `s` at the initial value `x`: the earliest time
 of `s` at which `t ↦ P t x` is largest. -/
 noncomputable def peakTime (P : ℕ → ℝ → ℝ) {s : Finset ℕ} (hs : s.Nonempty) (x : ℝ) : ℕ :=
-  Nat.find (exists_isPeak P hs x)
+  Nat.find (s.exists_max_image (fun j => P j x) hs)
 
 variable {P : ℕ → ℝ → ℝ} {s : Finset ℕ}
 
 /-- The peak time lies in the window. -/
 theorem peakTime_mem (hs : s.Nonempty) (x : ℝ) : peakTime P hs x ∈ s := by
   classical
-  exact (Nat.find_spec (exists_isPeak P hs x)).1
+  exact (Nat.find_spec (s.exists_max_image (fun j => P j x) hs)).1
 
 /-- The replay at the peak time is the largest over the window. -/
 theorem apply_le_apply_peakTime (hs : s.Nonempty) (x : ℝ) {j : ℕ} (hj : j ∈ s) :
     P j x ≤ P (peakTime P hs x) x := by
   classical
-  exact (Nat.find_spec (exists_isPeak P hs x)).2 j hj
+  exact (Nat.find_spec (s.exists_max_image (fun j => P j x) hs)).2 j hj
 
 /-- The peak time is at most every maximizing time of the window. -/
 theorem peakTime_le (hs : s.Nonempty) {x : ℝ} {i : ℕ} (hi : i ∈ s)
     (hmax : ∀ j ∈ s, P j x ≤ P i x) : peakTime P hs x ≤ i := by
   classical
-  exact Nat.find_min' (exists_isPeak P hs x) ⟨hi, hmax⟩
+  exact Nat.find_min' (s.exists_max_image (fun j => P j x) hs) ⟨hi, hmax⟩
 
 /-- A time of the window strictly before the peak time has a strictly smaller replay. -/
 theorem apply_lt_apply_peakTime (hs : s.Nonempty) {x : ℝ} {j : ℕ} (hj : j ∈ s)

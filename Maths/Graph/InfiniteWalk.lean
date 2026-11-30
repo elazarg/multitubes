@@ -6,10 +6,12 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Graph.Circulation
+public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Set.Finite.Basic
 
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Nat.Periodic
 import Mathlib.Tactic.Abel
 import Mathlib.Data.List.OfFn
 
@@ -66,31 +68,20 @@ infinite walk, cyclic word, bounded discrepancy, eventual periodicity, prefix ch
 namespace Maths
 
 /-- **A sequence invariant under a positive shift is spent by its first period.**  Every value it
-takes is already taken before time `period`: reduce the time modulo the period by strong
-induction.  This is the quantitative statement; finiteness of the range and the bound `period` on
-the number of values are its corollaries. -/
+takes is already taken before time `period`, at the time reduced modulo the period
+(`Function.Periodic.map_mod_nat`).  This is the quantitative statement; finiteness of the range
+and the bound `period` on the number of values are its corollaries. -/
 theorem range_subset_image_range_of_add_period {α : Type*} (sequence : ℕ → α)
     (period : ℕ) (hperiodPos : 0 < period)
-    (hperiod : ∀ n, sequence (n + period) = sequence n) :
+    (hperiod : Function.Periodic sequence period) :
     Set.range sequence ⊆ sequence '' (Finset.range period) := by
-  have hremainder : ∀ n, ∃ r < period, sequence n = sequence r := by
-    intro n
-    induction n using Nat.strong_induction_on with
-    | _ n ih =>
-        by_cases hn : n < period
-        · exact ⟨n, hn, rfl⟩
-        · obtain ⟨r, hr, her⟩ := ih (n - period) (by omega)
-          refine ⟨r, hr, ?_⟩
-          rw [← show n - period + period = n by omega, hperiod (n - period)]
-          exact her
   rintro value ⟨n, rfl⟩
-  obtain ⟨r, hr, heq⟩ := hremainder n
-  exact ⟨r, by simpa using hr, heq.symm⟩
+  exact ⟨n % period, by simpa using Nat.mod_lt n hperiodPos, hperiod.map_mod_nat n⟩
 
 /-- A sequence invariant under a positive shift takes only finitely many values. -/
 theorem finite_range_of_add_period {α : Type*} (sequence : ℕ → α)
     (period : ℕ) (hperiodPos : 0 < period)
-    (hperiod : ∀ n, sequence (n + period) = sequence n) :
+    (hperiod : Function.Periodic sequence period) :
     Set.Finite (Set.range sequence) :=
   ((Finset.range period).finite_toSet.image sequence).subset
     (range_subset_image_range_of_add_period sequence period hperiodPos hperiod)
@@ -98,7 +89,7 @@ theorem finite_range_of_add_period {α : Type*} (sequence : ℕ → α)
 /-- It takes at most `period` values, one for each residue. -/
 theorem ncard_range_le_of_add_period {α : Type*} (sequence : ℕ → α)
     (period : ℕ) (hperiodPos : 0 < period)
-    (hperiod : ∀ n, sequence (n + period) = sequence n) :
+    (hperiod : Function.Periodic sequence period) :
     (Set.range sequence).ncard ≤ period :=
   calc (Set.range sequence).ncard
       ≤ (sequence '' (Finset.range period)).ncard :=
