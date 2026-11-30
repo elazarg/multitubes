@@ -1,0 +1,536 @@
+/-
+Copyright (c) 2026 Elazar Gershuni. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Elazar Gershuni
+-/
+module
+
+public import Maths.Networks.ClampedMobius
+public import Maths.Recursion.LivenessRounds
+
+/-!
+# Exact interval analysis by liveness rounds on a doubled network
+
+A program has points `P`, edges `E` between them, variables `X`, an entry point, an interval
+`[lo x, hi x] ⊆ [0, ∞]` for every variable at the entry, and a statement on every edge
+(`ProgramSemantics.ExactIntervals.Statement`): `skip`, an update `x := T(y)` with `T`
+nondecreasing or nonincreasing on `[0, ∞]`, or a guard `assume L ≤ x ≤ K`.
+
+**Abstract values.**  An abstract value at a point records whether the point is reached, the
+upper end `u x` of the interval of every variable, and the reciprocal `l⁻¹` of its lower end
+(`ProgramSemantics.ExactIntervals.Box`).  The interval `[l, u]` lies in `[l', u']` exactly when
+`u ≤ u'` and `l⁻¹ ≤ l'⁻¹`, so inclusion is the product order and the hull is the coordinatewise
+join.  The transfer function of a statement (`ProgramSemantics.ExactIntervals.transfer`) sends
+an interval through a nondecreasing update end by end, `[T l, T u]`, through a nonincreasing one
+crosswise, `[T u, T l]`, and through a guard to the meet `[max l L, min u K]` when the meet is
+nonempty and to `⊥` otherwise.  The interval equations `X_q = I_q ⊔ ⨆_{e : p → q} f_e (X_p)`
+(`ProgramSemantics.ExactIntervals.Program.equations`) have a least solution `X*`, the
+classical interval analysis of the program.
+
+**The doubled network.**  Fix a set `S` of enabled guards.  The doubled network
+(`ProgramSemantics.ExactIntervals.Program.network`) has a vertex `(p, x, s)` for every point,
+variable and *sheet* `s`: the upper sheet `true` carries upper ends, the reciprocal sheet
+`false` the reciprocals of lower ends.  An edge `e` of the program gives one network edge into
+every `(target e, x, s)`.  It reads the point `source e` at the variable and sheet the statement
+reads (`ProgramSemantics.ExactIntervals.readFrom`): a nonincreasing update crosses the sheets.
+It carries the corresponding map (`ProgramSemantics.ExactIntervals.netMap`): `T` or
+`r ↦ (T r⁻¹)⁻¹` for a nondecreasing update, `r ↦ T r⁻¹` or `u ↦ (T u)⁻¹` for a nonincreasing
+one, and the clamp `y ↦ min K (max L y)` or `r ↦ min L⁻¹ (max K⁻¹ r)` for a guard.  The edges
+are enabled when they leave a point reached from the entry through unguarded and enabled edges
+and are unguarded or enabled; disabled edges carry the constant `0`.  The solution of `S`
+(`ProgramSemantics.ExactIntervals.Program.solve`) reads the least lax majorant of the network
+above the entry intervals off the reached points, and is `⊥` elsewhere.
+
+**Exactness.**  Starting from no enabled guard, each round enables the guards live at the
+solution of the previous one.  After as many rounds as there are guards, the solution is `X*`
+(`ProgramSemantics.ExactIntervals.Program.solve_rounds_eq_lfp`).  Through the abstract rounds of
+`Maths.Recursion.LivenessRounds` this rests on one identity: at a reached point, on an unguarded
+edge or a guard live there, the network edges compute the interval image end by end
+(`ProgramSemantics.ExactIntervals.sheet_transfer`), so the transfer function is the network
+edge map on live edges.  The solution of a set containing every guard live at it is then a
+pre-fixed point of the equations, and the upper and reciprocal lower ends of `X*` form a lax
+section of the network of any set of guards live at `X*`.  Only monotonicity of the updates is
+used.
+
+## Main definitions
+
+* `ProgramSemantics.ExactIntervals.Statement`: statements of interval programs.
+* `ProgramSemantics.ExactIntervals.Box`: abstract values.
+* `ProgramSemantics.ExactIntervals.transfer`: transfer functions.
+* `ProgramSemantics.ExactIntervals.Program.equations`: the interval equations.
+* `ProgramSemantics.ExactIntervals.Program.network`: the doubled network of a set of guards.
+* `ProgramSemantics.ExactIntervals.Program.solve`: the abstract value it gives.
+* `ProgramSemantics.ExactIntervals.Program.live`: the guards live at an abstract value.
+
+## Main results
+
+* `ProgramSemantics.ExactIntervals.sheet_transfer`: on live edges the transfer function is the
+  network edge map, end by end.
+* `ProgramSemantics.ExactIntervals.Program.monotone_solve`: more enabled guards give a larger
+  solution.
+* `ProgramSemantics.ExactIntervals.Program.equations_solve_le`: a set of guards containing every
+  guard live at its solution gives a pre-fixed point of the equations.
+* `ProgramSemantics.ExactIntervals.Program.solve_le_lfp`: a set of guards live at the least
+  solution gives a value below it.
+* `ProgramSemantics.ExactIntervals.Program.solve_rounds_eq_lfp`: **exactness of the rounds**.
+
+## Tags
+
+interval analysis, abstract interpretation, widening, guard, liveness, least fixed point,
+reciprocal, doubled network
+-/
+
+@[expose] public section
+
+noncomputable section
+
+namespace ProgramSemantics.ExactIntervals
+
+open Maths Transport
+open scoped ENNReal
+
+universe uP uE uX
+
+variable {X : Type uX}
+
+/-- The clamp of `y` to the interval from `L` to `K`: `min K (max L y)`. -/
+def clamp (L K y : ℝ≥0∞) : ℝ≥0∞ :=
+  min K (max L y)
+
+theorem monotone_clamp (L K : ℝ≥0∞) : Monotone (clamp L K) :=
+  fun _ _ h => min_le_min le_rfl (max_le_max le_rfl h)
+
+/-- A statement of an interval program on the variables `X`. -/
+inductive Statement (X : Type uX) where
+  /-- Do nothing. -/
+  | skip
+  /-- `x := T(y)` with `T` nondecreasing on `[0, ∞]`. -/
+  | assign (x y : X) (T : ℝ≥0∞ → ℝ≥0∞) (hT : Monotone T)
+  /-- `x := T(y)` with `T` nonincreasing on `[0, ∞]`. -/
+  | assignAnti (x y : X) (T : ℝ≥0∞ → ℝ≥0∞) (hT : Antitone T)
+  /-- `assume L ≤ x ≤ K`. -/
+  | guard (x : X) (L K : ℝ≥0∞)
+
+/-- Whether a statement is a guard. -/
+def Statement.isGuard : Statement X → Bool
+  | .guard _ _ _ => true
+  | _ => false
+
+/-- An abstract value at a program point: whether the point is reached, the upper ends of the
+intervals of the variables, and the reciprocals of their lower ends. -/
+abbrev Box (X : Type uX) := Prop × (X → ℝ≥0∞) × (X → ℝ≥0∞)
+
+/-- The value of an abstract value on a sheet: the upper end on the upper sheet `true`, the
+reciprocal of the lower end on the reciprocal sheet `false`. -/
+def sheet (b : Box X) (x : X) : Bool → ℝ≥0∞
+  | true => b.2.1 x
+  | false => b.2.2 x
+
+theorem sheet_mono {b b' : Box X} (h : b ≤ b') (x : X) (s : Bool) : sheet b x s ≤ sheet b' x s := by
+  cases s
+  · exact h.2.2 x
+  · exact h.2.1 x
+
+theorem le_of_sheet {b b' : Box X} (h1 : b.1 → b'.1) (h : ∀ x s, sheet b x s ≤ sheet b' x s) :
+    b ≤ b' :=
+  ⟨h1, fun x => h x true, fun x => h x false⟩
+
+/-- A statement passes an abstract value when it is not a guard, or when it is a guard whose
+interval meets the interval of its variable. -/
+def Passes : Statement X → Box X → Prop
+  | .guard x L K, b => max (b.2.2 x)⁻¹ L ≤ min (b.2.1 x) K
+  | _, _ => True
+
+theorem Passes.mono {st : Statement X} {b b' : Box X} (h : b ≤ b') (hp : Passes st b) :
+    Passes st b' := by
+  cases st with
+  | guard x L K =>
+      exact (max_le_max (ENNReal.inv_le_inv.2 (h.2.2 x)) le_rfl).trans
+        (hp.trans (min_le_min (h.2.1 x) le_rfl))
+  | _ => trivial
+
+variable [DecidableEq X]
+
+open scoped Classical in
+/-- The transfer function of a statement.  A nondecreasing update sends the interval of its
+source variable end by end, a nonincreasing one crosswise, and a guard meets the interval of its
+variable with its own when they meet; an unreached point and a failing guard give `⊥`. -/
+def transfer : Statement X → Box X → Box X
+  | .skip, b => if b.1 then b else ⊥
+  | .assign x y T _, b =>
+      if b.1 then (True, Function.update b.2.1 x (T (b.2.1 y)),
+        Function.update b.2.2 x (T (b.2.2 y)⁻¹)⁻¹) else ⊥
+  | .assignAnti x y T _, b =>
+      if b.1 then (True, Function.update b.2.1 x (T (b.2.2 y)⁻¹),
+        Function.update b.2.2 x (T (b.2.1 y))⁻¹) else ⊥
+  | .guard x L K, b =>
+      if b.1 ∧ max (b.2.2 x)⁻¹ L ≤ min (b.2.1 x) K then
+        (True, Function.update b.2.1 x (min (b.2.1 x) K),
+          Function.update b.2.2 x (max (b.2.2 x)⁻¹ L)⁻¹) else ⊥
+
+/-- The variable and sheet that the network edge of a statement into `(x, s)` reads. -/
+def readFrom : Statement X → X → Bool → X × Bool
+  | .assign x' y _ _, x, s => if x = x' then (y, s) else (x, s)
+  | .assignAnti x' y _ _, x, s => if x = x' then (y, !s) else (x, s)
+  | _, x, s => (x, s)
+
+/-- The map of the network edge of a statement into `(x, s)`. -/
+def netMap : Statement X → X → Bool → ℝ≥0∞ → ℝ≥0∞
+  | .skip, _, _ => id
+  | .assign x' _ T _, x, s =>
+      if x = x' then (if s then T else fun r => (T r⁻¹)⁻¹) else id
+  | .assignAnti x' _ T _, x, s =>
+      if x = x' then (if s then fun r => T r⁻¹ else fun u => (T u)⁻¹) else id
+  | .guard x' L K, x, s =>
+      if x = x' then (if s then clamp L K else fun r => min L⁻¹ (max K⁻¹ r)) else id
+
+theorem monotone_netMap (st : Statement X) (x : X) (s : Bool) : Monotone (netMap st x s) := by
+  cases st with
+  | skip => exact monotone_id
+  | assign x' y T hT =>
+      simp only [netMap]
+      split_ifs
+      · exact hT
+      · exact fun _ _ h => ENNReal.inv_le_inv.2 (hT (ENNReal.inv_le_inv.2 h))
+      · exact monotone_id
+  | assignAnti x' y T hT =>
+      simp only [netMap]
+      split_ifs
+      · exact fun _ _ h => hT (ENNReal.inv_le_inv.2 h)
+      · exact fun _ _ h => ENNReal.inv_le_inv.2 (hT h)
+      · exact monotone_id
+  | guard x' L K =>
+      simp only [netMap]
+      split_ifs
+      · exact monotone_clamp L K
+      · exact fun _ _ h => min_le_min le_rfl (max_le_max le_rfl h)
+      · exact monotone_id
+
+/-- A failing statement gives `⊥`. -/
+theorem transfer_eq_bot {st : Statement X} {b : Box X} (h : ¬(b.1 ∧ Passes st b)) :
+    transfer st b = ⊥ := by
+  cases st with
+  | guard x L K => exact ite_eq_right h
+  | skip => exact ite_eq_right fun hb => h ⟨hb, trivial⟩
+  | assign x y T hT => exact ite_eq_right fun hb => h ⟨hb, trivial⟩
+  | assignAnti x y T hT => exact ite_eq_right fun hb => h ⟨hb, trivial⟩
+
+/-- A passing statement at a reached point reaches its target. -/
+theorem transfer_fst {st : Statement X} {b : Box X} (hb : b.1) (hp : Passes st b) :
+    (transfer st b).1 := by
+  cases st with
+  | skip => simp [transfer, hb]
+  | assign x y T hT => simp [transfer, hb]
+  | assignAnti x y T hT => simp [transfer, hb]
+  | guard x L K =>
+      have hp' : max (b.2.2 x)⁻¹ L ≤ min (b.2.1 x) K := hp
+      simp [transfer, hb, hp']
+
+/-- **The network computes the transfer function on live edges.**  At a reached abstract value
+that the statement passes, each end of the image is the network edge map applied to the end it
+reads. -/
+theorem sheet_transfer {st : Statement X} {b : Box X} (hb : b.1) (hp : Passes st b) (x : X)
+    (s : Bool) :
+    sheet (transfer st b) x s =
+      netMap st x s (sheet b (readFrom st x s).1 (readFrom st x s).2) := by
+  cases st with
+  | skip => cases s <;> simp [transfer, hb, netMap, readFrom]
+  | assign x' y T hT =>
+      by_cases hx : x = x' <;> cases s <;>
+        simp [transfer, hb, netMap, readFrom, sheet, hx]
+  | assignAnti x' y T hT =>
+      by_cases hx : x = x' <;> cases s <;>
+        simp [transfer, hb, netMap, readFrom, sheet, hx]
+  | guard x' L K =>
+      have hp' : max (b.2.2 x')⁻¹ L ≤ min (b.2.1 x') K := hp
+      have hLu : L ≤ b.2.1 x' := (le_max_right _ _).trans (hp'.trans (min_le_left _ _))
+      have hlK : max L (b.2.2 x')⁻¹ ≤ K := (max_comm L _).le.trans (hp'.trans (min_le_right _ _))
+      by_cases hx : x = x'
+      · subst hx
+        cases s
+        · simp only [transfer, hb, hp', and_self, ↓reduceIte, sheet, Function.update_self, netMap,
+            readFrom, Bool.false_eq_true]
+          have hKρ : K⁻¹ ≤ b.2.2 x :=
+            ENNReal.inv_le_iff_inv_le.1 ((le_max_right _ _).trans hlK)
+          rw [max_eq_right hKρ]
+          rcases le_total (b.2.2 x)⁻¹ L with h | h
+          · rw [max_eq_right h, min_eq_left (by simpa using ENNReal.inv_le_inv.2 h)]
+          · rw [max_eq_left h, inv_inv, min_eq_right (by simpa using ENNReal.inv_le_inv.2 h)]
+        · simp only [transfer, hb, hp', and_self, ↓reduceIte, sheet, Function.update_self, netMap,
+            readFrom, clamp]
+          rw [max_eq_right hLu, min_comm]
+      · cases s <;> simp [transfer, hb, hp', netMap, readFrom, sheet, hx]
+
+/-- Transfer functions are monotone. -/
+theorem transfer_mono (st : Statement X) : Monotone (transfer st) := by
+  intro b b' h
+  by_cases hb : b.1 ∧ Passes st b
+  · have hb' : b'.1 ∧ Passes st b' := ⟨h.1 hb.1, hb.2.mono h⟩
+    refine le_of_sheet (fun _ => transfer_fst hb'.1 hb'.2) fun x s => ?_
+    rw [sheet_transfer hb.1 hb.2, sheet_transfer hb'.1 hb'.2]
+    exact monotone_netMap st x s (sheet_mono h _ _)
+  · rw [transfer_eq_bot hb]
+    exact bot_le
+
+/-- An interval program: a control-flow graph with an entry point, a statement on every edge,
+and the interval `[lo x, hi x]` of every variable at the entry. -/
+structure Program (P : Type uP) (E : Type uE) (X : Type uX) where
+  /-- The control-flow graph. -/
+  graph : EdgeGraph P E
+  /-- The entry point. -/
+  entry : P
+  /-- The statement on each edge. -/
+  statement : E → Statement X
+  /-- The lower ends of the entry intervals. -/
+  lo : X → ℝ≥0∞
+  /-- The upper ends of the entry intervals. -/
+  hi : X → ℝ≥0∞
+
+namespace Program
+
+variable {P : Type uP} {E : Type uE} (prog : Program P E X)
+
+open scoped Classical in
+/-- The initial abstract value: the entry intervals at the entry point, `⊥` elsewhere. -/
+def initial (p : P) : Box X :=
+  if p = prog.entry then (True, prog.hi, fun x => (prog.lo x)⁻¹) else ⊥
+
+/-- The interval equations `X_q = I_q ⊔ ⨆_{e : p → q} f_e (X_p)`. -/
+def equations : (P → Box X) →o (P → Box X) where
+  toFun A q := prog.initial q ⊔
+    ⨆ (e : E) (_ : prog.graph.target e = q), transfer (prog.statement e) (A (prog.graph.source e))
+  monotone' := fun _ _ h _ =>
+    sup_le_sup le_rfl (iSup₂_mono fun _ _ => transfer_mono _ (h _))
+
+/-- The guard edges of the program. -/
+abbrev Guard := {e : E // (prog.statement e).isGuard = true}
+
+/-- An edge passes a set of enabled guards when it is unguarded or enabled. -/
+def Allowed (S : Finset prog.Guard) (e : E) : Prop :=
+  (prog.statement e).isGuard = false ∨ ∃ h : (prog.statement e).isGuard = true, ⟨e, h⟩ ∈ S
+
+/-- The points reached from the entry through unguarded edges and enabled guards. -/
+inductive Reached (S : Finset prog.Guard) : P → Prop
+  /-- The entry is reached. -/
+  | entry : Reached S prog.entry
+  /-- An allowed edge from a reached point reaches its target. -/
+  | step {e : E} : Reached S (prog.graph.source e) → prog.Allowed S e →
+      Reached S (prog.graph.target e)
+
+omit [DecidableEq X] in
+theorem Allowed.mono {S S' : Finset prog.Guard} (h : S ⊆ S') {e : E} (he : prog.Allowed S e) :
+    prog.Allowed S' e := by
+  rcases he with he | ⟨hg, hS⟩
+  · exact Or.inl he
+  · exact Or.inr ⟨hg, h hS⟩
+
+omit [DecidableEq X] in
+theorem Reached.mono {S S' : Finset prog.Guard} (h : S ⊆ S') {p : P} (hp : prog.Reached S p) :
+    prog.Reached S' p := by
+  induction hp with
+  | entry => exact .entry
+  | step _ he ih => exact .step ih (he.mono prog h)
+
+/-- The graph of the doubled network: a vertex for every point, variable and sheet, and an edge
+from the point, variable and sheet that the statement of an edge reads into every variable and
+sheet at its target. -/
+def netGraph : EdgeGraph (P × X × Bool) (E × X × Bool) where
+  source n := (prog.graph.source n.1, readFrom (prog.statement n.1) n.2.1 n.2.2)
+  target n := (prog.graph.target n.1, n.2.1, n.2.2)
+
+open scoped Classical in
+/-- The doubled network of a set of enabled guards.  A network edge carries the map of its
+statement when its program edge starts at a reached point and is allowed, and the constant `0`
+otherwise. -/
+def network (S : Finset prog.Guard) : Transport prog.netGraph fun _ => ℝ≥0∞ where
+  edgeMap n :=
+    if prog.Reached S (prog.graph.source n.1) ∧ prog.Allowed S n.1 then
+      netMap (prog.statement n.1) n.2.1 n.2.2
+    else fun _ => 0
+
+open scoped Classical in
+theorem network_edgeMap (S : Finset prog.Guard) (n : E × X × Bool) :
+    (prog.network S).edgeMap n =
+      if prog.Reached S (prog.graph.source n.1) ∧ prog.Allowed S n.1 then
+        netMap (prog.statement n.1) n.2.1 n.2.2
+      else fun _ => 0 :=
+  rfl
+
+theorem isMonotone_network (S : Finset prog.Guard) : (prog.network S).IsMonotone := by
+  intro n
+  rw [network_edgeMap]
+  split_ifs
+  · exact monotone_netMap _ _ _
+  · exact monotone_const
+
+open scoped Classical in
+/-- The floors of the doubled network: the upper ends of the entry intervals on the upper sheet
+and the reciprocals of their lower ends on the reciprocal sheet, at the entry. -/
+def floors (v : P × X × Bool) : ℝ≥0∞ :=
+  if v.1 = prog.entry then (if v.2.2 then prog.hi v.2.1 else (prog.lo v.2.1)⁻¹) else 0
+
+/-- The least lax majorant of the doubled network above its floors. -/
+def ends (S : Finset prog.Guard) : P × X × Bool → ℝ≥0∞ :=
+  (prog.network S).leastLaxMajorant prog.floors
+
+open scoped Classical in
+/-- The abstract value given by a set of enabled guards: the ends of the doubled network at the
+reached points, `⊥` elsewhere. -/
+def solve (S : Finset prog.Guard) (p : P) : Box X :=
+  if prog.Reached S p then
+    (True, fun x => prog.ends S (p, x, true), fun x => prog.ends S (p, x, false))
+  else ⊥
+
+theorem sheet_solve {S : Finset prog.Guard} {p : P} (hp : prog.Reached S p) (x : X) (s : Bool) :
+    sheet (prog.solve S p) x s = prog.ends S (p, x, s) := by
+  cases s <;> simp [solve, hp, sheet]
+
+variable [Fintype E]
+
+open scoped Classical in
+/-- The guards live at a family of abstract values: their source is reached and their interval
+meets that of their variable. -/
+def live (A : P → Box X) : Finset prog.Guard :=
+  Finset.univ.filter fun g =>
+    (A (prog.graph.source g.1)).1 ∧ Passes (prog.statement g.1) (A (prog.graph.source g.1))
+
+omit [DecidableEq X] in
+theorem monotone_live : Monotone prog.live := by
+  intro A A' h g hg
+  simp only [live, Finset.mem_filter, Finset.mem_univ, true_and] at hg ⊢
+  exact ⟨(h _).1 hg.1, hg.2.mono (h _)⟩
+
+omit [Fintype E] in
+/-- **More guards, larger solutions.** -/
+theorem monotone_solve : Monotone prog.solve := by
+  intro S S' h p
+  by_cases hp : prog.Reached S p
+  · have hp' := hp.mono prog h
+    have hends : prog.ends S ≤ prog.ends S' := by
+      refine leastLaxMajorant_le (le_leastLaxMajorant _) fun n => ?_
+      refine le_trans ?_ ((isLaxSection_leastLaxMajorant (prog.isMonotone_network S') _) n)
+      rw [network_edgeMap, network_edgeMap]
+      by_cases hn : prog.Reached S (prog.graph.source n.1) ∧ prog.Allowed S n.1
+      · rw [ite_eq_left hn, ite_eq_left ⟨hn.1.mono prog h, hn.2.mono prog h⟩]
+        exact le_rfl
+      · rw [ite_eq_right hn]
+        exact zero_le
+    refine le_of_sheet (fun _ => by simp [solve, hp']) fun x s => ?_
+    rw [prog.sheet_solve hp, prog.sheet_solve hp']
+    exact hends _
+  · simp [solve, hp]
+
+omit [Fintype E] in
+/-- The ends are a lax section of the network above the floors. -/
+theorem ends_isLaxSection (S : Finset prog.Guard) : (prog.network S).IsLaxSection (prog.ends S) :=
+  isLaxSection_leastLaxMajorant (prog.isMonotone_network S) _
+
+/-- **Solutions closed under liveness are pre-fixed points.**  If every guard live at the
+solution of `S` is enabled, the solution is a pre-fixed point of the interval equations. -/
+theorem equations_solve_le {S : Finset prog.Guard}
+    (hS : prog.live (prog.solve S) ⊆ S) : prog.equations (prog.solve S) ≤ prog.solve S := by
+  intro q
+  refine sup_le ?_ (iSup₂_le fun e he => ?_)
+  · unfold initial
+    split_ifs with hq
+    · subst hq
+      refine le_of_sheet (fun _ => by simp [solve, Reached.entry]) fun x s => ?_
+      rw [prog.sheet_solve .entry]
+      refine le_trans ?_ (le_leastLaxMajorant prog.floors (prog.entry, x, s))
+      cases s <;> simp [sheet, floors]
+    · exact bot_le
+  · subst he
+    set p := prog.graph.source e
+    by_cases hpass : (prog.solve S p).1 ∧ Passes (prog.statement e) (prog.solve S p)
+    · have hp : prog.Reached S p := by
+        by_contra hp
+        simp [solve, hp] at hpass
+      have hallow : prog.Allowed S e := by
+        cases hg : (prog.statement e).isGuard
+        · exact Or.inl hg
+        · refine Or.inr ⟨hg, hS ?_⟩
+          simp only [live, Finset.mem_filter, Finset.mem_univ, true_and]
+          exact hpass
+      have hq : prog.Reached S (prog.graph.target e) := .step hp hallow
+      refine le_of_sheet (fun _ => by simp [solve, hq]) fun x s => ?_
+      rw [sheet_transfer hpass.1 hpass.2, prog.sheet_solve hp, prog.sheet_solve hq]
+      have hlax := prog.ends_isLaxSection S (e, x, s)
+      have hmap : (prog.network S).edgeMap (e, x, s) =
+          netMap (prog.statement e) x s := by
+        rw [network_edgeMap]
+        exact ite_eq_left ⟨hp, hallow⟩
+      rw [hmap] at hlax
+      exact hlax
+    · rw [transfer_eq_bot hpass]
+      exact bot_le
+
+/-- **Solutions of live guards lie below the least solution.**  If every enabled guard is live
+at the least solution of the interval equations, the solution of `S` lies below it. -/
+theorem solve_le_lfp {S : Finset prog.Guard}
+    (hS : S ⊆ prog.live (OrderHom.lfp prog.equations)) :
+    prog.solve S ≤ OrderHom.lfp prog.equations := by
+  set A := OrderHom.lfp prog.equations
+  have hfix : prog.equations A = A := OrderHom.map_lfp _
+  have hinit : prog.initial prog.entry ≤ A prog.entry :=
+    le_sup_left.trans (le_of_eq (congrFun hfix prog.entry))
+  have hedge : ∀ e : E, transfer (prog.statement e) (A (prog.graph.source e)) ≤
+      A (prog.graph.target e) := fun e =>
+    (le_iSup₂_of_le (f := fun (e' : E) (_ : prog.graph.target e' = prog.graph.target e) =>
+      transfer (prog.statement e') (A (prog.graph.source e'))) e rfl le_rfl).trans
+      (le_sup_right.trans (le_of_eq (congrFun hfix _)))
+  have hpassA : ∀ e, prog.Allowed S e → (A (prog.graph.source e)).1 →
+      Passes (prog.statement e) (A (prog.graph.source e)) := by
+    intro e he hreach
+    rcases he with he | ⟨hg, hmem⟩
+    · cases hst : prog.statement e <;> simp_all [Statement.isGuard, Passes]
+    · have := hS hmem
+      simp only [live, Finset.mem_filter, Finset.mem_univ, true_and] at this
+      exact this.2
+  have hreached : ∀ p, prog.Reached S p → (A p).1 := by
+    intro p hp
+    induction hp with
+    | entry =>
+        have := hinit.1
+        simp [initial] at this
+        exact this
+    | step _ he ih => exact (hedge _).1 (transfer_fst ih (hpassA _ he ih))
+  have hends : prog.ends S ≤ fun v => sheet (A v.1) v.2.1 v.2.2 := by
+    refine leastLaxMajorant_le (fun v => ?_) fun n => ?_
+    · unfold floors
+      split_ifs with hv hs
+      · rw [hv]
+        have := hinit.2.1 v.2.1
+        simpa [initial, sheet, hs] using this
+      · rw [hv]
+        have := hinit.2.2 v.2.1
+        simpa [initial, sheet, hs] using this
+      · exact zero_le
+    · rw [network_edgeMap]
+      split_ifs with hn
+      · have hr := hreached _ hn.1
+        have hp := hpassA _ hn.2 hr
+        have h := sheet_mono (hedge n.1) n.2.1 n.2.2
+        rw [sheet_transfer hr hp] at h
+        exact h
+      · exact zero_le
+  intro p
+  by_cases hp : prog.Reached S p
+  · refine le_of_sheet (fun _ => hreached p hp) fun x s => ?_
+    rw [prog.sheet_solve hp]
+    exact hends (p, x, s)
+  · simp [solve, hp]
+
+/-- **Exactness of the rounds.**  Start with no guard enabled, and at each round enable the
+guards live at the solution of the previous round.  After as many rounds as there are guards,
+the solution of the doubled network is the least solution of the interval equations. -/
+theorem solve_rounds_eq_lfp :
+    prog.solve (LivenessRounds.rounds prog.solve prog.live (Fintype.card prog.Guard)) =
+      OrderHom.lfp prog.equations :=
+  LivenessRounds.solve_rounds_card_eq_lfp prog.equations prog.monotone_solve prog.monotone_live
+    (fun _ hS => prog.equations_solve_le hS) (fun _ hS => prog.solve_le_lfp hS)
+
+end Program
+
+end ProgramSemantics.ExactIntervals
+
+end

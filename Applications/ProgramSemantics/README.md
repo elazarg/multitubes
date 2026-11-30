@@ -21,6 +21,13 @@ zero, computes only the even cell, and thereby excludes every odd concrete resul
 also contains unreachable values such as `2` at initialization, making the abstraction's loss of
 precision explicit.
 
+`ProgramSemantics.ExactIntervals` proves the interval analysis of the
+[exact intervals](algorithms/exact-intervals.md) note exact. Programs update one variable by a
+nondecreasing or nonincreasing map of $[0,\infty]$ or guard one variable by an interval. Rounds
+that enable the guards live at the previous solution of a doubled network, which carries upper
+ends on one sheet and reciprocals of lower ends on the other, end at the least solution of the
+interval equations after as many rounds as there are guards.
+
 `ProgramSemantics.Octagon` treats the octagon domain's unit two-variable constraints `±x ± y ≤ c`.
 Doubling each variable into a positive and a negative literal turns every constraint into two
 edges of a skew-symmetric graph. Over a linearly ordered field the system is feasible exactly when

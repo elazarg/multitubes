@@ -8,6 +8,7 @@ module
 public import ProgramSemantics.PredicateTransport
 public import ProgramSemantics.FiniteReachability
 public import ProgramSemantics.AbstractAnalysis
+public import ProgramSemantics.ExactIntervals
 public import ProgramSemantics.Octagon
 
 /-!
