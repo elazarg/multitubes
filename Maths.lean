@@ -191,6 +191,7 @@ public import Maths.Networks.StrategyIteration.HowardLexicographic
 public import Maths.Networks.StrategyIteration.HowardBounds
 public import Maths.Networks.StrategyIteration.HowardDiscount
 public import Maths.Networks.StrategyIteration.HowardForced
+public import Maths.Networks.StrategyIteration.HowardDominated
 public import Maths.Networks.StrategyIteration.HowardGated
 public import Maths.Networks.StrategyIteration.HowardGatedBase
 public import Maths.Networks.StrategyIteration.HowardGatedPassage
@@ -209,6 +210,7 @@ public import Maths.Networks.StrategyIteration.HowardGatedPerturbation
 public import Maths.Networks.StrategyIteration.HowardGatedStrategyIteration
 public import Maths.Networks.StrategyIteration.HowardGatedRun
 public import Maths.Networks.StrategyIteration.HowardGatedConsequences
+public import Maths.Networks.StrategyIteration.HowardGatedMatrix
 
 /-!
 # Maths
