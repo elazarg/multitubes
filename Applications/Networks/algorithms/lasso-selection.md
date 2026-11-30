@@ -2,7 +2,7 @@
 
 The [strongly polynomial solver](strongly-polynomial-networks.md) finds the least fixed point of a max-coupled network of clamped Möbius maps with an oracle that relaxes backwards from a guessed level. This note works forwards. From each vertex $b$ it finds the largest threshold $\theta_b$ of a closed walk at $b$ with at most $n$ edges, by running Bellman–Ford forwards from trial levels and jumping to the threshold of the best closed walk that comes back. Seeding each vertex with $\max(\ell_b,\theta_b)$ and relaxing $n-1$ times gives $x^*$. Every positive coordinate comes with a certificate: a floor or a simple cycle whose threshold, carried along a simple path, attains the value.
 
-Two rules choose the jumps. **Batched comparison** of path maps takes $O(n^3(n+m)\log(2+n+m))$ exact operations, clamps included, against $O(n^3(n+m)^2)$ for T5A. The gain comes from resolving comparisons in batches, in the manner of Megiddo (1983) and Cole (1987), rather than from going forwards. The comparisons in each round of T5A's symbolic run have the same layered form, and the same batching should give T5A the same count; that is not written out here. What forward selection adds is the certificate, and a primitive that only evaluates maps forwards. The **greedy rule** jumps on the closed walk that is best at the current level. It needs no symbolic comparison and takes $O(nL)$ jumps per vertex for unclamped maps with $L$-bit data. Whether it has a bound in $n$ and $m$ alone is open. The algorithms and their proofs are by Codex.
+Two rules choose the jumps. **Batched comparison** of path maps takes $O(n^3(n+m)\log(2+n+m))$ exact operations, clamps included, against $O(n^3(n+m)^2)$ for T5A. The gain comes from resolving comparisons in batches, in the manner of Megiddo (1983) and Cole (1987), rather than from going forwards. The comparisons in each round of T5A's symbolic run have the same layered form, and the same batching should give T5A the same count; that is not written out here. What forward selection adds is the certificate, and a primitive that only evaluates maps forwards. The **greedy rule** jumps on the closed walk that is best at the current level. It needs no symbolic comparison and takes $O(nL)$ jumps per vertex for unclamped maps with $L$-bit data. Theorem 4 bounds its jumps by a polynomial in $n$ and $m$ alone, whatever walk it picks among maximizers, so the greedy rule is strongly polynomial too, with a larger polynomial. The algorithms and their proofs are by Codex.
 
 ## Model
 
@@ -60,15 +60,72 @@ G_{i+1}\le G_i-s_{i+1}(t_{i+1}-t_i)\le G_i\Bigl(1-\frac{s_{i+1}}{s_i}\Bigr).
 $$
 So at each jump either the excess or the slope halves, and both sequences decrease, whatever the ties. Each positive $G_i$ and $s_i$ is a bounded-degree expression in a walk matrix of length at most $n$ and in a rational starting level or a quadratic threshold, all with $O(nL)$-bit data. Its nonzero rational norm puts it between $2^{-O(nL)}$ and $2^{O(nL)}$, so only $O(nL)$ halvings are possible. $\square$
 
-The label-correcting algorithm of Dadush, Koh, Natura and Végh (ESA 2021), strongly polynomial for linear two-variable systems, suggests that a greedy rule might have a bound in $n$ and $m$ alone. Its subpath monotonicity theorem is not transferred here.
+## A graph-size bound for the greedy rule
+
+**Theorem 4.** Put $M=n(n+m)$. On an unclamped network, from any positive starting level and whatever maximizing walk is chosen at each test, the greedy rule takes $O(M^5\log^4(2M))$ jumps per vertex. From the start of Theorem 3 both this bound and $O(nL)$ hold.
+
+*Setting.* Unroll the closed walks at $b$ into a layered graph: $n$ layers, each with a copy of every edge and a wait of gain $1$ at every vertex, and paths from the copy of $b$ before the first layer to the copy after the last. There are at most $M$ layered edges, every path has exactly $n$ of them, and none occurs twice on a path. The first jump may be discarded: if it is finite, $H(0)\le h_{W_0}(t_1)=t_1$. A path through a constant edge is constant, with value at most $H(0)\le t_1\le t_i$, so it is never an improving maximizer. Delete constant edges and trim. The waits keep $H$ unchanged for $t\ge t_1$. Write $B_0$ for $H(0)$ before the deletion. Every remaining map has $ad>bc$, so $a,d>0$.
+
+In the reciprocal coordinate $z=-1/t$ a path map with matrix $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ becomes
+$$
+g(z)=\frac{dz-c}{a-bz},\qquad g'(z)=\frac{ad-bc}{(a-bz)^2},\qquad z<0,
+$$
+strictly increasing and convex. The excess $F(z)=\max_Wg_W(z)-z$ is convex and nonnegative, with $F(0)=0$. At improving tests put $z_i=-1/t_i$, $F_i=F(z_i)$, $s_i=1-g_{W_i}'(z_i)$ and $\Delta_i=z_{i+1}-z_i$. The supporting line of $g_{W_i}$ at $z_i$ gives $0<s_i\le1$. Since $-s_i$ is a subgradient of $F$ at $z_i$, the $s_i$ do not increase, and as in Theorem 3,
+$$
+F_i/s_i\le\Delta_i\le(F_i-F_{i+1})/s_{i+1}.\tag{1}
+$$
+Let $Y_v(t)$ be the best value at the layered vertex $v$ from the level $t$, and $y_v=-1/Y_v$. Each $Y_v$ is positive, strictly increasing and subhomogeneous, and every prefix of a selected path attains it, because suffixes are strictly increasing.
+
+**Lemma 5 (blocks).** Let $i_0,\dots,j$ be consecutive improving tests whose $s_i$ lie in one dyadic interval $[\sigma,2\sigma)$, and either (i) whose $t_i$ lie in one dyadic interval, or (ii) with every $t_i\ge256\,n\,t_1$ and every $s_i\ge1/(16n)$. Then $j-i_0=O(M\log(2n))$.
+
+*Proof.* By (1), $F_{i+1}\le F_i(1-s_{i+1}/s_i)<F_i/2$ within the block. Fix the reference point $\tau=z_j$ and the loss $D_i=\max_Wg_W(\tau)-g_{W_i}(\tau)$. For $i\le j-2$,
+$$
+\tfrac12F_{i+1}\le D_i\le5F_{i+1}.\tag{2}
+$$
+For the upper bound, $D_i=F_j+\tau-g_{W_i}(\tau)\le F_j+s_i(\tau-z_{i+1})$, by convexity of $g_{W_i}$ at its fixed point $z_{i+1}$, where its slope is at least $1-s_i$. Summing $\Delta_k\le F_k/s_{k+1}$ over $i<k<j$, with $s_i\le2s_{k+1}$ and the excess halving at each step, gives $s_i(\tau-z_{i+1})\le4F_{i+1}$.
+
+For the lower bound under (i), the quotient $k(z)=(g_{W_i}(z)-z)/(z_{i+1}-z)$ is a positive constant if $b=0$, and otherwise equals $b(r'-z)/(a-bz)$, where $r'\ge0$ is the other root of $bz^2+(d-a)z-c$. Since $|\tau|\ge|z_i|/2$, $k(\tau)\ge k(z_i)/2=F_i/(2\Delta_i)\ge s_{i+1}/2$. Also $\tau-z_{i+1}\ge\Delta_{i+1}\ge F_{i+1}/s_{i+1}$, so $D_i\ge\tau-g_{W_i}(\tau)=k(\tau)(\tau-z_{i+1})\ge F_{i+1}/2$. Under (ii), $b/d=h_{W_i}(0)\le B_0\le t_1$ and $t_i<h_{W_i}(t_i)\le(a/d)t_i+b/d$ give $b/(at_i)\le B_0/(t_i-B_0)$, so
+$$
+g_{W_i}'(0)-g_{W_i}'(z_i)\le\bigl(1+B_0/(t_i-B_0)\bigr)^2-1\le1/(32n)\le s_i/2 .
+$$
+Hence $1-g_{W_i}'\ge s_i/2$ between $z_{i+1}$ and $\tau$, and integrating gives the same lower bound.
+
+For a layered edge $e:u\to v$ the slack $\delta_e=y_v(\tau)-g_e(y_u(\tau))\ge0$ is fixed for the block. For an occurrence of $e$ in $W_i$ with suffix $S$ from $v$, put $w_{e,i}=g_S'(y_v(z_i))$, which is $1$ for the empty suffix. Telescoping along $W_i$,
+$$
+D_i=\sum_{e\in W_i}\bigl[g_S(y_v(\tau))-g_S(g_e(y_u(\tau)))\bigr],
+$$
+and both arguments of each term lie in $[y_v(z_i),y_v(\tau)]$. There the derivative of $g_S$ lies between $w_{e,i}$ and $4w_{e,i}$. Under (i) this is because $Y_v(t_j)\le2Y_v(t_i)$, by subhomogeneity. Under (ii), write $S=(Ax+B)/(Cx+D)$: then $B/D\le B_0$ and $S(Y_v(t_i))>t_i$ give $B/(AY_v(t_i))\le B_0/(t_i-B_0)$, and the derivative $(AD-BC)/(A+B/Y)^2$ varies by a factor at most $(1+B_0/(t_i-B_0))^2\le4$. So
+$$
+\sum_{e\in W_i}w_{e,i}\delta_e\le D_i\le4\sum_{e\in W_i}w_{e,i}\delta_e .\tag{3}
+$$
+If $e$ recurs in a later $W_k$ of the block, then $w_{e,k}\ge w_{e,i}$: each chosen suffix maximizes the return from $v$, so its derivative is a subgradient of the convex maximum of the suffix maps, taken at $y_v(z_k)\ge y_v(z_i)$. Some $e\in W_i$ has $w_{e,i}\delta_e\ge D_i/(4n)>0$, while $D_k\le10\cdot2^{-(k-i)}D_i$ by (2). By (3) at $k$, $e$ cannot recur once $2^{k-i}>40n$. So every $\lceil\log_2(40n)\rceil+1$ tests exclude a new layered edge from the rest of the block, and the block has $O(M\log(2n))$ tests. $\square$
+
+**Lemma 6 (scales).** For $M$ fixed real weights, the positive absolute values of their sums with coefficients in $\{-1,0,1\}$ lie in $O(M\log(2M))$ dyadic intervals.
+
+*Proof.* Take a representative from every other occupied interval. In decreasing order each is more than twice the next, so their $2^k$ subset sums are distinct. Each subset sum combines the weights with integer coefficients in $[-k,k]$, so $2^k\le(2k+1)^M$ and $k=O(M\log(2M))$. $\square$
+
+This is a geometric-sums bound of the kind used to analyze the Newton–Dinkelbach method (Dadush, Koh, Natura and Végh, ESA 2021, Lemma 3.5 of the full version).
+
+*Near-unit slopes.* For an edge put $\gamma_e=a/d$, $\alpha_e=b/a$ and $\beta_e=c/d$, so that $T_e(x)=\gamma_ex(1+\alpha_e/x)/(1+\beta_ex)$ and $xT_e'(x)/T_e(x)=(1-\alpha_e\beta_e)/\bigl((1+\alpha_e/x)(1+\beta_ex)\bigr)$. Along $W_i$, with prefix inputs $x_e$ at $t_i$, put $A=\sum\log\gamma_e$, $D=-\sum\log(1-\alpha_e\beta_e)$, $P=\sum\log(1+\alpha_e/x_e)$, $Q=\sum\log(1+\beta_ex_e)$ and $R=h_{W_i}(t_i)/t_i>1$. Since $g_{W_i}'(z_i)$ is the product of these elasticities divided by $R$,
+$$
+\log R=A+P-Q,\qquad S_i=-\log(1-s_i)=A+2P+D,\tag{4}
+$$
+so $P+Q+D\le S_i$ and $|A|\le S_i$. When $s_i<1/(16n)$, every edge of $W_i$ has $\alpha_e/x_e\le1/n$ and $\beta_ex_e\le1/n$.
+
+Cut the positive axis at the solutions of $Y_u(t)=n\alpha_e$ and $\beta_eY_u(t)=1/n$ over all layered edges $e:u\to v$, at most $2M$ points. On each open interval $I$ between them, the edges passing both tests form a fixed subgraph. Let $p_u$ be the largest product of the $\gamma_e$ along its paths to $u$; by induction $Y_u(t)\ge e^{-1}p_ut$ on $I$. A selected $W_i$ with $t_i\in I$ and small $s_i$ lies in the subgraph, and a prefix of it with gain product $p$ has the value $Y_u(t_i)\le e\,p\,t_i$, so $e^{-2}p_u\le p\le p_u$. If $r=t_{i+1}$ is finite and in $I$, the inputs along $W_i$ at $r$ lie between those at $t_i$ and the best ones at $r$, so both tests still hold and every prefix value lies between $e^{-3}p_ur$ and $e\,p_ur$, as at $t_i$. With $B_W=\sum\alpha_e/p_u$ and $C_W=\sum\beta_ep_u$ over the edges of $W_i$, this gives $P\asymp B_W/q$ and $Q\asymp C_Wq$ at $q=t_i$ and $q=r$. At the threshold, $A+P(r)=Q(r)$. So $r$ is within a constant factor of $B_W/|A|$ when $P(r)\ge2Q(r)$, of $|A|/C_W$ when $Q(r)\ge2P(r)$, and of $\sqrt{B_W/C_W}$ otherwise. If $P$ and $Q$ both vanished, $W_i$ would be a scaling, with no finite positive threshold. By Lemma 6, $|A|$, $B_W$, $C_W$ and $D$ each occupy $K=O(M\log(2M))$ dyadic intervals on $I$, so the thresholds that stay in $I$ occupy $O(K^2)$ intervals. Within one of them, $T\le t_i<2T$, (4) gives $s_i\asymp|A|+B_W/T+C_WT+D$, which occupies $O(K)$ intervals.
+
+*Proof of Theorem 4.* The $t_i$ increase and the $s_i$ do not, so the tests in any product of a level interval and a slope interval are consecutive. Tests with $s_i\ge1/(16n)$ fall into $O(\log(2n))$ slope intervals, and into $O(\log(2n))$ level intervals up to $256\,n\,t_1$, beyond which (ii) needs none. By Lemma 5 they number $O(M\log^3(2n))$. Tests with smaller $s_i$ fall into $O(M)$ intervals $I$, $O(K^2)$ level intervals and $O(K)$ slope intervals, apart from $O(M)$ tests at the cut points and the first test in each $I$. By Lemma 5(i) they number $O(M\cdot K^2\cdot K\cdot M\log(2n))=O(M^5\log^4(2M))$. The first jump and a final infinite jump add two. $\square$
+
+Each jump costs one call of the primitive, $O(n(n+m))$ operations on numbers of $O(nL)$ bits, so forward selection with the greedy rule is strongly polynomial, with a larger polynomial than the batched rule. Theorem 4 and its proof are by Codex.
 
 ## Where it stops
 
 - **Each vertex is solved apart.** Both rules find $\theta_b$ for one $b$ at a time, which is where the factor $n$ in front comes from.
-- **The greedy bound depends on $L$.** A bound in the graph size alone needs the batched comparisons.
+- **Clamps.** The proof of Theorem 4 uses strict increase and the convexity of path maps in $-1/t$, which clamps destroy. For clamped networks the batched rule gives the bound.
+- **The greedy bound is loose.** In the checks, random networks needed at most three jumps per vertex, and the prescribed ladders one jump per parallel edge. How far $O(M^5\log^4(2M))$ is from the truth is open.
 - **Subhomogeneity.** The threshold property, and with it the jumps, fails for maps with negative shifts, as for the oracle of the strongly polynomial note (counterexample N1 there).
 
-## Run the example and the check
+## Run the example and the checks
 
 ```sh
 echo '{"floors": {"x": "1/2"}, "edges": [{"source": "x", "target": "y", "map": [2, 0, 1, 1]},
@@ -76,6 +133,8 @@ echo '{"floors": {"x": "1/2"}, "edges": [{"source": "x", "target": "y", "map": [
 python3 lasso_selection.py --greedy < network.json   # unclamped networks only
 python3 lasso_selection_check.py --quick   # about 7 s
 python3 lasso_selection_check.py           # about 22 s
+python3 lasso_selection_check_greedy.py --quick   # about 10 s
+python3 lasso_selection_check_greedy.py           # about 34 s
 ```
 
 `solve(network, witnesses=True)` in [`lasso_selection.py`](lasso_selection.py) also returns the certificates. [`lasso_selection_check.py`](lasso_selection_check.py) compares the least fixed points of pinned and random networks, up to seven vertices and with clamps on many, exactly with the strongly polynomial solver, and checks that every certificate is a floor or a simple cycle followed by a simple path that attains the value. On networks with at most three vertices it compares the selected threshold at every vertex with enumeration of all closed walks of length at most $n$. It runs the greedy rule on every unclamped network, counts calls of the primitive, and replays an example in which the best closed walk at the current level changes at each threshold reached. It requires two broken variants to fail: a primitive with $n-1$ rounds, which misses Hamiltonian cycles, and certificates by plain loop erasure. One run printed:
@@ -86,6 +145,17 @@ M1, primitive with n - 1 rounds: wrong on 6/150 networks. M2, plain loop erasure
 All checks passed in 21.6 s.
 ```
 
+[`lasso_selection_check_greedy.py`](lasso_selection_check_greedy.py) checks the inequalities of Theorem 4 along actual runs of the greedy rule. Four rational families on two vertices force the rule through 14 prescribed thresholds; along them it checks the block inequalities and, for near-unit slopes, that each threshold lies within a constant factor of $B_W/|A|$, $|A|/C_W$ or $\sqrt{B_W/C_W}$. On random variants of these families, with chains of up to four vertices and random detours, it recomputes the layered quantities of the proof independently in 110-digit decimals and checks (1), (2) and (3) on every block that meets condition (i) or (ii) of Lemma 5, and that a recurring layered edge never loses suffix derivative. A count polynomial in $n$ and $m$ cannot be tested at fixed size. One run printed:
+
+```text
+octave: 14 prescribed jumps, 66 block inequalities, 0 root-scale checks
+large: 14 prescribed jumps, 45 block inequalities, 0 root-scale checks
+small: 14 prescribed jumps, 0 block inequalities, 1 root-scale checks
+small-octave: 14 prescribed jumps, 66 block inequalities, 13 root-scale checks
+600 random ladders (runs of up to 18 jumps): 1411 step inequalities; 415 blocks under (i) and 258 under (ii) alone obey the loss and edge-charge bounds; 3180 recurring edges keep their suffix derivative.
+All checks passed in 33.6 s.
+```
+
 ## Formalization
 
-**Status** of the forward-selection sentence of [result 2](../../../RESULTS.md#result-2) of the results list. **[proof + check](../../../RESULTS.md#status-tags)** for Lemma 1, Theorems 2 and 3 and the certificates. Lemma 1 rests on two formalized results of the strongly polynomial note: the threshold property T1, in [`Subhomogeneous`](../../../Maths/Recursion/Subhomogeneous.lean) (`Maths.Subhomogeneous.IsSubhomogeneous.lt_apply_iff_lt_threshold`), and the lasso formula with threshold seeds T3, in [`SubhomogeneousNetwork`](../../../Maths/Networks/SubhomogeneousNetwork.lean) (`Maths.Transport.isGreatest_thresholdSeed`). Lemma 1 itself, the selection rules and the counts are not in Lean.
+**Status** of the forward-selection sentence of [result 2](../../../RESULTS.md#result-2) of the results list. **[proof + check](../../../RESULTS.md#status-tags)** for Lemma 1, Theorems 2 and 3 and the certificates, and for Theorem 4, whose check can test its inequalities but not its polynomial bound (see [the check](#run-the-example-and-the-checks)). Lemma 1 rests on two formalized results of the strongly polynomial note: the threshold property T1, in [`Subhomogeneous`](../../../Maths/Recursion/Subhomogeneous.lean) (`Maths.Subhomogeneous.IsSubhomogeneous.lt_apply_iff_lt_threshold`), and the lasso formula with threshold seeds T3, in [`SubhomogeneousNetwork`](../../../Maths/Networks/SubhomogeneousNetwork.lean) (`Maths.Transport.isGreatest_thresholdSeed`). Lemma 1 itself, the selection rules and the counts are not in Lean.

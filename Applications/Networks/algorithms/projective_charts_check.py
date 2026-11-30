@@ -184,6 +184,15 @@ def main() -> int:
     if not equal(pc.solve(example), [Surd(Q(1))]):
         failures.append(("worked example",))
 
+    # The self-loop and the two-edge cycle have different finite fixed points.
+    # Infinity is their only common pole. The edge 1 -> 0 puts its -1 coefficient
+    # first during row normalization, where integer division once introduced a float.
+    one_section = network(2, [0, 0], [(0, 1, (1, 1, 0, 1)), (1, 0, (19, 0, 0, 20)),
+                                      (0, 0, (1, 0, 0, 2))])
+    component = pc.recognize(one_section)[1][0]
+    if component.second is not None or not equal(pc.solve(one_section), [Surd(Q(19)), Surd(Q(20))]):
+        failures.append(("one-section exact elimination", one_section))
+
     networks = [pool_network(rng) for _ in range(250)]
     networks += [rational_pole_network(rng) for _ in range(65 if quick else 200)]
     networks += [affine_section_network(rng) for _ in range(80 if quick else 200)]
