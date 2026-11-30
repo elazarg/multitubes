@@ -190,7 +190,7 @@ library's switching, balance, and frustration results in the group case only.
   deterministic average-reward MDPs with 44d states and at most 4 actions per state, refuting
   Hansen's conjecture of at most one iteration per edge; the same for deterministic discounted
   MDPs. Proofs not verified here; the construction was reproduced exactly (the cycle schedule of
-  their Lemma 5.2 for d ≤ 9; 13, 27, 51, 99, 195, 387, 771, 1542 iterations for d = 1..8, and
+  their Lemma 5.2 for d ≤ 8; 13, 27, 51, 99, 195, 387, 771, 1542 iterations for d = 1..8, and
   1542 > 1144 edges at d = 8). The two-case rule of the Howard–Nantes notes is covered on their
   family only for one choice in the gain step. A gated variant forces every admissible run of it
   to 6·2^d + 3 iterations for every d ≥ 2 (the two-case lower bound of the

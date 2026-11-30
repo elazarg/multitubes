@@ -65,3 +65,5 @@ iteration. [Lower bounds, proofs and checks](algorithms/howard-iterations.md)
 
 - [Shared delay calendars on max-affine labels](algorithms/max-affine-calendars.md)
 - [A polynomial deadline profile for noncrossing calendars](algorithms/nested-calendars.md)
+- [Worst covariance under a budget of shared outage causes](algorithms/outage-budgets.md): the
+  same sweep with Kalman covariance maps as labels

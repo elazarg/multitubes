@@ -29,4 +29,6 @@ for any intervention time, signed amount and deadline. [Derivation, implementati
 When retention never exceeds one, the running composites of a log of clamped storage steps
 cross each other at most once, so window queries take the starting level as their variable: the
 first reserve or headroom breach and the safe starting levels on any window, against
-time-varying profiles. [Storage windows](algorithms/storage-windows.md)
+time-varying profiles. [Storage windows](algorithms/storage-windows.md) build on the
+[concave window index](algorithms/concave-windows.md), which answers the same queries for any log
+of concave nondecreasing steps, such as spill-only storage or a stocked Beverton–Holt population.

@@ -21,11 +21,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-_WINDOWS = Path(__file__).resolve().parents[2] / "RiccatiFiltering" / "algorithms"
-if str(_WINDOWS) not in sys.path:
-    sys.path.append(str(_WINDOWS))
-
-from concave_windows import (  # noqa: E402
+from concave_windows import (
     Bound, Boundary, Cut, Rational, WindowIndex, ZERO_CUT, nonnegative,
 )
 

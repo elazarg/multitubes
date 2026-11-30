@@ -2,7 +2,7 @@
 
 A jammer, a failing relay or a storm rarely removes one scan. It removes every scan it reaches during its activity, on every route it reaches. For a filter or a fusion center that must keep its variance below caps at given checkpoints, the questions are these. With at most $k$ causes active, what is the largest excess of a checkpoint variance over its cap, and which causes and which walk through the scans attain it? At the budget $K$, which single cause, if hardened, lowers that worst case, and how much margin remains when a cause is known to be active?
 
-The forward sweep of the [shared delay calendars](../../DiscreteEventSystems/algorithms/README.md) answers the first question exactly for every $k\le K$, because covariance maps are nondecreasing and the bound merges routes by maxima. The one-cause tables need $G$ further forward sweeps, one per cause, because the envelope backward pass of the [max-affine calendars](../../DiscreteEventSystems/algorithms/max-affine-calendars.md) cannot carry concave labels. Each sweep costs $O(H+n+(M+WG)(K+1)2^w)$ exact operations, with the parameters of the calendar note.
+The forward sweep of the [shared delay calendars](README.md) answers the first question exactly for every $k\le K$, because covariance maps are nondecreasing and the bound merges routes by maxima. The one-cause tables need $G$ further forward sweeps, one per cause, because the envelope backward pass of the [max-affine calendars](max-affine-calendars.md) cannot carry concave labels. Each sweep costs $O(H+n+(M+WG)(K+1)2^w)$ exact operations, with the parameters of the calendar note.
 
 ## Model
 
@@ -13,7 +13,7 @@ f_e^0(p)=\frac{r(gp+q)}{gp+q+r},\qquad f_e^1(p)=gp+q,\qquad
 \begin{pmatrix}rg&rq\\ g&q+r\end{pmatrix},\quad\begin{pmatrix}g&q\\0&1\end{pmatrix},
 $$
 
-the matrices of the [filter index](README.md). Any nonnegative Möbius map $(ap+b)/(cp+d)$ with $a,b,c\ge0$, $d>0$ and $ad\ge bc$ is accepted as a label. This includes the constant map to $\bar P$, a delivered estimate of known error variance. A scenario $S$ is a set of causes, fixed over the horizon, and
+the matrices of the [filter index](../../RiccatiFiltering/algorithms/README.md). Any nonnegative Möbius map $(ap+b)/(cp+d)$ with $a,b,c\ge0$, $d>0$ and $ad\ge bc$ is accepted as a label. This includes the constant map to $\bar P$, a delivered estimate of known error variance. A scenario $S$ is a set of causes, fixed over the horizon, and
 
 $$
 p_t(v;S)=\max_{e=(u,v)\text{ at }t} f_e^{\mathbf 1[g(e)\in S]}\bigl(p_{t-1}(u;S)\bigr).
@@ -23,7 +23,7 @@ A single filter has one vertex and one arc per layer. A fusion center whose scan
 
 ## The forward sweep is exact
 
-The calendar sweep uses three properties: maxima at merges, nondecreasing labels, and labels that depend on the scenario only through their own cause. A nonnegative Möbius map is nondecreasing on $[0,\infty)$, strictly increasing when $ad>bc$ and constant when $ad=bc$, and every reached variance stays in $[0,\infty)$. The frontier invariant of the [max-affine note](../../DiscreteEventSystems/algorithms/max-affine-calendars.md#why-the-sweep-stays-exact) therefore holds verbatim. Two scanned prefixes with the same frontier vertex, open causes and total count admit the same continuations, each continuation is a nondecreasing composite, and the larger current variance dominates. No line or summary is stored, only one rational per state. The implementation imports the arc order, the calendar scopes and the sweep unchanged and hands them Möbius labels.
+The calendar sweep uses three properties: maxima at merges, nondecreasing labels, and labels that depend on the scenario only through their own cause. A nonnegative Möbius map is nondecreasing on $[0,\infty)$, strictly increasing when $ad>bc$ and constant when $ad=bc$, and every reached variance stays in $[0,\infty)$. The frontier invariant of the [max-affine note](max-affine-calendars.md#why-the-sweep-stays-exact) therefore holds verbatim. Two scanned prefixes with the same frontier vertex, open causes and total count admit the same continuations, each continuation is a nondecreasing composite, and the larger current variance dominates. No line or summary is stored, only one rational per state. The implementation imports the arc order, the calendar scopes and the sweep unchanged and hands them Möbius labels.
 
 ## One-cause tables
 

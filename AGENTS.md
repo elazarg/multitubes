@@ -118,6 +118,9 @@ deliberately before pushing a large batch.
   than `List.head` with a nonemptiness proof) usually beats forcing the original.
 - Put a declaration where a reader would look for it, not where it was first needed. A statement
   mentioning only walks belongs in the walk calculus even if only one specialization uses it.
+- Python in an application dossier imports only from its own `algorithms` folder and from
+  `Applications/Networks/algorithms`, the shared network solvers. An algorithm built on another
+  dossier's engine lives next to that engine, and the dossier it serves links to its note.
 - `RESULTS.md` is for readers in or near each field: a short statement per result and a
   one-line status, with no Lean names. The detailed status and the Lean declarations live in the
   Formalization section of the result's note. The README, `Applications/RESULTS_MAP.md` and the

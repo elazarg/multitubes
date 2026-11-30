@@ -29,28 +29,31 @@ two players. Several dossiers below build on them.
 
 ## Domains
 
-| Dossier | Central interpretation |
-| --- | --- |
-| [Switched and hybrid control](SwitchedHybridControl/) | Lyapunov certificates, affine error radii, and gauge contraction |
-| [Max-affine operating points](AffineOperatingPoints/) | Exact common offsets for networks of monotone affine responses |
-| [Riccati equations and filtering](RiccatiFiltering/) | Covariance transport in the Löwner order |
-| [Program semantics](ProgramSemantics/) | Invariants, predicate transformers, and finite reachability |
-| [Mathematical morphology](MathematicalMorphology/) | Adjoint morphology on image lattices |
-| [Monotone co-design](MonotoneCoDesign/) | Relational functionality and resource feasibility |
-| [Cellular sheaves](CellularSheaves/) | Compatible assignments across heterogeneous stalks |
-| [Stochastic processes](StochasticProcesses/) | Expectation pullback, finite hitting, and barrier bounds |
-| [Resource theories](ResourceTheories/) | Monotones on networks of free conversions |
-| [Quantum channels](QuantumChannels/) | Kraus transport, sequential instruments, and sharp detection probabilities |
-| [Data migration](DataMigration/) | Route consistency and adjoint migration |
-| [Formal concept analysis](FormalConceptAnalysis/) | Transport among concept lattices |
-| [Conic finance](ConicFinance/) | Solvency orders and attainable portfolio increments |
-| [Coalgebraic refinement](CoalgebraicRefinement/) | Simulations transported by relation liftings |
-| [Games and model checking](GamesModelChecking/) | Alternating fixed points and limits of local sections |
-| [Obstacle problems](ObstacleProblems/) | Contact and continuation for two-sided recurrences |
-| [Persistence modules](PersistenceModules/) | Compatible elements in noninvertible diagrams |
-| [Discrete-event systems](DiscreteEventSystems/) | Max-plus timed synchronization and cycle time |
-| [Quantitative relations](QuantitativeRelations/) | Additive path budgets and pseudometric error bounds |
-| [Web of trust](WebOfTrust/) | Provenance-aware endorsement and evidence closure |
+A dossier with neither a Lean package nor algorithm notes records a perspective only: how the
+domain would read the library's constructions, with the mapping in [CONCEPTS.md](CONCEPTS.md).
+
+| Dossier | Central interpretation | Contents |
+| --- | --- | --- |
+| [Switched and hybrid control](SwitchedHybridControl/) | Lyapunov certificates, affine error radii, and gauge contraction | Lean package; 5 algorithm notes |
+| [Max-affine operating points](AffineOperatingPoints/) | Exact common offsets for networks of monotone affine responses | 8 algorithm notes |
+| [Riccati equations and filtering](RiccatiFiltering/) | Covariance transport in the Löwner order | Lean package; 1 algorithm note |
+| [Program semantics](ProgramSemantics/) | Invariants, predicate transformers, and finite reachability | Lean package; 2 algorithm notes |
+| [Mathematical morphology](MathematicalMorphology/) | Adjoint morphology on image lattices | Lean package; 1 algorithm note |
+| [Monotone co-design](MonotoneCoDesign/) | Relational functionality and resource feasibility | Lean package |
+| [Cellular sheaves](CellularSheaves/) | Compatible assignments across heterogeneous stalks | Lean package; 1 algorithm note |
+| [Stochastic processes](StochasticProcesses/) | Expectation pullback, finite hitting, and barrier bounds | Lean package |
+| [Resource theories](ResourceTheories/) | Monotones on networks of free conversions | perspective only |
+| [Quantum channels](QuantumChannels/) | Kraus transport, sequential instruments, and sharp detection probabilities | Lean package; 1 algorithm note |
+| [Data migration](DataMigration/) | Route consistency and adjoint migration | 1 algorithm note |
+| [Formal concept analysis](FormalConceptAnalysis/) | Transport among concept lattices | perspective only |
+| [Conic finance](ConicFinance/) | Solvency orders and attainable portfolio increments | Lean package |
+| [Coalgebraic refinement](CoalgebraicRefinement/) | Simulations transported by relation liftings | Lean package; 1 algorithm note |
+| [Games and model checking](GamesModelChecking/) | Alternating fixed points and limits of local sections | Lean package |
+| [Obstacle problems](ObstacleProblems/) | Contact and continuation for two-sided recurrences | Lean package; 5 algorithm notes |
+| [Persistence modules](PersistenceModules/) | Compatible elements in noninvertible diagrams | 1 algorithm note |
+| [Discrete-event systems](DiscreteEventSystems/) | Max-plus timed synchronization and cycle time | Lean package; 6 algorithm notes |
+| [Quantitative relations](QuantitativeRelations/) | Additive path budgets and pseudometric error bounds | Lean package |
+| [Web of trust](WebOfTrust/) | Provenance-aware endorsement and evidence closure | Lean package; 2 algorithm notes |
 
 ## Executable application algorithms
 
@@ -73,7 +76,7 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Quantum measurement reports](QuantumChannels/algorithms/README.md) | For each report, find the cheapest set of other reports whose suppression makes that report affect detection by the deadline. |
 | [Inverse binary dilation](MathematicalMorphology/algorithms/README.md) | After any contiguous outage on a scan line, find the cheapest seed mask that still produces the observed pixels. |
 | [Scalar filter deadlines](RiccatiFiltering/algorithms/README.md) | On any window of a fixed observation log, find the peak relative covariance, the first cap violation, and the largest safe starting covariance. |
-| [Outage budgets](RiccatiFiltering/algorithms/outage-budgets.md) | Compute the worst filter covariance at checkpoints under a budget of shared outage causes, each removing several scans, with the effect of ruling out or requiring each cause. |
+| [Outage budgets](DiscreteEventSystems/algorithms/outage-budgets.md) | Compute the worst filter covariance at checkpoints under a budget of shared outage causes, each removing several scans, with the effect of ruling out or requiring each cause. |
 | [Trust states](WebOfTrust/algorithms/trust-states.md) | List every self-consistent belief state of an endorsement network, find the stable one (possibly with certainty), and compute how beliefs respond to an introducer's error rate. |
 | [Correlated production delays](DiscreteEventSystems/algorithms/README.md) | Compute worst deadline lateness under a budget of shared delay causes, including the effect of ruling out or requiring each cause. |
 | [Retention and forgetting delays](DiscreteEventSystems/algorithms/max-affine-calendars.md) | Extend the shared-cause stress test to stages that retain a fraction of the backlog or saturate, with the effect of ruling out or requiring each cause. |
@@ -85,7 +88,7 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Zero-drift schedules](DiscreteEventSystems/algorithms/periodic-buffers.md) | Realize a connected circulation in compressed form and find every restart phase safe under shared calibration uncertainty. |
 | [Howard iteration counts](DiscreteEventSystems/algorithms/howard-iterations.md) | Reproduce exponential families for Howard's policy iteration on cycle-time problems and bound its iterations by cycle creations. |
 | [Cheapest distinguishing words](CoalgebraicRefinement/algorithms/cheapest-distinguishing-word.md) | Decide whether two weighted automata over the rationals are equivalent, and find a minimum-cost word they weigh differently under arbitrary nonnegative letter costs. |
-| [Population and reservoir windows](RiccatiFiltering/algorithms/concave-windows.md) | On any window of a stocked Beverton–Holt or spill-only storage log, find the peak relative to a cap profile, the first breach, and every starting level that meets all caps. |
+| [Population and reservoir windows](ObstacleProblems/algorithms/concave-windows.md) | On any window of a stocked Beverton–Holt or spill-only storage log, find the peak relative to a cap profile, the first breach, and every starting level that meets all caps. |
 | [Max-coupled Möbius networks](Networks/algorithms/max-coupled-networks.md) | Compute the exact least fixed point when each vertex takes the worst of its incoming Riccati or Beverton–Holt predictions, and decide whether it is the only finite fixed point. |
 | [All operating points of Möbius networks](Networks/algorithms/mobius-fixed-levels.md) | List every fixed point of a max-coupled network of increasing Möbius maps on bounded or unbounded intervals, as joins of finitely many generators, including saturated and dormant states and continua. |
 | [Min-max Möbius networks](Networks/algorithms/min-max-networks.md) | Compute the unique finite equilibrium when some vertices take the worst and others the best of their incoming Riccati or Beverton–Holt predictions, or prove none exists. |

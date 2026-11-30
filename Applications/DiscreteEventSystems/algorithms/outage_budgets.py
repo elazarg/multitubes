@@ -22,14 +22,9 @@ from dataclasses import dataclass
 from fractions import Fraction
 import json
 from pathlib import Path
-import sys
 
-_CALENDARS = Path(__file__).resolve().parents[2] / "DiscreteEventSystems" / "algorithms"
-if str(_CALENDARS) not in sys.path:
-    sys.path.append(str(_CALENDARS))
-
-from delay_calendars import Deadline, Outcome, _compile, _fraction  # noqa: E402
-from max_affine_calendars import (  # noqa: E402
+from delay_calendars import Deadline, Outcome, _compile, _fraction
+from max_affine_calendars import (
     Dependency, LabelProblem, _arcs, _best, _forward,
 )
 

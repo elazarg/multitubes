@@ -48,6 +48,7 @@ may have a chain of fixed points, and a strategy may recur with a larger value.
 * `Maths.StrategyIteration.map_lfpAbove`, `Maths.StrategyIteration.lfpAbove_le`, and
   `Maths.StrategyIteration.isLeast_lfpAbove`: above a post-fixed point, `lfpAbove` is the least
   fixed point, and the least pre-fixed point, above it.
+* `Maths.StrategyIteration.lfpAbove_eq_nextFixed`: there it is mathlib's `OrderHom.nextFixed`.
 * `Maths.StrategyIteration.map_iterate_succ`: every iterate after the first is a fixed point of
   its strategy operator.
 * `Maths.StrategyIteration.monotone_iterate`,
@@ -136,6 +137,11 @@ theorem lfpAbove_eq_self_iff (hx : x ≤ f x) : lfpAbove f x = x ↔ f x = x :=
 /-- Above `⊥`, the least fixed point above is the least fixed point. -/
 theorem lfpAbove_bot : lfpAbove f ⊥ = OrderHom.lfp f :=
   congrArg OrderHom.lfp (OrderHom.ext _ _ (funext fun _ => bot_sup_eq _))
+
+/-- Above a post-fixed point `x`, `Maths.StrategyIteration.lfpAbove f x` is mathlib's
+`OrderHom.nextFixed`, which `lfpAbove` extends to every `x`. -/
+theorem lfpAbove_eq_nextFixed (hx : x ≤ f x) : lfpAbove f x = f.nextFixed x hx :=
+  rfl
 
 /-! ### Strategy iteration -/
 

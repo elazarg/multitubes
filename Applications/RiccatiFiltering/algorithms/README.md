@@ -94,9 +94,9 @@ The checker compares the index against direct physical-covariance recurrence and
 
 ## Extensions
 
-- [Concave window index](concave-windows.md) applies the same index to every concave
+- [Concave window index](../../ObstacleProblems/algorithms/concave-windows.md) applies the same index to every concave
   composition-closed family, with stocked Beverton–Holt and spill-only storage logs.
-  [Implementation](concave_windows.py), [checker](concave_windows_check.py).
+  [Implementation](../../ObstacleProblems/algorithms/concave_windows.py), [checker](../../ObstacleProblems/algorithms/concave_windows_check.py).
 - [Max-coupled Möbius networks](../../Networks/algorithms/max-coupled-networks.md) computes exact worst-case fixed points
   of networks of Riccati or Beverton–Holt maps coupled by maxima.
   [Implementation](../../Networks/algorithms/max_coupled_networks.py), [checker](../../Networks/algorithms/max_coupled_networks_check.py).
@@ -138,12 +138,12 @@ The checker compares the index against direct physical-covariance recurrence and
   On general networks both strategy iterations are exponential in the worst case, from their
   all-floor start (the strategy-iteration lower bound of the
   [Howard note](../../DiscreteEventSystems/algorithms/howard-iterations.md)).
-- [Worst covariance under shared outage causes](outage-budgets.md) chooses up to $K$ causes,
+- [Worst covariance under shared outage causes](../../DiscreteEventSystems/algorithms/outage-budgets.md) chooses up to $K$ causes,
   such as a jammer or a relay that each remove several scans, to maximize the excess of a filter's
   or fusion center's variance over checkpoint caps, for every budget at once. The forward sweep of
   the delay calendars is exact on Möbius labels, and the one-cause hardening tables take one forced
   sweep per cause because the envelope pass cannot carry concave labels.
-  [Implementation](outage_budgets.py), [checker](outage_budgets_check.py).
+  [Implementation](../../DiscreteEventSystems/algorithms/outage_budgets.py), [checker](../../DiscreteEventSystems/algorithms/outage_budgets_check.py).
 - [Strongly polynomial families](../../Networks/algorithms/piecewise-linear-networks.md): concave piecewise-linear networks
   have rational least fixed points in strongly polynomial time with explicit bit bounds; minima of
   Möbius maps and piecewise-Möbius maps with rational knots stay in quadratic surds. In min-max

@@ -33,3 +33,10 @@ finds the time of greatest covariance relative to a specified tolerance profile,
 violation, and the largest initial variance consistent with every tolerance in the window.
 Received and missing observations can vary by step.
 [Scalar filter algorithm and exact replay checks](algorithms/README.md)
+
+## Worst covariance under shared outage causes
+
+When one cause, such as a jammer, a relay or a storm, removes several scans at once, the worst
+covariance at each checkpoint under a budget of causes is computed exactly by the calendar sweep
+of the discrete-event dossier, with covariance maps as labels.
+[Outage budgets](../DiscreteEventSystems/algorithms/outage-budgets.md)

@@ -61,16 +61,17 @@ modules [`Networks/MobiusFixedLevels`](../Maths/Networks/MobiusFixedLevels.lean)
 | Selection | [stable equilibrium](Networks/algorithms/stable-equilibrium.md), [concave selection](Networks/algorithms/concave-selection.md), [trust states](WebOfTrust/algorithms/trust-states.md) |
 | Germs | [parametric germs](SwitchedHybridControl/algorithms/parametric-germs.md), [equilibrium sensitivity](Networks/algorithms/equilibrium-sensitivity.md), [min-max sensitivity](Networks/algorithms/minmax-sensitivity.md), [radius germs](SwitchedHybridControl/algorithms/radius-germs.md), [trust states](WebOfTrust/algorithms/trust-states.md) |
 | Filtered closure | [cheapest distinguishing words](CoalgebraicRefinement/algorithms/cheapest-distinguishing-word.md), [quantum report sensitivity](QuantumChannels/algorithms/README.md), cheapest exciting switching sequence ([switched control](SwitchedHybridControl/algorithms/README.md)) |
-| Single crossing | [concave windows](RiccatiFiltering/algorithms/concave-windows.md), [storage windows](ObstacleProblems/algorithms/storage-windows.md), [scalar filter deadlines](RiccatiFiltering/algorithms/README.md) |
-| Calendars and envelopes | [max-affine calendars](DiscreteEventSystems/algorithms/max-affine-calendars.md), [outage budgets](RiccatiFiltering/algorithms/outage-budgets.md) |
+| Single crossing | [concave windows](ObstacleProblems/algorithms/concave-windows.md), [storage windows](ObstacleProblems/algorithms/storage-windows.md), [scalar filter deadlines](RiccatiFiltering/algorithms/README.md) |
+| Calendars and envelopes | [max-affine calendars](DiscreteEventSystems/algorithms/max-affine-calendars.md), [outage budgets](DiscreteEventSystems/algorithms/outage-budgets.md) |
 | Lower bounds | [Howard iterations](DiscreteEventSystems/algorithms/howard-iterations.md), [mean-payoff encoding](Networks/algorithms/min-max-networks.md) |
 
 ## Transfer across the application packages
 
 R1 generation and lattice · R2 lasso formula and germs · R3 selection · R4 strongly polynomial ·
 R5 two players · R6 strategy-iteration lower bound · R7 filtered closure · R8 parametric germs ·
-R9 single-crossing windows · R10 calendars. **A** applied (an algorithm in the package, or a
-[network algorithm](Networks/) applied to the package's maps, uses it),
+R9 single-crossing windows · R10 calendars. **A** applied (an algorithm uses it on the package's
+maps, whether it lives in the package or in another dossier, as the [network algorithms](Networks/)
+and the outage budgets do),
 **T** transfers (applies, not yet implemented), **C** transfers with a caveat, **—** does not apply.
 
 | Package | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 |
