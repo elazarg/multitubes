@@ -19,6 +19,7 @@ second player, the minimum) of maps of single predecessors.
 | One player, unary edges, monotone continuous subhomogeneous maps (concave with `f(0) ≥ 0` included) | Strongly polynomial number of oracle operations (residual oracle + parametric search) | [result 2](../RESULTS.md#result-2); [strongly polynomial networks](Networks/algorithms/strongly-polynomial-networks.md) |
 | — affine edges | Rational, strongly polynomial (monotone TVPI, known) | same, case `c = 0` |
 | — nonnegative Möbius, clamped Möbius, minima of Möbius maps, piecewise Möbius with rational knots | Strongly polynomial on numbers `p + q√r`, `O(nL)` bits, no nested radicals | same; [result 3](../RESULTS.md#result-3), [families](Networks/algorithms/piecewise-linear-networks.md) |
+| — unclamped nonnegative Möbius with a pole section and a second section | `O(n(n+m))` after an `O(m + n log n)` recognition: affine in projective charts, then two blocks of Bellman–Ford sweeps | [result 15](../RESULTS.md#result-15); [affine charts](Networks/algorithms/projective-charts.md) |
 | — concave piecewise linear (spill, leak, several clamps) | Rational, strongly polynomial with explicit bit bounds | [result 3](../RESULTS.md#result-3); [families](Networks/algorithms/piecewise-linear-networks.md) |
 | — monomials `c·y^p` | Doubly exponential values (`2^{2^L}`): not polynomial in the bit model | [result 3](../RESULTS.md#result-3); same |
 | — logarithms, saturating exponentials | Transcendental fixed points: oracle model only | [result 3](../RESULTS.md#result-3); same |

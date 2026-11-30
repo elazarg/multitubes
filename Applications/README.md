@@ -101,6 +101,8 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Two-player strong polynomiality](Networks/algorithms/minmax-strong-polynomiality.md) | Given a polynomial-time mean-payoff game solver, compute a two-player Riccati or interference equilibrium exactly, infinite values included, with a number of operations polynomial in the network's size alone (a written proof, checked computationally; its lemmas are in Lean). |
 | [Min-max sensitivity](Networks/algorithms/minmax-sensitivity.md) | Compute exact one-sided derivatives, to any order, of a two-player Riccati or interference equilibrium in a parameter. |
 | [New edges under a cap](Networks/algorithms/edge-retuning.md) | Decide which new edges into one vertex keep a cap on the least fixed point, all candidates at once with one shared witness, for monotone subhomogeneous maps such as Möbius maps. |
+| [Least fixed points from closed-walk thresholds](Networks/algorithms/lasso-selection.md) | Compute the least fixed point of a clamped Möbius network forwards, from the largest closed-walk threshold at each vertex, with a certificate attaining each positive value. |
+| [Affine charts for Möbius networks](Networks/algorithms/projective-charts.md) | Recognize Möbius networks that are affine in projective coordinates, and solve them in two blocks of Bellman–Ford sweeps when a second section exists. |
 
 ## Compiled capstones
 
