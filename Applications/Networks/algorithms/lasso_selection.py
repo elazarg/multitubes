@@ -9,8 +9,9 @@ walk at b of length at most n; n - 1 forward relaxations from the seeds give x*.
   best value H_b(t) that comes back to b and a closed walk attaining it.
 - maximum_cycle_threshold finds theta_b by comparing path maps in batches and jumping to the
   threshold of each improving walk, with O(n (n + m) log(2 + n + m)) operations per layer.
-- greedy_cycle_threshold (unclamped maps only) jumps on the maximizing walk at the current level,
-  with O(nL) jumps per vertex for L-bit data.
+- greedy_cycle_threshold jumps on the maximizing walk at the current level, with
+  O(M^6 log^4(2M)) jumps per vertex, M = n(n + m), and O(M^5 log^4(2M)) or O(nL) for unclamped
+  maps with L-bit data.
 - solve(..., witnesses=True) also returns, at each positive vertex, a floor or a simple cycle
   whose threshold seeds a simple path attaining the value.
 
@@ -156,18 +157,29 @@ def maximum_cycle_threshold(net, base):
     return labels[base]
 
 
-def greedy_cycle_threshold(net, base):
-    """Unclamped numeric jumps. Initialize below every positive bounded-walk threshold."""
-    if any(e.floor or e.cap is not None for e in net.edges):
-        raise ValueError("the greedy iteration bound assumes unclamped edges")
+def start_level(net):
+    """A level below every positive threshold of a closed walk of length at most n.
+
+    J bounds the cleared integer entries of the edge matrices and the numerators and
+    denominators of the finite clamp endpoints. A walk endpoint is the image of a clamp
+    endpoint, 0 or infinity under a raw suffix, so a positive one is at least 1/D0 with
+    D0 = (2J)^(n+1). A positive raw threshold is (a-d)/c >= 1/D0 when b = 0, and for b > 0 the
+    raw map exceeds the identity at x0 = 1/(4 D0 + 2).
+    """
     height = 2
     for e in net.edges:
         entries = (e.mapping.a, e.mapping.b, e.mapping.c, e.mapping.d)
         denom = math.lcm(*(v.denominator for v in entries))
-        height = max(height, *(int(v * denom) for v in entries))
-    # Each integer product entry is <= (2H)^n. For b>0 a small positive
-    # root is >= 1/(2(2H)^n+1); for b=0 it is (a-d)/c or infinity.
-    point = Surd(Q(1, 4 * (2*height)**len(net.vertices) + 2))
+        height = max(height, *(abs(int(v * denom)) for v in entries))
+        for bound in (e.floor, e.cap):
+            if bound is not None:
+                height = max(height, bound.numerator, bound.denominator)
+    return Surd(Q(1, 4 * (2*height)**(len(net.vertices) + 1) + 2))
+
+
+def greedy_cycle_threshold(net, base):
+    """Jump to the threshold of a walk maximizing the return at the current level."""
+    point = start_level(net)
     last = Walk()
     while True:
         value, walk = best_walk(net, base, point)

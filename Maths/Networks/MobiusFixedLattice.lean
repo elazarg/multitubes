@@ -77,6 +77,9 @@ positive at the base gives a fixed point `G_b(p)` with value `p` there, strictly
 * `Maths.Transport.preservesNonemptySSup_ennrealExtension` and
   `Maths.Transport.preservesNonemptySSup_ennrealExtension_ofMobius`: extensions to `[0, ∞]` of
   continuous edge maps preserve nonempty suprema.
+* `Maths.Transport.continuous_ennrealExtension_edgeMap` and
+  `Maths.Transport.continuous_ennrealExtension_ofMobius_edgeMap`: extensions to `[0, ∞]` of
+  nondecreasing continuous edge maps, nonnegative Möbius maps among them, are continuous.
 * `Maths.Transport.IsConcaveOnFinite.ofReal_le_of_isLaxSection`: the activation threshold of a
   dormant closed walk.
 * `Maths.Transport.IsConcaveOnFinite.leastLaxMajorant_sup_update_trichotomy`: **classification of
@@ -539,6 +542,46 @@ theorem preservesNonemptySSup_ennrealExtension_ofMobius (hM : ∀ edge, IsNonneg
     (fun edge => show ContinuousOn (fun x => (M edge 0 0 * x + M edge 0 1) /
         (M edge 1 0 * x + M edge 1 1)) (Ici 0) from
       ContinuousOn.div (by fun_prop) (by fun_prop) fun _ hx => ((hM edge).denom_pos hx).ne')
+
+/-- **Continuity of the extension to `[0, ∞]`.**  The extension of an edge map that is
+nondecreasing and continuous on `[0, ∞)` is continuous on `[0, ∞]`: at finite points it is the
+edge map, and at `∞` it is the supremum of its finite values. -/
+theorem continuous_ennrealExtension_edgeMap {R : Transport G fun _ : V => ℝ} {edge : E}
+    (hmono : MonotoneOn (R.edgeMap edge) (Ici 0)) (hcont : ContinuousOn (R.edgeMap edge) (Ici 0)) :
+    Continuous (R.ennrealExtension.edgeMap edge) := by
+  set F := R.ennrealExtension.edgeMap edge with hFdef
+  have hF : Monotone F := isMonotone_ennrealExtension R edge
+  refine continuous_iff_continuousAt.2 fun x => ?_
+  rcases eq_or_ne x ⊤ with rfl | hx
+  · refine tendsto_order.2 ⟨fun b hb => ?_,
+      fun b hb => Filter.Eventually.of_forall fun y => (hF le_top).trans_lt hb⟩
+    have hb' : b < ⨆ (y : ℝ) (_ : 0 ≤ y) (_ : ENNReal.ofReal y ≤ ⊤),
+        ENNReal.ofReal (R.edgeMap edge y) := hb
+    obtain ⟨y, hy⟩ := lt_iSup_iff.1 hb'
+    obtain ⟨hy0, hy⟩ := lt_iSup_iff.1 hy
+    obtain ⟨-, hy⟩ := lt_iSup_iff.1 hy
+    filter_upwards [Ioi_mem_nhds (ENNReal.ofReal_lt_top (r := y))] with z hz
+    calc b < ENNReal.ofReal (R.edgeMap edge y) := hy
+      _ = F (ENNReal.ofReal y) := (ennrealExtension_edgeMap_ofReal hmono hy0).symm
+      _ ≤ F z := hF (le_of_lt hz)
+  · have hg : ContinuousAt (fun y : ℝ≥0∞ => ENNReal.ofReal (R.edgeMap edge y.toReal)) x :=
+      (ENNReal.continuous_ofReal.comp_continuousOn (hcont.comp ENNReal.continuousOn_toReal
+        fun _ _ => mem_Ici.2 ENNReal.toReal_nonneg)).continuousAt
+        (ENNReal.isOpen_ne_top.mem_nhds hx)
+    refine hg.congr ?_
+    filter_upwards [ENNReal.isOpen_ne_top.mem_nhds hx] with y hy
+    rw [hFdef]
+    conv_rhs => rw [← ENNReal.ofReal_toReal hy]
+    exact (ennrealExtension_edgeMap_ofReal hmono ENNReal.toReal_nonneg).symm
+
+/-- The extension to `[0, ∞]` of the linear-fractional map of a nonnegative Möbius matrix is
+continuous. -/
+theorem continuous_ennrealExtension_ofMobius_edgeMap {edge : E} (hM : IsNonnegMobius (M edge)) :
+    Continuous ((ofMobius G M).ennrealExtension.edgeMap edge) :=
+  continuous_ennrealExtension_edgeMap hM.isConcaveMonotoneSelfMap.monotoneOn
+    (show ContinuousOn (fun x => (M edge 0 0 * x + M edge 0 1) /
+        (M edge 1 0 * x + M edge 1 1)) (Ici 0) from
+      ContinuousOn.div (by fun_prop) (by fun_prop) fun _ hx => (hM.denom_pos hx).ne')
 
 namespace IsConcaveOnFinite
 

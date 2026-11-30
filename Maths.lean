@@ -58,6 +58,7 @@ public import Maths.LinearProgramming.StandardForm
 public import Maths.LinearProgramming.Duality
 public import Maths.LinearProgramming.NormalizedFarkas
 public import Maths.LinearProgramming.ScaleCover
+public import Maths.LinearProgramming.SignedSumBins
 
 -- Linear programming: finite inequality certificates
 public import Maths.LinearProgramming.FiniteInequality.Arithmetic
@@ -153,6 +154,7 @@ public import Maths.Networks.MobiusSelection
 public import Maths.Networks.ConcaveSelection
 public import Maths.Networks.BackwardRelaxation
 public import Maths.Networks.SubhomogeneousNetwork
+public import Maths.Networks.ClampedMobius
 public import Maths.Networks.EdgeRetuning
 public import Maths.Networks.ConcaveDynamics
 public import Maths.Networks.ConcaveGenerators

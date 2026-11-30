@@ -6,7 +6,7 @@
   threshold, carried along a simple path, attains the value.
 - On networks with at most three vertices, the selected closed walk at every vertex attains the
   largest threshold over all closed walks of length at most n, found by enumeration.
-- On unclamped networks, the greedy rule gives the same values and thresholds.
+- The greedy rule gives the same values and thresholds, clamps included.
 - The numeric primitive is called O(n^2 log(2 + n + m)) times per network.
 - Two broken variants must be caught: the primitive with n - 1 rounds instead of n, and
   certificates by plain loop erasure.
@@ -174,7 +174,7 @@ def check_network(net, counts, counter, failures):
     counts["networks"] += 1
     if clamped(net):
         counts["clamped"] += 1
-    elif not equal(ls.solve(net, greedy=True), expected):
+    if not equal(ls.solve(net, greedy=True), expected):
         failures.append(("greedy", net))
     if len(net.vertices) <= 3:
         for b in range(len(net.vertices)):
@@ -185,8 +185,7 @@ def check_network(net, counts, counter, failures):
                 failures.append(("threshold", net, b))
             if compare(direct, ls.trace(net, best.indices()).level()) != 0:
                 failures.append(("selected walk", net, b))
-            if not clamped(net) and \
-                    compare(ls.greedy_cycle_threshold(net, b).level(), direct) != 0:
+            if compare(ls.greedy_cycle_threshold(net, b).level(), direct) != 0:
                 failures.append(("greedy threshold", net, b))
             counts["enumerated vertices"] += 1
 

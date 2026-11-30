@@ -8,8 +8,11 @@ module
 public import Maths.Networks.StrategyIteration.HowardIteration
 public import Mathlib.Data.Sym.Card
 import Mathlib.Data.Nat.Choose.Bounds
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Lattice
+import Mathlib.Data.Int.Interval
+import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.Set.Finite.Range
 
 /-!
@@ -54,7 +57,11 @@ hold with `#S` the number of cycle means (`Maths.HowardIteration.IsRun.lt_card_m
 there are at most `C(N + d, d)` cycle means (`Maths.HowardIteration.ncard_cycleMeans_le`), and
 runs have fewer than
 `N (N (C(N + d, d) - 1) + 1)` steps, fewer than `(2N - 1) C(N + d, d)` on strongly connected
-graphs, and fewer than `N² (2N)^d` when `d ≤ N`.
+graphs, and fewer than `N² (2N)^d` when `d ≤ N`.  If the weights are integers of absolute value at
+most `W`, a cycle mean is `s / j` with `1 ≤ j ≤ N` and `s` an integer with `|s| ≤ NW`, so there
+are at most `N (2NW + 1)` cycle means (`Maths.HowardIteration.ncard_cycleMeans_le_of_abs_le`),
+runs have fewer than `N³ (2NW + 1)` steps, and runs on strongly connected graphs fewer than
+`(2N - 1) N (2NW + 1)`, which is `O(W N³)`.
 
 ## Main definitions
 
@@ -81,6 +88,10 @@ graphs, and fewer than `N² (2N)^d` when `d ≤ N`.
   `Maths.HowardIteration.IsRun.lt_two_mul_card_sub_one_mul_choose`, and
   `Maths.HowardIteration.IsRun.lt_card_sq_mul_pow`: the bounds in terms of the number of distinct
   weights.
+* `Maths.HowardIteration.ncard_cycleMeans_le_of_abs_le`,
+  `Maths.HowardIteration.IsRun.lt_card_mul_of_abs_le`, and
+  `Maths.HowardIteration.IsRun.lt_two_mul_card_sub_one_mul_of_abs_le`: **small integer weights
+  give few cycle means**, and the resulting bounds on the number of steps.
 
 ## Tags
 
@@ -674,6 +685,42 @@ theorem ncard_cycleMeans_le [Fintype V] (W : Finset ℝ) (hW : ∀ edge, weight 
           Fintype.card_option, Fintype.card_coe,
           show #W + 1 + N - 1 = N + #W by omega, Nat.choose_symm_add]
 
+/-- **Small integer weights give few cycle means.**  If every weight is an integer of absolute
+value at most `W`, a graph with `N` vertices has at most `N (2NW + 1)` cycle means: a cycle mean
+is `s / j` for a length `1 ≤ j ≤ N` and an integer `s` with `|s| ≤ jW ≤ NW`. -/
+theorem ncard_cycleMeans_le_of_abs_le [Fintype V] (W : ℕ)
+    (hW : ∀ edge, ∃ z : ℤ, weight edge = z ∧ |z| ≤ W) :
+    (cycleMeans G weight).ncard ≤ Fintype.card V * (2 * Fintype.card V * W + 1) := by
+  classical
+  set N := Fintype.card V with hN
+  choose z hz hzW using hW
+  let g : ℕ × ℤ → ℝ := fun pair => (pair.2 : ℝ) / pair.1
+  let box : Finset (ℕ × ℤ) := Icc 1 N ×ˢ Icc (-((N * W : ℕ) : ℤ)) (N * W : ℕ)
+  have hsub : cycleMeans G weight ⊆ (box.image g : Set ℝ) := by
+    rintro _ ⟨⟨choice, vertex⟩, rfl⟩
+    have hpos := cycleLength_pos choice vertex
+    have hle := cycleLength_le_card choice vertex
+    let s : ℤ := ∑ k ∈ range (choice.cycleLength vertex),
+      z (choice.playEdge (choice.cycleBase vertex) k)
+    have hs : |s| ≤ ((N * W : ℕ) : ℤ) :=
+      calc |s| ≤ ∑ k ∈ range (choice.cycleLength vertex),
+            |z (choice.playEdge (choice.cycleBase vertex) k)| := abs_sum_le_sum_abs _ _
+        _ ≤ ∑ _k ∈ range (choice.cycleLength vertex), (W : ℤ) := sum_le_sum fun _ _ => hzW _
+        _ = ((choice.cycleLength vertex * W : ℕ) : ℤ) := by simp
+        _ ≤ ((N * W : ℕ) : ℤ) := Nat.cast_le.2 (Nat.mul_le_mul_right W hle)
+    refine mem_coe.2 (mem_image.2 ⟨(choice.cycleLength vertex, s), ?_, ?_⟩)
+    · simp only [box, mem_product, mem_Icc]
+      exact ⟨⟨hpos, hle⟩, abs_le.1 hs⟩
+    · simp only [g, s, cycleMean, cycleWeight, Int.cast_sum, hz]
+  calc (cycleMeans G weight).ncard ≤ (box.image g : Set ℝ).ncard :=
+        Set.ncard_le_ncard hsub (finite_toSet _)
+    _ = #(box.image g) := Set.ncard_coe_finset _
+    _ ≤ #box := card_image_le
+    _ = N * (2 * N * W + 1) := by
+        rw [card_product, Nat.card_Icc, Int.card_Icc, Nat.add_sub_cancel, mul_assoc 2 N W]
+        congr 1
+        omega
+
 namespace IsRun
 
 variable {choice : ℕ → G.PositionalStrategy} {mean bias : ℕ → V → ℝ} {n : ℕ}
@@ -740,6 +787,39 @@ theorem lt_card_sq_mul_pow [Fintype V] [Nonempty V] [Finite E]
   have hpow : C ≤ (2 * N) ^ #W :=
     (Nat.choose_le_pow _ _).trans (Nat.pow_le_pow_left (by omega) _)
   exact hlt.trans_le (hstep.trans (Nat.mul_le_mul_left _ hpow))
+
+/-- **A bound for small integer weights.**  If every weight is an integer of absolute value at
+most `W`, a run on a graph with `N` vertices has fewer than `N³ (2NW + 1)` steps. -/
+theorem lt_card_mul_of_abs_le [Fintype V] [Nonempty V] [Finite E]
+    (hrun : IsRun weight choice mean bias n) (W : ℕ)
+    (hW : ∀ edge, ∃ z : ℤ, weight edge = z ∧ |z| ≤ W) :
+    n < Fintype.card V ^ 3 * (2 * Fintype.card V * W + 1) := by
+  set N := Fintype.card V with hN
+  set M := N * (2 * N * W + 1) with hM
+  have hNpos : 0 < N := Fintype.card_pos
+  have hMpos : 0 < M := Nat.mul_pos hNpos (Nat.succ_pos _)
+  have hstep : N * (N * (M - 1) + 1) ≤ N ^ 2 * M := by
+    calc N * (N * (M - 1) + 1) ≤ N * (N * (M - 1) + N) :=
+          Nat.mul_le_mul_left _ (Nat.add_le_add_left hNpos _)
+      _ = N ^ 2 * M := by
+          rw [← Nat.mul_succ, Nat.succ_eq_add_one, Nat.sub_add_cancel hMpos]
+          ring
+  calc n < N * (N * ((cycleMeans G weight).ncard - 1) + 1) := hrun.lt_card_mul_ncard
+    _ ≤ N * (N * (M - 1) + 1) := Nat.mul_le_mul_left _ (Nat.add_le_add_right
+        (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right (ncard_cycleMeans_le_of_abs_le W hW) 1)) 1)
+    _ ≤ N ^ 2 * M := hstep
+    _ = N ^ 3 * (2 * N * W + 1) := by ring
+
+/-- **Small integer weights, polynomially many steps on strongly connected graphs.**  If every
+weight is an integer of absolute value at most `W`, a run on a strongly connected graph with `N`
+vertices has fewer than `(2N - 1) N (2NW + 1)` steps, that is `O(W N³)` steps.  So integer
+weights of `O(log N)` bits give polynomially many steps. -/
+theorem lt_two_mul_card_sub_one_mul_of_abs_le [Fintype V] [Nonempty V] [Finite E]
+    (hrun : IsRun weight choice mean bias n) (hconnected : G.IsStronglyConnected) (W : ℕ)
+    (hW : ∀ edge, ∃ z : ℤ, weight edge = z ∧ |z| ≤ W) :
+    n < (2 * Fintype.card V - 1) * (Fintype.card V * (2 * Fintype.card V * W + 1)) :=
+  (hrun.lt_two_mul_card_sub_one_mul_ncard hconnected).trans_le
+    (Nat.mul_le_mul_left _ (ncard_cycleMeans_le_of_abs_le W hW))
 
 end IsRun
 

@@ -77,6 +77,8 @@ raised majorants at the tight cycle vertices of `y` where `y` exceeds the least 
   occur** above a lax section, at the level of walk labels and of edge matrices.
 * `Maths.Transport.ennrealExtension_ofMobius_edgeMap_top_eq_top_iff`: an extended Möbius edge
   map fixes `∞` exactly when `c = 0 < a`.
+* `Maths.Transport.ennrealExtension_ofMobius_edgeMap_top`: its value at `∞` is `a / c`, `∞` or
+  `b / d`.
 * `Maths.Transport.walkLabel_of_isTightAt_of_eq_top`: for the extension, a tight closed walk
   carrying the value `∞` above a lax section has an affine holonomy that is contracting, the
   identity, or linear and expanding over a lax section vanishing at the base.
@@ -419,6 +421,60 @@ theorem ennrealExtension_ofMobius_edgeMap_top_eq_top_iff {edge : E}
         ENNReal.ofReal_le_ofReal hval
       _ ≤ _ := le_iSup₂_of_le (f := fun (x : ℝ) (_ : 0 ≤ x) =>
           ⨆ (_ : ENNReal.ofReal x ≤ ⊤), ENNReal.ofReal (mobius (M edge) x)) _ hx
+          (le_iSup_of_le le_top le_rfl)
+
+/-- **The value of a Möbius edge map at `∞`.**  The extension to `[0, ∞]` of the
+linear-fractional map of a nonnegative Möbius matrix `!![a, b; c, d]` sends `∞` to `a / c` when
+`c > 0`, to `∞` when `c = 0 < a`, and to `b / d` when `a = c = 0`. -/
+theorem ennrealExtension_ofMobius_edgeMap_top {edge : E} (hM : IsNonnegMobius (M edge)) :
+    (ofMobius G M).ennrealExtension.edgeMap edge ⊤ =
+      if M edge 1 0 = 0 then
+        (if M edge 0 0 = 0 then ENNReal.ofReal (M edge 0 1 / M edge 1 1) else ⊤)
+      else ENNReal.ofReal (M edge 0 0 / M edge 1 0) := by
+  have hd := hM.pos_11
+  have ha := hM.nonneg_00
+  have hc := hM.nonneg_10
+  have hsup : (ofMobius G M).ennrealExtension.edgeMap edge ⊤ =
+      ⨆ (x : ℝ) (_ : 0 ≤ x) (_ : ENNReal.ofReal x ≤ ⊤), ENNReal.ofReal (mobius (M edge) x) :=
+    rfl
+  split_ifs with hc0 ha0
+  · have hconst : ∀ x : ℝ, mobius (M edge) x = M edge 0 1 / M edge 1 1 := fun x => by
+      simp [mobius, hc0, ha0]
+    rw [hsup]
+    refine le_antisymm
+      (iSup₂_le fun x _ => iSup_le fun _ => ENNReal.ofReal_le_ofReal (hconst x).le) ?_
+    exact le_iSup₂_of_le (f := fun (x : ℝ) (_ : 0 ≤ x) =>
+      ⨆ (_ : ENNReal.ofReal x ≤ ⊤), ENNReal.ofReal (mobius (M edge) x)) 0 le_rfl
+      (le_iSup_of_le le_top (by rw [hconst]))
+  · exact (ennrealExtension_ofMobius_edgeMap_top_eq_top_iff hM).2
+      ⟨hc0, lt_of_le_of_ne ha (Ne.symm ha0)⟩
+  · have hcpos : 0 < M edge 1 0 := lt_of_le_of_ne hc (Ne.symm hc0)
+    rw [hsup]
+    refine le_antisymm (iSup₂_le fun x hx => iSup_le fun _ => ENNReal.ofReal_le_ofReal ?_) ?_
+    · rw [mobius, div_le_div_iff₀ (hM.denom_pos hx) hcpos]
+      nlinarith [hM.det_nonneg']
+    refine le_of_forall_lt fun z hz => ?_
+    have hztop : z ≠ ⊤ := ne_top_of_lt hz
+    have hzlt : z.toReal < M edge 0 0 / M edge 1 0 :=
+      (ENNReal.lt_ofReal_iff_toReal_lt hztop).1 hz
+    set t := z.toReal with ht
+    have ht0 : 0 ≤ t := ENNReal.toReal_nonneg
+    have hgap : 0 < M edge 0 0 - t * M edge 1 0 := by
+      rw [lt_div_iff₀ hcpos] at hzlt
+      linarith
+    set x := t * M edge 1 1 / (M edge 0 0 - t * M edge 1 0) + 1 with hx
+    have hx0 : 0 ≤ x := by positivity
+    have hxgap : x * (M edge 0 0 - t * M edge 1 0) =
+        t * M edge 1 1 + (M edge 0 0 - t * M edge 1 0) := by
+      rw [hx, add_mul, div_mul_cancel₀ _ hgap.ne', one_mul]
+    have hval : t < mobius (M edge) x := by
+      rw [mobius, lt_div_iff₀ (hM.denom_pos hx0)]
+      nlinarith [hM.nonneg_01]
+    calc z = ENNReal.ofReal t := (ENNReal.ofReal_toReal hztop).symm
+      _ < ENNReal.ofReal (mobius (M edge) x) :=
+          (ENNReal.ofReal_lt_ofReal_iff (ht0.trans_lt hval)).2 hval
+      _ ≤ _ := le_iSup₂_of_le (f := fun (y : ℝ) (_ : 0 ≤ y) =>
+          ⨆ (_ : ENNReal.ofReal y ≤ ⊤), ENNReal.ofReal (mobius (M edge) y)) x hx0
           (le_iSup_of_le le_top le_rfl)
 
 namespace IsConcaveOnFinite

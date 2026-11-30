@@ -15,6 +15,19 @@ the proof rests on, along actual runs of the greedy rule of lasso_selection.py.
   tests i..j (j >= i + 2) under condition (i) or (ii) of the block lemma: F_{i+1}/2 <= D_i <=
   5 F_{i+1}; sum w delta <= D_i <= 4 sum w delta over the layered edges of W_i; and the suffix
   derivative w of a layered edge does not decrease when the edge recurs in the block.
+- Lower bound: one vertex with m affine loops t + 3^-k (k + 1 - t) takes exactly m jumps from 1,
+  with a unique best loop at each test.
+- Clamped walks, in exact arithmetic, on random networks with clamps on many edges, on the loop
+  family with random clamps, and on random ladders clamped at levels their runs pass, from the
+  start level of lasso_selection.py and from random levels. At every test the best clamped
+  prefix value is max(R, C), with R the best raw value over active layered edges and C the
+  constant of the recurrence; the sign pattern of the clamp comparisons, which fixes the piece,
+  is never revisited once left. At every test that follows a jump inside one piece, the level is
+  at least C, and every maximizing layered path uses only active edges, never meets a lower
+  clamp, and returns R; a jump from there that stays in the piece lands on the raw threshold of
+  its walk. Started below every threshold, the run ends at the threshold found by
+  maximum_cycle_threshold. A broken variant that ignores the upper clamps when deciding activity
+  and pieces (M3) must be rejected.
 
 usage: python3 lasso_selection_check_greedy.py [--quick]
 """
@@ -30,7 +43,7 @@ from random import Random
 
 import lasso_selection as ls
 from max_coupled_networks import INF, Mobius, Surd, compare
-from strongly_polynomial_networks import Edge, Network
+from strongly_polynomial_networks import Edge, Network, threshold
 
 getcontext().prec = 110
 IDENTITY = Mobius.make(1, 0, 0, 1)
@@ -317,6 +330,221 @@ def random_ladder(rng):
     return Network(list(range(n)), edges, [Q(0)] * n)
 
 
+# --- Lower bound and clamped walks --------------------------------------------------------------
+
+def loop_family(m, rng=None):
+    """One vertex with loops t + 3^-k (k + 1 - t), k = 1..m, optionally clamped at random."""
+    edges = []
+    for k in range(1, m + 1):
+        step = Q(1, 3 ** k)
+        floor, cap = Q(0), None
+        if rng is not None and rng.random() < 0.5:
+            floor = Q(rng.randint(0, 2 * m), 2)
+            if rng.random() < 0.5:
+                cap = floor + Q(rng.randint(0, 2 * m), 2)
+        edges.append(Edge(0, 0, Mobius.make(1 - step, step * (k + 1), 0, 1), str(k), floor, cap))
+    return Network(["b"], edges, [Q(0)])
+
+
+def check_lower_bound(m):
+    net = loop_family(m)
+    t, jumps = Surd(Q(1)), 0
+    while True:
+        values = [e(t) for e in net.edges]
+        best = max(range(m), key=lambda k: (values[k].p, k))
+        if compare(values[best], t) <= 0:
+            break
+        assert all(compare(values[k], values[best]) < 0 for k in range(m) if k != best)
+        assert best == jumps, (m, jumps, best)
+        t = threshold(net.edges[best].mapping)
+        jumps += 1
+        assert compare(t, Surd(Q(jumps + 1))) == 0
+    assert jumps == m
+    return jumps
+
+
+CLAMP_POOL = [(0, 2, 0, 1), (1, 0, 0, 1), (1, 1, 0, 1), (1, 1, 1, 2), (1, 0, 0, 2), (2, 0, 1, 1),
+              (3, 1, 2, 2), (2, 0, 0, 1), (4, 1, 1, 1), (5, 1, 0, 4), (3, 2, 1, 3), (1, 0, 0, 0),
+              (0, 3, 0, 2)]
+
+
+def random_clamped(rng):
+    n = rng.randint(1, 4)
+    edges = []
+    for i in range(rng.randint(n, 2 * n + 2)):
+        a, b, c, d = rng.choice(CLAMP_POOL)
+        if d == 0:
+            a, b, c, d = 1, rng.randint(0, 3), 0, 1
+        floor = Q(rng.randint(0, 12), rng.randint(1, 4)) if rng.random() < 0.6 else Q(0)
+        cap = floor + Q(rng.randint(0, 16), rng.randint(1, 4)) if rng.random() < 0.5 else None
+        edges.append(Edge(rng.randrange(n), rng.randrange(n), Mobius.make(a, b, c, d), str(i),
+                          floor, cap))
+    return Network([str(v) for v in range(n)], edges, [Q(0)] * n)
+
+
+def bigger(x, y):
+    return y if x is None or (y is not None and compare(y, x) > 0) else x
+
+
+def clamp_layers(net, base, t, caps=True):
+    """Best clamped prefix values Y by layer, the active layered edges, and the sign pattern.
+
+    With caps=False the upper clamps are ignored when deciding activity and pieces: a broken
+    variant of the proof that the check must reject.
+    """
+    Y, active, pattern = [{base: t}], [], []
+    for k in range(len(net.vertices)):
+        layer, act = dict(Y[k]), set()
+        for i, e in enumerate(net.edges):
+            if e.source not in Y[k]:
+                continue
+            image = e.mapping(Y[k][e.source])
+            low = compare(image, Surd(e.floor))
+            high = -1 if e.cap is None or not caps else compare(image, Surd(e.cap))
+            pattern.append((low, high))
+            if e.mapping.a * e.mapping.d != e.mapping.b * e.mapping.c and low > 0 and high < 0:
+                act.add(i)
+            layer[e.target] = bigger(layer.get(e.target), e(Y[k][e.source]))
+        Y.append(layer)
+        active.append(act)
+    return Y, active, tuple(pattern)
+
+
+def raw_and_constant(net, base, t, Y, active):
+    """R: best raw value over active layered edges; C: the constant of the recurrence."""
+    R, C = [{base: t}], [{}]
+    for k in range(len(net.vertices)):
+        r, c = dict(R[k]), dict(C[k])
+        for i, e in enumerate(net.edges):
+            u, v = e.source, e.target
+            if u not in Y[k]:
+                continue
+            if i in active[k]:
+                if u in R[k]:
+                    r[v] = bigger(r.get(v), e.mapping(R[k][u]))
+                c[v] = bigger(c.get(v), Surd(e.floor))
+                if u in C[k]:
+                    c[v] = bigger(c.get(v), e.mapping(C[k][u]))
+            else:
+                c[v] = bigger(c.get(v), e(Y[k][u]))
+        R.append(r)
+        C.append(c)
+    return R, C
+
+
+def best_from(net, base, k, v, x):
+    """The best clamped value at base after the layers k..n - 1, from value x at v."""
+    labels = {v: x}
+    for _ in range(k, len(net.vertices)):
+        layer = dict(labels)
+        for e in net.edges:
+            if e.source in labels:
+                layer[e.target] = bigger(layer.get(e.target), e(labels[e.source]))
+        labels = layer
+    return labels.get(base)
+
+
+def maximizing_paths(net, base, t, target):
+    """All layered paths of length n from base back to base with clamped value target."""
+    n, found = len(net.vertices), []
+
+    def visit(k, v, x, steps):
+        best = best_from(net, base, k, v, x)
+        if best is None or compare(best, target) < 0:
+            return
+        if k == n:
+            found.append(steps)
+            return
+        visit(k + 1, v, x, steps + [(k, None, x)])
+        for i in net.outgoing[v]:
+            visit(k + 1, net.edges[i].target, net.edges[i](x), steps + [(k, i, x)])
+
+    visit(0, base, t, [])
+    return found
+
+
+def approx(x):
+    return float(x.p) + float(x.q) * math.sqrt(float(x.r))
+
+
+def clamped_ladder(rng):
+    """A random ladder with clamps at levels its unclamped greedy run passes."""
+    net = random_ladder(rng)
+    levels, t = [], ls.start_level(net)
+    while True:
+        value, walk = ls.best_walk(net, 0, t)
+        if compare(value, t) <= 0:
+            break
+        t = walk.level()
+        if t is INF:
+            break
+        levels.append(approx(t))
+    if not levels:
+        return net
+    edges = list(net.edges)
+    for _ in range(rng.randint(1, 2)):
+        i = rng.randrange(len(edges))
+        e = edges[i]
+        level = Q(rng.choice(levels[len(levels) // 3:]) * rng.choice([0.9, 1.0, 1.1, 1.5]))
+        level = level.limit_denominator(10 ** 6)
+        floor, cap = (level, e.cap) if rng.random() < 0.5 else (e.floor, level)
+        if cap is not None and floor > cap:
+            floor, cap = cap, floor
+        edges[i] = Edge(e.source, e.target, e.mapping, e.name, floor, cap)
+    return Network(net.vertices, edges, net.floors)
+
+
+def check_clamped_run(net, base, start, rng, counts, caps=True):
+    """Run the greedy rule with random maximizers; return the threshold of the last walk."""
+    t, previous, left, jumps, pieces, last = start, None, set(), 0, 0, Surd(Q(0))
+    while True:
+        Y, active, pattern = clamp_layers(net, base, t, caps)
+        R, C = raw_and_constant(net, base, t, Y, active)
+        for k, layer in enumerate(Y):
+            for v, y in layer.items():
+                assert compare(y, bigger(R[k].get(v), C[k].get(v))) == 0, "Y = max(R, C)"
+                counts["identities"] += 1
+        internal = pattern == previous
+        if not internal:
+            assert pattern not in left, "a piece is revisited"
+            if previous is not None:
+                left.add(previous)
+            pieces += 1
+        H = Y[-1].get(base)
+        if H is None or compare(H, t) <= 0:
+            break
+        winners = maximizing_paths(net, base, t, H)
+        assert winners
+        if internal:
+            constant = C[-1].get(base)
+            assert constant is None or compare(t, constant) >= 0, "level below C"
+            for path in winners:
+                raw = Mobius.make(1, 0, 0, 1)
+                for k, i, x in path:
+                    if i is None:
+                        continue
+                    e = net.edges[i]
+                    assert i in active[k], "inactive edge on a winner"
+                    assert compare(e.mapping(x), Surd(e.floor)) > 0, "lower clamp on a winner"
+                    raw = e.mapping.after(raw)
+                assert compare(raw(t), H) == 0 and compare(H, R[-1][base]) == 0
+                counts["winners"] += 1
+            counts["internal tests"] += 1
+        path = rng.choice(winners)
+        walk = ls.trace(net, [i for _, i, _ in path if i is not None])
+        target = last = walk.level()
+        if target is INF:
+            jumps += 1
+            break
+        if internal and clamp_layers(net, base, target, caps)[2] == pattern:
+            assert compare(target, threshold(walk.raw)) == 0, "jump off the raw threshold"
+            counts["raw thresholds"] += 1
+        previous, t, jumps = pattern, target, jumps + 1
+    counts["longest clamped run"] = max(counts["longest clamped run"], jumps)
+    counts["most pieces"] = max(counts["most pieces"], pieces)
+    return last
+
+
 def main() -> int:
     quick = "--quick" in sys.argv
     start = time.time()
@@ -342,6 +570,47 @@ def main() -> int:
           f"{counts['steps']} step inequalities; {counts['blocks (i)']} blocks under (i) and "
           f"{counts['blocks (ii)']} under (ii) alone obey the loss and edge-charge bounds; "
           f"{counts['recurrences']} recurring edges keep their suffix derivative.")
+    try:
+        sizes = [check_lower_bound(m) for m in range(1, 13)]
+        print(f"lower bound: m loops take exactly m jumps for m = 1..{len(sizes)}")
+    except AssertionError as error:
+        failures.append(("lower bound", str(error)))
+    clamp_counts = {"runs": 0, "identities": 0, "internal tests": 0, "winners": 0,
+                    "raw thresholds": 0, "longest clamped run": 0, "most pieces": 0}
+    rng = Random(4242)
+    nets = [random_clamped(rng) for _ in range(120 if quick else 500)]
+    nets += [loop_family(rng.randint(2, 9), rng) for _ in range(40 if quick else 160)]
+    nets += [clamped_ladder(rng) for _ in range(15 if quick else 60)]
+    for net in nets:
+        bases = range(len(net.vertices))
+        starts = [ls.start_level(net)] + [Surd(Q(rng.randint(1, 40), rng.randint(1, 8)))]
+        for base in bases:
+            for index, level in enumerate(starts):
+                try:
+                    end = check_clamped_run(net, base, level, rng, clamp_counts)
+                    if index == 0:
+                        best = ls.maximum_cycle_threshold(net, base).level()
+                        assert compare(end, best) == 0 or (end is INF and best is INF), "end"
+                    clamp_counts["runs"] += 1
+                except AssertionError as error:
+                    failures.append(("clamped", str(error), base, str(level),
+                                     [(e.source, e.target, e.mapping, e.floor, e.cap)
+                                      for e in net.edges]))
+    caught = 0
+    for net in nets[:200]:
+        try:
+            check_clamped_run(net, 0, ls.start_level(net), Random(1), dict(clamp_counts), False)
+        except AssertionError:
+            caught += 1
+    if not caught:
+        failures.append(("clamped pieces cut without the upper clamps went undetected",))
+    print(f"{clamp_counts['runs']} clamped greedy runs (up to "
+          f"{clamp_counts['longest clamped run']} jumps through up to "
+          f"{clamp_counts['most pieces']} pieces): {clamp_counts['identities']} prefix values "
+          f"equal max(R, C); {clamp_counts['internal tests']} tests after a jump inside a piece, "
+          f"where all {clamp_counts['winners']} maximizing paths are active raw paths; "
+          f"{clamp_counts['raw thresholds']} jumps inside a piece land on raw thresholds.")
+    print(f"M3, pieces cut without the upper clamps: rejected on {caught}/200 networks.")
     for failure in failures[:10]:
         print("FAILURE", failure)
     print(f"All checks passed in {time.time() - start:.1f} s." if not failures
