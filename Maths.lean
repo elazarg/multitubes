@@ -155,6 +155,7 @@ public import Maths.Networks.ConcaveSelection
 public import Maths.Networks.BackwardRelaxation
 public import Maths.Networks.SubhomogeneousNetwork
 public import Maths.Networks.ClampedMobius
+public import Maths.Networks.ClosedWalkThreshold
 public import Maths.Networks.EdgeRetuning
 public import Maths.Networks.ConcaveDynamics
 public import Maths.Networks.ConcaveGenerators
