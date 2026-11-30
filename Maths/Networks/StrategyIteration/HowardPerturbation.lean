@@ -34,8 +34,9 @@ everywhere (`Maths.HowardIteration.IsMeanBias.lt_mean_of_forall`); on a set of v
 under the strategy whose moves have weight `0`, the mean vanishes
 (`Maths.HowardIteration.IsMeanBias.mean_eq_zero_of_mapsTo`).
 
-The statements are qualitative in the perturbation: they hold for some interval of `δ > 0`, with
-no bound on its length.
+The statements here are qualitative in the perturbation: they hold for some interval of `δ > 0`.
+For weights of bounded denominator the interval is explicit
+(`Maths.HowardIteration.lexDominates_add_smul_of_int`).
 
 ## Main results
 

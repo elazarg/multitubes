@@ -6,7 +6,8 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Networks.StrategyIteration.HowardGatedLexRun
-public import Maths.Networks.StrategyIteration.HowardPerturbation
+public import Maths.Networks.StrategyIteration.HowardGatedConsequences
+public import Maths.Networks.StrategyIteration.HowardExplicit
 
 /-!
 # The gated two-ring instance: a perturbation that makes the lexicographic run strict
@@ -37,13 +38,16 @@ mean–bias pair for `χ`, each tie of the run is decided strictly in favour of 
   (`Maths.HowardGated.appraisal_tieWeight_lt_of_gateTie_one`).
 
 **The perturbation lemma.**  Hence, for the weights `w + δχ`
-(`Maths.HowardGated.perturbedWeight`) and every small enough `δ > 0`, the strategies of the run
-come with mean–bias pairs for which, at every vertex of every strategy, the last included, the move
-of the next strategy (the own move at the last) lexicographically dominates every other move
-(`Maths.HowardGated.eventually_lexDominates_perturbedWeight`).  In particular they form a run of
-the lexicographic rule for `w + δχ` in which every switching vertex has a unique maximizing move,
-and the last strategy admits no step (`Maths.HowardGated.eventually_isLexRun_perturbedWeight`).
-The statement is qualitative: it gives some perturbation, not a bound on `δ`.
+(`Maths.HowardGated.perturbedWeight`) and every `δ > 0` with `δ · 30 Q (55d)² < 1`, where
+`Q = d 2^(d+1)`, the strategies of the run come with mean–bias pairs for which, at every vertex of
+every strategy, the last included, the move of the next strategy (the own move at the last)
+lexicographically dominates every other move (`Maths.HowardGated.lexDominates_perturbedWeight`).
+The bound comes from `Maths.HowardIteration.lexDominates_add_smul_of_int`: the weights lie in
+`(1/Q) ℤ` (`Maths.HowardGated.exists_int_gatedScale_mul_weight`), and `|χ| ≤ 5`
+(`Maths.HowardGated.abs_tieWeight_le`).  In particular, for every small enough `δ > 0`
+(`Maths.HowardGated.eventually_lexDominates_perturbedWeight`), the strategies form a run of the
+lexicographic rule for `w + δχ` in which every switching vertex has a unique maximizing move, and
+the last strategy admits no step (`Maths.HowardGated.eventually_isLexRun_perturbedWeight`).
 
 The instance has `55d` vertices and `154d` moves (`Maths.HowardGated.card_vertex`,
 `Maths.HowardGated.card_move`).
@@ -63,7 +67,13 @@ The instance has `55d` vertices and `154d` moves (`Maths.HowardGated.card_vertex
   `Maths.HowardGated.appraisal_tieWeight_lt_of_entryTie`,
   `Maths.HowardGated.appraisal_tieWeight_lt_of_gateTie_one`: the tie-breaking weights decide every
   tie in favour of the kept move.
-* `Maths.HowardGated.eventually_lexDominates_perturbedWeight`: **the perturbation lemma**.
+* `Maths.HowardGated.exists_int_gatedScale_mul_weight`, `Maths.HowardGated.abs_weight_le`,
+  `Maths.HowardGated.abs_tieWeight_le`, `Maths.HowardGated.exists_int_tieWeight`: the weights lie
+  in `(1/Q) ℤ` and are at most `256 d`; the tie-breaking weights are integers at most `5`.
+* `Maths.HowardGated.lexDominates_perturbedWeight`: **the perturbation lemma**, for every
+  `δ > 0` with `δ · 30 Q (55d)² < 1`.
+* `Maths.HowardGated.eventually_lexDominates_perturbedWeight`: the perturbation lemma for every
+  small enough `δ > 0`.
 * `Maths.HowardGated.eventually_isLexRun_perturbedWeight`: the perturbed run of the lexicographic
   rule.
 
@@ -613,13 +623,65 @@ theorem appraisal_tieWeight_lt_of_runTie {t : ℕ} {mean bias : Vertex d → ℝ
 
 /-! ### The perturbation lemma -/
 
-/-- **The perturbation lemma.**  Let `d ≥ 2`.  For every small enough `δ > 0`, the strategies of
-the run of the lexicographic rule on the gated two-ring instance have mean–bias pairs for the
-perturbed weights `w + δχ` such that, at every vertex of every strategy but the last, the move of
-the next strategy lexicographically dominates every other move, and at every vertex of the last
-strategy its own move lexicographically dominates every other move. -/
-theorem eventually_lexDominates_perturbedWeight (hd : 2 ≤ d) :
-    ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∃ mean bias : ℕ → Vertex d → ℝ,
+/-- The weights lie in `(1/Q) ℤ` for `Q = d 2^(d+1)`. -/
+theorem exists_int_gatedScale_mul_weight (hd : d ≠ 0) (e : Move d) :
+    ∃ z : ℤ, (gatedScale d : ℝ) * weight d e = z := by
+  obtain ⟨k, -, hk⟩ := exists_nat_intWeight hd e
+  refine ⟨k - 1 - gatedScale d * 256 * d, ?_⟩
+  have h := congrFun (intWeight_eq (d := d)) e
+  rw [hk] at h
+  push_cast
+  linarith
+
+/-- The weights are at most `256 d` in absolute value. -/
+theorem abs_weight_le (hd : d ≠ 0) (e : Move d) : |weight d e| ≤ 256 * d := by
+  obtain ⟨k, hk0, hk⟩ := exists_nat_intWeight hd e
+  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk0
+  have hQ := gatedScale_pos hd
+  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hd
+  have hlow : 0 ≤ (gatedScale d : ℝ) * (weight d e + 256 * d) := by
+    unfold intWeight at hk
+    linarith
+  have hlow' : -(256 * (d : ℝ)) ≤ weight d e := by
+    have := (mul_nonneg_iff_of_pos_left hQ).1 hlow
+    linarith
+  rw [abs_le]
+  exact ⟨hlow', by linarith [weight_le e]⟩
+
+/-- The tie-breaking weights are at most `5` in absolute value. -/
+theorem abs_tieWeight_le (e : Move d) : |tieWeight d e| ≤ 5 := by
+  rw [abs_le]
+  cases e <;> simp only [tieWeight] <;> (try split_ifs) <;> norm_num
+
+/-- The tie-breaking weights are integers. -/
+theorem exists_int_tieWeight (e : Move d) : ∃ z : ℤ, tieWeight d e = z := by
+  cases e with
+  | advance r k p j =>
+    simp only [tieWeight]
+    split_ifs
+    exacts [⟨-1, by norm_num⟩, ⟨5, by norm_num⟩, ⟨0, by norm_num⟩]
+  | laneGateMove i p j second =>
+    simp only [tieWeight]
+    split_ifs
+    exacts [⟨0, by norm_num⟩, ⟨1, by norm_num⟩]
+  | headGateMove i second =>
+    simp only [tieWeight]
+    split_ifs
+    exacts [⟨0, by norm_num⟩, ⟨1, by norm_num⟩]
+  | reset r k p j => exact ⟨0, by simp [tieWeight]⟩
+  | exit r k p j => exact ⟨0, by simp [tieWeight]⟩
+  | enter r k p => exact ⟨0, by simp [tieWeight]⟩
+  | headExit r k => exact ⟨0, by simp [tieWeight]⟩
+
+/-- **The perturbation lemma.**  Let `d ≥ 2`.  For every perturbation `0 < δ` with
+`δ · 30 Q (55d)² < 1`, where `Q = d 2^(d+1)`, the strategies of the run of the lexicographic rule
+on the gated two-ring instance have mean–bias pairs for the perturbed weights `w + δχ` such that,
+at every vertex of every strategy but the last, the move of the next strategy lexicographically
+dominates every other move, and at every vertex of the last strategy its own move
+lexicographically dominates every other move. -/
+theorem lexDominates_perturbedWeight (hd : 2 ≤ d) {δ : ℝ} (hδ : 0 < δ)
+    (hsmall : δ * (30 * gatedScale d * (55 * d) ^ 2) < 1) :
+    ∃ mean bias : ℕ → Vertex d → ℝ,
       (∀ t ≤ runLength d,
         IsMeanBias (perturbedWeight d δ) (lexRunData d t).1 (mean t) (bias t)) ∧
       (∀ t < runLength d, ∀ e, e ≠ ((lexRunData d (t + 1)).1 ((graph d).source e)).1 →
@@ -659,29 +721,53 @@ theorem eventually_lexDominates_perturbedWeight (hd : 2 ≤ d) :
     · refine Or.inr ⟨heq, ?_⟩
       rw [hkept]
       exact appraisal_tieWeight_lt_of_runTie (hχ t) hT
-  have hev : ∀ i : Fin (runLength d + 1) × Move d, ∀ᶠ δ in 𝓝[>] (0 : ℝ),
-      i.2 ≠ (next i.1 ((graph d).source i.2)).1 →
-        LexDominates (perturbedWeight d δ) (lexRunData d i.1).1
-          (fun v => (lexRunData d i.1).2.1 v + δ * mean' i.1 v)
-          (fun v => (lexRunData d i.1).2.2 v + δ * bias' i.1 v)
-          (next i.1 ((graph d).source i.2)).1 i.2 := by
-    rintro ⟨t, e⟩
-    have ht : (t : ℕ) ≤ runLength d := Nat.lt_succ_iff.1 t.2
-    by_cases hne : e ≠ (next t ((graph d).source e)).1
-    · exact (eventually_lexDominates_add_smul (isMeanBias_lexRun hd0 ht)
-        (hasDistinctCycleMeans_lexRun hd0 ht) (hcond t ht e hne)).mono fun _ h _ => h
-    · exact Eventually.of_forall fun _ h => absurd h hne
-  filter_upwards [eventually_all.2 hev] with δ hδ
+  have hQ : 0 < gatedScale d := by
+    unfold gatedScale
+    positivity
+  have hsmall' : δ * (6 * gatedScale d * Fintype.card (Vertex d) ^ 2 * 5) < 1 := by
+    rw [card_vertex]
+    push_cast
+    linarith
+  have hdom : ∀ t ≤ runLength d, ∀ e, e ≠ (next t ((graph d).source e)).1 →
+      LexDominates (perturbedWeight d δ) (lexRunData d t).1
+        (fun v => (lexRunData d t).2.1 v + δ * mean' t v)
+        (fun v => (lexRunData d t).2.2 v + δ * bias' t v)
+        (next t ((graph d).source e)).1 e := fun t ht e hne =>
+    lexDominates_add_smul_of_int (isMeanBias_lexRun hd0 ht) (hasDistinctCycleMeans_lexRun hd0 ht)
+      (hχ t) hQ (exists_int_gatedScale_mul_weight hd0) abs_tieWeight_le hδ hsmall'
+      (hcond t ht e hne)
   refine ⟨fun t v => (lexRunData d t).2.1 v + δ * mean' t v,
     fun t v => (lexRunData d t).2.2 v + δ * bias' t v,
     fun t ht => (isMeanBias_lexRun hd0 ht).add_smul (hχ t) δ, fun t ht e hne => ?_,
     fun e hne => ?_⟩
-  · have := hδ (⟨t, by omega⟩, e)
+  · have := hdom t ht.le e
     simp only [hnext, ite_eq_left ht] at this
     exact this hne
-  · have := hδ (⟨runLength d, by omega⟩, e)
+  · have := hdom (runLength d) le_rfl e
     simp only [hnext, lt_irrefl, ite_false] at this
     exact this hne
+
+/-- **The perturbation lemma for small perturbations.**  Let `d ≥ 2`.  The conclusion of
+`Maths.HowardGated.lexDominates_perturbedWeight` holds for every small enough `δ > 0`. -/
+theorem eventually_lexDominates_perturbedWeight (hd : 2 ≤ d) :
+    ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∃ mean bias : ℕ → Vertex d → ℝ,
+      (∀ t ≤ runLength d,
+        IsMeanBias (perturbedWeight d δ) (lexRunData d t).1 (mean t) (bias t)) ∧
+      (∀ t < runLength d, ∀ e, e ≠ ((lexRunData d (t + 1)).1 ((graph d).source e)).1 →
+        LexDominates (perturbedWeight d δ) (lexRunData d t).1 (mean t) (bias t)
+          ((lexRunData d (t + 1)).1 ((graph d).source e)).1 e) ∧
+      ∀ e, e ≠ ((lexRunData d (runLength d)).1 ((graph d).source e)).1 →
+        LexDominates (perturbedWeight d δ) (lexRunData d (runLength d)).1
+          (mean (runLength d)) (bias (runLength d))
+          ((lexRunData d (runLength d)).1 ((graph d).source e)).1 e := by
+  have hc : (0 : ℝ) < 30 * gatedScale d * (55 * d) ^ 2 := by
+    have := gatedScale_pos (d := d) (by omega)
+    have : (0 : ℝ) < d := by exact_mod_cast (show 0 < d by omega)
+    positivity
+  filter_upwards [Ioo_mem_nhdsGT (inv_pos.2 hc)] with δ hδ
+  refine lexDominates_perturbedWeight hd hδ.1 ?_
+  have := mul_lt_mul_of_pos_right hδ.2 hc
+  rwa [inv_mul_cancel₀ hc.ne'] at this
 
 /-- **The perturbed run of the lexicographic rule.**  Let `d ≥ 2`.  For every small enough
 `δ > 0`, the strategies of the run of the lexicographic rule on the gated two-ring instance form,

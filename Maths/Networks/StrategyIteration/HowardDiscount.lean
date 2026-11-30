@@ -44,8 +44,13 @@ last strategy dominating in the same way, then for every discount close enough t
 sequence is a run of Howard's rule for the discounted problem, made of forced steps and stopping
 at its last strategy (`Maths.HowardIteration.eventually_isRun_of_lexDominates`).
 
-The statements are qualitative: they give some discount below `1`, not a bound on `1 - γ` in
-terms of the weights.
+The two comparisons are explicit: for a bound `M` on the bias, targets of different means are
+ordered once `(1 - γ) (|a - a'| + 2M + 1)` is below the gap of the means, where `a` and `a'` are
+the appraisals (`Maths.HowardIteration.discountedMoveValue_lt_of_mean_lt`), and targets whose
+plays meet after `m` and `n` moves once `(1 - γ) (2 (m + n) M + 2M + 1)` is below the gap of the
+appraisals (`Maths.HowardIteration.discountedMoveValue_lt_of_sameBasin`).  The statements for
+discounts close to `1` follow, and give no bound by themselves; bounds in terms of integer weights
+are derived from the explicit comparisons in `Maths.Networks.StrategyIteration.HowardExplicit`.
 
 ## Main definitions
 
@@ -58,12 +63,17 @@ terms of the weights.
 * `Maths.HowardIteration.abs_discountedValue_sub_le` and
   `Maths.HowardIteration.abs_sub_discountedValue_sub_le`: **the remainder of the discounted value
   near `γ = 1` is bounded, and nearly constant on each basin**.
+* `Maths.HowardIteration.discountedMoveValue_lt_of_mean_lt` and
+  `Maths.HowardIteration.discountedMoveValue_lt_of_sameBasin`: the two explicit comparisons, for
+  `1 - γ` below a gap divided by a bound on the bias.
 * `Maths.HowardIteration.eventually_discountedMoveValue_lt`: **lexicographic domination decides
   the discounted comparison for discounts close to `1`**.
 * `Maths.HowardIteration.IsMeanBias.lexDominates_of_hasDistinctCycleMeans`: under distinct cycle
   means, lexicographic domination is the lexicographic order of target mean and appraisal.
 * `Maths.HowardIteration.eventually_forall_discountedMoveValue_lt` and
   `Maths.HowardIteration.exists_forall_discountedMoveValue_lt`: finitely many comparisons at once.
+* `Maths.HowardIteration.isRun_of_forall_discountedMoveValue_lt`: strict discounted comparisons
+  along a sequence of strategies make a run of Howard's rule.
 * `Maths.HowardIteration.eventually_isRun_of_lexDominates`: lexicographic runs are runs of
   Howard's rule for discounts close to `1`.
 
@@ -280,6 +290,83 @@ private theorem abs_mul_sub_mul_le {discount a b bound : ℝ} (h0 : 0 ≤ discou
     _ ≤ discount * bound + (1 - discount) * bound := by gcongr
     _ = bound := by ring
 
+/-- **Targets of different means: the explicit comparison.**  Let `M` bound the bias.  If the
+mean at the target of `e` exceeds the mean at the target of `e'` by more than
+`(1 - γ) (|a - a'| + 2M + 1)`, where `a` and `a'` are the appraisals of the two moves, then `e`
+has the larger discounted value at the discount `0 < γ < 1`. -/
+theorem discountedMoveValue_lt_of_mean_lt [Finite V] {choice : G.PositionalStrategy}
+    {mean bias : V → ℝ} (h : IsMeanBias weight choice mean bias) {bound : ℝ}
+    (hbound : ∀ vertex, |bias vertex| ≤ bound) {discount : ℝ} (hpos : 0 < discount)
+    (hlt : discount < 1) {edge edge' : E}
+    (hclose : (1 - discount) * (|appraisal G weight mean bias edge -
+        appraisal G weight mean bias edge'| + 2 * bound + 1) <
+      mean (G.target edge) - mean (G.target edge')) :
+    choice.discountedMoveValue weight discount edge' <
+      choice.discountedMoveValue weight discount edge := by
+  have hbound0 : 0 ≤ bound := (abs_nonneg _).trans (hbound (G.target edge))
+  set K := |appraisal G weight mean bias edge - appraisal G weight mean bias edge'| +
+    2 * bound + 1
+  have hsub : 0 < 1 - discount := by linarith
+  rw [discountedMoveValue_eq (mean := mean) (bias := bias) hlt.ne,
+    discountedMoveValue_eq (mean := mean) (bias := bias) hlt.ne]
+  have hE := abs_le.1 (abs_mul_sub_mul_le hpos.le hlt.le
+    (abs_discountedValue_sub_le h hpos.le hlt hbound (G.target edge)) (hbound (G.target edge)))
+  have hE' := abs_le.1 (abs_mul_sub_mul_le hpos.le hlt.le
+    (abs_discountedValue_sub_le h hpos.le hlt hbound (G.target edge'))
+    (hbound (G.target edge')))
+  have hA := neg_abs_le (appraisal G weight mean bias edge - appraisal G weight mean bias edge')
+  have hbig : K < (mean (G.target edge) - mean (G.target edge')) / (1 - discount) := by
+    rw [lt_div_iff₀ hsub]
+    linarith
+  have hdiv : mean (G.target edge) / (1 - discount) - mean (G.target edge') / (1 - discount) =
+      (mean (G.target edge) - mean (G.target edge')) / (1 - discount) := by ring
+  linarith
+
+/-- **Targets in one basin: the explicit comparison.**  Let `M` bound the bias, and let the plays
+from the targets of `e` and `e'` meet after `m` and `n` moves.  If `e` has the larger appraisal,
+by a gap `g`, then `e` has the larger discounted value for every discount `0 < γ < 1` with
+`(1 - γ) (2 (m + n) M + 2M + 1) < g`. -/
+theorem discountedMoveValue_lt_of_sameBasin [Finite V] {choice : G.PositionalStrategy}
+    {mean bias : V → ℝ} (h : IsMeanBias weight choice mean bias) {bound : ℝ}
+    (hbound : ∀ vertex, |bias vertex| ≤ bound) {discount : ℝ} (hpos : 0 < discount)
+    (hlt : discount < 1) {edge edge' : E} {m n : ℕ}
+    (hmn : choice.next^[m] (G.target edge) = choice.next^[n] (G.target edge'))
+    (hclose : (1 - discount) * ((m + n : ℝ) * (2 * bound) + 2 * bound + 1) <
+      appraisal G weight mean bias edge - appraisal G weight mean bias edge') :
+    choice.discountedMoveValue weight discount edge' <
+      choice.discountedMoveValue weight discount edge := by
+  have hmean : mean (G.target edge) = mean (G.target edge') :=
+    h.mean_eq_of_sameBasin ⟨m, n, hmn⟩
+  have hsub : 0 < 1 - discount := by linarith
+  rw [discountedMoveValue_eq (mean := mean) (bias := bias) hlt.ne,
+    discountedMoveValue_eq (mean := mean) (bias := bias) hlt.ne, hmean]
+  have hD := abs_sub_discountedValue_sub_le h hpos.le hlt hbound hmn
+  rw [hmean] at hD
+  set X := choice.discountedValue weight discount (G.target edge) -
+    mean (G.target edge') / (1 - discount) - bias (G.target edge)
+  set X' := choice.discountedValue weight discount (G.target edge') -
+    mean (G.target edge') / (1 - discount) - bias (G.target edge')
+  have hγD : |discount * (X - X')| ≤ (m + n) * (2 * bound * (1 - discount)) := by
+    rw [abs_mul, abs_of_pos hpos]
+    exact (mul_le_of_le_one_left (abs_nonneg _) hlt.le).trans hD
+  have hx : |(1 - discount) * (bias (G.target edge) - bias (G.target edge'))| ≤
+      (1 - discount) * (2 * bound) := by
+    rw [abs_mul, abs_of_pos hsub]
+    gcongr
+    calc _ ≤ |bias (G.target edge)| + |bias (G.target edge')| := abs_sub _ _
+      _ ≤ bound + bound := add_le_add (hbound _) (hbound _)
+      _ = 2 * bound := by ring
+  have hexpand : (1 - discount) * ((m + n : ℝ) * (2 * bound) + 2 * bound + 1) =
+      (m + n) * (2 * bound * (1 - discount)) + (1 - discount) * (2 * bound) +
+        (1 - discount) := by ring
+  have e1 := abs_le.1 hγD
+  have e2 := abs_le.1 hx
+  have hring : discount * X - (1 - discount) * bias (G.target edge) -
+      (discount * X' - (1 - discount) * bias (G.target edge')) =
+      discount * (X - X') - (1 - discount) * (bias (G.target edge) -
+        bias (G.target edge')) := by ring
+  linarith
+
 /-- **Lexicographic domination decides the discounted comparison.**  If a move lexicographically
 dominates another for a mean–bias pair of a positional strategy, its discounted value is the
 larger one for every discount close enough to `1`. -/
@@ -292,72 +379,21 @@ theorem eventually_discountedMoveValue_lt [Finite V] {choice : G.PositionalStrat
   replace hbound : ∀ vertex, |bias vertex| ≤ bound := fun vertex => hbound ⟨vertex, rfl⟩
   have hbound0 : 0 ≤ bound := (abs_nonneg _).trans (hbound (G.target edge))
   rcases hlex with hmean | ⟨⟨m, n, hmn⟩, happ⟩
-  · -- The targets have different means: the term of order `1 / (1 - γ)` decides.
-    set K := |appraisal G weight mean bias edge - appraisal G weight mean bias edge'| +
+  · set K := |appraisal G weight mean bias edge - appraisal G weight mean bias edge'| +
       2 * bound + 1
     have hK : 0 < K := by positivity
-    have hgap : 0 < mean (G.target edge) - mean (G.target edge') := sub_pos.2 hmean
     refine eventually_nhdsLT_one (δ := (mean (G.target edge) - mean (G.target edge')) / K)
-      (div_pos hgap hK) fun discount hpos hclose hlt => ?_
-    have hsub : 0 < 1 - discount := by linarith
-    rw [discountedMoveValue_eq (mean := mean) (bias := bias) hlt.ne,
-      discountedMoveValue_eq (mean := mean) (bias := bias) hlt.ne]
-    have hE := abs_le.1 (abs_mul_sub_mul_le hpos.le hlt.le
-      (abs_discountedValue_sub_le h hpos.le hlt hbound (G.target edge)) (hbound (G.target edge)))
-    have hE' := abs_le.1 (abs_mul_sub_mul_le hpos.le hlt.le
-      (abs_discountedValue_sub_le h hpos.le hlt hbound (G.target edge'))
-      (hbound (G.target edge')))
-    have hA := neg_abs_le (appraisal G weight mean bias edge - appraisal G weight mean bias edge')
-    have hclose' : 1 - discount < (mean (G.target edge) - mean (G.target edge')) / K := by
-      linarith
-    rw [lt_div_iff₀ hK] at hclose'
-    have hbig : K < (mean (G.target edge) - mean (G.target edge')) / (1 - discount) := by
-      rw [lt_div_iff₀ hsub]
-      linarith
-    have hdiv : mean (G.target edge) / (1 - discount) - mean (G.target edge') / (1 - discount) =
-        (mean (G.target edge) - mean (G.target edge')) / (1 - discount) := by ring
+      (div_pos (sub_pos.2 hmean) hK) fun discount hpos hclose hlt => ?_
+    refine discountedMoveValue_lt_of_mean_lt h hbound hpos hlt ?_
+    rw [← lt_div_iff₀ hK]
     linarith
-  · -- The targets lie in one basin: the appraisals decide.
-    have hmean : mean (G.target edge) = mean (G.target edge') :=
-      h.mean_eq_of_sameBasin ⟨m, n, hmn⟩
-    have hgap : 0 < appraisal G weight mean bias edge - appraisal G weight mean bias edge' :=
-      sub_pos.2 happ
-    set C := (m + n : ℝ) * (2 * bound) + 2 * bound + 1
+  · set C := (m + n : ℝ) * (2 * bound) + 2 * bound + 1
     have hC : 0 < C := by positivity
     refine eventually_nhdsLT_one
       (δ := (appraisal G weight mean bias edge - appraisal G weight mean bias edge') / C)
-      (div_pos hgap hC) fun discount hpos hclose hlt => ?_
-    have hsub : 0 < 1 - discount := by linarith
-    rw [discountedMoveValue_eq (mean := mean) (bias := bias) hlt.ne,
-      discountedMoveValue_eq (mean := mean) (bias := bias) hlt.ne, hmean]
-    have hD := abs_sub_discountedValue_sub_le h hpos.le hlt hbound hmn
-    rw [hmean] at hD
-    set X := choice.discountedValue weight discount (G.target edge) -
-      mean (G.target edge') / (1 - discount) - bias (G.target edge)
-    set X' := choice.discountedValue weight discount (G.target edge') -
-      mean (G.target edge') / (1 - discount) - bias (G.target edge')
-    have hγD : |discount * (X - X')| ≤ (m + n) * (2 * bound * (1 - discount)) := by
-      rw [abs_mul, abs_of_pos hpos]
-      exact (mul_le_of_le_one_left (abs_nonneg _) hlt.le).trans hD
-    have hx : |(1 - discount) * (bias (G.target edge) - bias (G.target edge'))| ≤
-        (1 - discount) * (2 * bound) := by
-      rw [abs_mul, abs_of_pos hsub]
-      gcongr
-      calc _ ≤ |bias (G.target edge)| + |bias (G.target edge')| := abs_sub _ _
-        _ ≤ bound + bound := add_le_add (hbound _) (hbound _)
-        _ = 2 * bound := by ring
-    have hclose' : 1 - discount <
-        (appraisal G weight mean bias edge - appraisal G weight mean bias edge') / C := by
-      linarith
-    rw [lt_div_iff₀ hC] at hclose'
-    have hexpand : (1 - discount) * C = (m + n) * (2 * bound * (1 - discount)) +
-        (1 - discount) * (2 * bound) + (1 - discount) := by ring
-    have e1 := abs_le.1 hγD
-    have e2 := abs_le.1 hx
-    have hring : discount * X - (1 - discount) * bias (G.target edge) -
-        (discount * X' - (1 - discount) * bias (G.target edge')) =
-        discount * (X - X') - (1 - discount) * (bias (G.target edge) -
-          bias (G.target edge')) := by ring
+      (div_pos (sub_pos.2 happ) hC) fun discount hpos hclose hlt => ?_
+    refine discountedMoveValue_lt_of_sameBasin h hbound hpos hlt hmn ?_
+    rw [← lt_div_iff₀ hC]
     linarith
 
 /-- **Finitely many comparisons at once.**  For finitely many positional strategies with
@@ -385,6 +421,34 @@ theorem exists_forall_discountedMoveValue_lt [Finite V] {ι : Type*} [Finite ι]
     (Ioo_mem_nhdsLT zero_lt_one)).exists.imp fun _ hdiscount => ⟨hdiscount.2, hdiscount.1⟩
 
 /-! ### Lexicographic runs -/
+
+/-- **A run at one discount.**  Let `choice 0, …, choice n` be positional strategies, consecutive
+ones distinct, and let `0 < γ < 1` be a discount at which, for `t < n`, the move of
+`choice (t + 1)` at every vertex has a larger discounted value for `choice t` than every other move
+out of the vertex, and the move of `choice n` has the larger value for itself.  Then the strategies
+form a run of Howard's rule for the discounted problem with `n` forced steps, and no vertex has an
+improving move for `choice n`. -/
+theorem isRun_of_forall_discountedMoveValue_lt [Finite V] [Finite E]
+    {choice : ℕ → G.PositionalStrategy} {n : ℕ} {discount : ℝ} (hpos : 0 < discount)
+    (hlt : discount < 1)
+    (hcmp : ∀ t < n, ∀ edge, edge ≠ (choice (t + 1) (G.source edge)).1 →
+      (choice t).discountedMoveValue weight discount edge <
+        (choice t).discountedMoveValue weight discount (choice (t + 1) (G.source edge)).1)
+    (hstop : ∀ edge, edge ≠ (choice n (G.source edge)).1 →
+      (choice n).discountedMoveValue weight discount edge <
+        (choice n).discountedMoveValue weight discount (choice n (G.source edge)).1)
+    (hne : ∀ t < n, choice (t + 1) ≠ choice t) :
+    DiscountedHoward.IsRun weight discount choice n ∧
+      (∀ t < n, DiscountedHoward.IsForcedStep weight discount (choice t) (choice (t + 1))) ∧
+      ∀ vertex, ¬DiscountedHoward.HasImprovingMove weight discount (choice n) vertex := by
+  have habs : |discount| < 1 := by
+    rw [abs_of_pos hpos]
+    exact hlt
+  have hstep : ∀ t < n, DiscountedHoward.IsStep weight discount (choice t) (choice (t + 1)) ∧
+      DiscountedHoward.IsForcedStep weight discount (choice t) (choice (t + 1)) := fun t ht =>
+    DiscountedHoward.isStep_and_isForcedStep_of_forall_lt habs (hcmp t ht) (hne t ht)
+  exact ⟨fun t ht => (hstep t ht).1, fun t ht => (hstep t ht).2,
+    DiscountedHoward.not_hasImprovingMove_of_forall_lt habs hstop⟩
 
 /-- **Lexicographic runs are runs of Howard's rule for discounts close to `1`.**  Let
 `choice 0, …, choice n` be positional strategies with mean–bias pairs, consecutive ones distinct,
@@ -425,21 +489,13 @@ theorem eventually_isRun_of_lexDominates [Finite V] [Finite E]
         fun _ hlt _ => hlt
     · exact Eventually.of_forall fun _ hne' => absurd hne' hedge
   filter_upwards [eventually_all.2 hcmp, Ioo_mem_nhdsLT zero_lt_one] with discount hall hdiscount
-  have habs : |discount| < 1 := by
-    rw [abs_of_pos hdiscount.1]
-    exact hdiscount.2
-  have hstep : ∀ t < n, DiscountedHoward.IsStep weight discount (choice t) (choice (t + 1)) ∧
-      DiscountedHoward.IsForcedStep weight discount (choice t) (choice (t + 1)) := by
-    intro t ht
-    refine DiscountedHoward.isStep_and_isForcedStep_of_forall_lt habs (fun edge hedge => ?_)
-      (hne t ht)
-    have := hall (⟨t, by omega⟩, edge)
+  refine isRun_of_forall_discountedMoveValue_lt hdiscount.1 hdiscount.2 (fun t ht edge hedge => ?_)
+    (fun edge hedge => ?_) hne
+  · have := hall (⟨t, by omega⟩, edge)
     simp only [target, ite_eq_left ht] at this
     exact this hedge
-  refine ⟨fun t ht => (hstep t ht).1, fun t ht => (hstep t ht).2,
-    DiscountedHoward.not_hasImprovingMove_of_forall_lt habs fun edge hedge => ?_⟩
-  have := hall (⟨n, by omega⟩, edge)
-  simp only [target, lt_irrefl, ite_false] at this
-  exact this hedge
+  · have := hall (⟨n, by omega⟩, edge)
+    simp only [target, lt_irrefl, ite_false] at this
+    exact this hedge
 
 end Maths.HowardIteration

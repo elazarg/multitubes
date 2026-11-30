@@ -208,6 +208,7 @@ public import Maths.Networks.StrategyIteration.HowardGatedLexFinal
 public import Maths.Networks.StrategyIteration.HowardGatedLexTail
 public import Maths.Networks.StrategyIteration.HowardGatedLexRun
 public import Maths.Networks.StrategyIteration.HowardPerturbation
+public import Maths.Networks.StrategyIteration.HowardExplicit
 public import Maths.Networks.StrategyIteration.HowardGatedPerturbation
 public import Maths.Networks.StrategyIteration.HowardGatedStrategyIteration
 public import Maths.Networks.StrategyIteration.HowardGatedRun

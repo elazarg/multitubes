@@ -61,7 +61,8 @@ at every family the run visits (`Maths.Transport.IsHowardRule.chartRule_chartFam
 * `Maths.Transport.mobius_affineConjMatrix_mobiusChart`: **the conjugation identity**.
 * `Maths.Transport.exists_riccati_of_pos`: **the Riccati normal form**: a matrix with positive
   off-diagonal entries, a positive upper left entry and a positive determinant has the Möbius map
-  of a Riccati matrix `!![r g, r q; g, q + r]` with `g, q, r > 0`.
+  of a Riccati matrix `!![r g, r q; g, q + r]` with `g, q, r > 0`; rational when the matrix is
+  (`Maths.Transport.exists_rat_riccati_of_pos`).
 * `Maths.Transport.isNonnegMobius_affineConjMatrix`,
   `Maths.Transport.strictMonoOn_mobius_affineConjMatrix`,
   `Maths.Transport.strictConcaveOn_mobius_affineConjMatrix`, and
@@ -308,6 +309,53 @@ theorem exists_riccati_of_pos {M : Matrix (Fin 2) (Fin 2) ℝ} (h00 : 0 < M 0 0)
   change (A * x + B) / (C * x + D) =
     (r * (k * C) * x + r * (k * B / r)) / (k * C * x + (k * B / r + r))
   rw [e1, e2, mul_div_mul_left _ _ hk.ne']
+
+/-- **The Riccati normal form over the rationals.**  Under the hypotheses of
+`Maths.Transport.exists_riccati_of_pos`, if the entries are rational then so are `g`, `q` and
+`r`. -/
+theorem exists_rat_riccati_of_pos {M : Matrix (Fin 2) (Fin 2) ℝ}
+    (hrat : ∀ i j, ∃ x : ℚ, M i j = x) (h00 : 0 < M 0 0) (h01 : 0 < M 0 1) (h10 : 0 < M 1 0)
+    (hdet : M 0 1 * M 1 0 < M 0 0 * M 1 1) :
+    ∃ g q r : ℚ, 0 < g ∧ 0 < q ∧ 0 < r ∧
+      mobius M = mobius !![(r : ℝ) * g, r * q; g, q + r] := by
+  obtain ⟨A, hA⟩ := hrat 0 0
+  obtain ⟨B, hB⟩ := hrat 0 1
+  obtain ⟨C, hC⟩ := hrat 1 0
+  obtain ⟨D, hD⟩ := hrat 1 1
+  rw [hA] at h00
+  rw [hB] at h01
+  rw [hC] at h10
+  rw [hA, hB, hC, hD] at hdet
+  have hA0 : 0 < A := by exact_mod_cast h00
+  have hB0 : 0 < B := by exact_mod_cast h01
+  have hC0 : 0 < C := by exact_mod_cast h10
+  have hdet' : B * C < A * D := by exact_mod_cast hdet
+  set r : ℚ := A / C with hr_def
+  have hr : 0 < r := div_pos hA0 hC0
+  have hrC : r * C = A := div_mul_cancel₀ A hC0.ne'
+  have hDr : 0 < D - B / r := by
+    rw [hr_def, div_div_eq_mul_div, sub_pos, div_lt_iff₀ hA0]
+    linarith
+  set k : ℚ := r / (D - B / r) with hk_def
+  have hk : 0 < k := div_pos hr hDr
+  have hkr : k * (D - B / r) = r := div_mul_cancel₀ r hDr.ne'
+  refine ⟨k * C, k * B / r, r, mul_pos hk hC0, div_pos (mul_pos hk hB0) hr, hr,
+    funext fun x => ?_⟩
+  have hrC' : (r : ℝ) * C = A := by exact_mod_cast hrC
+  have hkr' : (k : ℝ) * (D - B / r) = r := by exact_mod_cast hkr
+  have hr' : (r : ℝ) ≠ 0 := by exact_mod_cast hr.ne'
+  have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast hk.ne'
+  have e1 : (r : ℝ) * ((k * C : ℚ) : ℝ) * x + r * ((k * B / r : ℚ) : ℝ) = k * (A * x + B) := by
+    push_cast
+    rw [← hrC']
+    field_simp
+  have e2 : ((k * C : ℚ) : ℝ) * x + ((k * B / r : ℚ) : ℝ) + r = k * (C * x + D) := by
+    push_cast
+    linear_combination (-1 : ℝ) * hkr'
+  change (M 0 0 * x + M 0 1) / (M 1 0 * x + M 1 1) =
+    ((r : ℝ) * ((k * C : ℚ) : ℝ) * x + r * ((k * B / r : ℚ) : ℝ)) /
+      (((k * C : ℚ) : ℝ) * x + (((k * B / r : ℚ) : ℝ) + r))
+  rw [hA, hB, hC, hD, e1, ← add_assoc, e2, mul_div_mul_left _ _ hk']
 
 /-! ### The chart on `[0, ∞]` -/
 
