@@ -23,6 +23,7 @@ odds.
 | [Two-player recovery](algorithms/minmax-recovery.md) | Certify a two-player Riccati or interference equilibrium by substitution, and recover it exactly from any sufficiently accurate approximation; with a claimed polynomial fixed-point solver, compute it in polynomial time. |
 | [Two-player strong polynomiality](algorithms/minmax-strong-polynomiality.md) | Given a polynomial-time mean-payoff game solver, compute a two-player Riccati or interference equilibrium exactly, infinite values included, with a number of operations polynomial in the network's size alone (a written proof, checked computationally; its lemmas are in Lean). |
 | [Min-max sensitivity](algorithms/minmax-sensitivity.md) | Compute exact one-sided derivatives, to any order, of a two-player Riccati or interference equilibrium in a parameter. |
+| [New edges under a cap](algorithms/edge-retuning.md) | Decide which new edges into one vertex keep a cap on the least fixed point, all candidates at once with one shared witness, for monotone subhomogeneous maps such as Möbius maps. |
 
 Each note gives the commands that run its Python implementation and its checks from the
 [`algorithms`](algorithms/) directory. [RESULTS.md](../../RESULTS.md) states the results these

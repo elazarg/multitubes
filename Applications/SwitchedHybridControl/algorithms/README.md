@@ -45,6 +45,8 @@ $\beta_i\le T-\gamma_i Y_{u_i}(T)$. Necessity holds for each candidate, and the 
 
 The endpoint test includes every candidate for which $\gamma_i$ times the largest original $h\to u_i$ path gain is at most one. This sufficient condition can use the old return path rather than the maximum single edge gain. The endpoint test can be strictly more permissive. For example, take original paths with transfers $t/2-1$ and $3t/10$ from $h$ to $u$, and $T=5$. Both arrive with value $3/2$, so the left slope is $3/10$. Candidate gain $3$ passes the exact test even though it exceeds the largest-return-gain criterion. In contrast, with just $t/2-1$ and $T=10$, candidate gain $3$ has optimum offset $2$ at $t=2$, while the endpoint value is $-2$.
 
+For base maps and candidates that are subhomogeneous, such as affine maps with nonnegative shifts in the original radii or Möbius maps, the same two passes are exact for every candidate gain, by a scaling argument proved in Lean ([new edges under a cap](../../Networks/algorithms/edge-retuning.md)). The gain range above comes from the normalized arcs, whose shifts are negative.
+
 Different queried heads can interact. Even with no original edges and two unit budgets, the two opposite candidate arcs with gain $1/2$ and offset $3/4$ are individually feasible and jointly infeasible. Independent profiles answer independent what-if queries or batches whose additions share a head.
 
 ## Certificates

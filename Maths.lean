@@ -153,6 +153,7 @@ public import Maths.Networks.MobiusSelection
 public import Maths.Networks.ConcaveSelection
 public import Maths.Networks.BackwardRelaxation
 public import Maths.Networks.SubhomogeneousNetwork
+public import Maths.Networks.EdgeRetuning
 public import Maths.Networks.ConcaveDynamics
 public import Maths.Networks.ConcaveGenerators
 public import Maths.Networks.MinMaxGerm

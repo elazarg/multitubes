@@ -64,6 +64,8 @@ file maps them to the canonical term and the module that develops it.
 | laxification | The graph and transport that turn a mixed section into an all-lax one. | adjoint reversal, as a name for the construction |
 | path closure | The join over all walks of transported lower data (`pathClosure`, `maxIncomingWeight`). | path envelope |
 | least lax majorant | The least lax section above given lower data (`leastLaxMajorant`). | |
+| capped lax majorant | A lax section between the lower data and a cap (`cappedLaxMajorants`); one exists exactly when the least lax majorant meets the cap. | |
+| entry bound, entry witness | The largest value at a vertex of a capped lax majorant (`entryBound`), and the least lax majorant with the lower data there raised to it (`entryWitness`), which decides every new edge into that vertex at once. | |
 | Bellman operator | `lower ⊔ incomingSup` (`bellman`). | |
 | tight edge | An edge whose edge map carries the source value of a family exactly to its target value (`IsTightAt`). A *tight closed walk* has only tight edges; its base is a tight cycle vertex (`IsTightCycleVertex`). | critical edge, outside the critical graph of a cycle mean |
 | filtered closure | The join of transported lower data over walks of weight at most a bound (`filteredClosure`); its lax-section form uses the *graded transport* (`graded`). | cost closure |
@@ -229,6 +231,7 @@ Domain readings in the application packages are collected in
 | Dijkstra's algorithm, Knuth's generalization, greedy closure | filtered closure, accepted generator | [`Multitubes/FilteredClosure`](Maths/Multitubes/FilteredClosure.lean) |
 | distinguishing word, automaton equivalence counterexample | witness, filtered closure | [`Multitubes/CheapestWitness`](Maths/Multitubes/CheapestWitness.lean) |
 | echo chamber, circular endorsement, extinction and persistence states | activation generator, activated fixed point, activating closed walk | [`Networks/ConcaveSelection`](Maths/Networks/ConcaveSelection.lean) |
+| edge retuning, feedback margin, what-if analysis of new edges | entry bound, entry witness, capped lax majorant | [`Networks/EdgeRetuning`](Maths/Networks/EdgeRetuning.lean) |
 | Euler circuit, Hierholzer | Eulerian trail | [`Graph/EulerianTrail`](Maths/Graph/EulerianTrail.lean) |
 | exponential stability, rate of convergence, linearization of the Bellman operator | exponentially stable, multiplier, linear edge, Hölder edge, left derivative | [`Networks/Linearization`](Maths/Networks/Linearization.lean), [`Networks/ConcaveLinearization`](Maths/Networks/ConcaveLinearization.lean) |
 | Farkas lemma, Fourier-Motzkin, infeasibility certificate | Farkas certificate, theorem of the alternative | [`LinearProgramming/FourierMotzkin`](Maths/LinearProgramming/FourierMotzkin.lean), [`FiniteInequality/Basic`](Maths/LinearProgramming/FiniteInequality/Basic.lean) |
