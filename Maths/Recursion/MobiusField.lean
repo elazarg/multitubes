@@ -68,6 +68,9 @@ rationalizing would square it at every step.
   a root of one with coefficients at most `6 K² B`, for entries at most `K`.
 * `Maths.MobiusField.IsQuadRoot.exists_eq`: such a root is `(u + v √D) / w` with integers of the
   same size.
+* `Maths.MobiusField.isQuadRoot_or_mobius_eq_of_mobius_eq` and
+  `Maths.MobiusField.exists_eq_of_mobius_eq`: **two integer Möbius maps with entries at most `H`
+  that differ somewhere cross only at roots of height `4 H²`**.
 
 ## Tags
 
@@ -479,6 +482,94 @@ theorem IsQuadRoot.exists_eq {B : ℕ} {x : ℝ} (hx : IsQuadRoot B x) :
       push_cast
       field_simp
       ring
+
+/-- **Crossings of two integer Möbius maps.**  Let `M` and `M'` have integer entries of absolute
+value at most `H`, with denominators not vanishing at `x`.  If their maps agree at `x`, then
+either `x` is a root of height `4 H²`, of the cross-multiplied quadratic
+`(a c' - a' c) x² + (a d' + b c' - a' d - b' c) x + (b d' - b' d)`, or that quadratic is zero and
+the two maps agree wherever both denominators are nonzero. -/
+theorem isQuadRoot_or_mobius_eq_of_mobius_eq {H : ℕ} {M M' : Matrix (Fin 2) (Fin 2) ℝ}
+    (hM : ∀ i j, ∃ z : ℤ, M i j = z ∧ |z| ≤ H) (hM' : ∀ i j, ∃ z : ℤ, M' i j = z ∧ |z| ≤ H)
+    {x : ℝ} (hden : M 1 0 * x + M 1 1 ≠ 0) (hden' : M' 1 0 * x + M' 1 1 ≠ 0)
+    (heq : mobius M x = mobius M' x) :
+    IsQuadRoot (4 * H ^ 2) x ∨ ∀ y, M 1 0 * y + M 1 1 ≠ 0 → M' 1 0 * y + M' 1 1 ≠ 0 →
+      mobius M y = mobius M' y := by
+  obtain ⟨a, ha, hab⟩ := hM 0 0
+  obtain ⟨b, hb, hbb⟩ := hM 0 1
+  obtain ⟨c, hc, hcb⟩ := hM 1 0
+  obtain ⟨d, hd, hdb⟩ := hM 1 1
+  obtain ⟨a', ha', hab'⟩ := hM' 0 0
+  obtain ⟨b', hb', hbb'⟩ := hM' 0 1
+  obtain ⟨c', hc', hcb'⟩ := hM' 1 0
+  obtain ⟨d', hd', hdb'⟩ := hM' 1 1
+  -- the cross-multiplied quadratic vanishes exactly where the maps agree
+  have hcross : ∀ y, M 1 0 * y + M 1 1 ≠ 0 → M' 1 0 * y + M' 1 1 ≠ 0 →
+      (mobius M y = mobius M' y ↔
+        ((a * c' - a' * c : ℤ) : ℝ) * y ^ 2 + ((a * d' + b * c' - a' * d - b' * c : ℤ) : ℝ) * y +
+          ((b * d' - b' * d : ℤ) : ℝ) = 0) := by
+    intro y h1 h2
+    rw [mobius, mobius, div_eq_div_iff h1 h2, ha, hb, hc, hd, ha', hb', hc', hd']
+    push_cast
+    constructor <;> intro h <;> linear_combination h
+  by_cases hzero : a * c' - a' * c = 0 ∧ a * d' + b * c' - a' * d - b' * c = 0 ∧
+      b * d' - b' * d = 0
+  · right
+    intro y h1 h2
+    rw [hcross y h1 h2, hzero.1, hzero.2.1, hzero.2.2]
+    simp
+  · left
+    have hH : (0 : ℤ) ≤ H := by positivity
+    have hp : ∀ {u v : ℤ}, |u| ≤ H → |v| ≤ H → |u * v| ≤ (H : ℤ) ^ 2 := fun hu hv => by
+      rw [abs_mul, sq]
+      exact mul_le_mul hu hv (abs_nonneg _) hH
+    have h2 : ∀ {u v w z : ℤ}, |u| ≤ H → |v| ≤ H → |w| ≤ H → |z| ≤ H →
+        |u * v - w * z| ≤ ((4 * H ^ 2 : ℕ) : ℤ) := by
+      intro u v w z hu hv hw hz
+      have g1 := abs_sub (u * v) (w * z)
+      have g2 := hp hu hv
+      have g3 := hp hw hz
+      push_cast
+      nlinarith [sq_nonneg (H : ℤ)]
+    have h4 : |a * d' + b * c' - a' * d - b' * c| ≤ ((4 * H ^ 2 : ℕ) : ℤ) := by
+      have e1 := hp hab hdb'
+      have e2 := hp hbb hcb'
+      have e3 := hp hab' hdb
+      have e4 := hp hbb' hcb
+      have g1 := abs_add_le (a * d' + b * c' + -(a' * d)) (-(b' * c))
+      have g2 := abs_add_le (a * d' + b * c') (-(a' * d))
+      have g3 := abs_add_le (a * d') (b * c')
+      rw [abs_neg] at g1 g2
+      have hring : a * d' + b * c' - a' * d - b' * c =
+          a * d' + b * c' + -(a' * d) + -(b' * c) := by ring
+      rw [hring]
+      push_cast
+      linarith
+    refine ⟨a * c' - a' * c, a * d' + b * c' - a' * d - b' * c, b * d' - b' * d, ?_,
+      h2 hab hcb' hab' hcb, h4, h2 hbb hdb' hbb' hdb, (hcross x hden hden').1 heq⟩
+    by_contra hne
+    push Not at hne
+    exact hzero hne
+
+/-- **The quadratic formula with heights for crossings.**  Under the hypotheses of
+`Maths.MobiusField.isQuadRoot_or_mobius_eq_of_mobius_eq`, a crossing of two maps that differ
+somewhere is `(u + v √D) / w` with integers `|u| ≤ 4H²`, `|v| ≤ 1`, `0 < |w| ≤ 8H²` and
+`0 ≤ D ≤ 80 H⁴`. -/
+theorem exists_eq_of_mobius_eq {H : ℕ} {M M' : Matrix (Fin 2) (Fin 2) ℝ}
+    (hM : ∀ i j, ∃ z : ℤ, M i j = z ∧ |z| ≤ H) (hM' : ∀ i j, ∃ z : ℤ, M' i j = z ∧ |z| ≤ H)
+    {x : ℝ} (hden : M 1 0 * x + M 1 1 ≠ 0) (hden' : M' 1 0 * x + M' 1 1 ≠ 0)
+    (heq : mobius M x = mobius M' x)
+    (hne : ∃ y, M 1 0 * y + M 1 1 ≠ 0 ∧ M' 1 0 * y + M' 1 1 ≠ 0 ∧ mobius M y ≠ mobius M' y) :
+    ∃ u v w D : ℤ, w ≠ 0 ∧ |u| ≤ 4 * H ^ 2 ∧ |v| ≤ 1 ∧ |w| ≤ 8 * H ^ 2 ∧ 0 ≤ D ∧
+      D ≤ 80 * H ^ 4 ∧ x = (u + v * √(D : ℝ)) / w := by
+  rcases isQuadRoot_or_mobius_eq_of_mobius_eq hM hM' hden hden' heq with hroot | hall
+  · obtain ⟨u, v, w, D, hw, hu, hv, hwb, hD0, hD, hx⟩ := hroot.exists_eq
+    refine ⟨u, v, w, D, hw, by exact_mod_cast hu, hv, ?_, hD0, ?_, hx⟩
+    · calc |w| ≤ 2 * ((4 * H ^ 2 : ℕ) : ℤ) := hwb
+        _ = 8 * (H : ℤ) ^ 2 := by push_cast; ring
+    · calc D ≤ 5 * ((4 * H ^ 2 : ℕ) : ℤ) ^ 2 := hD
+        _ = 80 * (H : ℤ) ^ 4 := by push_cast; ring
+  · obtain ⟨y, h1, h2, hy⟩ := hne
+    exact absurd (hall y h1 h2) hy
 
 end Maths.MobiusField
 

@@ -37,12 +37,19 @@ at most `n` edges.
   integer entries are at most `(2K)^k` (`Maths.Transport.exists_int_walkLabel`).
 
 The same edge bound applies to any integer matrix with entries at most `K`, in particular to the
-adjugate of an edge matrix, which inverts its Möbius map.
+adjugate of an edge matrix, which inverts its Möbius map.  Comparisons of such maps have bounded
+crossings too: two integer Möbius maps with entries at most `H` agree only at roots of the
+cross-multiplied quadratic, of height `4 H²`
+(`Maths.MobiusField.isQuadRoot_or_mobius_eq_of_mobius_eq`), unless they agree
+everywhere; for walk labels along at most `k` edges, `H = (2K)^k`
+(`Maths.Transport.isQuadRoot_or_mobius_walkLabel_eq`).
 
 ## Main results
 
 * `Maths.Transport.exists_int_walkLabel`: the walk label of integer matrices with entries at most
   `K` along `k` edges has integer entries at most `(2K)^k`.
+* `Maths.Transport.isQuadRoot_or_mobius_walkLabel_eq`: **the maps of two walk labels along at
+  most `k` edges cross only at roots of height `4 (2K)^(2k)`**, unless they agree.
 * `Maths.Transport.isQuadRoot_toReal_mobiusExt`: the extension of an integer Möbius map
   multiplies heights by at most `6 K²`.
 * `Maths.Transport.isQuadRoot_toReal_clampedMobius_edgeMap` and
@@ -100,6 +107,34 @@ theorem exists_int_walkLabel (hMint : ∀ edge i j, ∃ z : ℤ, M edge i j = z 
         _ ≤ K * (2 * K : ℤ) ^ walk.length + K * (2 * K : ℤ) ^ walk.length := by
             gcongr
         _ = (2 * K : ℤ) ^ (walk.length + 1) := by ring
+
+/-- **Crossings of walk labels.**  Let the matrices have integer entries at most `K ≥ 1`, and let
+two walks have at most `k` edges.  Where the maps of their walk labels agree, with nonzero
+denominators, either the point is a root of height `4 (2K)^(2k)`, or the two maps agree wherever
+both denominators are nonzero.  The same holds for the adjugates of the matrices, whose entries
+are those of the matrices up to sign and order. -/
+theorem isQuadRoot_or_mobius_walkLabel_eq (hMint : ∀ edge i j, ∃ z : ℤ, M edge i j = z ∧ |z| ≤ K)
+    (hK : 1 ≤ K) {k : ℕ} {start finish start' finish' : V} (walk : G.Walk start finish)
+    (walk' : G.Walk start' finish') (hlen : walk.length ≤ k) (hlen' : walk'.length ≤ k) {x : ℝ}
+    (hden : walkLabel M walk 1 0 * x + walkLabel M walk 1 1 ≠ 0)
+    (hden' : walkLabel M walk' 1 0 * x + walkLabel M walk' 1 1 ≠ 0)
+    (heq : mobius (walkLabel M walk) x = mobius (walkLabel M walk') x) :
+    IsQuadRoot (4 * ((2 * K) ^ k) ^ 2) x ∨
+      ∀ y, walkLabel M walk 1 0 * y + walkLabel M walk 1 1 ≠ 0 →
+      walkLabel M walk' 1 0 * y + walkLabel M walk' 1 1 ≠ 0 →
+        mobius (walkLabel M walk) y = mobius (walkLabel M walk') y := by
+  have h2K : (1 : ℤ) ≤ 2 * K := by
+    have : (1 : ℤ) ≤ K := by exact_mod_cast hK
+    linarith
+  have hbound : ∀ {s f : V} (w : G.Walk s f), w.length ≤ k →
+      ∀ i j, ∃ z : ℤ, walkLabel M w i j = z ∧ |z| ≤ (((2 * K) ^ k : ℕ) : ℤ) := by
+    intro s f w hw i j
+    obtain ⟨z, hz, hzb⟩ := exists_int_walkLabel hMint w i j
+    refine ⟨z, hz, hzb.trans ?_⟩
+    push_cast
+    exact pow_le_pow_right₀ h2K hw
+  exact isQuadRoot_or_mobius_eq_of_mobius_eq (hbound walk hlen) (hbound walk' hlen') hden hden'
+    heq
 
 /-- `B ≤ 6 K² B` for `K ≥ 1`. -/
 theorem le_six_mul_sq_mul (hK : 1 ≤ K) : B ≤ 6 * K ^ 2 * B :=
