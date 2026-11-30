@@ -34,9 +34,20 @@ rational, and `(p + q √r)⁻¹ = (p - q √r) / (p² - q² r)` unless `p² = q
 `a x² + b x + c` other than the zero polynomial lies in `ℚ(√(b² - 4ac))`, by the quadratic
 formula.
 
+**Heights.**  Call `x` a root of height `B` when `a x² + b x + c = 0` for integers, not all zero,
+of absolute value at most `B` (`Maths.MobiusField.IsQuadRoot`).  For an integer matrix with
+entries at most `K` and nonzero determinant, `y = mobius M x` satisfies the pulled-back quadratic
+`a (m₁₁ y - m₀₁)² + b (m₁₁ y - m₀₁)(m₀₀ - m₁₀ y) + c (m₀₀ - m₁₀ y)²`, which is not zero because
+the substitution is invertible, and its coefficients are at most `6 K² B`; for a vanishing
+determinant `y` is a ratio of two entries.  So along a walk of `k` integer Möbius maps the height
+is multiplied by at most `(6 K²)^k`, linear in `k` in bits, where composing first and then
+rationalizing would square it at every step.
+
 ## Main definitions
 
 * `Maths.MobiusField.quadraticSurds`: the field `ℚ(√r)` of the reals `p + q √r`.
+* `Maths.MobiusField.IsQuadRoot`: a root of a nonzero integer quadratic with bounded
+  coefficients.
 
 ## Main results
 
@@ -52,6 +63,11 @@ formula.
 * `Maths.MobiusField.mobius_mem_quadraticSurds`: rational Möbius maps preserve `ℚ(√r)`.
 * `Maths.MobiusField.mem_quadraticSurds_of_quadratic`: a real root of a nonzero rational quadratic
   lies in `ℚ(√r)`, with `r` its discriminant.
+* `Maths.MobiusField.IsQuadRoot.map_mobius`: **heights grow by a constant factor** under an integer
+  Möbius map: the image of a root of a nonzero integer quadratic with coefficients at most `B` is
+  a root of one with coefficients at most `6 K² B`, for entries at most `K`.
+* `Maths.MobiusField.IsQuadRoot.exists_eq`: such a root is `(u + v √D) / w` with integers of the
+  same size.
 
 ## Tags
 
@@ -246,6 +262,220 @@ theorem mem_quadraticSurds_of_quadratic {a b c : ℚ} (habc : a ≠ 0 ∨ b ≠ 
       ring
     · refine ⟨-b / (2 * a), -1 / (2 * a), ?_⟩
       rw [abs_of_nonpos hs]
+      push_cast
+      field_simp
+      ring
+
+/-! ### Heights of quadratic roots -/
+
+/-- `x` is a root of a nonzero integer quadratic `a x² + b x + c` with `|a|, |b|, |c| ≤ B`. -/
+def IsQuadRoot (B : ℕ) (x : ℝ) : Prop :=
+  ∃ a b c : ℤ, (a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) ∧ |a| ≤ B ∧ |b| ≤ B ∧ |c| ≤ B ∧
+    (a : ℝ) * x ^ 2 + b * x + c = 0
+
+/-- A root of height `B` has every larger height. -/
+theorem IsQuadRoot.mono {B B' : ℕ} (hB : B ≤ B') {x : ℝ} (hx : IsQuadRoot B x) :
+    IsQuadRoot B' x := by
+  obtain ⟨a, b, c, hne, ha, hb, hc, h⟩ := hx
+  have : (B : ℤ) ≤ B' := by exact_mod_cast hB
+  exact ⟨a, b, c, hne, ha.trans this, hb.trans this, hc.trans this, h⟩
+
+/-- A fraction `p / s` with `|p|, |s| ≤ B` is a root of height `B`. -/
+theorem isQuadRoot_div {B : ℕ} {p s : ℤ} (hs : s ≠ 0) (hp : |p| ≤ B) (hsB : |s| ≤ B) :
+    IsQuadRoot B ((p : ℝ) / s) := by
+  have hs' : (s : ℝ) ≠ 0 := by exact_mod_cast hs
+  refine ⟨0, s, -p, Or.inr (Or.inl hs), by simp, hsB, by simpa using hp, ?_⟩
+  push_cast
+  field_simp
+  ring
+
+/-- Zero is a root of height `1`. -/
+theorem isQuadRoot_zero {B : ℕ} (hB : 1 ≤ B) : IsQuadRoot B 0 := by
+  simpa using isQuadRoot_div (p := 0) (s := 1) one_ne_zero (by simp) (by simpa using hB)
+
+/-- A product of three integers bounded by `B`, `K` and `K` is bounded by `B K²`. -/
+theorem abs_mul_mul_le {B K : ℕ} {x y z : ℤ} (hx : |x| ≤ B) (hy : |y| ≤ K) (hz : |z| ≤ K) :
+    |x * y * z| ≤ B * K ^ 2 := by
+  rw [abs_mul, abs_mul, sq]
+  have h0 : (0 : ℤ) ≤ K := by positivity
+  calc |x| * |y| * |z| ≤ B * K * K := by
+        gcongr
+    _ = B * (K * K) := by ring
+
+/-- **Heights under an integer Möbius map.**  Let `M` have integer entries of absolute value at
+most `K ≥ 1`, and let its denominator not vanish at `x`.  If `x` is a root of height `B`, then
+`mobius M x` is a root of height `6 K² B`. -/
+theorem IsQuadRoot.map_mobius {K B : ℕ} (hK : 1 ≤ K) (hB : 1 ≤ B)
+    (hM : ∀ i j, ∃ z : ℤ, M i j = z ∧ |z| ≤ K) {x : ℝ} (hden : M 1 0 * x + M 1 1 ≠ 0)
+    (hx : IsQuadRoot B x) : IsQuadRoot (6 * K ^ 2 * B) (mobius M x) := by
+  obtain ⟨m00, hm00, hb00⟩ := hM 0 0
+  obtain ⟨m01, hm01, hb01⟩ := hM 0 1
+  obtain ⟨m10, hm10, hb10⟩ := hM 1 0
+  obtain ⟨m11, hm11, hb11⟩ := hM 1 1
+  obtain ⟨a, b, c, hne, ha, hb, hc, hroot⟩ := hx
+  have hKB : K ≤ 6 * K ^ 2 * B := by nlinarith
+  set y := mobius M x with hydef
+  rw [hm10, hm11] at hden
+  have hy : y * ((m10 : ℝ) * x + m11) = m00 * x + m01 := by
+    rw [hydef, mobius, hm00, hm01, hm10, hm11, div_mul_cancel₀ _ hden]
+  by_cases hdet : m00 * m11 - m01 * m10 = 0
+  · -- a vanishing determinant: `y` is a ratio of two entries
+    have hdet' : (m00 : ℝ) * m11 = m01 * m10 := by
+      have : ((m00 * m11 - m01 * m10 : ℤ) : ℝ) = 0 := by exact_mod_cast hdet
+      push_cast at this
+      linarith
+    by_cases h10 : m10 = 0
+    · have h11 : (m11 : ℝ) ≠ 0 := by simpa [h10] using hden
+      have h00 : (m00 : ℝ) = 0 := by
+        have : (m00 : ℝ) * m11 = 0 := by rw [hdet']; simp [h10]
+        exact (mul_eq_zero.1 this).resolve_right h11
+      have hyv : y = (m01 : ℝ) / m11 := by
+        rw [eq_div_iff h11]
+        have := hy
+        rw [show ((m10 : ℤ) : ℝ) = 0 by exact_mod_cast h10, h00] at this
+        linarith
+      rw [hyv]
+      exact (isQuadRoot_div (by exact_mod_cast h11) hb01 hb11).mono hKB
+    · have h10' : (m10 : ℝ) ≠ 0 := by exact_mod_cast h10
+      have hyv : y = (m00 : ℝ) / m10 := by
+        rw [eq_div_iff h10']
+        have h := hy
+        have key : (y * m10 - m00) * ((m10 : ℝ) * x + m11) = 0 := by
+          linear_combination (m10 : ℝ) * h - hdet'
+        exact sub_eq_zero.1 ((mul_eq_zero.1 key).resolve_right hden)
+      rw [hyv]
+      exact (isQuadRoot_div h10 hb00 hb10).mono hKB
+  · -- the pulled-back quadratic
+    have hdetR : (m00 : ℝ) * m11 - m01 * m10 ≠ 0 := by exact_mod_cast hdet
+    have hxt : x * ((m00 : ℝ) - m10 * y) = m11 * y - m01 := by linear_combination -hy
+    have ht : (m00 : ℝ) - m10 * y ≠ 0 := by
+      intro ht
+      apply hdetR
+      rw [ht, mul_zero] at hxt
+      linear_combination (m11 : ℝ) * ht - (m10 : ℝ) * hxt
+    obtain ⟨A, hA⟩ : ∃ A : ℤ, A = a * m11 ^ 2 - b * m11 * m10 + c * m10 ^ 2 := ⟨_, rfl⟩
+    obtain ⟨B', hB'⟩ : ∃ B' : ℤ,
+        B' = -2 * a * m11 * m01 + b * (m11 * m00 + m01 * m10) - 2 * c * m00 * m10 := ⟨_, rfl⟩
+    obtain ⟨C, hC⟩ : ∃ C : ℤ, C = a * m01 ^ 2 - b * m01 * m00 + c * m00 ^ 2 := ⟨_, rfl⟩
+    have hBK : (0 : ℤ) ≤ B * K ^ 2 := by positivity
+    have hsq : ∀ {u v : ℤ} {U : ℕ}, |u| ≤ U → |v| ≤ K → |u * v ^ 2| ≤ U * K ^ 2 :=
+      fun hu hv => by rw [sq, ← mul_assoc]; exact abs_mul_mul_le hu hv hv
+    have hAb : |A| ≤ 6 * K ^ 2 * B := by
+      have h1 := hsq ha hb11
+      have h2 := abs_mul_mul_le hb hb11 hb10
+      have h3 := hsq hc hb10
+      have h4 := abs_add_le (a * m11 ^ 2 + -(b * m11 * m10)) (c * m10 ^ 2)
+      have h5 := abs_add_le (a * m11 ^ 2) (-(b * m11 * m10))
+      rw [abs_neg] at h5
+      rw [hA, show a * m11 ^ 2 - b * m11 * m10 + c * m10 ^ 2 =
+        a * m11 ^ 2 + -(b * m11 * m10) + c * m10 ^ 2 by ring]
+      linarith
+    have hCb : |C| ≤ 6 * K ^ 2 * B := by
+      have h1 := hsq ha hb01
+      have h2 := abs_mul_mul_le hb hb01 hb00
+      have h3 := hsq hc hb00
+      have h4 := abs_add_le (a * m01 ^ 2 + -(b * m01 * m00)) (c * m00 ^ 2)
+      have h5 := abs_add_le (a * m01 ^ 2) (-(b * m01 * m00))
+      rw [abs_neg] at h5
+      rw [hC, show a * m01 ^ 2 - b * m01 * m00 + c * m00 ^ 2 =
+        a * m01 ^ 2 + -(b * m01 * m00) + c * m00 ^ 2 by ring]
+      linarith
+    have hBb : |B'| ≤ 6 * K ^ 2 * B := by
+      have h1 := abs_mul_mul_le ha hb11 hb01
+      have h2 := abs_mul_mul_le hb hb11 hb00
+      have h3 := abs_mul_mul_le hb hb01 hb10
+      have h4 := abs_mul_mul_le hc hb00 hb10
+      have e : B' = -(2 * (a * m11 * m01)) + (b * m11 * m00 + b * m01 * m10) +
+          -(2 * (c * m00 * m10)) := by rw [hB']; ring
+      have g1 := abs_add_le (-(2 * (a * m11 * m01)) + (b * m11 * m00 + b * m01 * m10))
+        (-(2 * (c * m00 * m10)))
+      have g2 := abs_add_le (-(2 * (a * m11 * m01))) (b * m11 * m00 + b * m01 * m10)
+      have g3 := abs_add_le (b * m11 * m00) (b * m01 * m10)
+      rw [abs_neg, abs_mul] at g1 g2
+      simp only [abs_two] at g1 g2
+      rw [e]
+      linarith
+    refine ⟨A, B', C, ?_, hAb, hBb, hCb, ?_⟩
+    · by_contra hzero
+      push Not at hzero
+      obtain ⟨hA0, hB0, hC0⟩ := hzero
+      have hdet2 : (m00 * m11 - m01 * m10) ^ 2 ≠ 0 := pow_ne_zero 2 hdet
+      have e1 : (m00 * m11 - m01 * m10) ^ 2 * a =
+          A * m00 ^ 2 + B' * m00 * m10 + C * m10 ^ 2 := by
+        rw [hA, hB', hC]; ring
+      have e2 : (m00 * m11 - m01 * m10) ^ 2 * c =
+          A * m01 ^ 2 + B' * m01 * m11 + C * m11 ^ 2 := by
+        rw [hA, hB', hC]; ring
+      have e3 : (m00 * m11 - m01 * m10) ^ 2 * (a + b + c) =
+          A * (m00 + m01) ^ 2 + B' * (m00 + m01) * (m10 + m11) + C * (m10 + m11) ^ 2 := by
+        rw [hA, hB', hC]; ring
+      rw [hA0, hB0, hC0] at e1 e2 e3
+      simp only [zero_mul, add_zero, mul_eq_zero, hdet2, false_or] at e1 e2 e3
+      rcases hne with h | h | h
+      · exact h e1
+      · exact h (by linarith)
+      · exact h e2
+    · have key : (A : ℝ) * y ^ 2 + B' * y + C =
+          ((m00 : ℝ) - m10 * y) ^ 2 * ((a : ℝ) * x ^ 2 + b * x + c) := by
+        have : ((m00 : ℝ) - m10 * y) ^ 2 * ((a : ℝ) * x ^ 2 + b * x + c) =
+            a * (x * (m00 - m10 * y)) ^ 2 + b * (x * (m00 - m10 * y)) * (m00 - m10 * y) +
+              c * (m00 - m10 * y) ^ 2 := by ring
+        rw [this, hxt, hA, hB', hC]
+        push_cast
+        ring
+      rw [key, hroot, mul_zero]
+
+/-- **The quadratic formula with heights.**  A root of height `B` is `(u + v √D) / w` with
+integers `|u| ≤ B`, `|v| ≤ 1`, `0 < |w| ≤ 2B` and `0 ≤ D ≤ 5 B²`. -/
+theorem IsQuadRoot.exists_eq {B : ℕ} {x : ℝ} (hx : IsQuadRoot B x) :
+    ∃ u v w D : ℤ, w ≠ 0 ∧ |u| ≤ B ∧ |v| ≤ 1 ∧ |w| ≤ 2 * B ∧ 0 ≤ D ∧ D ≤ 5 * B ^ 2 ∧
+      x = (u + v * √(D : ℝ)) / w := by
+  obtain ⟨a, b, c, hne, ha, hb, hc, hroot⟩ := hx
+  have hB0 : (0 : ℤ) ≤ B := by positivity
+  by_cases ha0 : a = 0
+  · have hb0 : b ≠ 0 := by
+      rintro rfl
+      rcases hne with h | h | h
+      · exact h ha0
+      · exact h rfl
+      · exact h (by subst ha0; exact_mod_cast (by simpa using hroot : (c : ℝ) = 0))
+    have hb0' : (b : ℝ) ≠ 0 := by exact_mod_cast hb0
+    refine ⟨-c, 0, b, 0, hb0, by simpa using hc, by simp, by linarith [abs_nonneg b], le_rfl,
+      by positivity, ?_⟩
+    rw [ha0, Int.cast_zero, zero_mul, zero_add] at hroot
+    push_cast
+    field_simp
+    linarith
+  · have ha0' : (a : ℝ) ≠ 0 := by exact_mod_cast ha0
+    have hdisc : ((b ^ 2 - 4 * a * c : ℤ) : ℝ) = (2 * a * x + b) ^ 2 := by
+      push_cast
+      exact discrim_eq_sq_of_quadratic_eq_zero (by linear_combination hroot)
+    have hD0 : 0 ≤ b ^ 2 - 4 * a * c := by
+      have : (0 : ℝ) ≤ ((b ^ 2 - 4 * a * c : ℤ) : ℝ) := by rw [hdisc]; positivity
+      exact_mod_cast this
+    have hDle : b ^ 2 - 4 * a * c ≤ 5 * B ^ 2 := by
+      have h1 : b ^ 2 ≤ (B : ℤ) ^ 2 := by
+        rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg b) hb 2
+      have h2 : -(4 * a * c) ≤ 4 * B ^ 2 := by
+        have hac : |a * c| ≤ B ^ 2 := by
+          rw [abs_mul, sq]
+          exact mul_le_mul ha hc (abs_nonneg c) hB0
+        have := neg_le_abs (a * c)
+        linarith
+      linarith
+    have hsqrt : √(((b ^ 2 - 4 * a * c : ℤ)) : ℝ) = |2 * a * x + b| := by
+      rw [hdisc, Real.sqrt_sq_eq_abs]
+    have hw : |2 * a| ≤ 2 * B := by rw [abs_mul]; simp; linarith
+    rcases le_total 0 (2 * (a : ℝ) * x + b) with hs | hs
+    · refine ⟨-b, 1, 2 * a, b ^ 2 - 4 * a * c, by positivity, by simpa using hb, by simp, hw,
+        hD0, hDle, ?_⟩
+      rw [hsqrt, abs_of_nonneg hs]
+      push_cast
+      field_simp
+      ring
+    · refine ⟨-b, -1, 2 * a, b ^ 2 - 4 * a * c, by positivity, by simpa using hb, by simp, hw,
+        hD0, hDle, ?_⟩
+      rw [hsqrt, abs_of_nonpos hs]
       push_cast
       field_simp
       ring

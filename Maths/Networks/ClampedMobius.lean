@@ -61,8 +61,11 @@ and agree on `(0, ∞)`.  When `a = 0` the map is the constant `b / d`
   relaxation for clamped Möbius networks.
 * `Maths.Transport.isGreatest_thresholdSeed_clampedMobius`: single-lasso generation for clamped
   Möbius networks.
-* `Maths.Transport.clampedMobius_walkMap_mem_or_eventuallyEq`: along a walk, a value either
+* `Maths.Transport.clampedMobius_walkMap_or_eventuallyEq` and
+  `Maths.Transport.clampedMobius_walkMap_mem_or_eventuallyEq`: along a walk, a value either
   passes through a clamp endpoint or follows the Möbius maps near its start.
+* `Maths.Transport.threshold_isRoot_of_eventuallyEq`: where the clamps are inactive, a positive
+  finite threshold is a root of the nonzero fixed-point quadratic of the walk label.
 * `Maths.Transport.exists_mem_quadraticSurds_threshold_clampedMobius`: the threshold of a
   holonomy of a rational clamped Möbius network lies in some `ℚ(√r)`.
 * `Maths.Transport.leastLaxMajorant_clampedMobius_eq_top_or`: **every finite value of the least
@@ -335,13 +338,17 @@ theorem toReal_clampedMobius_walkMap_mem {r : ℚ} {start finish : V}
       rw [walkMap_concat]
       exact toReal_clampedMobius_edgeMap_mem hM hrat hlow hhigh edge ih
 
-include hM hrat hlow hhigh in
-/-- **A value passes through a clamp endpoint or follows the Möbius maps.**  Along a walk of a
-clamped Möbius network with rational data, the image of `x` is `∞` or rational, or else the
-clamped walk map agrees near `x` with the walk map of the unclamped extensions. -/
-theorem clampedMobius_walkMap_mem_or_eventuallyEq {start finish : V}
-    (walk : G.Walk start finish) (x : ℝ≥0∞) :
-    ((clampedMobius G M low high).walkMap walk x).toReal ∈ quadraticSurds 0 ∨
+include hM in
+/-- **A value passes through a clamp endpoint or follows the Möbius maps.**  Let `P k` be a
+property of values that holds for every clamp endpoint at `k + 1` and passes from `x` at `k` to
+the image of `x` under an edge map at `k + 1`.  Along a walk of length `k`, `P k` holds for the
+image of `x`, or else the clamped walk map agrees near `x` with the walk map of the unclamped
+extensions. -/
+theorem clampedMobius_walkMap_or_eventuallyEq (P : ℕ → ℝ≥0∞ → Prop)
+    (hlowP : ∀ edge k, P (k + 1) (low edge)) (hhighP : ∀ edge k, P (k + 1) (high edge))
+    (hstep : ∀ edge k x, P k x → P (k + 1) ((clampedMobius G M low high).edgeMap edge x))
+    {start finish : V} (walk : G.Walk start finish) (x : ℝ≥0∞) :
+    P walk.length ((clampedMobius G M low high).walkMap walk x) ∨
       (clampedMobius G M low high).walkMap walk =ᶠ[𝓝 x]
         (ofMobius G M).ennrealExtension.walkMap walk := by
   induction walk with
@@ -349,8 +356,8 @@ theorem clampedMobius_walkMap_mem_or_eventuallyEq {start finish : V}
   | concat edge walk ih =>
       rcases ih with hA | hB
       · left
-        rw [walkMap_concat]
-        exact toReal_clampedMobius_edgeMap_mem hM hrat hlow hhigh edge hA
+        rw [walkMap_concat, EdgeGraph.Walk.length_concat]
+        exact hstep edge _ _ hA
       set U := (ofMobius G M).ennrealExtension
       have hx0 : (clampedMobius G M low high).walkMap walk x = U.walkMap walk x :=
         hB.eq_of_nhds
@@ -358,10 +365,10 @@ theorem clampedMobius_walkMap_mem_or_eventuallyEq {start finish : V}
       by_cases hbind : (clampedMobius G M low high).edgeMap edge (U.walkMap walk x) = low edge ∨
           (clampedMobius G M low high).edgeMap edge (U.walkMap walk x) = high edge
       · left
-        rw [walkMap_concat, hx0]
+        rw [walkMap_concat, hx0, EdgeGraph.Walk.length_concat]
         rcases hbind with h | h <;> rw [h]
-        · exact toReal_mem_quadraticSurds_of_rat (hlow edge) 0
-        · exact toReal_mem_quadraticSurds_of_rat (hhigh edge) 0
+        · exact hlowP edge _
+        · exact hhighP edge _
       right
       push Not at hbind
       rw [clampedMobius_edgeMap, ← hz] at hbind
@@ -386,13 +393,82 @@ theorem clampedMobius_walkMap_mem_or_eventuallyEq {start finish : V}
         inf_eq_right.2 (le_of_lt h2)]
 
 include hM hrat hlow hhigh in
+/-- **A value passes through a clamp endpoint or follows the Möbius maps, with rational data.**
+Along a walk of a clamped Möbius network with rational data, the image of `x` is `∞` or
+rational, or else the clamped walk map agrees near `x` with the walk map of the unclamped
+extensions. -/
+theorem clampedMobius_walkMap_mem_or_eventuallyEq {start finish : V}
+    (walk : G.Walk start finish) (x : ℝ≥0∞) :
+    ((clampedMobius G M low high).walkMap walk x).toReal ∈ quadraticSurds 0 ∨
+      (clampedMobius G M low high).walkMap walk =ᶠ[𝓝 x]
+        (ofMobius G M).ennrealExtension.walkMap walk :=
+  clampedMobius_walkMap_or_eventuallyEq hM (fun _ y => y.toReal ∈ quadraticSurds 0)
+    (fun edge _ => toReal_mem_quadraticSurds_of_rat (hlow edge) 0)
+    (fun edge _ => toReal_mem_quadraticSurds_of_rat (hhigh edge) 0)
+    (fun edge _ _ h => toReal_clampedMobius_edgeMap_mem hM hrat hlow hhigh edge h) walk x
+
+include hM in
+/-- **A threshold where the clamps are inactive is a root of the fixed-point quadratic.**  If the
+clamped holonomy of a closed walk agrees near its positive finite threshold `θ` with the
+unclamped one, then `θ` is a root of `R₁₀ x² + (R₁₁ - R₀₀) x - R₀₁` for the walk label `R`, and
+that quadratic is not zero: otherwise the holonomy would be the identity near `θ`, while it raises
+every level below `θ`. -/
+theorem threshold_isRoot_of_eventuallyEq {base : V} (cycle : G.Walk base base)
+    (h0 : 0 < threshold ((clampedMobius G M low high).holonomy cycle))
+    (htop : threshold ((clampedMobius G M low high).holonomy cycle) ≠ ⊤)
+    (hB : (clampedMobius G M low high).walkMap cycle
+      =ᶠ[𝓝 (threshold ((clampedMobius G M low high).holonomy cycle))]
+        (ofMobius G M).ennrealExtension.walkMap cycle) :
+    InverseCoordinate.projectiveFixedPolynomial (walkLabel M cycle)
+        (threshold ((clampedMobius G M low high).holonomy cycle)).toReal = 0 ∧
+      (walkLabel M cycle 1 0 ≠ 0 ∨ walkLabel M cycle 1 1 ≠ walkLabel M cycle 0 0 ∨
+        walkLabel M cycle 0 1 ≠ 0) := by
+  set T := clampedMobius G M low high
+  set U := (ofMobius G M).ennrealExtension
+  set θ := threshold (T.holonomy cycle) with hθ
+  have hcont : Continuous (T.holonomy cycle) :=
+    continuous_walkMap (continuous_clampedMobius_edgeMap hM) cycle
+  have hsub : IsSubhomogeneous (T.holonomy cycle) :=
+    isSubhomogeneous_walkMap isMonotone_clampedMobius (isSubhomogeneous_clampedMobius_edgeMap hM)
+      cycle
+  have hfix : T.holonomy cycle θ = θ := hsub.apply_threshold hcont.continuousAt h0
+  set R := walkLabel M cycle
+  have hR : IsNonnegMobius R := isNonnegMobius_walkLabel hM cycle
+  have hconc : IsConcaveOnFinite U (ofMobius G M) :=
+    isConcaveOnFinite_ennrealExtension fun edge => (hM edge).isConcaveMonotoneSelfMap
+  have hU : ∀ t : ℝ, 0 ≤ t → U.walkMap cycle (ENNReal.ofReal t) = ENNReal.ofReal (mobius R t) :=
+    fun t ht => by rw [hconc.walkMap_ofReal cycle ht, walkMap_ofMobius hM cycle ht]
+  set t := θ.toReal with ht
+  have ht0 : 0 ≤ t := ENNReal.toReal_nonneg
+  have hθt : θ = ENNReal.ofReal t := (ENNReal.ofReal_toReal htop).symm
+  have hmob : mobius R t = t := by
+    have h1 : T.holonomy cycle θ = U.walkMap cycle θ := hB.eq_of_nhds
+    rw [hfix, hθt, hU t ht0] at h1
+    exact ((ENNReal.ofReal_eq_ofReal_iff (hR.mapsTo (mem_Ici.2 ht0)) ht0).1 h1.symm)
+  refine ⟨(InverseCoordinate.projectiveStep_eq_self_iff (hR.denom_pos ht0).ne').1 hmob, ?_⟩
+  by_contra hnot
+  push Not at hnot
+  obtain ⟨h10, h11, h01⟩ := hnot
+  have hid : ∀ s : ℝ, mobius R s = s := fun s => by
+    rw [mobius, h10, h01, ← h11, zero_mul, zero_add, add_zero]
+    exact mul_div_cancel_left₀ s hR.pos_11.ne'
+  have hev : ∀ᶠ w in 𝓝 θ, T.holonomy cycle w = w := by
+    filter_upwards [hB, ENNReal.isOpen_ne_top.mem_nhds htop] with w hw hwtop
+    rw [holonomy, hw, ← ENNReal.ofReal_toReal hwtop, hU _ ENNReal.toReal_nonneg, hid]
+  have : (𝓝[<] θ).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, h0⟩
+  have hev' : ∀ᶠ w in 𝓝[<] θ, T.holonomy cycle w = w := nhdsWithin_le_nhds hev
+  obtain ⟨w, hw, hw0, hwθ⟩ := (hev'.and (Ioo_mem_nhdsLT h0)).exists
+  have hlt := lt_apply_of_lt_threshold hw0 hwθ
+  rw [hw] at hlt
+  exact lt_irrefl _ hlt
+
+include hM hrat hlow hhigh in
 /-- **Thresholds of rational clamped Möbius networks.**  The threshold of the holonomy of a closed
 walk lies in some `ℚ(√r)`, or is `∞`. -/
 theorem exists_mem_quadraticSurds_threshold_clampedMobius {base : V} (cycle : G.Walk base base) :
     ∃ r : ℚ, (threshold ((clampedMobius G M low high).holonomy cycle)).toReal ∈
       quadraticSurds r := by
   set T := clampedMobius G M low high
-  set U := (ofMobius G M).ennrealExtension
   set θ := threshold (T.holonomy cycle) with hθ
   rcases eq_or_ne θ 0 with h0 | h0
   · exact ⟨0, by rw [h0, ENNReal.toReal_zero]; exact zero_mem _⟩
@@ -407,37 +483,8 @@ theorem exists_mem_quadraticSurds_threshold_clampedMobius {base : V} (cycle : G.
   have hfix : T.holonomy cycle θ = θ := hsub.apply_threshold hcont.continuousAt hθpos
   rcases clampedMobius_walkMap_mem_or_eventuallyEq hM hrat hlow hhigh cycle θ with hA | hB
   · exact ⟨0, by rw [← hfix]; exact hA⟩
+  obtain ⟨hpoly, hnondeg⟩ := threshold_isRoot_of_eventuallyEq hM cycle hθpos htop hB
   set R := walkLabel M cycle
-  have hR : IsNonnegMobius R := isNonnegMobius_walkLabel hM cycle
-  have hconc : IsConcaveOnFinite U (ofMobius G M) :=
-    isConcaveOnFinite_ennrealExtension fun edge => (hM edge).isConcaveMonotoneSelfMap
-  have hU : ∀ t : ℝ, 0 ≤ t → U.walkMap cycle (ENNReal.ofReal t) = ENNReal.ofReal (mobius R t) :=
-    fun t ht => by rw [hconc.walkMap_ofReal cycle ht, walkMap_ofMobius hM cycle ht]
-  set t := θ.toReal with ht
-  have ht0 : 0 ≤ t := ENNReal.toReal_nonneg
-  have hθt : θ = ENNReal.ofReal t := (ENNReal.ofReal_toReal htop).symm
-  have hmob : mobius R t = t := by
-    have h1 : T.holonomy cycle θ = U.walkMap cycle θ := hB.eq_of_nhds
-    rw [hfix, hθt, hU t ht0] at h1
-    exact ((ENNReal.ofReal_eq_ofReal_iff (hR.mapsTo (mem_Ici.2 ht0)) ht0).1 h1.symm)
-  have hpoly : InverseCoordinate.projectiveFixedPolynomial R t = 0 :=
-    (InverseCoordinate.projectiveStep_eq_self_iff (hR.denom_pos ht0).ne').1 hmob
-  have hnondeg : R 1 0 ≠ 0 ∨ R 1 1 ≠ R 0 0 ∨ R 0 1 ≠ 0 := by
-    by_contra hnot
-    push Not at hnot
-    obtain ⟨h10, h11, h01⟩ := hnot
-    have hid : ∀ s : ℝ, mobius R s = s := fun s => by
-      rw [mobius, h10, h01, ← h11, zero_mul, zero_add, add_zero]
-      exact mul_div_cancel_left₀ s hR.pos_11.ne'
-    have hev : ∀ᶠ w in 𝓝 θ, T.holonomy cycle w = w := by
-      filter_upwards [hB, ENNReal.isOpen_ne_top.mem_nhds htop] with w hw hwtop
-      rw [holonomy, hw, ← ENNReal.ofReal_toReal hwtop, hU _ ENNReal.toReal_nonneg, hid]
-    have : (𝓝[<] θ).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, hθpos⟩
-    have hev' : ∀ᶠ w in 𝓝[<] θ, T.holonomy cycle w = w := nhdsWithin_le_nhds hev
-    obtain ⟨w, hw, hw0, hwθ⟩ := (hev'.and (Ioo_mem_nhdsLT hθpos)).exists
-    have hlt := lt_apply_of_lt_threshold hw0 hwθ
-    rw [hw] at hlt
-    exact lt_irrefl _ hlt
   obtain ⟨a, ha⟩ : ∃ q : ℚ, R 1 0 = q := exists_rat_walkLabel hrat cycle 1 0
   obtain ⟨d, hd⟩ : ∃ q : ℚ, R 1 1 = q := exists_rat_walkLabel hrat cycle 1 1
   obtain ⟨a', ha'⟩ : ∃ q : ℚ, R 0 0 = q := exists_rat_walkLabel hrat cycle 0 0
