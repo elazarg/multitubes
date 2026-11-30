@@ -52,6 +52,17 @@ pre-fixed point of the equations, and the upper and reciprocal lower ends of `X*
 section of the network of any set of guards live at `X*`.  Only monotonicity of the updates is
 used.
 
+**Möbius programs.**  Let every nondecreasing update be the extension of a nonnegative Möbius
+matrix with rational entries, every nonincreasing update `T y = (a y + b) / (c y + d)` be
+`y ↦ T' y⁻¹` for the extension `T'` of the rational matrix `!![b, a; d, c]` with `b > 0`, and
+guard bounds and entry intervals be rational or `∞`
+(`ProgramSemantics.ExactIntervals.Program.IsRationalMobius`).  Then every network edge map is a
+clamped Möbius map with rational data
+(`ProgramSemantics.ExactIntervals.Program.exists_clampedMobius_edgeMap`): on the reciprocal sheet
+a nondecreasing update carries the reversed matrix, or a constant, and a nonincreasing one the
+reversed matrix of `T'`.  So every end of every interval of `X*` is `∞` or `p + q √r` with
+`p, q, r` rational (`ProgramSemantics.ExactIntervals.Program.lfp_eq_top_or`).
+
 ## Main definitions
 
 * `ProgramSemantics.ExactIntervals.Statement`: statements of interval programs.
@@ -61,6 +72,7 @@ used.
 * `ProgramSemantics.ExactIntervals.Program.network`: the doubled network of a set of guards.
 * `ProgramSemantics.ExactIntervals.Program.solve`: the abstract value it gives.
 * `ProgramSemantics.ExactIntervals.Program.live`: the guards live at an abstract value.
+* `ProgramSemantics.ExactIntervals.Program.IsRationalMobius`: programs with rational Möbius data.
 
 ## Main results
 
@@ -73,6 +85,10 @@ used.
 * `ProgramSemantics.ExactIntervals.Program.solve_le_lfp`: a set of guards live at the least
   solution gives a value below it.
 * `ProgramSemantics.ExactIntervals.Program.solve_rounds_eq_lfp`: **exactness of the rounds**.
+* `ProgramSemantics.ExactIntervals.Program.exists_clampedMobius_edgeMap`: the doubled network of a
+  Möbius program is a clamped Möbius network.
+* `ProgramSemantics.ExactIntervals.Program.lfp_eq_top_or`: **the bounds of a Möbius program are
+  `p + q √r`**.
 
 ## Tags
 
@@ -528,6 +544,194 @@ theorem solve_rounds_eq_lfp :
       OrderHom.lfp prog.equations :=
   LivenessRounds.solve_rounds_card_eq_lfp prog.equations prog.monotone_solve prog.monotone_live
     (fun _ hS => prog.equations_solve_le hS) (fun _ hS => prog.solve_le_lfp hS)
+
+end Program
+
+/-! ### Möbius programs -/
+
+/-- Transports with the same edge maps are equal. -/
+theorem transport_eq {V E' : Type*} {G : EdgeGraph V E'} {T T' : Transport G fun _ : V => ℝ≥0∞}
+    (h : T.edgeMap = T'.edgeMap) : T = T' := by
+  cases T
+  cases T'
+  cases h
+  rfl
+
+/-- The identity matrix has rational entries. -/
+theorem rat_one (i j : Fin 2) : ∃ q : ℚ, (1 : Matrix (Fin 2) (Fin 2) ℝ) i j = q := by
+  fin_cases i <;> fin_cases j
+  · exact ⟨1, by simp⟩
+  · exact ⟨0, by simp⟩
+  · exact ⟨0, by simp⟩
+  · exact ⟨1, by simp⟩
+
+/-- The reversed matrix of a rational matrix is rational. -/
+theorem rat_reverseMatrix {M : Matrix (Fin 2) (Fin 2) ℝ} (hM : ∀ i j, ∃ q : ℚ, M i j = q)
+    (i j : Fin 2) : ∃ q : ℚ, ConcaveCrossing.reverseMatrix M i j = q := by
+  fin_cases i <;> fin_cases j <;> simpa [ConcaveCrossing.reverseMatrix] using hM _ _
+
+/-- A statement with rational Möbius data.  A nondecreasing update is the extension of a
+nonnegative Möbius matrix with rational entries.  A nonincreasing update
+`T y = (a y + b) / (c y + d)` with `b c > a d` is `y ↦ T' y⁻¹` for the extension `T'` of the
+nonnegative Möbius matrix `!![b, a; d, c]`, whose upper left entry `b` is positive.  The bounds
+of a guard are rational or `∞`. -/
+def Statement.IsRationalMobius : Statement X → Prop
+  | .skip => True
+  | .assign _ _ T _ => ∃ M : Matrix (Fin 2) (Fin 2) ℝ, ConcaveCrossing.IsNonnegMobius M ∧
+      (∀ i j, ∃ q : ℚ, M i j = q) ∧ T = Transport.mobiusExt M
+  | .assignAnti _ _ T _ => ∃ M : Matrix (Fin 2) (Fin 2) ℝ, ConcaveCrossing.IsNonnegMobius M ∧
+      (∀ i j, ∃ q : ℚ, M i j = q) ∧ 0 < M 0 0 ∧ ∀ y, T y = Transport.mobiusExt M y⁻¹
+  | .guard _ L K => (∃ q : ℚ, L.toReal = q) ∧ ∃ q : ℚ, K.toReal = q
+
+namespace Program
+
+variable {P : Type uP} {E : Type uE} (prog : Program P E X)
+
+/-- A program with rational Möbius data: every statement has rational Möbius data, and the ends
+of the entry intervals are rational or `∞`. -/
+structure IsRationalMobius : Prop where
+  /-- Every statement has rational Möbius data. -/
+  statement : ∀ e, (prog.statement e).IsRationalMobius
+  /-- The lower ends of the entry intervals are rational or `∞`. -/
+  lo : ∀ x, ∃ q : ℚ, (prog.lo x).toReal = q
+  /-- The upper ends of the entry intervals are rational or `∞`. -/
+  hi : ∀ x, ∃ q : ℚ, (prog.hi x).toReal = q
+
+/-- **The doubled network of a Möbius program is a clamped Möbius network** (Theorem D(1)):
+every network edge map is `y ↦ hi ⊓ (lo ⊔ T' y)` for the extension `T'` of a nonnegative Möbius
+matrix with rational entries and bounds that are rational or `∞`. -/
+theorem exists_clampedMobius_edgeMap (hprog : prog.IsRationalMobius) (S : Finset prog.Guard)
+    (n : E × X × Bool) :
+    ∃ (N : Matrix (Fin 2) (Fin 2) ℝ) (lo hi : ℝ≥0∞), ConcaveCrossing.IsNonnegMobius N ∧
+      (∀ i j, ∃ q : ℚ, N i j = q) ∧ (∃ q : ℚ, lo.toReal = q) ∧ (∃ q : ℚ, hi.toReal = q) ∧
+      ∀ y, (prog.network S).edgeMap n y = hi ⊓ (lo ⊔ Transport.mobiusExt N y) := by
+  have hid : ∃ (N : Matrix (Fin 2) (Fin 2) ℝ) (lo hi : ℝ≥0∞), ConcaveCrossing.IsNonnegMobius N ∧
+      (∀ i j, ∃ q : ℚ, N i j = q) ∧ (∃ q : ℚ, lo.toReal = q) ∧ (∃ q : ℚ, hi.toReal = q) ∧
+      ∀ y, y = hi ⊓ (lo ⊔ Transport.mobiusExt N y) :=
+    ⟨1, 0, ⊤, ConcaveCrossing.IsNonnegMobius.one, rat_one, ⟨0, by simp⟩, ⟨0, by simp⟩,
+      fun y => by simp [Transport.mobiusExt_one]⟩
+  have hconst : ∀ κ : ℝ≥0∞, (∃ q : ℚ, κ.toReal = q) → ∃ (N : Matrix (Fin 2) (Fin 2) ℝ)
+      (lo hi : ℝ≥0∞), ConcaveCrossing.IsNonnegMobius N ∧ (∀ i j, ∃ q : ℚ, N i j = q) ∧
+      (∃ q : ℚ, lo.toReal = q) ∧ (∃ q : ℚ, hi.toReal = q) ∧
+      ∀ y, κ = hi ⊓ (lo ⊔ Transport.mobiusExt N y) := fun κ hκ =>
+    ⟨1, κ, κ, ConcaveCrossing.IsNonnegMobius.one, rat_one, hκ, hκ, fun y => by simp⟩
+  rw [network_edgeMap]
+  split_ifs with hen
+  swap
+  · exact ⟨1, 0, 0, ConcaveCrossing.IsNonnegMobius.one, rat_one, ⟨0, by simp⟩, ⟨0, by simp⟩,
+      fun y => by simp⟩
+  have hdata := hprog.statement n.1
+  obtain ⟨e, x, s⟩ := n
+  cases hst : prog.statement e with
+  | skip =>
+      obtain ⟨N, lo, hi, h1, h2, h3, h4, h5⟩ := hid
+      exact ⟨N, lo, hi, h1, h2, h3, h4, fun y => by simpa [hst, netMap] using h5 y⟩
+  | assign x' y' T hT =>
+      rw [hst] at hdata
+      obtain ⟨M, hM, hMr, rfl⟩ := hdata
+      simp only [netMap]
+      by_cases hx : x = x'
+      · cases s
+        · simp only [hx, ↓reduceIte, Bool.false_eq_true]
+          rcases hM.nonneg_00.lt_or_eq with h00 | h00
+          · exact ⟨_, 0, ⊤, ConcaveCrossing.isNonnegMobius_reverseMatrix hM h00,
+              rat_reverseMatrix hMr, ⟨0, by simp⟩, ⟨0, by simp⟩,
+              fun y => by simp [Transport.inv_mobiusExt_inv hM h00]⟩
+          · obtain ⟨N, lo, hi, h1, h2, h3, h4, h5⟩ :=
+              hconst (ENNReal.ofReal (M 0 1 / M 1 1))⁻¹ (by
+                obtain ⟨b, hb⟩ := hMr 0 1
+                obtain ⟨d, hd⟩ := hMr 1 1
+                refine ⟨(b / d)⁻¹, ?_⟩
+                rw [ENNReal.toReal_inv, ENNReal.toReal_ofReal
+                  (div_nonneg hM.nonneg_01 hM.pos_11.le), hb, hd]
+                push_cast
+                rfl)
+            refine ⟨N, lo, hi, h1, h2, h3, h4, fun y => ?_⟩
+            rw [Transport.mobiusExt_eq_of_zero hM h00.symm]
+            exact h5 y
+        · simp only [hx, ↓reduceIte]
+          exact ⟨M, 0, ⊤, hM, hMr, ⟨0, by simp⟩, ⟨0, by simp⟩, fun y => by simp⟩
+      · obtain ⟨N, lo, hi, h1, h2, h3, h4, h5⟩ := hid
+        exact ⟨N, lo, hi, h1, h2, h3, h4, fun y => by simpa [hx] using h5 y⟩
+  | assignAnti x' y' T hT =>
+      rw [hst] at hdata
+      obtain ⟨M, hM, hMr, h00, hTM⟩ := hdata
+      simp only [netMap]
+      by_cases hx : x = x'
+      · cases s
+        · simp only [hx, ↓reduceIte, Bool.false_eq_true]
+          exact ⟨_, 0, ⊤, ConcaveCrossing.isNonnegMobius_reverseMatrix hM h00,
+            rat_reverseMatrix hMr, ⟨0, by simp⟩, ⟨0, by simp⟩,
+            fun y => by simp [hTM, Transport.inv_mobiusExt_inv hM h00]⟩
+        · simp only [hx, ↓reduceIte]
+          exact ⟨M, 0, ⊤, hM, hMr, ⟨0, by simp⟩, ⟨0, by simp⟩, fun y => by simp [hTM]⟩
+      · obtain ⟨N, lo, hi, h1, h2, h3, h4, h5⟩ := hid
+        exact ⟨N, lo, hi, h1, h2, h3, h4, fun y => by simpa [hx] using h5 y⟩
+  | guard x' L K =>
+      rw [hst] at hdata
+      obtain ⟨⟨qL, hL⟩, ⟨qK, hK⟩⟩ := hdata
+      simp only [netMap]
+      by_cases hx : x = x'
+      · cases s
+        · simp only [hx, ↓reduceIte, Bool.false_eq_true]
+          exact ⟨1, K⁻¹, L⁻¹, ConcaveCrossing.IsNonnegMobius.one, rat_one,
+            ⟨qK⁻¹, by rw [ENNReal.toReal_inv, hK, Rat.cast_inv]⟩,
+            ⟨qL⁻¹, by rw [ENNReal.toReal_inv, hL, Rat.cast_inv]⟩,
+            fun y => by rw [Transport.mobiusExt_one]⟩
+        · simp only [hx, ↓reduceIte]
+          exact ⟨1, L, K, ConcaveCrossing.IsNonnegMobius.one, rat_one, ⟨qL, hL⟩, ⟨qK, hK⟩,
+            fun y => by rw [Transport.mobiusExt_one, clamp]⟩
+      · obtain ⟨N, lo, hi, h1, h2, h3, h4, h5⟩ := hid
+        exact ⟨N, lo, hi, h1, h2, h3, h4, fun y => by simpa [hx] using h5 y⟩
+
+/-- An extended real that is `∞` or `p + q √r` has an inverse of the same form. -/
+theorem inv_eq_top_or {y : ℝ≥0∞}
+    (hy : y = ⊤ ∨ ∃ a b r : ℚ, y = ENNReal.ofReal (a + b * √(r : ℝ))) :
+    y⁻¹ = ⊤ ∨ ∃ a b r : ℚ, y⁻¹ = ENNReal.ofReal (a + b * √(r : ℝ)) := by
+  rcases hy with rfl | ⟨a, b, r, rfl⟩
+  · exact Or.inr ⟨0, 0, 0, by simp⟩
+  rcases le_or_gt (a + b * √(r : ℝ)) 0 with hv | hv
+  · exact Or.inl (by rw [ENNReal.ofReal_of_nonpos hv, ENNReal.inv_zero])
+  obtain ⟨a', b', h⟩ := MobiusField.mem_quadraticSurds.1
+    (inv_mem (MobiusField.mem_quadraticSurds.2 ⟨a, b, rfl⟩) :
+      (a + b * √(r : ℝ) : ℝ)⁻¹ ∈ MobiusField.quadraticSurds r)
+  exact Or.inr ⟨a', b', r, by rw [← ENNReal.ofReal_inv_of_pos hv, h]⟩
+
+variable [Fintype E]
+
+/-- **Interval bounds of Möbius programs are `p + q √r`.**  For a program with rational Möbius
+data on finitely many points, edges and variables, every end of every interval of the least
+solution of the interval equations is `∞` or `p + q √r` with `p, q, r` rational. -/
+theorem lfp_eq_top_or [Finite P] [Finite X] (hprog : prog.IsRationalMobius) (p : P) (x : X) :
+    ((OrderHom.lfp prog.equations p).2.1 x = ⊤ ∨
+      ∃ a b r : ℚ, (OrderHom.lfp prog.equations p).2.1 x = ENNReal.ofReal (a + b * √(r : ℝ))) ∧
+    (((OrderHom.lfp prog.equations p).2.2 x)⁻¹ = ⊤ ∨
+      ∃ a b r : ℚ, ((OrderHom.lfp prog.equations p).2.2 x)⁻¹ =
+        ENNReal.ofReal (a + b * √(r : ℝ))) := by
+  rw [← prog.solve_rounds_eq_lfp]
+  set S := LivenessRounds.rounds prog.solve prog.live (Fintype.card prog.Guard)
+  choose N lo hi hN hNr hlo hhi hspec using prog.exists_clampedMobius_edgeMap hprog S
+  have hT : prog.network S = Transport.clampedMobius prog.netGraph N lo hi := by
+    refine transport_eq (funext fun n => funext fun y => ?_)
+    rw [hspec n y, Transport.clampedMobius_edgeMap,
+      Transport.ennrealExtension_ofMobius_edgeMap_eq_mobiusExt]
+  have hfloors : ∀ v, ∃ q : ℚ, (prog.floors v).toReal = q := by
+    intro v
+    unfold floors
+    split_ifs
+    · exact hprog.hi v.2.1
+    · obtain ⟨q, hq⟩ := hprog.lo v.2.1
+      exact ⟨q⁻¹, by rw [ENNReal.toReal_inv, hq, Rat.cast_inv]⟩
+    · exact ⟨0, by simp⟩
+  have hends : ∀ v, prog.ends S v = ⊤ ∨
+      ∃ a b r : ℚ, prog.ends S v = ENNReal.ofReal (a + b * √(r : ℝ)) := fun v => by
+    rw [ends, hT]
+    exact Transport.leastLaxMajorant_clampedMobius_eq_top_or hN hNr hlo hhi _ hfloors v
+  by_cases hp : prog.Reached S p
+  · simp only [solve, hp, ↓reduceIte]
+    exact ⟨hends _, inv_eq_top_or (hends _)⟩
+  · simp only [solve, hp, ↓reduceIte]
+    exact ⟨Or.inr ⟨0, 0, 0, by simp⟩, Or.inl (by simp)⟩
 
 end Program
 

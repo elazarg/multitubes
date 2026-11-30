@@ -6,6 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Networks.MobiusFixedLattice
+public import Maths.Networks.ReciprocalConjugation
 public import Maths.Networks.SubhomogeneousNetwork
 public import Maths.Recursion.MobiusField
 
@@ -38,10 +39,17 @@ fixed-point quadratic `R₁₀ x² + (R₁₁ - R₀₀) x - R₀₁` of `R`.  T
 would be the identity near `θ`, while `h t > t` for `0 < t < θ`.  Its root `θ` lies in `ℚ(√r)`
 for its discriminant `r` (`Maths.MobiusField.mem_quadraticSurds_of_quadratic`).
 
+**The extension and the reciprocal.**  The extension of a Möbius map to `[0, ∞]` depends on its
+matrix alone (`Maths.Transport.mobiusExt`).  Conjugating it by `y ↦ y⁻¹` gives the extension of
+the reversed matrix when `a > 0` (`Maths.Transport.inv_mobiusExt_inv`): both sides are continuous
+and agree on `(0, ∞)`.  When `a = 0` the map is the constant `b / d`
+(`Maths.Transport.mobiusExt_eq_of_zero`).
+
 ## Main definitions
 
 * `Maths.Transport.clampedMobius`: the transport on `[0, ∞]` whose edge maps are clamped
   Möbius maps.
+* `Maths.Transport.mobiusExt`: the extension of a Möbius map to `[0, ∞]`.
 
 ## Main results
 
@@ -59,6 +67,9 @@ for its discriminant `r` (`Maths.MobiusField.mem_quadraticSurds_of_quadratic`).
   holonomy of a rational clamped Möbius network lies in some `ℚ(√r)`.
 * `Maths.Transport.leastLaxMajorant_clampedMobius_eq_top_or`: **every finite value of the least
   fixed point is `p + q √r`**.
+* `Maths.Transport.inv_mobiusExt_inv`, `Maths.Transport.mobiusExt_eq_of_zero` and
+  `Maths.Transport.mobiusExt_one`: the reciprocal conjugate of a Möbius map, constant Möbius
+  maps, and the identity.
 
 ## Tags
 
@@ -157,6 +168,91 @@ theorem isGreatest_thresholdSeed_clampedMobius [Finite V] [Finite E]
       ((clampedMobius G M low high).leastLaxMajorant lower vertex) :=
   isGreatest_thresholdSeed isMonotone_clampedMobius (continuous_clampedMobius_edgeMap hM)
     (isSubhomogeneous_clampedMobius_edgeMap hM) lower vertex
+
+/-! ### The extension to `[0, ∞]` without a graph -/
+
+/-- The extension of the linear-fractional map of `M` to `[0, ∞]`: at `x`, the supremum of its
+values at the finite points below `x`. -/
+def mobiusExt (M : Matrix (Fin 2) (Fin 2) ℝ) (x : ℝ≥0∞) : ℝ≥0∞ :=
+  ⨆ (y : ℝ) (_ : 0 ≤ y) (_ : ENNReal.ofReal y ≤ x), ENNReal.ofReal (mobius M y)
+
+/-- The edge maps of the extension of a Möbius transport are the extensions of the matrices. -/
+theorem ennrealExtension_ofMobius_edgeMap_eq_mobiusExt (edge : E) :
+    (ofMobius G M).ennrealExtension.edgeMap edge = mobiusExt (M edge) :=
+  rfl
+
+variable {N : Matrix (Fin 2) (Fin 2) ℝ}
+
+/-- On finite values the extension is the Möbius map. -/
+theorem mobiusExt_ofReal (hN : IsNonnegMobius N) {x : ℝ} (hx : 0 ≤ x) :
+    mobiusExt N (ENNReal.ofReal x) = ENNReal.ofReal (mobius N x) :=
+  ennrealExtension_ofMobius_edgeMap_ofReal (G := (⟨fun _ => (), fun _ => ()⟩ : EdgeGraph Unit Unit))
+    (M := fun _ => N) (edge := ()) hN hx
+
+/-- The extension of a nonnegative Möbius map is continuous. -/
+theorem continuous_mobiusExt (hN : IsNonnegMobius N) : Continuous (mobiusExt N) :=
+  continuous_ennrealExtension_ofMobius_edgeMap
+    (G := (⟨fun _ => (), fun _ => ()⟩ : EdgeGraph Unit Unit)) (M := fun _ => N) (edge := ()) hN
+
+/-- The value of the extension at `∞`: `a / c`, `∞` or `b / d`. -/
+theorem mobiusExt_top (hN : IsNonnegMobius N) :
+    mobiusExt N ⊤ =
+      if N 1 0 = 0 then (if N 0 0 = 0 then ENNReal.ofReal (N 0 1 / N 1 1) else ⊤)
+      else ENNReal.ofReal (N 0 0 / N 1 0) :=
+  ennrealExtension_ofMobius_edgeMap_top
+    (G := (⟨fun _ => (), fun _ => ()⟩ : EdgeGraph Unit Unit)) (M := fun _ => N) (edge := ()) hN
+
+/-- The extension of the identity matrix is the identity. -/
+theorem mobiusExt_one (x : ℝ≥0∞) : mobiusExt 1 x = x := by
+  rcases eq_or_ne x ⊤ with rfl | hx
+  · rw [mobiusExt_top IsNonnegMobius.one]
+    simp
+  · rw [← ENNReal.ofReal_toReal hx, mobiusExt_ofReal IsNonnegMobius.one ENNReal.toReal_nonneg,
+      mobius_one]
+
+/-- **Constant Möbius maps.**  If `a = 0`, the extension is the constant `b / d`. -/
+theorem mobiusExt_eq_of_zero (hN : IsNonnegMobius N) (h00 : N 0 0 = 0) (x : ℝ≥0∞) :
+    mobiusExt N x = ENNReal.ofReal (N 0 1 / N 1 1) := by
+  have hdet := hN.det_nonneg'
+  rw [h00, zero_mul, zero_sub, neg_nonneg] at hdet
+  have hbc : N 0 1 * N 1 0 = 0 :=
+    le_antisymm hdet (mul_nonneg hN.nonneg_01 hN.nonneg_10)
+  rcases eq_or_ne x ⊤ with rfl | hx
+  · rw [mobiusExt_top hN]
+    split_ifs with h10
+    · rfl
+    · have hb : N 0 1 = 0 := (mul_eq_zero.1 hbc).resolve_right h10
+      rw [h00, hb, zero_div, zero_div]
+  · rw [← ENNReal.ofReal_toReal hx, mobiusExt_ofReal hN ENNReal.toReal_nonneg]
+    congr 1
+    rcases mul_eq_zero.1 hbc with hb | hc
+    · simp [mobius, h00, hb]
+    · simp [mobius, h00, hc]
+
+/-- **The reciprocal conjugate of a Möbius map.**  For a nonnegative Möbius matrix with `a > 0`,
+`(T r⁻¹)⁻¹` is the extension of the reversed matrix `!![d, c; b, a]` at `r`, on all of
+`[0, ∞]`. -/
+theorem inv_mobiusExt_inv (hN : IsNonnegMobius N) (h00 : 0 < N 0 0) (r : ℝ≥0∞) :
+    (mobiusExt N r⁻¹)⁻¹ = mobiusExt (reverseMatrix N) r := by
+  have hdense : Dense (Set.Ioo (0 : ℝ≥0∞) ⊤) := by
+    rw [dense_iff_closure_eq, closure_Ioo ENNReal.zero_ne_top, ← ENNReal.bot_eq_zero,
+      Set.Icc_bot_top]
+  refine congrFun (Continuous.ext_on hdense
+    (continuous_inv.comp ((continuous_mobiusExt hN).comp continuous_inv))
+    (continuous_mobiusExt (isNonnegMobius_reverseMatrix hN h00)) fun y hy => ?_) r
+  have hytop : y ≠ ⊤ := ne_top_of_lt hy.2
+  have hz : 0 < y.toReal := ENNReal.toReal_pos (ne_of_gt hy.1) hytop
+  have hpos : 0 < mobius N y.toReal⁻¹ := by
+    have := hN.denom_pos (inv_nonneg.2 hz.le)
+    unfold mobius
+    have : 0 < N 0 0 * y.toReal⁻¹ + N 0 1 :=
+      add_pos_of_pos_of_nonneg (mul_pos h00 (inv_pos.2 hz)) hN.nonneg_01
+    positivity
+  change (mobiusExt N y⁻¹)⁻¹ = mobiusExt (reverseMatrix N) y
+  rw [← ENNReal.ofReal_toReal hytop, ← ENNReal.ofReal_inv_of_pos hz,
+    mobiusExt_ofReal hN (inv_nonneg.2 hz.le), ← ENNReal.ofReal_inv_of_pos hpos,
+    mobiusExt_ofReal (isNonnegMobius_reverseMatrix hN h00) hz.le,
+    mobius_reverseMatrix hN h00 hz]
 
 /-! ### Rational data -/
 
