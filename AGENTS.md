@@ -21,7 +21,8 @@ built on them. Six groups sit under the umbrella:
                            sparsity, duality, scale covers, finite-inequality certificates
   Maths/Algebra/           the join-semidirect label algebra
   Maths/Multitubes/        the transport theory the other four serve (exact, lax, mixed,
-                           relational, additive, gain-graph, max-affine)
+                           relational, additive, gain-graph, max-affine), with the Bellman
+                           operator of an arbitrary monotone transport
   Maths/Networks/          networks built on it: one and two players, concave, Möbius
                            and subhomogeneous maps, germs, dynamics, mean-payoff games;
                            StrategyIteration/ holds strategy iteration and Howard's algorithm
@@ -29,9 +30,12 @@ built on them. Six groups sit under the umbrella:
 
 The first four depend on mathlib alone and not on each other, and `Maths/Multitubes/` does not
 depend on `Maths/Networks/`. Keep it that way: an import from a higher group into a lower one
-inverts the layering. A file belongs in `Networks` when its subject is a Bellman operator, its
-fixed points, or strategies for it, and in `Multitubes` when it is about transports and their
-sections.
+inverts the layering. A file belongs in `Multitubes` when it is about transports and their
+sections for arbitrary edge maps of a stated kind (monotone, join-preserving, with adjoints),
+which includes the Bellman operator of such a transport: its least fixed point, the generation
+of its fixed points by holonomy, and backward relaxation. It belongs in `Networks` when its
+subject is the Bellman operator of a particular class of edge maps (concave, Möbius,
+subhomogeneous), a second player, dynamics, or strategies.
 
 ## Conventions
 

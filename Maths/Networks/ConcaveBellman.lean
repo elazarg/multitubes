@@ -5,7 +5,7 @@ Authors: Elazar Gershuni
 -/
 module
 
-public import Maths.Networks.HolonomyGeneration
+public import Maths.Multitubes.HolonomyGeneration
 public import Maths.Recursion.ConcaveCrossing
 public import Mathlib.Basic.ENNReal.Real
 

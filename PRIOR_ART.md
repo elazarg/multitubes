@@ -174,7 +174,7 @@ library's switching, balance, and frustration results in the group case only.
   the critical indices, one per strongly connected component of the critical graph, and
   x = Ax ⊕ b is solvable iff A*b converges, which is then its least solution
   (Butkovič–Schneider–Sergeev, [arXiv:0807.0921](https://arxiv.org/abs/0807.0921),
-  [arXiv:1110.4564](https://arxiv.org/abs/1110.4564)). `Networks/HolonomyGeneration` extends
+  [arXiv:1110.4564](https://arxiv.org/abs/1110.4564)). `Multitubes/HolonomyGeneration` extends
   the generation statement to monotone edge maps on totally ordered fibers: every Bellman fixed
   point is the least lax majorant of its values on tight closed walks, which are holonomy fixed
   points.
@@ -621,7 +621,7 @@ the matching feature above) or when the claim fails.
 
 | Claim | Closest known | Extra generality | Status |
 | --- | --- | --- | --- |
-| Every Bellman fixed point on chain fibers is the least lax majorant of the lower data plus its values on tight closed walks; fixed points are closed under joins; uniqueness when every nonempty cycle composite has its fixed points below its pre-fixed points (`Maths.Transport.leastLaxMajorant_sup_tightCycleSeed`, `Maths.Transport.eq_leastLaxMajorant_of_bellman_eq_of_holonomy`) | Critical-column generation of max-plus eigenspaces (Cuninghame-Green, Butkovič); join-closure for monotone affine systems | Arbitrary monotone edge maps on arbitrary linear orders; finitely many edges, any vertex set | **Lean** ([`HolonomyGeneration`](Maths/Networks/HolonomyGeneration.lean)); not in RESULTS.md |
+| Every Bellman fixed point on chain fibers is the least lax majorant of the lower data plus its values on tight closed walks; fixed points are closed under joins; uniqueness when every nonempty cycle composite has its fixed points below its pre-fixed points (`Maths.Transport.leastLaxMajorant_sup_tightCycleSeed`, `Maths.Transport.eq_leastLaxMajorant_of_bellman_eq_of_holonomy`) | Critical-column generation of max-plus eigenspaces (Cuninghame-Green, Butkovič); join-closure for monotone affine systems | Arbitrary monotone edge maps on arbitrary linear orders; finitely many edges, any vertex set | **Lean** ([`HolonomyGeneration`](Maths/Multitubes/HolonomyGeneration.lean)); not in RESULTS.md |
 | The weight-filtered path closure satisfies a graded Bellman equation and is computed by a Dijkstra-ordered greedy that accepts at most height-many generators per vertex (`Maths.Transport.generatorJoin_eq_filteredClosure`, `Maths.Transport.acceptances_le_finrank`) | Knuth's superior-function Dijkstra; Tzeng's basis BFS for automaton equivalence (unit weights) | Join-preserving maps on finite-height lattices with nonnegative integer weights | **Lean** ([`FilteredClosure`](Maths/Multitubes/FilteredClosure.lean)); applied in [result 9](RESULTS.md#result-9) |
 | Minimum-cost distinguishing word for weighted automata with letter costs, and the cheapest walk with a nonzero result in any linear graph | Tzeng (unit cost); shortest counterexamples in model checking | Letter-weighted, all vertices at once, `O(m d³)` field operations | [Result 9](RESULTS.md#result-9) |
 | Running composites of concave nondecreasing self-maps of `[0, ∞)` cross at most once; upper-clamped affine maps form a 3-parameter composition-closed family (`Maths.ConcaveCrossing`) | Uniqueness of fixed points of concave maps (Krause) and standard interference functions (Yates) | Window queries (peak, first breach) for stocked Beverton–Holt and spill-only storage logs | [Result 15](RESULTS.md#result-15) |

@@ -7,3 +7,6 @@ __pycache__/
 scripts/.decls
 scripts/.axioms
 scripts/.sorries
+
+# the paper: a separate clone of the Overleaf project
+/overleaf

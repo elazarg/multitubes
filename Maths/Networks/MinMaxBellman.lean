@@ -5,7 +5,7 @@ Authors: Elazar Gershuni
 -/
 module
 
-public import Maths.Networks.HolonomyGeneration
+public import Maths.Multitubes.HolonomyGeneration
 public import Maths.Networks.ConcaveBellman
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases

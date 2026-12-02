@@ -5,7 +5,7 @@ Authors: Elazar Gershuni
 -/
 module
 
-public import Maths.Networks.BackwardRelaxation
+public import Maths.Multitubes.BackwardRelaxation
 public import Maths.Networks.ConcaveBellman
 public import Maths.Recursion.Subhomogeneous
 import Mathlib.Data.Set.Finite.List

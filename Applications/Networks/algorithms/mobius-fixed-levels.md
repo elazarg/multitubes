@@ -30,7 +30,7 @@ Three elementary facts are used throughout.
 
 - **(F1)** If some closed walk $W$ at $b$ has $h_W(p)\ge p$, then $G_b(p)$ is a fixed point of $B$. Let $y=G_b(p)$. Then $y=B(y)\vee p\,\mathbf 1_b$, and following $W$ backwards with laxity gives $B(y)_b\ge h_W(y_b)\ge h_W(p)\ge p$, so the raised floor is not needed.
 - **(F2)** $G_b(p)$ is the least fixed point with $y_b\ge p$, whenever it is a fixed point. Every fixed point is a lax section.
-- **(F3)** By [`isFixedPt_bellman_sup`](../../../Maths/Networks/HolonomyGeneration.lean), fixed points are closed under coordinatewise maxima. Least lax majorants turn joins of floors into joins, so $G_b(p)\vee G_{b'}(p')$ is the least lax majorant of both raised floors.
+- **(F3)** By [`isFixedPt_bellman_sup`](../../../Maths/Multitubes/HolonomyGeneration.lean), fixed points are closed under coordinatewise maxima. Least lax majorants turn joins of floors into joins, so $G_b(p)\vee G_{b'}(p')$ is the least lax majorant of both raised floors.
 
 ## Which holonomy fixed points occur
 
@@ -81,7 +81,7 @@ If $S$ has a cycle of gain above one, every positive value at a vertex of $S$ is
 
 *Proof.* (1) Each $g\in\Gamma$ has the form $G_b(p)$ with $g_b\ge p$. If $g\le y\vee y'$, then $\max(y_b,y'_b)\ge p$, and (F2) puts $g$ below whichever of $y,y'$ reaches $p$. For activation generators use any $b\in K$ and Lemma 1.
 
-(2) By holonomy generation, every fixed point is the least lax majorant of the floors joined with its own values at the bases of tight closed walks ([`leastLaxMajorant_sup_tightCycleSeed`](../../../Maths/Networks/HolonomyGeneration.lean)). A vertex of a tight closed walk lies on a simple cycle whose edges belong to that walk. By (F3), $y=x^*\vee\bigvee_bG_b(y_b)$ over such vertices, and the terms with $y_b\le x^*_b$ equal $x^*$. Apply Theorem A to the rest.
+(2) By holonomy generation, every fixed point is the least lax majorant of the floors joined with its own values at the bases of tight closed walks ([`leastLaxMajorant_sup_tightCycleSeed`](../../../Maths/Multitubes/HolonomyGeneration.lean)). A vertex of a tight closed walk lies on a simple cycle whose edges belong to that walk. By (F3), $y=x^*\vee\bigvee_bG_b(y_b)$ over such vertices, and the terms with $y_b\le x^*_b$ equal $x^*$. Apply Theorem A to the rest.
 
 - In case 2, $b$ lies in a cyclic component of $E_{\mathrm{top}}$, and $G_b(\infty)$ is its top generator.
 - In case 3, $b$ lies in an activation component. By Lemma 1, $G_b(y_b)=G_K^+$.

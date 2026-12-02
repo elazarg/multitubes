@@ -79,6 +79,8 @@ public import Maths.Multitubes.Mixed.AdjointOrder
 public import Maths.Multitubes.Mixed.Bellman
 public import Maths.Multitubes.Category
 public import Maths.Multitubes.Closure
+public import Maths.Multitubes.HolonomyGeneration
+public import Maths.Multitubes.BackwardRelaxation
 public import Maths.Multitubes.Worklist
 public import Maths.Multitubes.FilteredClosure
 public import Maths.Multitubes.CheapestWitness
@@ -142,7 +144,6 @@ public import Maths.Multitubes.MaxAffine.Spectrum
 public import Maths.Multitubes.MaxAffine.ContractionVerdict
 
 -- Networks: Bellman operators of one and two players
-public import Maths.Networks.HolonomyGeneration
 public import Maths.Networks.ConcaveBellman
 public import Maths.Networks.MinMaxBellman
 public import Maths.Networks.MobiusFixedLevels
@@ -152,7 +153,6 @@ public import Maths.Networks.ParametricGerm
 public import Maths.Networks.LassoFormula
 public import Maths.Networks.MobiusSelection
 public import Maths.Networks.ConcaveSelection
-public import Maths.Networks.BackwardRelaxation
 public import Maths.Networks.SubhomogeneousNetwork
 public import Maths.Networks.ClampedMobius
 public import Maths.Networks.ClampedMobiusHeight
@@ -236,15 +236,16 @@ of finite inequality systems.  `Maths.Algebra` carries the join-semidirect label
 
 `Maths.Multitubes` is the theory the other four serve: operator-labelled transition
 graphs, their walks, holonomy, exact, lax, oplax, and mixed-polarity sections, with categorical and
-strongly connected normal forms, complete-lattice closure, gain-graph switching and balance,
-additive cycle and circulation duality with its max-plus spectral theory, and max-affine
+strongly connected normal forms, complete-lattice closure, the generation of Bellman fixed
+points by holonomy fixed points, backward relaxation of upper bounds, gain-graph switching and
+balance, additive cycle and circulation duality with its max-plus spectral theory, and max-affine
 transport.
 
-`Maths.Networks` is the theory of Bellman operators of transports on chains, with one player
-taking maxima and possibly a second taking minima: generation of fixed points by holonomy fixed
-points, uniqueness, selection and stability for concave, Möbius and subhomogeneous edge maps,
-one-sided germs of fixed points, mean-payoff games, and strategy iteration with the lower bounds
-for Howard's algorithm.
+`Maths.Networks` is the theory of Bellman operators of transports on chains for particular
+classes of edge maps, with one player taking maxima and possibly a second taking minima:
+uniqueness, selection and stability of fixed points for concave, Möbius and subhomogeneous edge
+maps, one-sided germs of fixed points, mean-payoff games, and strategy iteration with the lower
+bounds for Howard's algorithm.
 
 Import `Maths.Multitubes.Basic` when only the structural walk semantics -- the
 computational graph, walks, holonomy, and sections -- are required.
