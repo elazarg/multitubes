@@ -49,6 +49,8 @@ even when separate witnesses for individual closed walks are not.
   post-fixed points of the incoming operators.
 * `Maths.Transport.isLaxSection_sInf`: lax sections form a Moore family.
 * `Maths.Transport.leastLaxMajorant_isLeast`: monotone edge maps admit a least lax majorant.
+* `Maths.Transport.exists_isLaxSection_between_iff_leastLaxMajorant_le`: a lax section between
+  lower data and an upper bound exists exactly when the least lax majorant lies below the bound.
 * `Maths.Transport.leastLaxMajorant_eq_self_iff`: the closed points of the least-majorant
   operator are exactly the lax sections.
 * `Maths.Transport.bellman_le_iff`: lax sections above the lower data are exactly the
@@ -227,6 +229,15 @@ theorem leastLaxMajorant_isLeast (hmono : T.IsMonotone) (lower : ∀ vertex, Fib
     IsLeast {family | lower ≤ family ∧ T.IsLaxSection family} (T.leastLaxMajorant lower) :=
   ⟨⟨le_leastLaxMajorant lower, isLaxSection_leastLaxMajorant hmono lower⟩,
     fun _ hfamily => leastLaxMajorant_le hfamily.1 hfamily.2⟩
+
+/-- A lax section between lower data and an upper bound exists exactly when the least lax
+majorant of the lower data lies below the upper bound. -/
+theorem exists_isLaxSection_between_iff_leastLaxMajorant_le (hmono : T.IsMonotone)
+    (lower upper : ∀ vertex, Fiber vertex) :
+    (∃ family, T.IsLaxSection family ∧ lower ≤ family ∧ family ≤ upper) ↔
+      T.leastLaxMajorant lower ≤ upper :=
+  ⟨fun ⟨_, hfamily, hlower, hupper⟩ => (leastLaxMajorant_le hlower hfamily).trans hupper,
+    fun hle => ⟨_, isLaxSection_leastLaxMajorant hmono lower, le_leastLaxMajorant lower, hle⟩⟩
 
 /-- The least lax majorant as the closure operator of the Moore family of lax sections.  The
 closure-operator API supplies monotonicity, extensivity, and idempotence. -/

@@ -45,6 +45,8 @@ simply transitively, as for linear equations modulo `k`.
 ## Main results
 
 * `Maths.hasTrivialCycleLabels_symmetricGain_iff`: classical balance is switching-triviality.
+* `Maths.hasTrivialCycleLabels_symmetricGain_iff_forall_isSimpleCycle`: balance is decided by
+  the simple cycles of the symmetrization that are not backtracks.
 * `Maths.Transport.isSection_ofEquivs_iff`: sections of the symmetric transport are the
   assignments satisfying every forward constraint.
 * `Maths.Transport.ofEquivsSectionEquiv`: on a connected graph, solutions correspond to the
@@ -105,6 +107,28 @@ theorem hasTrivialCycleLabels_symmetricGain_iff (gain : E → Mˣ) :
     · have hunit : gain edge = η (G.target edge) * (η (G.source edge))⁻¹ :=
         Units.ext (by simpa using congrFun hη edge)
       simp [hunit]
+
+/-- **Balance is decided by simple cycles other than backtracks.**  A unit-valued gain is
+balanced as soon as the identity label is carried by every simple cycle of the symmetrization
+that is not a backtrack, a closed walk traversing one edge and then the same edge in the
+opposite orientation.  A backtrack has the identity label whatever the gain, and simple cycles
+decide flatness (`Maths.hasTrivialCycleLabels_of_forall_isSimpleCycle`).  These simple cycles
+are the circles of the gain graph, by which balance is classically defined. -/
+theorem hasTrivialCycleLabels_symmetricGain_iff_forall_isSimpleCycle (gain : E → Mˣ) :
+    HasTrivialCycleLabels G.symmetrization (symmetricGain gain) ↔
+      ∀ (base : V) (cycle : G.symmetrization.Walk base base), cycle.IsSimpleCycle →
+        (∀ (edge : E) (orientation : Bool),
+          cycle.edges ≠ [(edge, orientation), (edge, !orientation)]) →
+        walkLabel (symmetricGain gain) cycle = 1 := by
+  refine ⟨fun hflat base cycle _ _ => hflat base cycle, fun hcircle =>
+    hasTrivialCycleLabels_of_forall_isSimpleCycle fun base cycle hsimple => ?_⟩
+  by_cases hback : ∃ (edge : E) (orientation : Bool),
+      cycle.edges = [(edge, orientation), (edge, !orientation)]
+  · obtain ⟨edge, orientation, hedges⟩ := hback
+    rw [walkLabel_eq_unop_walkProd, walkProd, hedges]
+    cases orientation <;> simp
+  · exact hcircle base cycle hsimple fun edge orientation hedges =>
+      hback ⟨edge, orientation, hedges⟩
 
 end Gain
 

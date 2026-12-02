@@ -74,6 +74,13 @@ edges.
   greatest transport of those data along a walk with at most as many edges as the graph has.
 * `Maths.Transport.le_of_forall_isTightCycleVertex_le`: such a family lies below a lax section
   above the lower data once it does so at the bases of its tight closed walks.
+* `Maths.Transport.forall_isGreatest_iff_forall_exists_isTightAt`: the max-equations without
+  completeness, a family takes at every vertex the greatest of the lower data and the values
+  transported in exactly when it is a lax section above the lower data whose values are attained.
+* `Maths.Transport.exists_isTightAt_sup`: on chains, the families of the previous item are closed
+  under binary joins.
+* `Maths.Transport.le_of_forall_isSimpleCycle_holonomy`: the comparison needs the holonomies of
+  simple cycles only.
 * `Maths.Transport.exists_edgeMap_eq_incomingSup`: on chains with finitely many edges, the
   incoming join at a vertex with an incoming edge is attained.
 * `Maths.Transport.bellman_eq_iff_forall_exists_isTightAt`: on chains with finitely many edges,
@@ -95,6 +102,12 @@ edges.
   comparison of the two values under each holonomy.
 * `Maths.Transport.eq_leastLaxMajorant_of_bellman_eq_of_holonomy`: uniqueness of Bellman fixed
   points when every holonomy has its fixed points below its pre-fixed points.
+* `Maths.Transport.eq_leastLaxMajorant_of_bellman_eq_of_isSimpleCycle_holonomy`: the same when
+  only the holonomies of simple cycles do.
+* `Maths.Transport.existsUnique_holonomy_eq_iff`: on complete lattices a holonomy has its fixed
+  points below its pre-fixed points exactly when it has one fixed point.
+* `Maths.Transport.eq_leastLaxMajorant_of_bellman_eq_of_existsUnique_holonomy`: uniqueness of
+  Bellman fixed points when the holonomy of every simple cycle has exactly one fixed point.
 * `Maths.Transport.le_of_le_bellman_of_bellman_le_of_holonomy`: a post-fixed point lies below a
   pre-fixed point under a comparison of post-fixed with pre-fixed values of each holonomy.
 
@@ -104,7 +117,10 @@ Finiteness of the edge type supplies both ingredients of the proof: attainment o
 join, and the pigeonhole step closing a backward trace of tight edges into a closed walk.
 Finiteness of the vertex type is not needed.  The pigeonhole step is the walk-calculus lemma
 `Maths.EdgeGraph.exists_closedWalk_of_forall_exists_incoming`, and the traced walk is pruned to
-pairwise distinct vertices by `Maths.EdgeGraph.Walk.exists_visited_nodup_subset`.  The general
+pairwise distinct vertices by `Maths.EdgeGraph.Walk.exists_visited_nodup_subset`.  A tight closed
+walk contains a tight simple cycle whose base reaches its own along tight edges
+(`Maths.EdgeGraph.Walk.exists_isSimpleCycle_subset`), which is why the comparison and uniqueness
+statements need the holonomies of simple cycles only.  The general
 statements take attainment as a hypothesis, since a preordered fiber has no incoming join; the
 total order is used only to derive it for Bellman fixed points.  The join results use only that
 the fibers are chains and the edge maps monotone, and no finiteness.
@@ -166,6 +182,19 @@ theorem IsTightCycleVertex.exists_holonomy_eq {family : ∀ vertex, Fiber vertex
       T.holonomy cycle (family vertex) = family vertex :=
   let ⟨cycle, hpos, hcycle⟩ := hvertex
   ⟨cycle, hpos, walkMap_eq_of_forall_isTightAt cycle hcycle⟩
+
+/-- A tight cycle vertex is reached along tight edges from the base of a tight simple cycle: a
+tight closed walk contains a simple cycle, and the rest of it leads from the base of the simple
+cycle to its own base. -/
+theorem IsTightCycleVertex.exists_isSimpleCycle {family : ∀ vertex, Fiber vertex} {vertex : V}
+    (hvertex : T.IsTightCycleVertex family vertex) :
+    ∃ (base : V) (simple : G.Walk base base) (back : G.Walk base vertex),
+      simple.IsSimpleCycle ∧ (∀ edge ∈ simple.edges, T.IsTightAt family edge) ∧
+        ∀ edge ∈ back.edges, T.IsTightAt family edge := by
+  obtain ⟨cycle, hpos, hcycle⟩ := hvertex
+  obtain ⟨base, simple, back, hsimple, hsub, hback⟩ := cycle.exists_isSimpleCycle_subset hpos
+  exact ⟨base, simple, back, hsimple, fun edge hedge => hcycle edge (hsub hedge),
+    fun edge hedge => hcycle edge (hback hedge)⟩
 
 /-- **Backward trace of tight edges.**  On a graph with finitely many edges, let `family` be a
 family each of whose values is the lower data or is attained along an incoming edge, which is
@@ -289,6 +318,56 @@ theorem le_of_forall_isTightCycleVertex_le [Finite E] (hmono : T.IsMonotone)
   · exact hseed ▸ hlower seed
   · exact hcycle seed hseed
 
+/-- **Comparison through simple cycles.**  With monotone edge maps and finitely many edges, let
+each value of `family` be the lower data or be attained along an incoming edge, and let `other`
+be a lax section above the lower data.  Suppose that for every simple cycle whose holonomy fixes
+the value of `family` at its base and has the value of `other` there as a pre-fixed point, the
+first value lies below the second.  Then `family ≤ other`.  Closed walks that repeat a vertex
+are not tested. -/
+theorem le_of_forall_isSimpleCycle_holonomy [Finite E] (hmono : T.IsMonotone)
+    {lower family other : ∀ vertex, Fiber vertex}
+    (hattain : ∀ vertex, family vertex ≠ lower vertex →
+      ∃ edge, G.target edge = vertex ∧ T.IsTightAt family edge)
+    (hlower : lower ≤ other) (hother : T.IsLaxSection other)
+    (hholonomy : ∀ (base : V) (cycle : G.Walk base base), cycle.IsSimpleCycle →
+      T.holonomy cycle (family base) = family base →
+        T.holonomy cycle (other base) ≤ other base → family base ≤ other base) :
+    family ≤ other := by
+  refine le_of_forall_isTightCycleVertex_le hmono hattain hlower hother fun vertex hvertex => ?_
+  obtain ⟨base, simple, back, hsimple, htight, hback⟩ := hvertex.exists_isSimpleCycle
+  rw [← walkMap_eq_of_forall_isTightAt back hback]
+  exact (hmono.walkMap back (hholonomy base simple hsimple
+    (walkMap_eq_of_forall_isTightAt simple htight) (hother.holonomy_le hmono simple))).trans
+      (hother.walkMap_le hmono back)
+
+/-- **Max-equations.**  A family takes at every vertex the greatest of the competing values, the
+lower data there and the values of the family transported along the incoming edges, exactly when
+it is a lax section above the lower data each of whose values is the lower data or is attained
+along an incoming edge.  On chains with finitely many edges the competing values at a vertex are
+finitely many, so they have a greatest one, and these families are the solutions of the
+max-equations `x v = max (lower v) (max over the edges into v)`.  No completeness is involved. -/
+theorem forall_isGreatest_iff_forall_exists_isTightAt {lower family : ∀ vertex, Fiber vertex} :
+    (∀ vertex, IsGreatest
+      (insert (lower vertex) (Set.range fun edge : IncomingAt (G := G) vertex =>
+        fiberCast Fiber edge.property (T.edgeMap edge.1 (family (G.source edge.1)))))
+      (family vertex)) ↔
+      lower ≤ family ∧ T.IsLaxSection family ∧
+        ∀ vertex, family vertex ≠ lower vertex →
+          ∃ edge, G.target edge = vertex ∧ T.IsTightAt family edge := by
+  refine ⟨fun hfamily => ⟨fun vertex => (hfamily vertex).2 (Set.mem_insert _ _),
+    fun edge => (hfamily (G.target edge)).2 (Set.mem_insert_of_mem _ ⟨⟨edge, rfl⟩, rfl⟩),
+    fun vertex hvertex => ?_⟩, fun ⟨hlower, hlax, hattain⟩ vertex => ⟨?_, ?_⟩⟩
+  · rcases (hfamily vertex).1 with heq | ⟨⟨edge, rfl⟩, hedge⟩
+    · exact absurd heq hvertex
+    · exact ⟨edge, rfl, hedge⟩
+  · by_cases hvertex : family vertex = lower vertex
+    · exact Set.mem_insert_iff.2 (Or.inl hvertex)
+    · obtain ⟨edge, rfl, htight⟩ := hattain vertex hvertex
+      exact Set.mem_insert_of_mem _ ⟨⟨edge, rfl⟩, htight⟩
+  · rintro value (rfl | ⟨⟨edge, rfl⟩, rfl⟩)
+    · exact hlower vertex
+    · exact hlax edge
+
 /-- **Holonomy generation.**  With monotone edge maps and finitely many edges, let `family` be a
 lax section above the lower data each of whose values is the lower data or is attained along an
 incoming edge.  Then `family` is the least lax section above its tight-closed-walk lower data.
@@ -326,6 +405,72 @@ theorem isGreatest_walkMap_tightCycleLower [Finite E] (hmono : T.IsMonotone)
     exact walkMap_tightCycleLower_le hmono hlower hlax walk
 
 end Preorder
+
+section LinearOrder
+
+variable [∀ vertex : V, LinearOrder (Fiber vertex)]
+
+/-- **Joins of solutions on chains.**  With monotone edge maps on chains, let `family` and
+`other` be lax sections each of whose values is the lower data or is attained along an incoming
+edge.  Then every value of their pointwise join is the lower data or is attained along an
+incoming edge.  The join is a lax section above the lower data
+(`Maths.Transport.IsLaxSection.sup_of_linearOrder`), so the solutions of the max-equations are
+closed under binary joins.  No completeness is involved. -/
+theorem exists_isTightAt_sup (hmono : T.IsMonotone) {lower family other : ∀ vertex, Fiber vertex}
+    (hfamily : T.IsLaxSection family) (hother : T.IsLaxSection other)
+    (hattain : ∀ vertex, family vertex ≠ lower vertex →
+      ∃ edge, G.target edge = vertex ∧ T.IsTightAt family edge)
+    (hattain' : ∀ vertex, other vertex ≠ lower vertex →
+      ∃ edge, G.target edge = vertex ∧ T.IsTightAt other edge)
+    {vertex : V} (hvertex : (family ⊔ other) vertex ≠ lower vertex) :
+    ∃ edge, G.target edge = vertex ∧ T.IsTightAt (family ⊔ other) edge := by
+  have key : ∀ {first second : ∀ vertex, Fiber vertex}, T.IsLaxSection second →
+      (∀ vertex, first vertex ≠ lower vertex →
+        ∃ edge, G.target edge = vertex ∧ T.IsTightAt first edge) →
+      ∀ vertex, second vertex ≤ first vertex → (first ⊔ second) vertex ≠ lower vertex →
+        ∃ edge, G.target edge = vertex ∧ T.IsTightAt (first ⊔ second) edge := by
+    intro first second hsecond hfirst vertex hle hne
+    have hvalue : (first ⊔ second) vertex = first vertex := sup_eq_left.2 hle
+    obtain ⟨edge, rfl, htight⟩ := hfirst vertex (hvalue ▸ hne)
+    refine ⟨edge, rfl, ?_⟩
+    change T.edgeMap edge (first (G.source edge) ⊔ second (G.source edge)) =
+      first (G.target edge) ⊔ second (G.target edge)
+    rw [(hmono edge).map_sup, htight, sup_eq_left.2 ((hsecond edge).trans hle),
+      sup_eq_left.2 hle]
+  rcases le_total (other vertex) (family vertex) with hle | hle
+  · exact key hother hattain vertex hle hvertex
+  · rw [sup_comm family other] at hvertex ⊢
+    exact key hfamily hattain' vertex hle hvertex
+
+end LinearOrder
+
+section CompleteLattice
+
+variable [∀ vertex : V, CompleteLattice (Fiber vertex)]
+
+/-- **One fixed point, or fixed points below pre-fixed points.**  With monotone edge maps on
+complete lattices, the holonomy of a closed walk has exactly one fixed point if and only if each
+of its fixed points lies below each of its pre-fixed points.  The least fixed point lies below
+every pre-fixed point, so the only fixed point of a holonomy does; conversely, fixed points
+are pre-fixed points, so two fixed points that lie below the pre-fixed points coincide. -/
+theorem existsUnique_holonomy_eq_iff (hmono : T.IsMonotone) {base : V}
+    (cycle : G.Walk base base) :
+    (∃! point, T.holonomy cycle point = point) ↔
+      ∀ point other : Fiber base, T.holonomy cycle point = point →
+        T.holonomy cycle other ≤ other → point ≤ other := by
+  let map : Fiber base →o Fiber base := ⟨T.holonomy cycle, hmono.walkMap cycle⟩
+  have hfixed : T.holonomy cycle map.lfp = map.lfp := map.map_lfp
+  have hleast : ∀ {other : Fiber base}, T.holonomy cycle other ≤ other → map.lfp ≤ other :=
+    fun hother => map.lfp_le hother
+  constructor
+  · rintro ⟨fixed, -, hunique⟩ point other hpoint hother
+    rw [hunique point hpoint, ← hunique _ hfixed]
+    exact hleast hother
+  · intro hle
+    exact ⟨map.lfp, hfixed, fun point hpoint =>
+      le_antisymm (hle _ _ hpoint hfixed.le) (hleast hpoint.le)⟩
+
+end CompleteLattice
 
 section CompleteLinearOrder
 
@@ -524,6 +669,23 @@ theorem le_of_bellman_eq_of_bellman_le [Finite E] (hmono : T.IsMonotone)
   · exact hcycle vertex hvertex
   · exact bot_le
 
+/-- **Comparison through simple cycles.**  On chains, with monotone edge maps and finitely many
+edges, let `family` be a fixed point and `other` a pre-fixed point of the Bellman operator.
+Suppose that for every simple cycle whose holonomy fixes the value of `family` at its base and
+has the value of `other` there as a pre-fixed point, the first value lies below the second.  Then
+`family ≤ other`.  The hypothesis concerns only these two values at each base, and only closed
+walks that repeat no vertex (`Maths.EdgeGraph.Walk.IsSimpleCycle.visited_dropLast_nodup`). -/
+theorem le_of_bellman_eq_of_bellman_le_of_isSimpleCycle_holonomy [Finite E] (hmono : T.IsMonotone)
+    {lower family other : ∀ vertex, Fiber vertex} (hfamily : T.bellman lower family = family)
+    (hother : T.bellman lower other ≤ other)
+    (hholonomy : ∀ (base : V) (cycle : G.Walk base base), cycle.IsSimpleCycle →
+      T.holonomy cycle (family base) = family base →
+        T.holonomy cycle (other base) ≤ other base → family base ≤ other base) :
+    family ≤ other := by
+  obtain ⟨hlower, hlax⟩ := bellman_le_iff.1 hother
+  exact le_of_forall_isSimpleCycle_holonomy hmono
+    (bellman_eq_iff_forall_exists_isTightAt.1 hfamily).2.2 hlower hlax hholonomy
+
 /-- **Comparison through holonomies.**  On chains, with monotone edge maps and finitely many
 edges, let `family` be a fixed point and `other` a pre-fixed point of the Bellman operator.
 Suppose that for every nonempty closed walk whose holonomy fixes the value of `family` at its
@@ -536,11 +698,28 @@ theorem le_of_bellman_eq_of_bellman_le_of_holonomy [Finite E] (hmono : T.IsMonot
     (hholonomy : ∀ (base : V) (cycle : G.Walk base base), 0 < cycle.length →
       T.holonomy cycle (family base) = family base →
         T.holonomy cycle (other base) ≤ other base → family base ≤ other base) :
-    family ≤ other := by
-  have hlax := (bellman_le_iff.1 hother).2
-  refine le_of_bellman_eq_of_bellman_le hmono hfamily hother fun vertex hvertex => ?_
-  obtain ⟨cycle, hpos, hfixed⟩ := hvertex.exists_holonomy_eq
-  exact hholonomy vertex cycle hpos hfixed (hlax.holonomy_le hmono cycle)
+    family ≤ other :=
+  le_of_bellman_eq_of_bellman_le_of_isSimpleCycle_holonomy hmono hfamily hother
+    fun base cycle hsimple => hholonomy base cycle hsimple.1
+
+/-- **Uniqueness of Bellman fixed points, tested on simple cycles.**  On chains, with monotone
+edge maps and finitely many edges, suppose the holonomy of every simple cycle has its fixed
+points below its pre-fixed points.  Then every fixed point of the Bellman operator is the least
+lax majorant of the lower data, so the Bellman operator has exactly one fixed point.  Closed
+walks that repeat a vertex need not be tested. -/
+theorem eq_leastLaxMajorant_of_bellman_eq_of_isSimpleCycle_holonomy [Finite E]
+    (hmono : T.IsMonotone)
+    (hholonomy : ∀ (base : V) (cycle : G.Walk base base), cycle.IsSimpleCycle →
+      ∀ point other : Fiber base, T.holonomy cycle point = point →
+        T.holonomy cycle other ≤ other → point ≤ other)
+    {lower family : ∀ vertex, Fiber vertex} (hfamily : T.bellman lower family = family) :
+    family = T.leastLaxMajorant lower := by
+  obtain ⟨hlower, hlax⟩ := bellman_le_iff.1 hfamily.le
+  exact le_antisymm
+    (le_of_bellman_eq_of_bellman_le_of_isSimpleCycle_holonomy hmono hfamily
+      (bellman_leastLaxMajorant hmono lower).le fun base cycle hsimple =>
+        hholonomy base cycle hsimple _ _)
+    (leastLaxMajorant_le hlower hlax)
 
 /-- **Uniqueness of Bellman fixed points.**  On chains, with monotone edge maps and finitely
 many edges, suppose the holonomy of every nonempty closed walk has its fixed points below its
@@ -551,13 +730,23 @@ theorem eq_leastLaxMajorant_of_bellman_eq_of_holonomy [Finite E] (hmono : T.IsMo
       ∀ point other : Fiber base, T.holonomy cycle point = point →
         T.holonomy cycle other ≤ other → point ≤ other)
     {lower family : ∀ vertex, Fiber vertex} (hfamily : T.bellman lower family = family) :
-    family = T.leastLaxMajorant lower := by
-  obtain ⟨hlower, hlax⟩ := bellman_le_iff.1 hfamily.le
-  exact le_antisymm
-    (le_of_bellman_eq_of_bellman_le_of_holonomy hmono hfamily
-      (bellman_leastLaxMajorant hmono lower).le fun base cycle hpos =>
-        hholonomy base cycle hpos _ _)
-    (leastLaxMajorant_le hlower hlax)
+    family = T.leastLaxMajorant lower :=
+  eq_leastLaxMajorant_of_bellman_eq_of_isSimpleCycle_holonomy hmono
+    (fun base cycle hsimple => hholonomy base cycle hsimple.1) hfamily
+
+/-- **Uniqueness from unique holonomy fixed points.**  On complete chains, with monotone edge
+maps and finitely many edges, suppose the holonomy of every simple cycle has exactly one fixed
+point.  Then every fixed point of the Bellman operator is the least lax majorant of the lower
+data, so the Bellman operator has exactly one fixed point. -/
+theorem eq_leastLaxMajorant_of_bellman_eq_of_existsUnique_holonomy [Finite E]
+    (hmono : T.IsMonotone)
+    (hunique : ∀ (base : V) (cycle : G.Walk base base), cycle.IsSimpleCycle →
+      ∃! point, T.holonomy cycle point = point)
+    {lower family : ∀ vertex, Fiber vertex} (hfamily : T.bellman lower family = family) :
+    family = T.leastLaxMajorant lower :=
+  eq_leastLaxMajorant_of_bellman_eq_of_isSimpleCycle_holonomy hmono
+    (fun base cycle hsimple =>
+      (existsUnique_holonomy_eq_iff hmono cycle).1 (hunique base cycle hsimple)) hfamily
 
 /-- **Comparison of a post-fixed with a pre-fixed point.**  On chains, with monotone edge maps
 and finitely many edges, let `family` be a post-fixed point and `other` a pre-fixed point of the

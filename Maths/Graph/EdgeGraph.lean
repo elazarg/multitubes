@@ -80,6 +80,8 @@ circulations, and application-specific semantics belong in files that import thi
   endpoints visiting pairwise distinct vertices.
 * `Maths.EdgeGraph.Walk.exists_isSimpleCycle_subset`: every nonempty closed walk contains a
   simple cycle, together with a walk from its base back to the base of the closed walk.
+* `Maths.EdgeGraph.Walk.IsSimpleCycle.visited_dropLast_nodup`: a simple cycle visits pairwise
+  distinct vertices before it returns to its base.
 * `Maths.EdgeGraph.Walk.IsSimpleCycle.length_le_card`: a simple cycle on finitely many
   vertices has at most one edge per vertex.
 * `Maths.EdgeGraph.exists_walk_length_eq_forall_mem_edges` and
@@ -463,6 +465,21 @@ theorem IsSimpleCycle.length_le_card [Fintype V] {base : V} {cycle : G.Walk base
         simp only [edges_concat, hedges, List.append_assoc]
       exact hsimple.2 middle before inner (after.concat edge)
         hcycleEdges hinnerPos (by rw [length_concat]; omega)
+
+/-- **A simple cycle repeats no vertex.**  The vertices a simple cycle visits before it returns
+to its base are pairwise distinct. -/
+theorem IsSimpleCycle.visited_dropLast_nodup {base : V} {cycle : G.Walk base base}
+    (hsimple : cycle.IsSimpleCycle) : cycle.visited.dropLast.Nodup := by
+  cases cycle with
+  | nil => exact absurd hsimple.1 (Nat.lt_irrefl 0)
+  | concat edge initial =>
+      rw [visited_concat, List.dropLast_concat]
+      by_contra hdup
+      obtain ⟨middle, before, inner, after, hinnerPos, hedges⟩ :=
+        initial.exists_closedSubwalk_of_not_nodup hdup
+      exact hsimple.2 middle before inner (after.concat edge)
+        (by simp only [edges_concat, hedges, List.append_assoc]) hinnerPos
+        (by rw [length_concat]; omega)
 
 /-- The first edge of a nonempty typed walk starts at its initial vertex. -/
 theorem source_head (walk : G.Walk start finish) (hne : walk.edges ≠ []) :

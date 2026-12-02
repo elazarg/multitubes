@@ -115,6 +115,9 @@ public import Maths.Multitubes.Additive.Potentials
 public import Maths.Multitubes.Additive.Quantitative
 public import Maths.Multitubes.Additive.ShortCycles
 
+-- Transport: examples and counterexamples for the structural theory
+public import Maths.Multitubes.Examples
+
 -- Transport: max-affine specialization
 public import Maths.Multitubes.MaxAffine.Additive
 public import Maths.Multitubes.MaxAffine.ReachableLowerBounds

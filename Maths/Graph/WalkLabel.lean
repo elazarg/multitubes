@@ -52,6 +52,8 @@ trivial label.
 * `Maths.walkLabel_eq_unop_walkProd` - the action order is the chronological order of the
   opposite monoid.
 * `Maths.walkLabel_eq_walkProd` - the two orders agree in a commutative monoid.
+* `Maths.hasTrivialCycleLabels_iff_forall_isSimpleCycle` - a labelling is flat as soon as every
+  simple cycle has the identity label.
 * `Maths.walkProd_mulCoboundary` and `Maths.walkSum_coboundary` - a coboundary telescopes along
   every walk.
 * `Maths.hasTrivialCycleLabels_ofAdd_iff` - zero cycle sums are trivial cycle labels of the
@@ -139,6 +141,47 @@ def HasTrivialCycleLabelsAt (G : EdgeGraph V E) (label : E → M) (base : V) : P
 balance; for a transport it is flatness. -/
 def HasTrivialCycleLabels (G : EdgeGraph V E) (label : E → M) : Prop :=
   ∀ vertex : V, HasTrivialCycleLabelsAt G label vertex
+
+/-- **Simple cycles decide flatness.**  A monoid labelling has trivial cycle labels as soon as
+every simple cycle has the identity label: a closed walk that is not simple contains a shorter
+nonempty closed walk, and removing it leaves a shorter closed walk with the same label. -/
+theorem hasTrivialCycleLabels_of_forall_isSimpleCycle
+    (hsimple : ∀ (base : V) (cycle : G.Walk base base), cycle.IsSimpleCycle →
+      walkLabel label cycle = 1) :
+    HasTrivialCycleLabels G label := by
+  suffices key : ∀ (n : ℕ) (base : V) (cycle : G.Walk base base), cycle.length = n →
+      walkLabel label cycle = 1 from fun base cycle => key _ base cycle rfl
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro base cycle hlength
+    by_cases hcycle : cycle.IsSimpleCycle
+    · exact hsimple base cycle hcycle
+    by_cases hpos : 0 < cycle.length
+    · have hsplit : ∃ (vertex : V) (before : G.Walk base vertex) (inner : G.Walk vertex vertex)
+          (after : G.Walk vertex base), cycle.edges = before.edges ++ inner.edges ++ after.edges ∧
+            0 < inner.length ∧ 0 < before.length + after.length := by
+        by_contra hnone
+        exact hcycle ⟨hpos, fun vertex before inner after hedges hinner hrest =>
+          hnone ⟨vertex, before, inner, after, hedges, hinner, hrest⟩⟩
+      obtain ⟨vertex, before, inner, after, hedges, hinner, hrest⟩ := hsplit
+      have hcongr := congrArg List.length hedges
+      simp only [EdgeGraph.Walk.edges_length, List.length_append] at hcongr
+      have heq : cycle = (before.append inner).append after :=
+        EdgeGraph.Walk.ext (by simp only [EdgeGraph.Walk.edges_append, hedges])
+      have hinnerOne : walkLabel label inner = 1 := ih inner.length (by omega) vertex inner rfl
+      have hrestOne : walkLabel label (before.append after) = 1 :=
+        ih (before.append after).length (by rw [EdgeGraph.Walk.length_append]; omega) base _ rfl
+      rw [heq, walkLabel_append, walkLabel_append, hinnerOne, one_mul, ← walkLabel_append,
+        hrestOne]
+    · rw [EdgeGraph.Walk.eq_nil_of_length_eq_zero (Nat.eq_zero_of_not_pos hpos), walkLabel_nil]
+
+/-- Trivial cycle labels are equivalent to trivial labels on the simple cycles. -/
+theorem hasTrivialCycleLabels_iff_forall_isSimpleCycle :
+    HasTrivialCycleLabels G label ↔
+      ∀ (base : V) (cycle : G.Walk base base), cycle.IsSimpleCycle →
+        walkLabel label cycle = 1 :=
+  ⟨fun hflat base cycle _ => hflat base cycle, hasTrivialCycleLabels_of_forall_isSimpleCycle⟩
 
 end Label
 
