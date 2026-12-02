@@ -150,7 +150,8 @@ theorem reachableStates_eq_leastLaxMajorant
       (forwardPredicateTransport G abstractStep).leastLaxMajorant
         (fun vertex => (initial vertex : Set Abstract)) := by
   have heq := Transport.pathClosure_eq_leastLaxMajorant
-    (preservesSSup_forwardPredicateTransport (State := fun _ : V => Abstract) G abstractStep)
+    (preservesSSup_forwardPredicateTransport (State := fun _ : V => Abstract) G
+      abstractStep).preservesNonemptySSup
     (fun vertex => (initial vertex : Set Abstract))
   funext vertex
   ext abstract

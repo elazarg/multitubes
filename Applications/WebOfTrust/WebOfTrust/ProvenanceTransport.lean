@@ -140,7 +140,8 @@ theorem soundClosure_isLeast (G : EdgeGraph V E)
     (seed : ∀ vertex, Set (Evidence vertex)) :
     IsLeast {assignment | seed ≤ assignment ∧ IsSoundAssignment G transfer assignment}
       (soundClosure G transfer seed) :=
-  Transport.pathClosure_isLeast (Transport.preservesSSup_of_sSupHom transfer fun _ ↦ rfl) seed
+  Transport.pathClosure_isLeast
+    (Transport.preservesSSup_of_sSupHom transfer fun _ ↦ rfl).preservesNonemptySSup seed
 
 end WebOfTrust
 

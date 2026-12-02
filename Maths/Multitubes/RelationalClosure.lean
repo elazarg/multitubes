@@ -75,6 +75,6 @@ theorem mem_pathClosure_iff (lower : ∀ vertex, Set (Fiber vertex))
 theorem pathClosure_isLeast (lower : ∀ vertex, Set (Fiber vertex)) :
     IsLeast {family | lower ≤ family ∧ T.powersetTransport.IsLaxSection family}
       (T.powersetTransport.pathClosure lower) :=
-  Transport.pathClosure_isLeast T.preservesSSup_powersetTransport lower
+  Transport.pathClosure_isLeast T.preservesSSup_powersetTransport.preservesNonemptySSup lower
 
 end Maths.RelationTransport

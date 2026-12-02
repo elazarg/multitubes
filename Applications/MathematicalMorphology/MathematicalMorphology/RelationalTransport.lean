@@ -120,9 +120,9 @@ theorem leastDilationEnvelope
     (lower : ∀ vertex, Set (Signal vertex)) :
     IsLeast {family | lower ≤ family ∧ (dilationTransport G relation).IsLaxSection family}
       ((dilationTransport G relation).pathClosure lower) :=
-  Transport.pathClosure_isLeast (T := dilationTransport G relation)
-    (Transport.preservesSSup_of_sSupHom (fun edge => dilationSupHom (relation edge))
-      fun _ => rfl) lower
+  have hsup : (dilationTransport G relation).PreservesSSup :=
+    Transport.preservesSSup_of_sSupHom (fun edge => dilationSupHom (relation edge)) fun _ => rfl
+  Transport.pathClosure_isLeast hsup.preservesNonemptySSup lower
 
 /-! ## A nonfunctional relational example -/
 

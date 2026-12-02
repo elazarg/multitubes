@@ -161,7 +161,8 @@ theorem leastReachablePredicate
     (lower : ∀ vertex, Set (State vertex)) :
     IsLeast {family | lower ≤ family ∧ (forwardPredicateTransport G step).IsLaxSection family}
       ((forwardPredicateTransport G step).pathClosure lower) :=
-  Transport.pathClosure_isLeast (preservesSSup_forwardPredicateTransport G step) lower
+  Transport.pathClosure_isLeast
+    (preservesSSup_forwardPredicateTransport G step).preservesNonemptySSup lower
 
 /-! ## A noninjective state transition -/
 

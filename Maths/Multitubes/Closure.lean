@@ -21,8 +21,9 @@ further descriptions of it follow.
 * It is the least fixed point of the Bellman operator, which adjoins the lower data to the
   incoming join `Maths.Transport.incomingSup`, the join of the one-edge transports into each
   vertex.  Lax sections are exactly the pre-fixed points of the incoming join.
-* For edge maps preserving arbitrary suprema it is given by an explicit formula: the join over
-  all directed walks of the transported lower data.
+* For edge maps preserving the suprema of nonempty sets it is given by an explicit formula: the
+  join over all directed walks of the transported lower data.  The walks into a vertex include
+  its empty walk, so the empty supremum never occurs, and the edge maps need not send `⊥` to `⊥`.
 
 The synchronized closure theorem shows why one common pre-fixed witness at a root is sufficient
 even when separate witnesses for individual closed walks are not.
@@ -54,14 +55,15 @@ even when separate witnesses for individual closed walks are not.
   pre-fixed points of the Bellman operator.
 * `Maths.Transport.leastLaxMajorant_eq_lfp`: the least lax majorant is the least fixed point of
   the Bellman operator.
-* `Maths.Transport.pathClosure_isLeast`: for supremum-preserving edge maps, the path closure is
-  the least lax section above the lower data.
+* `Maths.Transport.pathClosure_isLeast`: for edge maps preserving nonempty suprema, the path
+  closure is the least lax section above the lower data.
 * `Maths.Transport.pathClosure_eq_leastLaxMajorant`: so it is the explicit formula for the least
   lax majorant.
 * `Maths.Transport.pathClosure_eq_iSup_iterate_incomingSup`: Kleene iteration, the path closure
   as the join of the iterates of the incoming join.
-* `Maths.Transport.rooted_pathClosure_isLeast`: the rooted form, where one pre-fixed witness at
-  the root suffices.
+* `Maths.Transport.pathClosure_update_bot_self` and
+  `Maths.Transport.rooted_pathClosure_isLeast`: the rooted form, where one pre-fixed witness at
+  the root suffices.  The first uses that the edge maps send `⊥` to `⊥`.
 * `Maths.Transport.LaxHom.leastLaxMajorant_le_map`: soundness of abstract closure,
   bounding concrete closure by the concretization of abstract closure.
 
@@ -337,6 +339,11 @@ def PreservesNonemptySSup : Prop :=
   ∀ (edge : E) (points : Set (Fiber (G.source edge))), points.Nonempty →
     T.edgeMap edge (sSup points) = sSup (T.edgeMap edge '' points)
 
+/-- Supremum-preserving edge maps preserve the suprema of nonempty sets. -/
+theorem PreservesSSup.preservesNonemptySSup (hsup : T.PreservesSSup) :
+    T.PreservesNonemptySSup :=
+  fun edge points _ => hsup edge points
+
 /-- Edge maps preserving nonempty suprema preserve binary joins. -/
 theorem PreservesNonemptySSup.map_sup (hsup : T.PreservesNonemptySSup) (edge : E)
     (first second : Fiber (G.source edge)) :
@@ -379,14 +386,18 @@ theorem le_pathClosure (lower : ∀ vertex, Fiber vertex) : lower ≤ T.pathClos
 
 variable {T}
 
-/-- The path closure is a lax section when every edge map preserves suprema. -/
-theorem isLaxSection_pathClosure (hsup : T.PreservesSSup) (lower : ∀ vertex, Fiber vertex) :
-    T.IsLaxSection (T.pathClosure lower) := by
+/-- The path closure is a lax section when every edge map preserves nonempty suprema.  The
+walks into a vertex include its empty walk, so the join defining the path closure there is taken
+over a nonempty family. -/
+theorem isLaxSection_pathClosure (hsup : T.PreservesNonemptySSup)
+    (lower : ∀ vertex, Fiber vertex) : T.IsLaxSection (T.pathClosure lower) := by
   intro edge
-  rw [pathClosure, hsup.map_iSup]
-  refine iSup_le fun source ↦ ?_
-  rw [hsup.map_iSup]
-  exact iSup_le fun walk ↦ le_iSup_of_le source <| le_iSup_of_le (walk.concat edge) le_rfl
+  have : Nonempty (Σ source, G.Walk source (G.source edge)) := ⟨⟨G.source edge, .nil⟩⟩
+  have hsigma : T.pathClosure lower (G.source edge) =
+      ⨆ walk : Σ source, G.Walk source (G.source edge), T.walkMap walk.2 (lower walk.1) :=
+    iSup_sigma' _
+  rw [hsigma, hsup.map_iSup]
+  exact iSup_le fun walk ↦ le_iSup_of_le walk.1 <| le_iSup_of_le (walk.2.concat edge) le_rfl
 
 /-- The path closure is below every lax section that dominates the lower
 data.  Only monotonicity is needed for this half. -/
@@ -396,17 +407,17 @@ theorem pathClosure_le_of_isLaxSection (hmono : T.IsMonotone)
   fun _ ↦ iSup_le fun source ↦ iSup_le fun walk ↦
     (hmono.walkMap walk (hlower source)).trans (hfamily.walkMap_le hmono walk)
 
-/-- **Path-closure theorem.**  For supremum-preserving edge maps, the explicit join over all
-forward walks is the least lax section dominating the prescribed lower data. -/
-theorem pathClosure_isLeast (hsup : T.PreservesSSup) (lower : ∀ vertex, Fiber vertex) :
+/-- **Path-closure theorem.**  For edge maps preserving nonempty suprema, the explicit join over
+all forward walks is the least lax section dominating the prescribed lower data. -/
+theorem pathClosure_isLeast (hsup : T.PreservesNonemptySSup) (lower : ∀ vertex, Fiber vertex) :
     IsLeast {family | lower ≤ family ∧ T.IsLaxSection family} (T.pathClosure lower) :=
   ⟨⟨T.le_pathClosure lower, isLaxSection_pathClosure hsup lower⟩,
     fun _ hfamily ↦ pathClosure_le_of_isLaxSection hsup.isMonotone hfamily.1 hfamily.2⟩
 
-/-- **The path closure computes the least lax majorant.**  For supremum-preserving edge maps the
-least fixed point of the Bellman operator is the join of the lower data transported along all
-walks. -/
-theorem pathClosure_eq_leastLaxMajorant (hsup : T.PreservesSSup)
+/-- **The path closure computes the least lax majorant.**  For edge maps preserving nonempty
+suprema the least fixed point of the Bellman operator is the join of the lower data transported
+along all walks. -/
+theorem pathClosure_eq_leastLaxMajorant (hsup : T.PreservesNonemptySSup)
     (lower : ∀ vertex, Fiber vertex) :
     T.pathClosure lower = T.leastLaxMajorant lower :=
   (pathClosure_isLeast hsup lower).unique (leastLaxMajorant_isLeast hsup.isMonotone lower)
@@ -422,10 +433,10 @@ theorem walkMap_le_iterate_incomingSup (hmono : T.IsMonotone) (lower : ∀ verte
       rw [walkMap_concat, EdgeGraph.Walk.length_concat, Function.iterate_succ_apply']
       exact (hmono edge ih).trans (edgeMap_le_incomingSup _ edge)
 
-/-- **Kleene iteration.**  For supremum-preserving edge maps, the path closure is the join of the
-iterates of the incoming join on the lower data: its `n`-th iterate collects the walks of
-length `n`. -/
-theorem pathClosure_eq_iSup_iterate_incomingSup (hsup : T.PreservesSSup)
+/-- **Kleene iteration.**  For edge maps preserving nonempty suprema, the path closure is the
+join of the iterates of the incoming join on the lower data: its `n`-th iterate collects the
+walks of length `n`. -/
+theorem pathClosure_eq_iSup_iterate_incomingSup (hsup : T.PreservesNonemptySSup)
     (lower : ∀ vertex, Fiber vertex) :
     T.pathClosure lower = ⨆ n : ℕ, T.incomingSup^[n] lower := by
   refine le_antisymm (fun vertex ↦ iSup_le fun source ↦ iSup_le fun walk ↦ ?_) (iSup_le ?_)
@@ -471,7 +482,7 @@ theorem pathClosure_update_bot_self
 /-- The synchronized closure is the least lax section whose base value dominates the selected
 common cycle witness. -/
 theorem rooted_pathClosure_isLeast
-    [DecidableEq V] (hsup : T.PreservesSSup) (base : V) (point : Fiber base) :
+    [DecidableEq V] (hsup : T.PreservesNonemptySSup) (base : V) (point : Fiber base) :
     IsLeast {family | point ≤ family base ∧ T.IsLaxSection family}
       (T.pathClosure (Function.update ⊥ base point)) := by
   simpa only [update_le_iff, Pi.bot_apply, bot_le, implies_true, and_true] using
