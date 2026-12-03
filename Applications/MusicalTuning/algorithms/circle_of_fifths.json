@@ -1,0 +1,17 @@
+{
+  "notes": ["C", "G", "D", "A", "E", "B", "F#", "C#", "G#", "D#", "A#", "F"],
+  "intervals": [
+    {"from": "C",  "to": "G",  "ratio": "3/2"},
+    {"from": "G",  "to": "D",  "ratio": "3/2", "octaves": 1},
+    {"from": "D",  "to": "A",  "ratio": "3/2"},
+    {"from": "A",  "to": "E",  "ratio": "3/2", "octaves": 1},
+    {"from": "E",  "to": "B",  "ratio": "3/2"},
+    {"from": "B",  "to": "F#", "ratio": "3/2", "octaves": 1},
+    {"from": "F#", "to": "C#", "ratio": "3/2", "octaves": 1},
+    {"from": "C#", "to": "G#", "ratio": "3/2"},
+    {"from": "G#", "to": "D#", "ratio": "3/2", "octaves": 1},
+    {"from": "D#", "to": "A#", "ratio": "3/2"},
+    {"from": "A#", "to": "F",  "ratio": "3/2", "octaves": 1},
+    {"from": "F",  "to": "C",  "ratio": "3/2", "octaves": 1}
+  ]
+}

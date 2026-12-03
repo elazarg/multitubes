@@ -34,6 +34,10 @@ domain would read the library's constructions, with the mapping in [CONCEPTS.md]
 
 | Dossier | Central interpretation | Contents |
 | --- | --- | --- |
+| [Multilayer optics](MultilayerOptics/) | Supremum reflectance of stacks subject to layer-order rules | Lean package; 1 algorithm note |
+| [Crystallography](Crystallography/) | Extinction of diffraction amplitudes by a symmetry return phase | Lean package |
+| [Differential privacy](DifferentialPrivacy/) | Feasibility of interval promises for binary releases on neighboring datasets | Lean package; 1 algorithm note |
+| [Musical tuning](MusicalTuning/) | Smallest worst interval error on a graph of requested frequency ratios | Lean package; 1 algorithm note |
 | [Switched and hybrid control](SwitchedHybridControl/) | Lyapunov certificates, affine error radii, and gauge contraction | Lean package; 5 algorithm notes |
 | [Max-affine operating points](AffineOperatingPoints/) | Exact common offsets for networks of monotone affine responses | 8 algorithm notes |
 | [Riccati equations and filtering](RiccatiFiltering/) | Covariance transport in the Löwner order | Lean package; 1 algorithm note |
@@ -62,6 +66,9 @@ The algorithms and complexity proofs are documented in the linked application do
 
 | Application | Computation |
 | --- | --- |
+| [Multilayer optics](MultilayerOptics/algorithms/reflectance-bounds.md) | Compute the exact supremum reflectance of allowed finite stacks, with a layer sequence explaining the bound. |
+| [Binary privacy](DifferentialPrivacy/algorithms/binary-privacy.md) | Construct the least feasible binary mechanism or return a chain of neighbors whose privacy requirements violate a cap. |
+| [Musical tuning](MusicalTuning/algorithms/README.md) | Compute a minimax tuning with rational arithmetic and return a simple cycle of intervals forcing its worst error. |
 | [Rooted linear quivers](PersistenceModules/algorithms/README.md) | Compute section dimensions after every single arrow deletion, including failures that cut off a subtree. |
 | [Battery storage](ObstacleProblems/algorithms/README.md) | Compute the full solar-rating curves for grid imports and spill on a finite or contractive periodic trace. |
 | [Switched error bounds](SwitchedHybridControl/algorithms/README.md) | Compute jointly attainable offset margins for new transitions entering the same mode. |
@@ -108,6 +115,9 @@ The algorithms and complexity proofs are documented in the linked application do
 
 Several dossiers contain standalone Lake packages with checked end-to-end examples:
 
+- [Crystallography](Crystallography/) characterizes nonzero compatible amplitudes on a reflection
+  orbit by its return phases. A finite sum over screw-related pairs of sites vanishes on every
+  odd axial reflection in the unique-axis-b setting of space group P2₁.
 - [Program semantics](ProgramSemantics/) computes finite-state reachability by bounded
   saturation and proves agreement with typed-walk execution and least path closure. It assumes
   finite control locations, edges, and a common finite state space for exact saturation. A finite

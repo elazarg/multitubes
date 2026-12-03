@@ -224,6 +224,7 @@ Domain readings in the application packages are collected in
 | Bellman equation, Bellman operator | Bellman operator | [`Multitubes/Closure`](Maths/Multitubes/Closure.lean), [`Mixed/Bellman`](Maths/Multitubes/Mixed/Bellman.lean) |
 | Bellman-Ford criterion, difference constraints, feasible potential | potential | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
 | Beverton–Holt map, linear-fractional map | nonnegative Möbius map | [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
+| binary differential privacy, interval promises | least lax majorant between bounds | [DifferentialPrivacy](Applications/DifferentialPrivacy/DifferentialPrivacy.lean) |
 | Birkhoff representation, join-irreducible fixed points | tight raised majorants | [`Networks/MobiusFixedLattice`](Maths/Networks/MobiusFixedLattice.lean) |
 | Blackwell expansion, Blackwell optimality | lexicographic domination, discounted value | [`StrategyIteration/HowardDiscount`](Maths/Networks/StrategyIteration/HowardDiscount.lean) |
 | capped affine map, saturating transition | upper-clamped line, cap | [`Recursion/UpperClampedLine`](Maths/Recursion/UpperClampedLine.lean) |
@@ -278,6 +279,7 @@ Domain readings in the application packages are collected in
 | mean payoff | maximum cycle mean | [`Additive/CycleMean`](Maths/Multitubes/Additive/CycleMean.lean), [`MaxAffine/Sections`](Maths/Multitubes/MaxAffine/Sections.lean) |
 | mean-payoff game (two-player), positional determinacy, Ehrenfeucht–Mycielski | positional value, sign encoding | [`Networks/MeanPayoffEncoding`](Maths/Networks/MeanPayoffEncoding.lean) |
 | min-max function, Shapley operator (deterministic), strategy iteration | min-max Bellman operator, strategy of the minimizer | [`Networks/MinMaxBellman`](Maths/Networks/MinMaxBellman.lean) |
+| minimax interval tuning, comma | signed closed-walk mean bound | [MusicalTuning](Applications/MusicalTuning/MusicalTuning.lean) |
 | multiplier of a fixed point, linear stability, selection of equilibria | multiplier, activating closed walk | [`Recursion/ConcaveMultiplier`](Maths/Recursion/ConcaveMultiplier.lean), [`Networks/ConcaveSelection`](Maths/Networks/ConcaveSelection.lean), [`Networks/MobiusSelection`](Maths/Networks/MobiusSelection.lean) |
 | nonsmooth implicit function theorem, directional derivative of a fixed point, marginal value | first-order system, local branch | [`Networks/MinMaxGerm`](Maths/Networks/MinMaxGerm.lean) |
 | odds, Bayes update, likelihood ratio | interval chart of the unit interval | [`Recursion/UnitIntervalChart`](Maths/Recursion/UnitIntervalChart.lean) |
@@ -290,6 +292,7 @@ Domain readings in the application packages are collected in
 | positive root of a 2 × 2 product, error propagation on a functional graph | diagonal excess, cycle sum | [`Recursion/MobiusCycleProduct`](Maths/Recursion/MobiusCycleProduct.lean), [`Recursion/AffineCycleSum`](Maths/Recursion/AffineCycleSum.lean) |
 | quiver representation, path category | transport, path category | [`Multitubes/Category`](Maths/Multitubes/Category.lean), [`Graph/PathCategory`](Maths/Graph/PathCategory.lean) |
 | reduced cost, Johnson reweighting | defect | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
+| reflectance odds, passive optical sheet | nonnegative Möbius map | [MultilayerOptics](Applications/MultilayerOptics/MultilayerOptics.lean) |
 | residual, residuated map, decision oracle, positivity reduction | upper adjoint, backward relaxation, positivity-closed set | [`Recursion/Subhomogeneous`](Maths/Recursion/Subhomogeneous.lean), [`Multitubes/BackwardRelaxation`](Maths/Multitubes/BackwardRelaxation.lean), [`Networks/SubhomogeneousNetwork`](Maths/Networks/SubhomogeneousNetwork.lean) |
 | Riccati conjugation of affine networks | Möbius chart, conjugate network | [`Networks/AffineMobiusConjugation`](Maths/Networks/AffineMobiusConjugation.lean) |
 | sensitivity analysis, directional derivative of a maximum, Danskin's theorem | right germ, alternating jet | [`Recursion/OneSidedGerm`](Maths/Recursion/OneSidedGerm.lean) |
@@ -303,6 +306,7 @@ Domain readings in the application packages are collected in
 | storage with spill and leak, minimum of affine maps | concave piecewise-linear map | [`Recursion/ConcavePiecewiseLinear`](Maths/Recursion/ConcavePiecewiseLinear.lean) |
 | strongly connected component, condensation | strongly connected component | [`Graph/Condensation`](Maths/Graph/Condensation.lean) |
 | subeigenvector, subinvariant vector | subeigenvector | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
+| systematic absence, screw-axis extinction | holonomy fixing an amplitude | [Crystallography](Applications/Crystallography/Crystallography.lean) |
 | transition system, nondeterministic transition | transport, relation-labelled transport | [`Multitubes/Basic`](Maths/Multitubes/Basic.lean), [`Multitubes/Relational`](Maths/Multitubes/Relational.lean) |
 | TVPI system, loop residue, two variables per inequality | lax section of max-affine transport | [`MaxAffine/Sections`](Maths/Multitubes/MaxAffine/Sections.lean), [`MaxAffine/Farkas`](Maths/Multitubes/MaxAffine/Farkas.lean) |
 | two-player positivity reduction, certificate of a min-max least fixed point | sign operator, tight strategy | [`Networks/MinMaxRecovery`](Maths/Networks/MinMaxRecovery.lean) |
