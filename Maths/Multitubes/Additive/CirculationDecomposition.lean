@@ -8,10 +8,9 @@ module
 public import Maths.Multitubes.Additive.SignedCycles
 public import Mathlib.Analysis.Convex.Combination
 
+import Maths.Multitubes.Additive.DirectedCirculation
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Data.Set.Finite.List
+import Mathlib.Data.Set.Finite.Lemmas
 
 /-!
 # Simple-cycle decomposition for symmetric additive transport
@@ -88,17 +87,6 @@ universe uV uE
 
 variable {V : Type uV} {E : Type uE}
 
-/-- The normalized edge-count vector determined by an untyped edge list. -/
-def edgeListCoefficient [DecidableEq E] (edges : List E) (edge : E) : ℝ :=
-  edges.count edge / edges.length
-
-theorem cycleCoefficient_eq_edgeListCoefficient [DecidableEq E]
-    {G : EdgeGraph V E} {base : V} (cycle : G.Walk base base) :
-    cycleCoefficient cycle = edgeListCoefficient cycle.edges := by
-  funext edge
-  simp only [cycleCoefficient, edgeListCoefficient,
-    cycle.edgeMultiplicity_eq_count, EdgeGraph.Walk.edges_length]
-
 /-- Coefficient vectors of nonempty simple cycles in the doubled graph. -/
 def simpleSignedCycleCoefficients [DecidableEq E] (G : EdgeGraph V E) :
     Set (SignedEdge E → ℝ) :=
@@ -109,36 +97,21 @@ def simpleSignedCycleCoefficients [DecidableEq E] (G : EdgeGraph V E) :
 signed cycles on a finite multigraph. -/
 theorem finite_simpleSignedCycleCoefficients
     [Fintype V] [Fintype E] [DecidableEq E] (G : EdgeGraph V E) :
-    (simpleSignedCycleCoefficients G).Finite := by
-  let boundedLists : Set (List (SignedEdge E)) :=
-    {edges | edges.length ≤ Fintype.card V}
-  have hfinite : boundedLists.Finite := List.finite_length_le _ _
-  apply (hfinite.image edgeListCoefficient).subset
-  rintro coefficient ⟨base, cycle, hsimple, rfl⟩
-  refine ⟨cycle.edges, ?_, ?_⟩
-  · change cycle.edges.length ≤ Fintype.card V
-    simpa only [EdgeGraph.Walk.edges_length] using hsimple.length_le_card
-  · exact (cycleCoefficient_eq_edgeListCoefficient cycle).symm
+    (simpleSignedCycleCoefficients G).Finite :=
+  finite_simpleCycleCoefficients (signedGraph G)
 
-private theorem continuousLinearMap_eq_certificateValue
-    [Fintype E] [DecidableEq E]
-    (functional : (SignedEdge E → ℝ) →L[ℝ] ℝ)
-    (coefficient : SignedEdge E → ℝ) :
-    functional coefficient =
-      FiniteInequality.certificateValue
-        (fun edge => functional (Pi.single edge 1)) coefficient := by
-  calc
-    functional coefficient =
-        functional (∑ edge, Pi.single edge (coefficient edge)) := by
-          rw [LinearMap.sum_single_apply]
-    _ = ∑ edge, coefficient edge * functional (Pi.single edge 1) := by
-      rw [map_sum]
-      apply Finset.sum_congr rfl
-      intro edge _
-      conv_lhs =>
-        rw [show coefficient edge = coefficient edge • (1 : ℝ) by simp,
-          Pi.single_smul, map_smul, smul_eq_mul]
-    _ = _ := rfl
+private theorem normalizedCirculation_of_normalizedCertificate
+    [Fintype V] [DecidableEq V] [Fintype E]
+    (G : EdgeGraph V E) (coefficient : SignedEdge E → ℝ)
+    (hcoefficient :
+      FiniteInequality.IsNormalizedCertificate (signedDelta G) coefficient) :
+    IsNormalizedCirculation (signedGraph G) coefficient := by
+  refine ⟨hcoefficient.1, hcoefficient.2.1, fun vertex => ?_⟩
+  have hbalance := hcoefficient.2.2 vertex
+  simp_rw [signedDelta_eq_signedGraph_incidence] at hbalance
+  simp only [mul_sub, Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero] at hbalance
+  simp_rw [eq_comm (a := vertex)] at hbalance
+  simpa only [Finset.sum_filter] using (sub_eq_zero.mp hbalance).symm
 
 /-- **Literal normalized-circulation decomposition.**  Every normalized
 nonnegative circulation on the doubled orientation graph belongs to the
@@ -148,36 +121,12 @@ theorem normalizedCertificate_mem_convexHull_simpleSignedCycles
     (G : EdgeGraph V E) (coefficient : SignedEdge E → ℝ)
     (hcoefficient :
       FiniteInequality.IsNormalizedCertificate (signedDelta G) coefficient) :
-    coefficient ∈ convexHull ℝ (simpleSignedCycleCoefficients G) := by
-  by_contra hnot
-  let simpleCycles := simpleSignedCycleCoefficients G
-  have hfinite : simpleCycles.Finite := finite_simpleSignedCycleCoefficients G
-  obtain ⟨functional, level, hseparate, hcoefficientLevel⟩ :=
-    geometric_hahn_banach_closed_point
-      (convex_convexHull ℝ simpleCycles)
-      (hfinite.isClosed_convexHull ℝ) hnot
-  let orientedWeight : SignedEdge E → ℝ :=
-    fun edge => functional (Pi.single edge 1)
-  have hsimple (base : V) (cycle : (signedGraph G).Walk base base)
-      (hcycle : cycle.IsSimpleCycle) :
-      walkSum orientedWeight cycle ≤
-        cycle.length * level := by
-    have hmem : cycleCoefficient cycle ∈ simpleCycles :=
-      ⟨base, cycle, hcycle, rfl⟩
-    have hstrict := hseparate _ (subset_convexHull ℝ simpleCycles hmem)
-    rw [continuousLinearMap_eq_certificateValue functional,
-      certificateValue_cycleCoefficient orientedWeight] at hstrict
-    have hlength : (0 : ℝ) < cycle.length := by
-      exact_mod_cast hcycle.1
-    simpa only [mul_comm] using ((div_lt_iff₀ hlength).mp hstrict).le
-  have hdual :=
-    (normalizedSignedCirculationDual_le_iff_simpleCycles_le
-      G orientedWeight level).mpr hsimple coefficient hcoefficient
-  rw [← continuousLinearMap_eq_certificateValue functional coefficient] at hdual
-  exact (not_lt_of_ge hdual) hcoefficientLevel
+    coefficient ∈ convexHull ℝ (simpleSignedCycleCoefficients G) :=
+  normalizedCirculation_mem_convexHull_simpleCycles (signedGraph G) coefficient
+    (normalizedCirculation_of_normalizedCertificate G coefficient hcoefficient)
 
 /-- An explicit finite convex decomposition of a normalized doubled-graph
-circulation into genuine simple directed cycles. -/
+circulation into simple directed cycles. -/
 theorem exists_simpleSignedCycle_decomposition
     [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
     (G : EdgeGraph V E) (coefficient : SignedEdge E → ℝ)
@@ -190,24 +139,9 @@ theorem exists_simpleSignedCycle_decomposition
       (∑ i, convexWeight i) = 1 ∧
       (∀ i, (cycle i).IsSimpleCycle) ∧
       ∀ edge, coefficient edge =
-        ∑ i, convexWeight i * cycleCoefficient (cycle i) edge := by
-  have hmem :=
-    normalizedCertificate_mem_convexHull_simpleSignedCycles
-      G coefficient hcoefficient
-  rw [mem_convexHull_iff_exists_fintype] at hmem
-  obtain ⟨ι, inst, convexWeight, point, hnonneg, hsum, hpoint, hcoefficientSum⟩ :=
-    hmem
-  let base : ι → V := fun i => (hpoint i).choose
-  let cycle : ∀ i, (signedGraph G).Walk (base i) (base i) :=
-    fun i => (hpoint i).choose_spec.choose
-  have hcycle (i : ι) : (cycle i).IsSimpleCycle :=
-    (hpoint i).choose_spec.choose_spec.1
-  have hpointEq (i : ι) : cycleCoefficient (cycle i) = point i :=
-    (hpoint i).choose_spec.choose_spec.2
-  refine ⟨ι, inst, convexWeight, base, cycle, hnonneg, hsum, hcycle, ?_⟩
-  intro edge
-  have heq := congrFun hcoefficientSum.symm edge
-  simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hpointEq] using heq
+        ∑ i, convexWeight i * cycleCoefficient (cycle i) edge :=
+  exists_simpleCycle_decomposition (signedGraph G) coefficient
+    (normalizedCirculation_of_normalizedCertificate G coefficient hcoefficient)
 
 /-! ## Projection to ordinary signed circulations -/
 

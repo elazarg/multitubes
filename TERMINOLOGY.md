@@ -50,6 +50,13 @@ file maps them to the canonical term and the module that develops it.
 | potential | A vertex function that is an additive lax section (`IsPotential`), or an exact one when said (`basePotential`). A *unit potential* is a multiplicative exact one. | |
 | gauge | A positive vertex scaling of slopes (`IsContractiveGauge`, `IsNonexpansiveGauge`). *Gauge transformation* in Switching is the standard name for a fiberwise isomorphism and is unrelated. | contraction gauge |
 
+## Stochastic transports
+
+| Term | Meaning | Not |
+| --- | --- | --- |
+| compatible vertex laws | A family of probability laws such that each edge kernel sends its source law to its target law. On a one-loop graph this is a stationary law. | |
+| ergodic holonomy | The composite state map of a closed walk, when it is ergodic for the measure at its base. | |
+
 ## Ordered and mixed constraints
 
 | Term | Meaning | Not |
@@ -176,6 +183,8 @@ file maps them to the canonical term and the module that develops it.
 | relaxation level | The uniform level `lam` subtracted from every label (`relaxationLevels`, `IsCyclicRelaxationLevel`). The least one, when it exists, is a *relaxation threshold* (`cyclicRelaxationThreshold`). | slack |
 | subeigenvector | `A ⊙ v ≤ lam + v`, following Butkovič. The set of such `lam` is a ray of *subeigenvalue levels*. | admissible eigenvalues |
 | eigenvalue | A `lam` admitting an exact eigenvector. | |
+| normalized circulation | Nonnegative edge masses summing to one with equal incoming and outgoing mass at every vertex (`IsNormalizedCirculation`). | |
+| rotation set | The set of mean rewards of normalized circulations for a given edge reward (`rotationSet`). | |
 | maximum cycle mean | The supremum of mean weights of nonempty closed walks; also the max-plus Perron root and the tropical spectral radius. | |
 | mean–bias pair, basin | For a positional strategy on a weighted graph, families `η, x` with `η` constant along the moves of the strategy and `x v = w(e_v) - η v + x (next v)` (`HowardIteration.IsMeanBias`). The mean is the mean weight of the simple cycle reached, and the bias is unique up to a constant on each *basin*, the set of vertices whose play reaches one closed walk of the strategy (`HowardIteration.IsMeanBias.sub_bias_iterate`). The bias is the relative value of average-reward dynamic programming, not the shift of a max-affine label. | gain (reserved; a gloss for the mean only), gain–bias pair |
 | appraisal | The value `w - η t + x t` of a move to `t` of weight `w`, for a mean–bias pair (`HowardIteration.appraisal`); the moves of the strategy have appraisal `x v`. | |

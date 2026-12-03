@@ -101,8 +101,11 @@ public import Maths.Multitubes.ElementsGraph
 
 -- Transport: additive specialization and max-plus spectra
 public import Maths.Multitubes.Additive.Budget
+public import Maths.Multitubes.Additive.CycleCoefficient
 public import Maths.Multitubes.Additive.SignedCycles
+public import Maths.Multitubes.Additive.DirectedCirculation
 public import Maths.Multitubes.Additive.CirculationDecomposition
+public import Maths.Multitubes.Additive.RotationSet
 public import Maths.Multitubes.Additive.Condensation
 public import Maths.Multitubes.Additive.CriticalGraph
 public import Maths.Multitubes.Additive.CycleMean

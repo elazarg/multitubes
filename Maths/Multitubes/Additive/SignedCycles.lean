@@ -6,7 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Multitubes.Additive.Cycles
-public import Maths.Graph.Circulation
+public import Maths.Multitubes.Additive.CycleCoefficient
 import Mathlib.Algebra.BigOperators.Field
 
 /-!
@@ -22,8 +22,6 @@ alone.
 
 * `Maths.AdditiveTransport.signedGraph`: the doubled graph, whose edges are the two
   orientations of each original edge.
-* `Maths.AdditiveTransport.cycleCoefficient`: the normalized edge-multiplicity
-  vector of a closed walk in the doubled graph, read as a signed-circulation certificate.
 
 ## Main results
 
@@ -91,26 +89,6 @@ theorem signedDelta_eq_signedGraph_incidence [DecidableEq V]
   simp [AdditiveTransport.defect, signedBase]
   ring
 
-/-- The probability distribution of edge occurrences in a nonempty closed
-walk. -/
-def cycleCoefficient [DecidableEq E] {G : EdgeGraph V E} {base : V}
-    (cycle : G.Walk base base) (edge : E) : ℝ :=
-  cycle.edgeMultiplicity edge / cycle.length
-
-/-- Weighting each edge by the number of times a walk traverses it recovers the walk sum. -/
-theorem sum_edgeMultiplicity_mul_eq_walkSum
-    [Fintype E] [DecidableEq E] {G : EdgeGraph V E}
-    (weight : E → ℝ) {start finish : V} (walk : G.Walk start finish) :
-    ∑ edge, (walk.edgeMultiplicity edge : ℝ) * weight edge =
-      walkSum weight walk := by
-  induction walk with
-  | nil => simp
-  | concat edge walk ih =>
-      simp only [EdgeGraph.Walk.edgeMultiplicity_concat, Nat.cast_add,
-        add_mul, Finset.sum_add_distrib, ih,
-        walkSum_concat]
-      simp
-
 private theorem sum_edgeMultiplicity_mul_signedDelta_eq_zero
     [Fintype E] [DecidableEq E] [DecidableEq V]
     (G : EdgeGraph V E) {base : V}
@@ -153,17 +131,6 @@ theorem cycleCoefficient_isNormalizedCertificate
   · intro vertex
     simp only [cycleCoefficient, div_mul_eq_mul_div, ← Finset.sum_div]
     rw [sum_edgeMultiplicity_mul_signedDelta_eq_zero G cycle vertex, zero_div]
-
-/-- The objective of a closed-walk certificate is the mean weight of its closed walk, in any graph
-and for any edge weight. -/
-theorem certificateValue_cycleCoefficient
-    [Fintype E] [DecidableEq E] {G : EdgeGraph V E} (weight : E → ℝ)
-    {base : V} (cycle : G.Walk base base) :
-    FiniteInequality.certificateValue weight (cycleCoefficient cycle) =
-      walkSum weight cycle / cycle.length := by
-  simp only [FiniteInequality.certificateValue, cycleCoefficient,
-    div_mul_eq_mul_div, ← Finset.sum_div]
-  rw [sum_edgeMultiplicity_mul_eq_walkSum]
 
 theorem dotProduct_signedDelta_eq_signedGraph_difference
     [Fintype V] [DecidableEq V] (G : EdgeGraph V E)

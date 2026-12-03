@@ -7,14 +7,20 @@ module
 
 public import StochasticProcesses.KernelTransport
 public import StochasticProcesses.HittingBarrier
+public import StochasticProcesses.StationarySections
+public import StochasticProcesses.ErgodicSections
 
 /-!
-# Nonnegative stochastic transport
+# Stochastic transport and ergodicity
 
 This client reads a forward probability kernel contravariantly on nonnegative
 extended-real observables. The resulting expectation pullback is a
 deterministic edge map on the reversed graph, so the ordinary exact, lax, and
 oplax section rules give harmonic, superharmonic, and subharmonic path bounds.
+
+For compatible vertex laws, an edge with a return walk and finite source mean is harmonic
+on the support of its source law for every lax section. For measure-preserving state maps,
+an ergodic closed walk forces any exact section to be constant wherever its base is reachable.
 
 ## Main definitions
 
@@ -61,6 +67,11 @@ oplax section rules give harmonic, superharmonic, and subharmonic path bounds.
 * `StochasticProcesses.hitBy_le_one` and `StochasticProcesses.eventuallyHit_le_one` - probability
   normalization bounds.
 * `StochasticProcesses.eventuallyHit_trial_start` - a sharp fair-trial example.
+* `StochasticProcesses.harmonic_on_support_of_returnWalk` - exactness on an edge with a return
+  walk and finite source mean.
+* `StochasticProcesses.constant_of_finite_irreducible` - constancy of superharmonic observables.
+* `StochasticProcesses.isSection_observablePullback_iff_exists_const` - exact sections of the
+  observable pullback with ergodic holonomy at a reachable base.
 
 ## Tags
 

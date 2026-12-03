@@ -48,6 +48,8 @@ support.
 
 * `Maths.EdgeGraph.Walk.sum_edgeMultiplicity_eq_length`: the edge multiplicities of a walk
   add up to its length.
+* `Maths.EdgeGraph.Walk.sum_edgeMultiplicity_nsmul_eq_walkSum`: the sum along a walk
+  groups by edge multiplicity.
 * `Maths.EdgeGraph.Walk.edgeMultiplicity_flow_with_endpoints`: endpoint-corrected
   flow conservation for every finite typed walk.
 * `Maths.EdgeGraph.Walk.edgeMultiplicity_balanced`: the edge multiplicities of a
@@ -298,6 +300,16 @@ theorem sum_edgeMultiplicity_eq_length [Fintype E] [DecidableEq E] (walk : G.Wal
       simp only [edgeMultiplicity_concat, length_concat, Finset.sum_add_distrib, ih]
       simp
 
+/-- The sum along a walk is the sum of its edge values weighted by their multiplicities. -/
+theorem sum_edgeMultiplicity_nsmul_eq_walkSum [Fintype E] [DecidableEq E]
+    {A : Type*} [AddCommMonoid A] (walk : G.Walk start finish) (weight : E → A) :
+    ∑ edge, walk.edgeMultiplicity edge • weight edge = walkSum weight walk := by
+  induction walk with
+  | nil => simp
+  | concat edge walk ih =>
+      simp only [edgeMultiplicity_concat, add_nsmul, Finset.sum_add_distrib, walkSum_concat, ih]
+      simp [one_nsmul]
+
 /-- Extending a walk by one edge adds one unit of outgoing multiplicity at that edge's
 source. -/
 theorem outgoingMultiplicity_edgeMultiplicity_concat
@@ -325,19 +337,8 @@ theorem multiplicityCharge_edgeMultiplicity
     [Fintype E] [DecidableEq E] {κ : Type uκ}
     (edgeCharge : E → κ → ℤ) (walk : G.Walk start finish) :
     G.multiplicityCharge edgeCharge walk.edgeMultiplicity =
-      walkSum edgeCharge walk := by
-  induction walk with
-  | nil => simp [multiplicityCharge]
-  | concat edge walkSoFar ih =>
-      funext coordinate
-      simp only [multiplicityCharge, edgeMultiplicity, walkSum_concat,
-        Pi.add_apply, Finset.sum_apply, nsmul_eq_mul]
-      simp_rw [Nat.cast_add, add_mul, Pi.add_apply, Pi.mul_apply]
-      have ihCoordinate := congrFun ih coordinate
-      simp only [multiplicityCharge, Finset.sum_apply, nsmul_eq_mul,
-        Pi.mul_apply] at ihCoordinate
-      rw [Finset.sum_add_distrib, ihCoordinate]
-      simp
+      walkSum edgeCharge walk :=
+  walk.sum_edgeMultiplicity_nsmul_eq_walkSum edgeCharge
 
 /-- Endpoint-corrected flow conservation for every finite typed walk. -/
 theorem edgeMultiplicity_flow_with_endpoints

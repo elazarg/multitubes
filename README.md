@@ -111,6 +111,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Graph morphisms and isomorphisms | [`Maths.Graph.Morphism`](Maths/Graph/Morphism.lean) |
 | Path categories, mathlib quivers, and flat functors on paths | [`Maths.Graph.PathCategory`](Maths/Graph/PathCategory.lean), [`Quiver`](Maths/Graph/Quiver.lean), and [`FlatPathFunctor`](Maths/Graph/FlatPathFunctor.lean) |
 | Max-plus cycle means, critical graphs, and eigenvectors | [`Additive.CycleMean`](Maths/Multitubes/Additive/CycleMean.lean), [`CriticalGraph`](Maths/Multitubes/Additive/CriticalGraph.lean), and [`Eigenvector`](Maths/Multitubes/Additive/Eigenvector.lean) |
+| Maximizing circulations and rotation sets of edge rewards | [Directed circulations](Maths/Multitubes/Additive/DirectedCirculation.lean) and [rotation sets](Maths/Multitubes/Additive/RotationSet.lean) |
 | Functions between possibly different fibers along edges | [`Maths.Multitubes.Basic`](Maths/Multitubes/Basic.lean) |
 | Morphisms, lax and oplax morphisms, and closure soundness | [`Maths.Multitubes.Morphism`](Maths/Multitubes/Morphism.lean) |
 | Relations between possibly different fibers along edges | [`Maths.Multitubes.Relational`](Maths/Multitubes/Relational.lean) |
@@ -133,6 +134,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Finite abstract analysis of infinite concrete state spaces | [`ProgramSemantics.AbstractAnalysis`](Applications/ProgramSemantics/ProgramSemantics/AbstractAnalysis.lean) |
 | Affine sensor consistency and optimal uniform tolerance | [`CellularSheaves.OptimalTolerance`](Applications/CellularSheaves/CellularSheaves/OptimalTolerance.lean) |
 | Finite-horizon hitting and barrier certificates | [`StochasticProcesses.HittingBarrier`](Applications/StochasticProcesses/StochasticProcesses/HittingBarrier.lean) |
+| Harmonicity under stationary laws and rigidity under ergodic holonomy | [Stationary sections](Applications/StochasticProcesses/StochasticProcesses/StationarySections.lean) and [ergodic sections](Applications/StochasticProcesses/StochasticProcesses/ErgodicSections.lean) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
