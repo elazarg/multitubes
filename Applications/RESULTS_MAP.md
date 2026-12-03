@@ -64,7 +64,7 @@ modules [`Networks/MobiusFixedLevels`](../Maths/Networks/MobiusFixedLevels.lean)
 | Rooted exact sections | [Crystallographic extinction from return phases](Crystallography/) |
 | Least lax majorant between bounds | [Binary privacy promises](DifferentialPrivacy/algorithms/binary-privacy.md) |
 | Additive residual and cycle mean | [Minimax interval tuning](MusicalTuning/algorithms/README.md) |
-| Filtered closure | [cheapest distinguishing words](CoalgebraicRefinement/algorithms/cheapest-distinguishing-word.md), [quantum report sensitivity](QuantumChannels/algorithms/README.md), cheapest exciting switching sequence ([switched control](SwitchedHybridControl/algorithms/README.md)) |
+| Filtered closure | [cheapest distinguishing words](CoalgebraicRefinement/algorithms/cheapest-distinguishing-word.md), [quantum report sensitivity](../RESULTS.md#result-16), cheapest exciting switching sequence ([switched control](SwitchedHybridControl/algorithms/README.md)) |
 | Single crossing | [concave windows](ObstacleProblems/algorithms/concave-windows.md), [storage windows](ObstacleProblems/algorithms/storage-windows.md), [scalar filter deadlines](RiccatiFiltering/algorithms/README.md) |
 | Calendars and envelopes | [max-affine calendars](DiscreteEventSystems/algorithms/max-affine-calendars.md), [outage budgets](DiscreteEventSystems/algorithms/outage-budgets.md) |
 | Lower bounds | [Howard iterations](DiscreteEventSystems/algorithms/howard-iterations.md), [mean-payoff encoding](Networks/algorithms/min-max-networks.md) |

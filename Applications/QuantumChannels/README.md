@@ -32,6 +32,21 @@ in the first `n` trials is `(1 − (16/25)ⁿ) ρ₀₀`. It tends to the initia
 `ρ₀₀`. The second basis state stays dark, and the bright projection is the least upper
 certificate in the full matrix order.
 
+## Faithful states and channel inequalities
+
+Give each vertex a state and let each edge channel carry its source state to its target
+state. If the states are faithful, an observable inequality in a lax section becomes equality
+on every edge with a return walk. Indeed, the positive slack has zero expectation there:
+expectations telescope around a closed walk. If the only observables fixed by every return
+at a base are scalars, a lax section has one scalar value throughout its strongly connected
+component, assuming unital channels. An exact section propagates the scalar to every vertex
+that can reach the base. [Faithful sections](QuantumTransport/FaithfulSections.lean)
+
+Positive-definite, trace-one density matrices supply compatible states by ordinary Kraus
+pushforward. For a qubit, forgetting the outcome of either an X or a Z measurement fixes
+a nonscalar observable. Bounding both pullbacks forces the observable to be scalar.
+[Density matrices](QuantumTransport/DensityState.lean) · [Qubit dephasing](QuantumTransport/QubitDephasing.lean)
+
 Run `lake build` from this directory to check the client.
 
 ## Which measurement reports affect detection?
@@ -41,4 +56,4 @@ time, find the minimum cost of suppressing other reports that makes the chosen r
 the probability of a logged hit by the deadline. Two passes through the Kraus operators
 compute all the costs and retain witnesses. Even commuting projective measurements give an
 NP-hard problem when the change must reach a prescribed positive magnitude.
-[Derivation, executable instrument and independent probability checks](algorithms/README.md)
+[Derivation and executable checks](algorithms/README.md) · [Lean formalization](algorithms/README.md#formalization) · [Result 16](../../RESULTS.md#result-16)

@@ -47,7 +47,7 @@ domain would read the library's constructions, with the mapping in [CONCEPTS.md]
 | [Cellular sheaves](CellularSheaves/) | Compatible assignments across heterogeneous stalks | Lean package; 1 algorithm note |
 | [Stochastic processes](StochasticProcesses/) | Expectation pullback, finite hitting, and barrier bounds | Lean package |
 | [Resource theories](ResourceTheories/) | Monotones on networks of free conversions | perspective only |
-| [Quantum channels](QuantumChannels/) | Kraus transport, sequential instruments, and sharp detection probabilities | Lean package; 1 algorithm note |
+| [Quantum channels](QuantumChannels/) | Faithful channel sections, sequential instruments, and minimum-cost detector reports | Lean package; 1 algorithm note |
 | [Data migration](DataMigration/) | Route consistency and adjoint migration | 1 algorithm note |
 | [Formal concept analysis](FormalConceptAnalysis/) | Transport among concept lattices | perspective only |
 | [Conic finance](ConicFinance/) | Solvency orders and attainable portfolio increments | Lean package |

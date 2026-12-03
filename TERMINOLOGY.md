@@ -56,6 +56,8 @@ file maps them to the canonical term and the module that develops it.
 | --- | --- | --- |
 | compatible vertex laws | A family of probability laws such that each edge kernel sends its source law to its target law. On a one-loop graph this is a stationary law. | |
 | ergodic holonomy | The composite state map of a closed walk, when it is ergodic for the measure at its base. | |
+| faithful state | A normalized positive linear functional on a unital C*-algebra whose expectation is strictly positive on every nonzero positive observable. | |
+| suppression context | The set of other reports suppressed when testing one designated detector report. A report's *sensitivity* is the additional probability of detection lost by suppressing it. | |
 
 ## Ordered and mixed constraints
 

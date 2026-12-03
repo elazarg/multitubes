@@ -48,6 +48,33 @@ For $k\ge2$, a set of size at most $k$ reaches $\tau=\binom{k}{2}/d$ exactly if 
 
 Tzeng's weighted-automaton equivalence test uses span pruning to find a nonzero word. Fomin, Lokshtanov, Panolan and Saurabh use weighted representative families for more general linear-matroid extension tests. Dai and Ying's QReach computes ordinary quantum reachable subspaces directly in Hilbert space. The linear pruning, greedy basis selection and Hilbert-space representation each have these precedents. Here the output is one minimum-cost context per report, with forward and backward reuse of weighted bases through both outcomes. For a generic signed linear model of hidden density evolution, expanding suppression produces sums that may cancel, so a nonzero individual word is insufficient unless the physical positivity premise supplies the sign. Applying the same filtered-basis calculation directly to the positive density branch maps is valid but can require $d^2$ vectors of dimension $d^2$ at each cut instead of $d$ vectors of dimension $d$. It can also benefit from small reachable or observable rank. Ordinary forward and backward state/effect propagation tests every report for a **fixed** context in one pair of passes. The present computation optimizes a different context for each report. For classical finite-state chains the positive trajectories can instead be evaluated by ordinary shortest paths on a layered graph, with forward and backward reuse. The minimum-contingency question also resembles degree of responsibility for Boolean structural models. [Kiefer et al., §2](https://archive.model.in.tum.de/um/bibdb/kiefer/KMOWW-CAV11.pdf) · [Fomin et al., Theorem 3.7](https://sites.cs.ucsb.edu/~daniello/papers/efficientRepSetJ.pdf) · [Dai and Ying, §4](https://link.springer.com/chapter/10.1007/978-3-031-65633-0_23) · [Chockler and Halpern, §3](https://arxiv.org/abs/cs/0312038)
 
+## Formalization
+
+The Lean detector allows different finite Hilbert spaces and Kraus families at each stage,
+a mixed input given by Gram factors, and a factored terminal effect. It evolves the
+no-logged-hit density by Kraus conjugation. The loss of detection probability when one more
+report is suppressed is a sum of squared amplitudes, one for each admissible trajectory and
+pair of Gram factors (`QuantumTransport.reportSensitivity_eq_sum`). The loss is positive
+exactly when one such amplitude is nonzero (`QuantumTransport.reportSensitivity_pos_iff`).
+For normalized stages and full terminal readout, detection is one minus survival.
+[Density and detection proofs](../QuantumTransport/ReportSensitivity.lean)
+
+The layered graph charges for every other hit and requires a hit at the designated stage.
+A suppression context within a nonnegative rational budget exists exactly when the reachable
+terminal subspace contains a vector outside the readout kernel
+(`QuantumTransport.exists_rationalReportContext_iff_not_reportClosure_le_ker`).
+For natural costs, the least feasible budget is attained by the other hits of a concrete
+Kraus trajectory with a nonzero terminal amplitude
+(`QuantumTransport.exists_minimum_reportContext_certificate`).
+The two-pass basis implementation, its operation count, and the positive-threshold
+hardness reduction have a written analysis and independent executable checks.
+[Filtered closure and certificates](../QuantumTransport/ReportWitness.lean)
+
+For the paired-hit instance, Lean evaluates both stages directly. Suppressing one report
+loses detection probability $9/25$ if the other report is suppressed, and zero otherwise.
+At costs 3 and 5, the cheapest other suppression therefore costs 5 for the first report and
+3 for the second. [Paired detector](../QuantumTransport/PairedReports.lean)
+
 ## Reproduce
 
 ```sh

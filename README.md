@@ -135,6 +135,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Affine sensor consistency and optimal uniform tolerance | [`CellularSheaves.OptimalTolerance`](Applications/CellularSheaves/CellularSheaves/OptimalTolerance.lean) |
 | Finite-horizon hitting and barrier certificates | [`StochasticProcesses.HittingBarrier`](Applications/StochasticProcesses/StochasticProcesses/HittingBarrier.lean) |
 | Harmonicity under stationary laws and rigidity under ergodic holonomy | [Stationary sections](Applications/StochasticProcesses/StochasticProcesses/StationarySections.lean) and [ergodic sections](Applications/StochasticProcesses/StochasticProcesses/ErgodicSections.lean) |
+| Quantum detector report sensitivity and exactness under faithful states | [Minimum suppression costs](RESULTS.md#result-16) and [faithful sections](Applications/QuantumChannels/QuantumTransport/FaithfulSections.lean) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
