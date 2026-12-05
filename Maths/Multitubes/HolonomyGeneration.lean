@@ -70,9 +70,11 @@ edges.
 * `Maths.Transport.isLeast_tightCycleLower`: **holonomy generation**, a lax section above the
   lower data whose values are attained is the least lax section above its tight-closed-walk
   lower data.
-* `Maths.Transport.exists_walkMap_tightCycleLower_eq` and
+* `Maths.Transport.exists_walkMap_tightCycleLower_eq`,
+  `Maths.Transport.isGreatest_walkMap_tightCycleLower_path` and
   `Maths.Transport.isGreatest_walkMap_tightCycleLower`: finite reconstruction, each value is the
-  greatest transport of those data along a walk with at most as many edges as the graph has.
+  greatest transport of those data along a path, hence along a walk with at most as many edges
+  as the graph has.
 * `Maths.Transport.le_of_forall_isTightCycleVertex_le`: such a family lies below a lax section
   above the lower data once it does so at the bases of its tight closed walks.
 * `Maths.Transport.forall_isGreatest_iff_forall_exists_isTightAt`: the max-equations without
@@ -86,9 +88,12 @@ edges.
   incoming join at a vertex with an incoming edge is attained.
 * `Maths.Transport.bellman_eq_iff_forall_exists_isTightAt`: on chains with finitely many edges,
   the Bellman fixed points are the lax sections above the lower data whose values are attained.
-* `Maths.Transport.iterate_finiteBellman_tightCycleLower`: on join-semilattices, a lax section
-  above the lower data whose values are attained is reached from its tight-closed-walk lower data
-  in as many finite Bellman rounds as there are edges, with no completeness.
+* `Maths.Transport.iterate_finiteBellman_tightCycleLower_of_forall_length_le`: on
+  join-semilattices, a lax section above the lower data whose values are attained is reached from
+  its tight-closed-walk lower data in as many finite Bellman rounds as the longest path has edges,
+  with no completeness; `Maths.Transport.iterate_finiteBellman_tightCycleLower` and
+  `Maths.Transport.iterate_card_sub_one_finiteBellman_tightCycleLower` bound this by the number
+  of edges and, on finitely many vertices, by one less than the number of vertices.
 * `Maths.Transport.iterate_bellman_tightCycleLower`: a Bellman fixed point is reached from its
   tight-closed-walk lower data in as many Bellman rounds as there are edges.
 * `Maths.Transport.exists_isTightAt_of_bellman_eq`: at a Bellman fixed point, a vertex whose
@@ -388,6 +393,20 @@ theorem isLeast_tightCycleLower [Finite E] (hmono : T.IsMonotone)
   rw [← hwalk]
   exact (hmono.walkMap walk (hbelow seed)).trans (hother.walkMap_le hmono walk)
 
+/-- **Reconstruction along paths.**  In the situation of
+`Maths.Transport.isLeast_tightCycleLower`, every value of `family` is the greatest of the
+transports of its tight-closed-walk lower data along the paths into the vertex, the walks whose
+vertices are pairwise distinct. -/
+theorem isGreatest_walkMap_tightCycleLower_path [Finite E] (hmono : T.IsMonotone)
+    {lower family : ∀ vertex, Fiber vertex} (hlower : lower ≤ family)
+    (hlax : T.IsLaxSection family)
+    (hattain : ∀ vertex, family vertex ≠ lower vertex →
+      ∃ edge, G.target edge = vertex ∧ T.IsTightAt family edge) (vertex : V) :
+    IsGreatest {value | ∃ (start : V) (walk : G.Walk start vertex), walk.visited.Nodup ∧
+      T.walkMap walk (T.tightCycleLower lower family start) = value} (family vertex) :=
+  ⟨exists_walkMap_tightCycleLower_eq hattain vertex, fun _ ⟨_, walk, _, hvalue⟩ =>
+    hvalue ▸ walkMap_tightCycleLower_le hmono hlower hlax walk⟩
+
 /-- **Finite reconstruction.**  In the situation of
 `Maths.Transport.isLeast_tightCycleLower`, every value of `family` is the greatest of the
 transports of its tight-closed-walk lower data along the walks into the vertex with at most as
@@ -415,10 +434,39 @@ section SemilatticeSup
 variable [∀ vertex : V, SemilatticeSup (Fiber vertex)]
 
 /-- **Reconstruction in finitely many finite rounds.**  With monotone edge maps on
-join-semilattices and finitely many edges, a lax section above the lower data whose values are
-the lower data or are attained along incoming edges is reached from its tight-closed-walk lower
-data by as many finite Bellman rounds of those data as the graph has edges.  Every round takes
-finite joins only, so no completeness and no continuity are assumed. -/
+join-semilattices and finitely many edges, let `family` be a lax section above the lower data
+each of whose values is the lower data or is attained along an incoming edge.  If no path has
+more than `n` edges, then `n` finite Bellman rounds of its tight-closed-walk lower data, started
+at those data, reach `family`.  Every round takes finite joins only, so no completeness and no
+continuity are assumed. -/
+theorem iterate_finiteBellman_tightCycleLower_of_forall_length_le [Finite E]
+    (hmono : T.IsMonotone) {lower family : ∀ vertex, Fiber vertex} (hlower : lower ≤ family)
+    (hlax : T.IsLaxSection family)
+    (hattain : ∀ vertex, family vertex ≠ lower vertex →
+      ∃ edge, G.target edge = vertex ∧ T.IsTightAt family edge) {n : ℕ}
+    (hn : ∀ {start finish : V} (walk : G.Walk start finish), walk.visited.Nodup →
+      walk.length ≤ n) :
+    (T.finiteBellman (T.tightCycleLower lower family))^[n]
+      (T.tightCycleLower lower family) = family := by
+  have hbelow : T.tightCycleLower lower family ≤ family := tightCycleLower_le hlower
+  have hiterate : ∀ m, (T.finiteBellman (T.tightCycleLower lower family))^[m]
+      (T.tightCycleLower lower family) ≤ family := by
+    intro m
+    induction m with
+    | zero => exact hbelow
+    | succ m ih =>
+        rw [Function.iterate_succ_apply']
+        exact finiteBellman_le_iff.2 ⟨hbelow, fun edge => (hmono edge (ih _)).trans (hlax edge)⟩
+  refine le_antisymm (hiterate _) fun vertex => ?_
+  obtain ⟨start, walk, hnodup, hvalue⟩ :=
+    (isGreatest_walkMap_tightCycleLower_path hmono hlower hlax hattain vertex).1
+  exact hvalue.ge.trans ((walkMap_le_iterate_finiteBellman hmono _ walk).trans
+    ((monotone_finiteBellman hmono _).monotone_iterate_of_le_map
+      (finiteBellman_le_iff.1 le_rfl).1 (hn walk hnodup) vertex))
+
+/-- **Reconstruction in finitely many finite rounds.**  In the situation of
+`Maths.Transport.iterate_finiteBellman_tightCycleLower_of_forall_length_le`, as many finite
+Bellman rounds as the graph has edges reach `family`. -/
 theorem iterate_finiteBellman_tightCycleLower [Finite E] (hmono : T.IsMonotone)
     {lower family : ∀ vertex, Fiber vertex} (hlower : lower ≤ family)
     (hlax : T.IsLaxSection family)
@@ -426,21 +474,29 @@ theorem iterate_finiteBellman_tightCycleLower [Finite E] (hmono : T.IsMonotone)
       ∃ edge, G.target edge = vertex ∧ T.IsTightAt family edge) :
     (T.finiteBellman (T.tightCycleLower lower family))^[Nat.card E]
       (T.tightCycleLower lower family) = family := by
-  have hbelow : T.tightCycleLower lower family ≤ family := tightCycleLower_le hlower
-  have hiterate : ∀ n, (T.finiteBellman (T.tightCycleLower lower family))^[n]
-      (T.tightCycleLower lower family) ≤ family := by
-    intro n
-    induction n with
-    | zero => exact hbelow
-    | succ n ih =>
-        rw [Function.iterate_succ_apply']
-        exact finiteBellman_le_iff.2 ⟨hbelow, fun edge => (hmono edge (ih _)).trans (hlax edge)⟩
-  refine le_antisymm (hiterate _) fun vertex => ?_
-  obtain ⟨start, walk, hlength, hvalue⟩ :=
-    (isGreatest_walkMap_tightCycleLower hmono hlower hlax hattain vertex).1
-  exact hvalue.ge.trans ((walkMap_le_iterate_finiteBellman hmono _ walk).trans
-    ((monotone_finiteBellman hmono _).monotone_iterate_of_le_map
-      (finiteBellman_le_iff.1 le_rfl).1 hlength vertex))
+  refine iterate_finiteBellman_tightCycleLower_of_forall_length_le hmono hlower hlax hattain
+    fun walk hnodup => ?_
+  have := Fintype.ofFinite E
+  rw [Nat.card_eq_fintype_card, ← walk.edges_length]
+  exact (walk.edges_nodup_of_visited_nodup hnodup).length_le_card
+
+/-- **Reconstruction in finitely many finite rounds.**  In the situation of
+`Maths.Transport.iterate_finiteBellman_tightCycleLower_of_forall_length_le`, on finitely many
+vertices one finite Bellman round fewer than the graph has vertices reaches `family`. -/
+theorem iterate_card_sub_one_finiteBellman_tightCycleLower [Finite E] [Finite V]
+    (hmono : T.IsMonotone) {lower family : ∀ vertex, Fiber vertex} (hlower : lower ≤ family)
+    (hlax : T.IsLaxSection family)
+    (hattain : ∀ vertex, family vertex ≠ lower vertex →
+      ∃ edge, G.target edge = vertex ∧ T.IsTightAt family edge) :
+    (T.finiteBellman (T.tightCycleLower lower family))^[Nat.card V - 1]
+      (T.tightCycleLower lower family) = family := by
+  refine iterate_finiteBellman_tightCycleLower_of_forall_length_le hmono hlower hlax hattain
+    fun walk hnodup => ?_
+  have := Fintype.ofFinite V
+  have hle := hnodup.length_le_card
+  rw [EdgeGraph.Walk.length_visited] at hle
+  rw [Nat.card_eq_fintype_card]
+  omega
 
 end SemilatticeSup
 

@@ -578,8 +578,8 @@ theorem max_equations [∀ v, Preorder (Fiber v)] (T : Transport G Fiber) (low x
 /-- **Theorem 6.4** (`thm:generation`), holonomy generation. Let `T` be monotone on finitely many
 edges and `x` a solution of the max-equations for `low`, with seed `σ = T.tightCycleLower low x`.
 (a) For every `b ∈ S(x)`, `x b` is a fixed point of the holonomy of a nonempty closed walk at `b`.
-(b) Every `x v` is the greatest of the values `T.walkMap w (σ u)` over the walks `w : u → v`
-with at most `|E|` edges.
+(b) Every `x v` is the greatest of the values `T.walkMap w (σ u)` over the paths `w : u → v`,
+the walks whose vertices are pairwise distinct.
 (c) `x` is the least lax section above `σ`.
 Stated in the generality noted after the proof: the fibers are preordered, and a solution is a
 lax section above `low` each of whose values is its lower bound or is attained along an
@@ -588,11 +588,11 @@ theorem holonomy_generation [∀ v, Preorder (Fiber v)] [Finite E] (T : Transpor
     (hT : T.IsMonotone) (low x : ∀ v, Fiber v)
     (hx : low ≤ x ∧ T.IsLaxSection x ∧ ∀ v, x v ≠ low v → ∃ e, G.target e = v ∧ T.IsTightAt x e) :
     (∀ b, T.IsTightCycleVertex x b → ∃ c : G.Walk b b, 0 < c.length ∧ T.holonomy c (x b) = x b) ∧
-    (∀ v, IsGreatest {t | ∃ (u : V) (w : G.Walk u v), w.length ≤ Nat.card E ∧
+    (∀ v, IsGreatest {t | ∃ (u : V) (w : G.Walk u v), w.visited.Nodup ∧
       T.walkMap w (T.tightCycleLower low x u) = t} (x v)) ∧
     IsLeast {y | T.tightCycleLower low x ≤ y ∧ T.IsLaxSection y} x :=
   ⟨fun _ hb => hb.exists_holonomy_eq,
-    Transport.isGreatest_walkMap_tightCycleLower hT hx.1 hx.2.1 hx.2.2,
+    Transport.isGreatest_walkMap_tightCycleLower_path hT hx.1 hx.2.1 hx.2.2,
     Transport.isLeast_tightCycleLower hT hx.1 hx.2.1 hx.2.2⟩
 
 /-- The remarks after Theorem 6.4 on complete chains: the solutions of the max-equations are the
@@ -610,16 +610,20 @@ theorem holonomy_generation_bellman [∀ v, CompleteLinearOrder (Fiber v)] [Fini
 `y ↦ T.finiteBellman σ y` takes at each vertex the greatest of `σ` there and the values
 transported in, the right-hand side of the max-equations
 (`Maths.Transport.finiteBellman_apply_le_iff`). `k` rounds started at `σ` give at `v` the greatest
-`T.walkMap w (σ u)` over the walks `w : u → v` with at most `k` edges, and `|E|` rounds started at
-the seed of a solution `x` reach `x`. -/
+`T.walkMap w (σ u)` over the walks `w : u → v` with at most `k` edges. A path has at most `|E|`
+edges, and at most `|V| - 1` when `V` is finite, so that many rounds started at the seed of a
+solution `x` reach `x`. -/
 theorem holonomy_generation_rounds [∀ v, LinearOrder (Fiber v)] [Finite E]
     (T : Transport G Fiber) (hT : T.IsMonotone) (low x : ∀ v, Fiber v)
     (hx : low ≤ x ∧ T.IsLaxSection x ∧ ∀ v, x v ≠ low v → ∃ e, G.target e = v ∧ T.IsTightAt x e) :
     (∀ (σ : ∀ v, Fiber v) (k : ℕ) (v : V), IsGreatest {t | ∃ (u : V) (w : G.Walk u v),
       w.length ≤ k ∧ T.walkMap w (σ u) = t} ((T.finiteBellman σ)^[k] σ v)) ∧
-    (T.finiteBellman (T.tightCycleLower low x))^[Nat.card E] (T.tightCycleLower low x) = x :=
+    (T.finiteBellman (T.tightCycleLower low x))^[Nat.card E] (T.tightCycleLower low x) = x ∧
+    (Finite V →
+      (T.finiteBellman (T.tightCycleLower low x))^[Nat.card V - 1] (T.tightCycleLower low x) = x) :=
   ⟨Transport.isGreatest_iterate_finiteBellman hT,
-    Transport.iterate_finiteBellman_tightCycleLower hT hx.1 hx.2.1 hx.2.2⟩
+    Transport.iterate_finiteBellman_tightCycleLower hT hx.1 hx.2.1 hx.2.2,
+    fun _ => Transport.iterate_card_sub_one_finiteBellman_tightCycleLower hT hx.1 hx.2.1 hx.2.2⟩
 
 /-- The remarks after Theorem 6.4: no continuity is involved. On `[0, ∞]` with `low = 0`, a loop
 sending `t < 1` to `(t + 1) / 2` and `t ≥ 1` to `2` has Bellman iterates increasing to `1`,
