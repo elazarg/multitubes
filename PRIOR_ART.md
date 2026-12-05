@@ -332,7 +332,10 @@ algorithmic and proves none.
 ### Two-variable-per-inequality (TVPI) systems: affine edge maps
 
 - **[verified]** Monotone TVPI feasible sets are closed under componentwise max and min
-  (Veinott), with top and bottom solutions computed by Hochbaum–Naor, whose O(mn² log m)
+  (Veinott, *Representation of general and polyhedral subsemilattices and sublattices of product
+  spaces*, Linear Algebra Appl. 114/115 (1989) 681–704, Thm 14, read in full: the polyhedral
+  sublattices of ℝⁿ are exactly {s : As ≤ b} with each row of A having at most two nonzero
+  entries, of opposite sign), with top and bottom solutions computed by Hochbaum–Naor, whose O(mn² log m)
   feasibility test is Fourier–Motzkin elimination with piecewise-linear envelopes
   ([SICOMP 1994](https://hochbaum.ieor.berkeley.edu/html/pub/HNaorSICOMP94.pdf)). Optimization
   over TVPI and generalized flow is strongly polynomial by Dadush–Koh–Natura–Olver–Végh
@@ -471,12 +474,14 @@ algorithmic and proves none.
   C(v, w) ⇒ C(v′, w′) for v′ ≤ v, w′ ≥ w, the shape T(x_u) ≤ x_v); Thm 35: for finite systems
   of aX = bY + c, aX ≤ bY + c, aX ≥ bY + c with nonnegative coefficients, arc consistency
   decides, and the least values of the reduced domains form a solution.
-- **[verified, second-hand]** P. G. Jeavons, M. C. Cooper, *Tractable constraints on ordered
-  domains* (AIJ 79, 1995, 327–339): max-closed constraint networks on finite ordered domains are
-  solved by generalized arc consistency followed by the maximal remaining values (as stated by
-  Cooper–Jeavons–Salamon, AIJ 174, 2010, and the Bodirsky–Mamino survey; the primary was not
-  reachable). The three edge constraints with a monotone map on chains are max- and min-closed,
-  so on finite chains this decides mixed sections and yields the least one: the finite case of
+- **[verified, full text]** P. G. Jeavons, M. C. Cooper, *Tractable constraints on ordered
+  domains* (AIJ 79, 1995, 327–339). Prop. 3.4: binary monotonic constraints (Def. 3.2, the shape
+  x_v ≤ T(x_u)) are max- and min-closed, and max- and min-closed binary constraints are row
+  convex. Thm 4.2, "a generalization of Theorem 35 from [AC-5]": a pairwise consistent network of
+  max-closed constraints has an empty constraint or a solution, the maximal allowed values;
+  "Equivalent results clearly also hold for min-closed constraints". The three edge constraints
+  with a monotone map on chains are max- and min-closed, so on finite chains this decides mixed
+  sections and yields the least one: the finite case of
   `Maths.Transport.leastMixedMajorant_eq_leastLaxMajorant`.
 - **[verified, full text]** Y. Deville, O. Barette, P. Van Hentenryck, *Constraint satisfaction
   over connected row-convex constraints* (AIJ 109, 1999, 243–271): staircase ((α, β)-monotone)
