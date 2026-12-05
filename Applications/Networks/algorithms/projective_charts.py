@@ -194,24 +194,29 @@ def simplify(rows):
     return list(table.values())
 
 
+def eliminate(rows, v):
+    """Project a simplified weak linear system onto the coordinates other than v."""
+    plus, minus, kept = [], [], []
+    for co, rhs in rows:
+        a = co.get(v, 0)
+        if a == 0:
+            kept.append((co, rhs))
+        else:
+            part = ({j: c / a for j, c in co.items() if j != v}, rhs / a)
+            (plus if a > 0 else minus).append(part)
+    for p, b in plus:
+        for q, d in minus:
+            kept.append(({j: p.get(j, 0) - q.get(j, 0) for j in p.keys() | q.keys()}, b - d))
+    return simplify(kept)
+
+
 def project_min(rows, target, vertices):
     """Reference Fourier-Motzkin backend. None means finite infeasibility."""
     rows = simplify(rows)
     for v in vertices:
         if v == target or rows is None:
             continue
-        plus, minus, kept = [], [], []
-        for co, rhs in rows:
-            a = co.get(v, 0)
-            if a == 0:
-                kept.append((co, rhs))
-            else:
-                part = ({j: c / a for j, c in co.items() if j != v}, rhs / a)
-                (plus if a > 0 else minus).append(part)
-        for p, b in plus:
-            for q, d in minus:
-                kept.append(({j: p.get(j, 0) - q.get(j, 0) for j in p.keys() | q.keys()}, b - d))
-        rows = simplify(kept)
+        rows = eliminate(rows, v)
     if rows is None:
         return None
     lo = max(b / co[target] for co, b in rows if co[target] < 0)

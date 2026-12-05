@@ -686,6 +686,11 @@ What the prior art suggests adding, sorted by effort.
   each residue is itself an interval, so infeasibility has a single obstructing path after the
   local intersections ([convex case](Maths/Multitubes/ConvexLoopResidues.lean)). Shostak's augmented
   inequality graph for general signed affine constraints below uses a different construction.
+- **Monotone piecewise-affine feasibility.** One rational bend per affine piece puts real
+  lax-section existence under the strongly polynomial algorithm of Bodirsky and Mamino
+  (Definition 3.1, Theorem 5.4). A breakpoint search can also construct a rational witness
+  using ordinary monotone TVPI. [Bodirsky–Mamino](https://arxiv.org/pdf/1808.10068) ·
+  [Result 15](RESULTS.md#result-15).
 - **Feedback vertex sets and lattice-valued equations.** Gadouleau, Richard and Fanchon eliminate
   acyclic sets in finite dynamical systems. Here a support depends on the given solution. Each
   selected set of incoming edges needs to attain the vertex value only jointly with the lower

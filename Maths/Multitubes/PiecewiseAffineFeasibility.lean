@@ -11,6 +11,7 @@ public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Sigma
 import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Data.Rat.BigOperators
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
@@ -34,6 +35,8 @@ maps specified on finitely many closed intervals or rays with rational data.
   lax inequality for the corresponding line.
 * `Maths.AffineEdgeBound.checkBranches_iff_exists_isLaxSection`: when the branches describe
   the edge inequalities, the test decides the existence of a real lax section.
+* `Maths.AffineEdgeBound.checkBranches_iff_rational`: every feasible system of rational branches
+  has a rational assignment.
 * `Maths.AffineEdgeBound.check_affinePieces_iff_exists_isLaxSection`: interval coverage and
   agreement with the affine formulas suffice for correctness.
 -/
@@ -129,6 +132,29 @@ theorem checkBranches_iff [Fintype E] [DecidableEq E] :
     refine ⟨c, x, fun r => hrows r.1 _ ?_⟩
     rw [← hc r.1]
     exact List.getElem_mem ..
+
+/-- Real feasibility of rational branches is equivalent to feasibility by a rational assignment. -/
+theorem checkBranches_iff_rational [Fintype E] [DecidableEq E] :
+    checkBranches G branches = true ↔ ∃ x : Fin n → ℚ, ∀ e, ∃ branch ∈ branches e,
+      ∀ row ∈ branch, row.Holds (x (G.source e)) (x (G.target e)) := by
+  constructor
+  · intro h
+    obtain ⟨choice, hc⟩ := of_decide_eq_true h
+    obtain ⟨x, hx⟩ := (LinearProgramming.checkFeasible_eq_true_iff _ _).1 hc
+    refine ⟨x, fun e => ⟨_, List.getElem_mem (choice e).isLt, ?_⟩⟩
+    intro row hr
+    obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hr
+    let r : Row branches choice := ⟨e, i, hi⟩
+    have hrow : ((bound branches choice r).offset : ℝ) ≤
+        (LinearProgramming.rowEval (coeff G branches choice) r x : ℚ) := by exact_mod_cast hx r
+    calc
+      _ ≤ _ := hrow
+      _ = _ := by
+        simpa only [LinearProgramming.rowEval, Rat.cast_sum, Rat.cast_mul, r, bound,
+          Fin.getElem_fin] using
+          eval_coeff G branches choice r (fun v => (x v : ℝ))
+  · rintro ⟨x, hx⟩
+    exact (checkBranches_iff G branches).2 ⟨fun v => (x v : ℝ), hx⟩
 
 /-- For any edge transport whose lax inequalities are represented by the listed branches, the
 Boolean decides the existence of a real lax section. -/

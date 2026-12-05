@@ -100,6 +100,8 @@ public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationElimination
 public import Maths.Multitubes.VertexElimination
 public import Maths.Multitubes.PiecewiseAffineFeasibility
+public import Maths.Multitubes.AffineBends
+public import Maths.Multitubes.FeasibilityCaps
 public import Maths.Multitubes.RelationalClosure
 public import Maths.Multitubes.RelationalCycles
 public import Maths.Multitubes.Mixed.Closure

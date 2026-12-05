@@ -64,6 +64,7 @@ file maps them to the canonical term and the module that develops it.
 | Term | Meaning | Not |
 | --- | --- | --- |
 | lax section | `T.edgeMap e (x s) ≤ x t` on every edge. Equivalently a pre-fixed point `incomingSup x ≤ x`; also a superharmonic family, a subeigenvector in max-plus, or an inductive invariant. | subsolution, supersolution, pre-invariant |
+| bend | A disjunction of sign-compatible bounds on two variables and a linear inequality on the pair (Bodirsky–Mamino). For a monotone affine piece the bend uses an optional strict source upper bound, an affine lower bound on the target, and an optional constant target lower bound (`AffineBend`); unbounded tails omit the corresponding endpoint bound. | |
 | oplax section | `x t ≤ T.edgeMap e (x s)` on every edge; a post-fixed point `x ≤ incomingInf x`. | supersolution, post-invariant |
 | pre-fixed point, post-fixed point | `f a ≤ a` and `a ≤ f a`, as in mathlib. | sub-fixed point |
 | mode | The per-edge choice `EdgeMode`: `lax`, `exact`, or `oplax`. A *mixed section* satisfies each edge's mode. | polarity |
