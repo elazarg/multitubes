@@ -19,6 +19,7 @@ public import Maths.Multitubes.Symmetric
 public import Mathlib.Basic.ENNReal.Basic
 import Maths.Multitubes.Examples
 import Maths.Multitubes.MaxAffine.Farkas
+import Paper.Audit
 
 /-!
 # Closed-walk criteria for equations and inequalities on graphs: the statements
@@ -26,9 +27,14 @@ import Maths.Multitubes.MaxAffine.Farkas
 This file restates the statements of the paper *Closed-walk criteria for equations and
 inequalities on graphs*, in the order in which the paper makes them: its numbered statements,
 and the examples, counterexamples and remarks that make a mathematical claim. Each docstring
-gives the number and the label of the statement. Each proof cites the declarations that the
-paper's formalization appendix lists for it, with a few lines of glue at most. To audit the
-paper, read each statement against the printed one; the proofs need not be read.
+gives the number and the label of the statement, and each proof cites the library declarations
+that establish it, with a few lines of glue at most.
+
+To audit the formalization of the paper, read each statement here against the printed one, and
+each `def_…` theorem against the definition it restates; the proofs need not be read. The rest is
+checked by the build: the file ends with `#audit_namespace Maths.Paper`, which fails unless every
+declaration of this file depends on no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`. A `sorry` would add the axiom `sorryAx`.
 
 ## Implementation notes
 
@@ -92,11 +98,14 @@ variable {V : Type uV} {E : Type uE} {G : EdgeGraph V E} {Fiber : V → Type uF}
 /-! ## §1 Introduction -/
 
 /-- **Theorem 1.1** (`thm:classical`), difference constraints. On a graph with finitely many
-edges and real weights `d`, there are real numbers `x` with `x u + d e ≤ x v` on every edge
-`e : u → v` exactly when no closed walk has positive total weight, `walkSum d c` being the sum
-of the weights of the edges of `c` (`Maths.Paper.translations`). -/
-theorem difference_constraints [Finite E] (d : E → ℝ) :
-    (∃ x : V → ℝ, ∀ e, x (G.source e) + d e ≤ x (G.target e)) ↔
+edges and weights `d`, there is a family `x` with `x u + d e ≤ x v` on every edge `e : u → v`
+exactly when no closed walk has positive total weight, `walkSum d c` being the sum of the weights
+of the edges of `c` (`Maths.Paper.translations`). The paper takes real weights; here they lie in
+any linearly ordered cancellative commutative monoid, which need not have negatives. This is
+also the case of Theorem 6.1 in which every edge is lax. -/
+theorem difference_constraints {A : Type*} [AddCommMonoid A] [LinearOrder A]
+    [IsOrderedCancelAddMonoid A] [Finite E] (d : E → A) :
+    (∃ x : V → A, ∀ e, x (G.source e) + d e ≤ x (G.target e)) ↔
       ∀ (v : V) (c : G.Walk v v), walkSum d c ≤ 0 :=
   AdditiveTransport.exists_isPotential_iff_forall_closedWalk_nonpos d
 
@@ -290,10 +299,20 @@ theorem balance_is_switching {M : Type*} [Monoid M] (g : E → M)
   refine (hasTrivialCycleLabels_iff_exists_switch_one_of_hasEdgeReturns hG).trans ?_
   exact exists_congr fun η => by simp [funext_iff, switch_apply]
 
+/-- A closed walk *repeats no vertex*, `IsSimpleCycle`, when it is nonempty and no nonempty
+closed walk occurs in it as a proper segment. -/
+theorem def_simple_cycle {b : V} (c : G.Walk b b) :
+    c.IsSimpleCycle ↔ 0 < c.length ∧
+      ∀ (v : V) (before : G.Walk b v) (inner : G.Walk v v) (after : G.Walk v b),
+        c.edges = before.edges ++ inner.edges ++ after.edges → 0 < inner.length →
+          0 < before.length + after.length → False :=
+  Iff.rfl
+
 /-- The paragraph after Corollary 3.7: for a group labelling, traversed backwards along the
-inverse labels, balance is decided by the circles, the closed walks that repeat no vertex and
-are not a backtrack. The symmetrization `G.symmetrization` has an edge `(e, false)` along `e`
-and an edge `(e, true)` against it, and `symmetricGain` labels them by `g e` and its inverse. -/
+inverse labels, balance is decided by the circles, the closed walks that repeat no vertex
+(`Maths.Paper.def_simple_cycle`) and are not a backtrack. The symmetrization `G.symmetrization`
+has an edge `(e, false)` along `e` and an edge `(e, true)` against it, and `symmetricGain` labels
+them by `g e` and its inverse. -/
 theorem circles_decide_balance {M : Type*} [Monoid M] (g : E → Mˣ) :
     (∀ (b : V) (c : G.symmetrization.Walk b b), walkLabel (symmetricGain g) c = 1) ↔
       ∀ (b : V) (c : G.symmetrization.Walk b b), c.IsSimpleCycle →
@@ -660,14 +679,27 @@ theorem chains_are_needed :
 
 /-- **Corollary 6.5** (`cor:uniqueness`), uniqueness. On complete chains and finitely many edges,
 if the holonomy of every nonempty closed walk has exactly one fixed point, the max-equations
-have exactly one solution, the least lax section. The formal proof asks the hypothesis only of
-the closed walks that repeat no vertex. -/
+have exactly one solution, the least lax section. -/
 theorem uniqueness [∀ v, CompleteLinearOrder (Fiber v)] [Finite E] (T : Transport G Fiber)
     (hT : T.IsMonotone) (hc : ∀ (b : V) (c : G.Walk b b), 0 < c.length → ∃! t, T.holonomy c t = t)
     (low x : ∀ v, Fiber v) :
     T.bellman low x = x ↔ x = T.leastLaxMajorant low := by
   refine ⟨Transport.eq_leastLaxMajorant_of_bellman_eq_of_existsUnique_holonomy hT
     fun b c hcycle => hc b c hcycle.1, ?_⟩
+  rintro rfl
+  exact (least_lax_section T hT low).2.2.2.1.1
+
+/-- The paragraphs after Corollary 6.5: the hypothesis of Corollary 6.5 is needed only for the
+closed walks that repeat no vertex (`Maths.Paper.def_simple_cycle`), and only in the form that
+its proof uses, that each fixed point of the holonomy lies below each of its pre-fixed
+points. -/
+theorem uniqueness_of_simple_cycles [∀ v, CompleteLinearOrder (Fiber v)] [Finite E]
+    (T : Transport G Fiber) (hT : T.IsMonotone)
+    (hc : ∀ (b : V) (c : G.Walk b b), c.IsSimpleCycle →
+      ∀ t s : Fiber b, T.holonomy c t = t → T.holonomy c s ≤ s → t ≤ s)
+    (low x : ∀ v, Fiber v) :
+    T.bellman low x = x ↔ x = T.leastLaxMajorant low := by
+  refine ⟨Transport.eq_leastLaxMajorant_of_bellman_eq_of_isSimpleCycle_holonomy hT hc, ?_⟩
   rintro rfl
   exact (least_lax_section T hT low).2.2.2.1.1
 
@@ -713,8 +745,8 @@ theorem max_plus_eigenvectors {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [Is
 
 /-- **Example 6.7** (`ex:latch`), saturating feedback: with saturating amplifiers
 `t ↦ min 1 (a e * t + b e)` on `[0, 1]`, if the slopes multiply to less than `1` around every
-nonempty closed walk that repeats no vertex, every solution of the max-equations is the least
-lax section. -/
+nonempty closed walk that repeats no vertex (`Maths.Paper.def_simple_cycle`), every solution of
+the max-equations is the least lax section. -/
 theorem saturating_feedback [Finite E] {T : Transport G fun _ => Set.Icc (0 : ℝ) 1}
     {a b : E → ℝ} (ha : ∀ e, 0 ≤ a e)
     (hT : ∀ (e : E) (t : Set.Icc (0 : ℝ) 1), (T.edgeMap e t : ℝ) = min 1 (a e * (t : ℝ) + b e))
@@ -732,3 +764,8 @@ theorem saturating_feedback_latch :
   Transport.exists_bellman_eq_iff_eq_bot_or_eq_top
 
 end Maths.Paper
+
+/-- info: every declaration below Maths.Paper depends only on propext, Classical.choice and
+Quot.sound -/
+#guard_msgs (whitespace := lax) in
+#audit_namespace Maths.Paper

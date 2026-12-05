@@ -113,9 +113,10 @@ deliberately before pushing a large batch.
 
 - `Paper.lean` restates the statements of the paper in `overleaf/`, each under its number and
   label, and proves each by citing the library; every definition the paper makes is checked
-  against the library's by `rfl`. It is a default build target, so renaming or weakening a
-  declaration it cites breaks the build. When the paper adds, renumbers or changes a statement,
-  update `Paper.lean` to match.
+  against the library's by `rfl`, and `#audit_namespace` (`Paper/Audit.lean`) checks its axioms
+  at the end. It is a default build target, so renaming or weakening a declaration it cites
+  breaks the build. When the paper adds, renumbers or changes a statement, update `Paper.lean` to
+  match.
 - Never introduce `sorry`. Work that needs one is unfinished - say so rather than committing it.
 - Never weaken a theorem to make it provable, and never present a weaker result under a stronger
   name. If a statement will not go through, report where it fails; a quietly weakened theorem is

@@ -83,6 +83,8 @@ globs = ["Maths.Networks.+"]
 [[lean_lib]]
 name = "Maths"
 
-# The statements of the paper, restated over the library and proved by citing it.
+# The statements of the paper, restated over the library and proved by citing it, with the
+# command that checks their axioms.
 [[lean_lib]]
 name = "Paper"
+globs = ["Paper.*"]

@@ -427,5 +427,13 @@ and checks style and dependency layering. The permitted axioms are `propext`,
 `Classical.choice`, and `Quot.sound`. Results that rest on written proofs or external theorems
 say so in [`RESULTS.md`](RESULTS.md); nothing in the Lean build depends on them.
 
+[`Paper.lean`](Paper.lean) restates the statements of the paper *Closed-walk criteria for
+equations and inequalities on graphs*, in its order and under its numbers, and proves each by
+citing the library. Every definition the paper makes is restated there and checked against the
+library's by `rfl`, and the file ends with a check that its declarations depend on no axioms
+beyond the three above. To audit the formalization of the paper, read the statements of
+`Paper.lean` against the printed ones; the build checks the proofs. It is the Lake target `Paper`,
+built by `lake build`.
+
 The code follows mathlib conventions, uses mathlib's style linters, and is licensed under the
 [Apache License 2.0](LICENSE).
