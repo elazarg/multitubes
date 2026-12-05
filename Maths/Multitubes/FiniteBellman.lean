@@ -25,6 +25,9 @@ joins suffice for a Bellman round on a graph with finitely many edges.
 
 * `Maths.Transport.finiteBellman_le_iff`: the universal property of a finite Bellman round.
 * `Maths.Transport.finiteBellman_eq_bellman`: agreement with the complete-lattice operator.
+* `Maths.Transport.isGreatest_iterate_finiteBellman`: on chains, `n` rounds started at the lower
+  data give at each vertex the greatest transport of the lower data along a walk with at most
+  `n` edges.
 -/
 
 @[expose] public section
@@ -63,7 +66,67 @@ theorem finiteBellman_le_iff {lower x y : ∀ v, F v} :
   · rintro ⟨hl, he⟩ v
     exact (hv v).2 ⟨hl v, fun ⟨e, h⟩ => by subst v; exact he e⟩
 
+/-- With monotone edge maps, a finite Bellman round is monotone in the family. -/
+theorem monotone_finiteBellman (hmono : T.IsMonotone) (lower : ∀ v, F v) :
+    Monotone (T.finiteBellman lower) := fun x y hxy => by
+  obtain ⟨hl, he⟩ := finiteBellman_le_iff.1 (le_refl (T.finiteBellman lower y))
+  exact finiteBellman_le_iff.2 ⟨hl, fun e => (hmono e (hxy _)).trans (he e)⟩
+
+/-- With monotone edge maps, transport of the lower data along a walk is below as many finite
+Bellman rounds, started at the lower data, as the walk has edges. -/
+theorem walkMap_le_iterate_finiteBellman (hmono : T.IsMonotone) (lower : ∀ v, F v)
+    {u v : V} (w : G.Walk u v) :
+    T.walkMap w (lower u) ≤ (T.finiteBellman lower)^[w.length] lower v := by
+  induction w with
+  | nil => exact le_rfl
+  | concat e w ih =>
+      rw [walkMap_concat, EdgeGraph.Walk.length_concat, Function.iterate_succ_apply']
+      exact (hmono e ih).trans ((finiteBellman_le_iff.1 le_rfl).2 e)
+
 end SemilatticeSup
+
+section LinearOrder
+
+variable [∀ v, LinearOrder (F v)]
+
+/-- On chains a finite Bellman round is attained, by the lower bound or along an incoming
+edge. -/
+theorem finiteBellman_apply_eq_or (lower x : ∀ v, F v) (v : V) :
+    T.finiteBellman lower x v = lower v ∨ ∃ (e : E) (h : G.target e = v),
+      T.finiteBellman lower x v = fiberCast F h (T.edgeMap e (x (G.source e))) := by
+  classical
+  let := Fintype.ofFinite (IncomingAt (G := G) v)
+  obtain ⟨i, -, hi⟩ : ∃ i ∈ (Finset.univ : Finset (Option (IncomingAt (G := G) v))),
+      T.finiteBellman lower x v =
+        i.elim (lower v) fun e => fiberCast F e.property (T.edgeMap e (x (G.source e))) := by
+    unfold finiteBellman
+    exact Finset.exists_mem_eq_sup' _ _
+  cases i with
+  | none => exact .inl hi
+  | some e => exact .inr ⟨e, e.property, hi⟩
+
+/-- **Rounds as walks.**  On chains, with monotone edge maps, `n` finite Bellman rounds started
+at the lower data give at each vertex the greatest transport of the lower data along a walk with
+at most `n` edges. -/
+theorem isGreatest_iterate_finiteBellman (hmono : T.IsMonotone) (lower : ∀ v, F v) (n : ℕ)
+    (v : V) :
+    IsGreatest {t | ∃ (u : V) (w : G.Walk u v), w.length ≤ n ∧ T.walkMap w (lower u) = t}
+      ((T.finiteBellman lower)^[n] lower v) := by
+  refine ⟨?_, fun _ ⟨u, w, hw, ht⟩ => ht ▸ (walkMap_le_iterate_finiteBellman hmono lower w).trans
+    (monotone_finiteBellman hmono lower |>.monotone_iterate_of_le_map
+      (finiteBellman_le_iff.1 le_rfl).1 hw v)⟩
+  induction n generalizing v with
+  | zero => exact ⟨v, .nil, le_rfl, rfl⟩
+  | succ n ih =>
+      rw [Function.iterate_succ_apply']
+      rcases finiteBellman_apply_eq_or (T := T) lower ((T.finiteBellman lower)^[n] lower) v with
+        h | ⟨e, rfl, h⟩
+      · exact ⟨v, .nil, Nat.zero_le _, h.symm⟩
+      · obtain ⟨u, w, hw, hwv⟩ := ih (G.source e)
+        refine ⟨u, w.concat e, by simpa using hw, ?_⟩
+        rw [walkMap_concat, hwv, h, fiberCast_rfl]
+
+end LinearOrder
 
 /-- The finite join agrees with the complete-lattice Bellman operator. -/
 theorem finiteBellman_eq_bellman [∀ v, CompleteLattice (F v)] (lower : ∀ v, F v) :

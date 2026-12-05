@@ -597,7 +597,7 @@ theorem holonomy_generation [∀ v, Preorder (Fiber v)] [Finite E] (T : Transpor
 
 /-- The remarks after Theorem 6.4 on complete chains: the solutions of the max-equations are the
 fixed points of the Bellman operator, and `|E|` rounds of `y ↦ T.bellman σ y`, started at the
-seed `σ`, reach the solution. -/
+seed `σ`, reach the solution. On chains in general see `Maths.Paper.holonomy_generation_rounds`. -/
 theorem holonomy_generation_bellman [∀ v, CompleteLinearOrder (Fiber v)] [Finite E]
     (T : Transport G Fiber) (hT : T.IsMonotone) (low x : ∀ v, Fiber v) :
     (T.bellman low x = x ↔
@@ -605,6 +605,21 @@ theorem holonomy_generation_bellman [∀ v, CompleteLinearOrder (Fiber v)] [Fini
     (T.bellman low x = x →
       (T.bellman (T.tightCycleLower low x))^[Nat.card E] (T.tightCycleLower low x) = x) :=
   ⟨Transport.bellman_eq_iff_forall_exists_isTightAt, Transport.iterate_bellman_tightCycleLower hT⟩
+
+/-- The remarks after Theorem 6.4 on chains, complete or not, such as `ℝ`. A round
+`y ↦ T.finiteBellman σ y` takes at each vertex the greatest of `σ` there and the values
+transported in, the right-hand side of the max-equations
+(`Maths.Transport.finiteBellman_apply_le_iff`). `k` rounds started at `σ` give at `v` the greatest
+`T.walkMap w (σ u)` over the walks `w : u → v` with at most `k` edges, and `|E|` rounds started at
+the seed of a solution `x` reach `x`. -/
+theorem holonomy_generation_rounds [∀ v, LinearOrder (Fiber v)] [Finite E]
+    (T : Transport G Fiber) (hT : T.IsMonotone) (low x : ∀ v, Fiber v)
+    (hx : low ≤ x ∧ T.IsLaxSection x ∧ ∀ v, x v ≠ low v → ∃ e, G.target e = v ∧ T.IsTightAt x e) :
+    (∀ (σ : ∀ v, Fiber v) (k : ℕ) (v : V), IsGreatest {t | ∃ (u : V) (w : G.Walk u v),
+      w.length ≤ k ∧ T.walkMap w (σ u) = t} ((T.finiteBellman σ)^[k] σ v)) ∧
+    (T.finiteBellman (T.tightCycleLower low x))^[Nat.card E] (T.tightCycleLower low x) = x :=
+  ⟨Transport.isGreatest_iterate_finiteBellman hT,
+    Transport.iterate_finiteBellman_tightCycleLower hT hx.1 hx.2.1 hx.2.2⟩
 
 /-- The remarks after Theorem 6.4: no continuity is involved. On `[0, ∞]` with `low = 0`, a loop
 sending `t < 1` to `(t + 1) / 2` and `t ≥ 1` to `2` has Bellman iterates increasing to `1`,
