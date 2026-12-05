@@ -495,7 +495,7 @@ theorem the_adjoint_hypothesis (T : Transport G Fiber) (m : E → EdgeMode) (x :
 
 end CompleteLattice
 
-/-! ## §6 What closed walks decide -/
+/-! ## §6 What closed walks determine -/
 
 /-- The paragraph after the proof of Theorem 1.1: when no closed walk has positive weight, the
 solution built in the proof, the greatest weight `AdditiveTransport.maxIncomingWeight G d v` of
