@@ -82,8 +82,11 @@ public import Maths.Multitubes.Mixed.AdjointOrder
 public import Maths.Multitubes.Mixed.Bellman
 public import Maths.Multitubes.Category
 public import Maths.Multitubes.Closure
+public import Maths.Multitubes.FiniteBellman
 public import Maths.Multitubes.BoundedHolonomy
 public import Maths.Multitubes.HolonomyGeneration
+public import Maths.Multitubes.PrescribedCycles
+public import Maths.Multitubes.JointSupport
 public import Maths.Multitubes.LoopResidues
 public import Maths.Multitubes.ConvexLoopResidues
 public import Maths.Multitubes.BackwardRelaxation

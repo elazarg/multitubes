@@ -686,6 +686,13 @@ What the prior art suggests adding, sorted by effort.
   each residue is itself an interval, so infeasibility has a single obstructing path after the
   local intersections ([convex case](Maths/Multitubes/ConvexLoopResidues.lean)). Shostak's augmented
   inequality graph for general signed affine constraints below uses a different construction.
+- **Feedback vertex sets and lattice-valued equations.** Gadouleau, Richard and Fanchon eliminate
+  acyclic sets in finite dynamical systems. Here a support depends on the given solution. Each
+  selected set of incoming edges needs to attain the vertex value only jointly with the lower
+  data. Seeding a vertex on each supported cycle suffices for reconstruction by the original
+  finite Bellman operator in at most one round per edge, for arbitrary join-semilattice fibers.
+  [Feedback reduction](https://doi.org/10.1109/TIT.2016.2544344) ·
+  [Joint support](Maths/Multitubes/JointSupport.lean).
 - **Composition of lax constraints** (Montanari, Thm 5.5, first half):
   `RelationTransport.mem_walkRelation_concat_ofSectionFor_le_iff`.
 - **Path consistency without a section** (Montanari's tetrahedron):
