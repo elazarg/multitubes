@@ -138,7 +138,7 @@ post-fixed points, not by closed-walk holonomy.
 - **[verified]** T. Gao, J. Brodzki, S. Mukherjee, *The geometry of synchronization problems and
   learning group actions* (Discrete Comput. Geom. 65, 2021, 150–211;
   [arXiv:1610.09051](https://arxiv.org/abs/1610.09051)). Synchronization as flat-bundle holonomy;
-  Cor. 2.1: on a connected undirected graph, an edge potential with ρ_ji = ρ_ij⁻¹ is
+  Cor. 2.7 (2.1 on arXiv): on a connected undirected graph, an edge potential with ρ_ji = ρ_ij⁻¹ is
   synchronizable iff its holonomy is trivial (the group case of switching).
 - **[verified, full text]** P. C. Kainen, *Graph cycles and diagram commutativity*, Diagrammes
   67–68 (2012) 177–237, Thm 11.2: a diagram in a groupoid commutes iff it commutes around the
@@ -253,9 +253,9 @@ algorithmic and proves none.
   when every irregular policy has a cycle of positive length. Also *Regular policies in abstract
   dynamic programming*, SIAM J. Optim. 27 (2017) 1694–1727. Zero-length cycles as the source of
   multiple Bellman solutions, and cycle conditions for uniqueness, for additive and minimax maps.
-- **[verified, report version]** R. H. Möhring, M. Skutella, F. Stork, *Scheduling with AND/OR
-  precedence constraints*, SIAM J. Comput. 33 (2004) 393–415 (TU Berlin Report 689/2000, Lemma 8;
-  Lemma 7.5 in the journal, as cited by Atserias–Maneva): the earliest schedule S ≥ 0 with
+- **[verified, full text]** R. H. Möhring, M. Skutella, F. Stork, *Scheduling with AND/OR
+  precedence constraints*, SIAM J. Comput. 33 (2004) 393–415, Lemma 7.5 (journal version read;
+  Lemma 8 of TU Berlin Report 689/2000): the earliest schedule S ≥ 0 with
   S_j ≥ max(S_w + d_wj) and S_w ≥ min(S_j + d_jw), integer lags, is polynomially equivalent to
   mean-payoff games: the translation case of the two-player equivalence of the
   [min-max note](Applications/Networks/algorithms/min-max-networks.md). M. Akian, S. Gaubert,
