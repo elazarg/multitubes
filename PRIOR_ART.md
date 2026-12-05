@@ -679,6 +679,13 @@ What the prior art suggests adding, sorted by effort.
   affine ones.
 - **Lattice of lax sections** (Cohen–Megiddo, Prop. 4.1; Veinott): `IsLaxSection.inf` for
   monotone maps, `IsLaxSection.sup` for join-subadditive maps, `sup_of_linearOrder` on chains.
+- **Simple loop residues for monotone maps.** On chain fibers and finitely many edges, choose an
+  order-connected component of the common simple loop residue at each vertex. Separate endpoint
+  witnesses for each vertex-simple path suffice for a single global lax section
+  ([loop residues](Maths/Multitubes/LoopResidues.lean)). For nondecreasing convex scalar maps,
+  each residue is itself an interval, so infeasibility has a single obstructing path after the
+  local intersections ([convex case](Maths/Multitubes/ConvexLoopResidues.lean)). Shostak's augmented
+  inequality graph for general signed affine constraints below uses a different construction.
 - **Composition of lax constraints** (Montanari, Thm 5.5, first half):
   `RelationTransport.mem_walkRelation_concat_ofSectionFor_le_iff`.
 - **Path consistency without a section** (Montanari's tetrahedron):

@@ -10,6 +10,7 @@ public import Maths.Algebra.JoinSemidirect
 
 -- Graph and walk combinatorics
 public import Maths.Graph.EdgeGraph
+public import Maths.Graph.SimplePaths
 public import Maths.Graph.WalkLabel
 public import Maths.Graph.Condensation
 public import Maths.Graph.PathCategory
@@ -25,6 +26,7 @@ public import Maths.Graph.PositionalStrategy
 -- Scalar recursions
 public import Maths.Recursion.TransferSummary
 public import Maths.Recursion.Feedback
+public import Maths.Recursion.RealPrefixedSets
 public import Maths.Recursion.AffineFixedPoint
 public import Maths.Recursion.LoynesConstruction
 public import Maths.Recursion.TwoSidedReflection
@@ -82,6 +84,8 @@ public import Maths.Multitubes.Category
 public import Maths.Multitubes.Closure
 public import Maths.Multitubes.BoundedHolonomy
 public import Maths.Multitubes.HolonomyGeneration
+public import Maths.Multitubes.LoopResidues
+public import Maths.Multitubes.ConvexLoopResidues
 public import Maths.Multitubes.BackwardRelaxation
 public import Maths.Multitubes.Worklist
 public import Maths.Multitubes.FilteredClosure
