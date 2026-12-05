@@ -742,16 +742,17 @@ theorem def_residue [∀ v, LinearOrder (Fiber v)] (T : Transport G Fiber) (v : 
     T.loopResidue v = {a | ∀ c : G.Walk v v, c.IsSimpleCycle → T.holonomy c a ≤ a} :=
   rfl
 
-/-- The definitions before Theorem 6.8: the *component* of a point `p` in a subset `R` of a chain
-is the set of points `q` such that `R` contains every point between `p` and `q`. -/
-theorem def_component {α : Type*} [LinearOrder α] (R : Set α) (p : α) :
+/-- The definitions before Theorem 6.8: the *interval* of a point `p` in a subset `R` of a chain
+is the set of points `q` such that `R` contains every point between `p` and `q`, which mathlib
+calls the order-connected component of `p` in `R`. -/
+theorem def_interval {α : Type*} [LinearOrder α] (R : Set α) (p : α) :
     R.ordConnectedComponent p = {q | Set.uIcc p q ⊆ R} :=
   rfl
 
 /-- **Theorem 6.8** (`thm:residues`), residues and paths. A monotone transport whose fibers are
 chains, on finitely many edges, has a lax section exactly when there is a point `p v` of the
-residue at each vertex such that, for every path `w` from `u` to `v`, some point of the component
-of `p u` is carried by `w` below some point of the component of `p v`. -/
+residue at each vertex such that, for every path `w` from `u` to `v`, some point of the interval
+of `p u` is carried by `w` below some point of the interval of `p v`. -/
 theorem residues_and_paths [∀ v, LinearOrder (Fiber v)] [Finite E] (T : Transport G Fiber)
     (hT : T.IsMonotone) :
     (∃ x, T.IsLaxSection x) ↔ ∃ p : ∀ v, Fiber v, (∀ v, p v ∈ T.loopResidue v) ∧
@@ -780,11 +781,11 @@ theorem residues_and_paths_of_convex {K : Type*} [Field K] [LinearOrder K]
   ⟨Transport.ordConnected_loopResidue_of_convexOn hT hc,
     Transport.exists_isLaxSection_iff_simplePaths_of_convexOn hT hc⟩
 
-/-- The paragraph after Theorem 6.8: the components cannot be replaced by the residues. On the
+/-- The paragraph after Theorem 6.8: the intervals cannot be replaced by the residues. On the
 vertices `0 → 1 → 2` of `ℝ`, with edges `t ↦ t + 5` and `t ↦ t` and loops `t ↦ 0`,
 `t ↦ max t (min (2 t) 10)` and `t ↦ 2 t - 7`, every path passes its test between the residues,
 and there is no lax section. -/
-theorem components_are_needed :
+theorem intervals_are_needed :
     ∃ (H : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport H fun _ => ℝ), T.IsMonotone ∧
       (∀ (u v : Fin 3) (w : H.Walk u v), w.visited.Nodup →
         ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) ∧
