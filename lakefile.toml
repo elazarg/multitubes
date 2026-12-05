@@ -1,7 +1,7 @@
 name = "maths"
 version = "4.36.0"
 keywords = ["math"]
-defaultTargets = ["Maths"]
+defaultTargets = ["Maths", "Paper"]
 
 # Mathlib's own style linters, enabled project-wide. These are the canonical
 # implementations shipped in `Mathlib.Tactic.Linter.*`; enabling them here is
@@ -82,3 +82,7 @@ globs = ["Maths.Networks.+"]
 # The umbrella, importing all of the above.
 [[lean_lib]]
 name = "Maths"
+
+# The statements of the paper, restated over the library and proved by citing it.
+[[lean_lib]]
+name = "Paper"
