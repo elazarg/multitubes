@@ -44,6 +44,11 @@ even when separate witnesses for individual closed walks are not.
 
 ## Main results
 
+* `Maths.Transport.exists_bellman_eq_between_iff_of_le_incomingSup` characterizes fixed points
+  between supported seeds and upper bounds.
+* `Maths.Transport.exists_bellman_eq_prescribed_iff` tests simultaneous realization of
+  prescribed values with incoming support.
+
 * `Maths.Transport.isLaxSection_iff_incomingSup_le` and
   `Maths.Transport.isOplaxSection_iff_le_incomingInf`: lax and oplax sections are the pre- and
   post-fixed points of the incoming operators.
@@ -297,6 +302,61 @@ theorem bellman_leastLaxMajorant (hmono : T.IsMonotone) (lower : ∀ vertex, Fib
     T.bellman lower (T.leastLaxMajorant lower) = T.leastLaxMajorant lower := by
   rw [leastLaxMajorant_eq_lfp hmono]
   exact (bellmanOrderHom hmono lower).map_lfp
+
+/-- If each seed value is supported by incoming values of the seed, closing above it
+gives a fixed point for the original lower data. -/
+theorem bellman_leastLaxMajorant_sup_of_le_incomingSup (hmono : T.IsMonotone)
+    (lower seed : ∀ vertex, Fiber vertex) (hs : seed ≤ T.incomingSup seed) :
+    T.bellman lower (T.leastLaxMajorant (lower ⊔ seed)) = T.leastLaxMajorant (lower ⊔ seed) := by
+  let x := T.leastLaxMajorant (lower ⊔ seed)
+  have h := bellman_leastLaxMajorant hmono (lower ⊔ seed)
+  change (lower ⊔ seed) ⊔ T.incomingSup x = x at h
+  have hseed : seed ≤ x := le_sup_right.trans (le_leastLaxMajorant _)
+  have hi := hs.trans (hmono.monotone_incomingSup hseed)
+  simpa only [bellman, sup_assoc, sup_of_le_right hi] using h
+
+/-- A fixed point between supported seeds and prescribed upper bounds exists exactly when
+the least lax majorant of the combined lower data meets those bounds. -/
+theorem exists_bellman_eq_between_iff_of_le_incomingSup (hmono : T.IsMonotone)
+    (lower seed upper : ∀ vertex, Fiber vertex) (hs : seed ≤ T.incomingSup seed) :
+    (∃ x, T.bellman lower x = x ∧ seed ≤ x ∧ x ≤ upper) ↔
+      T.leastLaxMajorant (lower ⊔ seed) ≤ upper := by
+  constructor
+  · rintro ⟨x, hx, hseed, hu⟩
+    obtain ⟨hl, hlax⟩ := bellman_le_iff.mp hx.le
+    exact (leastLaxMajorant_le (sup_le hl hseed) hlax).trans hu
+  · intro hu
+    exact ⟨_, bellman_leastLaxMajorant_sup_of_le_incomingSup hmono _ _ hs,
+      le_sup_right.trans (le_leastLaxMajorant _), hu⟩
+
+/-- Prescribed values with incoming support are realized simultaneously by a Bellman fixed
+point exactly when closing above their joins respects every prescribed upper bound. Values
+propagated around nonempty closed walks have this support at every occurrence. -/
+theorem exists_bellman_eq_prescribed_iff (hmono : T.IsMonotone)
+    (lower : ∀ v, Fiber v) (values : ∀ v, Set (Fiber v))
+    (hs : ∀ v, ∀ q ∈ values v, ∃ (e : IncomingAt (G := G) v) (r : Fiber (G.source e)),
+      r ∈ values (G.source e) ∧ q ≤ fiberCast Fiber e.property (T.edgeMap e r)) :
+    (∃ x, T.bellman lower x = x ∧ ∀ v, ∀ q ∈ values v, x v = q) ↔
+      ∀ v, ∀ q ∈ values v, T.leastLaxMajorant (fun u => lower u ⊔ sSup (values u)) v ≤ q := by
+  let seed (v : V) := sSup (values v)
+  let upper (v : V) := sInf (values v)
+  have hseed : seed ≤ T.incomingSup seed := by
+    intro v
+    apply sSup_le
+    intro q hq
+    obtain ⟨e, r, hr, hqr⟩ := hs v q hq
+    exact hqr.trans ((fiberCast_le_fiberCast e.property (hmono e (le_sSup hr))).trans
+      (le_iSup (fun e : IncomingAt (G := G) v =>
+        fiberCast Fiber e.property (T.edgeMap e (seed (G.source e)))) e))
+  have h := exists_bellman_eq_between_iff_of_le_incomingSup hmono lower seed upper hseed
+  constructor
+  · rintro ⟨x, hx, hq⟩ v q hmem
+    exact (h.mp ⟨x, hx, (fun u => sSup_le fun r hr => (hq u r hr).ge),
+      fun u => le_sInf fun r hr => (hq u r hr).le⟩ v).trans (sInf_le hmem)
+  · intro hu
+    obtain ⟨x, hx, hl, hb⟩ := h.mpr fun v => le_sInf (hu v)
+    exact ⟨x, hx, fun v q hq => le_antisymm ((hb v).trans (sInf_le hq))
+      ((le_sSup hq).trans (hl v))⟩
 
 /-- **Closure soundness.**  Concrete closure is bounded by the concretization of abstract
 closure.  Here `T` is the abstract transport, `S` is the concrete transport, and `f` is

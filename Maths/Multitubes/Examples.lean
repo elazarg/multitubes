@@ -26,6 +26,9 @@ existence of a transport, on an explicit graph and with explicit fibers.
 
 ## Main results
 
+* `Maths.Transport.exists_eq_holonomy_and_not_exists_isLaxSection`: a bridge changes feasibility
+  while preserving every closed-walk map.
+
 Exact sections.
 
 * `Maths.Transport.exists_hasTrivialHolonomy_and_not_exists_isSection`: on a pair of parallel
@@ -88,6 +91,53 @@ open scoped ENNReal
 namespace Maths
 
 namespace Transport
+
+/-- Two increasing affine transports on the same real-fiber graph have identical holonomies
+on every closed walk, although only one admits a lax section. The loops force opposite
+bounds and the edge between them tests their compatibility. -/
+theorem exists_eq_holonomy_and_not_exists_isLaxSection :
+    ∃ (G : EdgeGraph Bool (Option Bool)) (T S : Transport G fun _ => ℝ),
+      (∀ (b : Bool) (c : G.Walk b b), T.holonomy c = S.holonomy c) ∧
+      (∀ U ∈ ({T, S} : Set _), ∀ e, ∃ a b : ℝ, 0 < a ∧ ∀ t, U.edgeMap e t = a * t + b) ∧
+      (∃ x, T.IsLaxSection x) ∧ ¬∃ x, S.IsLaxSection x := by
+  let G : EdgeGraph Bool (Option Bool) := ⟨fun e => e.getD false, fun e => e.getD true⟩
+  let T (d : ℝ) : Transport G (fun _ => ℝ) :=
+    ⟨fun e t => match e with
+      | none => t + d
+      | some false => t / 2
+      | some true => 2 * t⟩
+  have hinc (e : Option Bool) : G.source e ≤ G.target e := by cases e <;> simp [G]
+  have hwalk {a b : Bool} (w : G.Walk a b) : a ≤ b := by
+    induction w with
+    | nil => rfl
+    | concat e _ ih => exact ih.trans (hinc e)
+  have hagree {a b : Bool} (w : G.Walk a b) (h : a = b) (t : ℝ) :
+      (T 0).walkMap w t = (T 1).walkMap w t := by
+    induction w with
+    | nil => rfl
+    | concat e w ih =>
+      have hs := le_antisymm (hwalk w) ((hinc e).trans h.ge)
+      have he := hs.symm.trans h
+      simp only [walkMap_concat, ih hs]
+      cases e with
+      | none => exact (Bool.false_ne_true he).elim
+      | some b => cases b <;> rfl
+  have haff (d : ℝ) (e : Option Bool) :
+      ∃ a b : ℝ, 0 < a ∧ ∀ t, (T d).edgeMap e t = a * t + b := by
+    rcases e with _ | (_ | _)
+    · exact ⟨1, d, by norm_num, fun t => by simp [T]⟩
+    · exact ⟨1 / 2, 0, by norm_num, fun t => by dsimp [T]; ring⟩
+    · exact ⟨2, 0, by norm_num, fun t => by simp [T]⟩
+  refine ⟨G, T 0, T 1, fun _ c => funext (hagree c rfl), ?_, ⟨fun _ => 0, ?_⟩, ?_⟩
+  · rintro U (rfl | h)
+    · exact haff 0
+    · exact h ▸ haff 1
+  · rintro (_ | (_ | _)) <;> norm_num [T]
+  · rintro ⟨x, hx⟩
+    have ha : x false / 2 ≤ x false := hx (some false)
+    have hb : 2 * x true ≤ x true := hx (some true)
+    have hab : x false + 1 ≤ x true := hx none
+    linarith
 
 /-! ### Exact sections -/
 

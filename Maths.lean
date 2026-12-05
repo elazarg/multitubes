@@ -24,6 +24,7 @@ public import Maths.Graph.PositionalStrategy
 
 -- Scalar recursions
 public import Maths.Recursion.TransferSummary
+public import Maths.Recursion.Feedback
 public import Maths.Recursion.AffineFixedPoint
 public import Maths.Recursion.LoynesConstruction
 public import Maths.Recursion.TwoSidedReflection
@@ -79,6 +80,7 @@ public import Maths.Multitubes.Mixed.AdjointOrder
 public import Maths.Multitubes.Mixed.Bellman
 public import Maths.Multitubes.Category
 public import Maths.Multitubes.Closure
+public import Maths.Multitubes.BoundedHolonomy
 public import Maths.Multitubes.HolonomyGeneration
 public import Maths.Multitubes.BackwardRelaxation
 public import Maths.Multitubes.Worklist
@@ -87,6 +89,7 @@ public import Maths.Multitubes.CheapestWitness
 public import Maths.Multitubes.WeightedSeeds
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
+public import Maths.Multitubes.RelationElimination
 public import Maths.Multitubes.RelationalClosure
 public import Maths.Multitubes.RelationalCycles
 public import Maths.Multitubes.Mixed.Closure
