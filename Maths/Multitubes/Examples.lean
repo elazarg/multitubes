@@ -8,12 +8,15 @@ module
 public import Maths.Multitubes.Exact
 public import Maths.Multitubes.Mixed.Order
 public import Maths.Multitubes.HolonomyGeneration
+public import Maths.Multitubes.LoopResidues
 public import Maths.Multitubes.Additive.Potentials
 public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.CompleteLatticeIntervals
 
 import Mathlib.Basic.ENNReal.Inv
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
 
 /-!
 # Examples and counterexamples for transports
@@ -50,6 +53,9 @@ Lax and mixed sections.
   map has no lower adjoint.
 * `Maths.Transport.exists_forall_exists_holonomy_eq_and_not_exists_isLaxSection`: two increasing
   affine bijections of `ℝ` on two loops, every holonomy with a fixed point, and no lax section.
+* `Maths.Transport.exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection`: a path of
+  three vertices of `ℝ` with a loop at each, every simple path passing its test between the loop
+  residues, and no lax section.
 
 Bellman fixed points and their generation by holonomy fixed points.
 
@@ -390,6 +396,91 @@ theorem exists_forall_exists_holonomy_eq_and_not_exists_isLaxSection :
   · have hdouble : 2 * family () ≤ family () := hfamily false
     have hthird : family () / 3 + 1 ≤ family () := hfamily true
     linarith
+
+/-- **Components cannot be replaced by loop residues.**  On the path `0 → 1 → 2` with fibers `ℝ`,
+let the two edges carry `t ↦ t + 5` and `t ↦ t`, and put a loop at each vertex: `t ↦ 0` at `0`,
+whose loop residue is `[0, ∞)`; `t ↦ max t (min (2 * t) 10)` at `1`, whose loop residue is
+`(-∞, 0] ∪ [10, ∞)`; and `t ↦ 2 * t - 7` at `2`, whose loop residue is `(-∞, 7]`.  Every simple
+path passes its test between the loop residues themselves, yet there is no lax section: its
+value at `1` is at least `5`, hence at least `10`, while its value at `2` is at most `7`.  So the
+choice of order-connected components in
+`Maths.Transport.exists_isLaxSection_iff_loopResidue_components` cannot be dropped. -/
+theorem exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection :
+    ∃ (G : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport G fun _ => ℝ), T.IsMonotone ∧
+      (∀ (u v : Fin 3) (w : G.Walk u v), w.visited.Nodup →
+        ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) ∧
+      ¬∃ x, T.IsLaxSection x := by
+  let G : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2) :=
+    ⟨Sum.elim id Fin.castSucc, Sum.elim id Fin.succ⟩
+  let loop : Fin 3 → ℝ → ℝ :=
+    ![fun _ => 0, fun t => max t (min (2 * t) 10), fun t => 2 * t - 7]
+  let step : Fin 2 → ℝ → ℝ := ![fun t => t + 5, fun t => t]
+  let T : Transport G fun _ => ℝ := ⟨Sum.elim loop step⟩
+  have hm : T.IsMonotone := by
+    rintro (i | j) s t hst
+    · fin_cases i
+      · exact le_refl (0 : ℝ)
+      · change max s (min (2 * s) 10) ≤ max t (min (2 * t) 10)
+        exact max_le_max hst (min_le_min (by linarith) le_rfl)
+      · change 2 * s - 7 ≤ 2 * t - 7
+        linarith
+    · fin_cases j
+      · change s + 5 ≤ t + 5
+        linarith
+      · exact hst
+  have hinc (e : Fin 3 ⊕ Fin 2) : G.source e ≤ G.target e := by
+    rcases e with i | j
+    · exact le_rfl
+    · exact (Fin.castSucc_lt_succ (i := j)).le
+  have hwalk {s t : Fin 3} (w : G.Walk s t) : s ≤ t := by
+    induction w with
+    | nil => rfl
+    | concat e _ ih => exact ih.trans (hinc e)
+  have hres (s : Fin 3) (p : ℝ) (hp : loop s p ≤ p) : p ∈ T.loopResidue s := by
+    have key {t : Fin 3} (w : G.Walk s t) (h : s = t) : T.walkMap w p ≤ p := by
+      induction w with
+      | nil => exact le_rfl
+      | concat e w ih =>
+        have hs : G.source e = s := le_antisymm ((hinc e).trans h.ge) (hwalk w)
+        have ht : G.target e = s := h.symm
+        rw [walkMap_concat]
+        rcases e with i | j
+        · change i = s at hs
+          subst hs
+          exact (hm _ (ih rfl)).trans hp
+        · exact absurd (hs.trans h) (Fin.castSucc_lt_succ (i := j)).ne
+    exact fun c _ => key c rfl
+  let a : Fin 3 → ℝ := ![0, 0, 7]
+  let b : Fin 3 → ℝ := ![0, 10, 7]
+  let c : Fin 3 → ℝ := ![0, 5, 7]
+  have hpath {s t : Fin 3} (w : G.Walk s t) (hw : w.visited.Nodup) : T.walkMap w (c s) ≤ c t := by
+    induction w with
+    | nil => exact le_rfl
+    | concat e w ih =>
+      rw [EdgeGraph.Walk.visited_concat, List.nodup_append] at hw
+      have hsrc : G.source e ∈ w.visited := by simp [EdgeGraph.Walk.visited_eq_sources]
+      rw [walkMap_concat]
+      refine (hm e (ih hw.1)).trans ?_
+      rcases e with i | j
+      · exact absurd rfl (hw.2.2 _ hsrc _ (List.mem_singleton_self _))
+      · fin_cases j
+        · change (0 : ℝ) + 5 ≤ 5
+          norm_num
+        · change (5 : ℝ) ≤ 7
+          norm_num
+  refine ⟨G, T, hm, fun s t w hw => ⟨a s, hres s _ ?_, b t, hres t _ ?_, ?_⟩, ?_⟩
+  · fin_cases s <;> norm_num [loop, a]
+  · fin_cases t <;> norm_num [loop, b]
+  · refine ((hm.walkMap w) ?_).trans ((hpath w hw).trans ?_)
+    · fin_cases s <;> norm_num [a, c]
+    · fin_cases t <;> norm_num [b, c]
+  · rintro ⟨x, hx⟩
+    have h0 : (0 : ℝ) ≤ x 0 := hx (.inl 0)
+    have h1 : x 0 + 5 ≤ x 1 := hx (.inr 0)
+    have h2 : max (x 1) (min (2 * x 1) 10) ≤ x 1 := hx (.inl 1)
+    have h3 : x 1 ≤ x 2 := hx (.inr 1)
+    have h4 : 2 * x 2 - 7 ≤ x 2 := hx (.inl 2)
+    rcases min_le_iff.1 (max_le_iff.1 h2).2 with h | h <;> linarith
 
 /-! ### Holonomy generation -/
 

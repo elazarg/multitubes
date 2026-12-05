@@ -17,7 +17,6 @@ public import Maths.Multitubes.RelationalCycles
 public import Maths.Multitubes.SCC
 public import Maths.Multitubes.Switching
 public import Maths.Multitubes.Symmetric
-public import Maths.Recursion.RealPrefixedSets
 public import Mathlib.Basic.ENNReal.Basic
 import Maths.Multitubes.Examples
 import Maths.Multitubes.MaxAffine.Farkas
@@ -114,6 +113,15 @@ theorem difference_constraints {A : Type*} [AddCommMonoid A] [LinearOrder A]
 
 /-! ## §2 Transports and sections -/
 
+/-- The definitions of §2.1: a *cycle* is a nonempty closed walk that repeats no vertex other
+than its base, `IsSimpleCycle`: no nonempty closed walk occurs in it as a proper segment. -/
+theorem def_cycle {b : V} (c : G.Walk b b) :
+    c.IsSimpleCycle ↔ 0 < c.length ∧
+      ∀ (v : V) (before : G.Walk b v) (inner : G.Walk v v) (after : G.Walk v b),
+        c.edges = before.edges ++ inner.edges ++ after.edges → 0 < inner.length →
+          0 < before.length + after.length → False :=
+  Iff.rfl
+
 /-- **Definition 2.1** (`def:transport`). A transport `T : Transport G Fiber` has a fiber
 `Fiber v` at every vertex and an edge map `T.edgeMap e : Fiber (G.source e) → Fiber (G.target e)`
 on every edge. The walk map of the empty walk is the identity, a walk extended by an edge has
@@ -189,24 +197,6 @@ theorem propagation_oplax [∀ v, Preorder (Fiber v)] (T : Transport G Fiber)
   Transport.walkMap_rel_of_forall_mem_edges (T := T) (family := x) (R := fun _ a b => b ≤ a)
     (fun _ => le_rfl) (fun _ => fun hab hbc => le_trans hbc hab) w
     (fun e _ => fun h => hT e h) hw
-
-/-- The paragraph after Lemma 2.7: rotating a closed walk `w w'` at `b` to `w' w` at `v`
-conjugates its holonomy by the walk map of `w`, which therefore carries fixed points to fixed
-points. -/
-theorem holonomy_rotation (T : Transport G Fiber) {b v : V} (w : G.Walk b v) (w' : G.Walk v b) :
-    (∀ p, T.holonomy (w'.append w) (T.walkMap w p) = T.walkMap w (T.holonomy (w.append w') p)) ∧
-    ∀ p, T.holonomy (w.append w') p = p →
-      T.holonomy (w'.append w) (T.walkMap w p) = T.walkMap w p :=
-  ⟨Transport.holonomy_append_rotate w w',
-    fun _ h => Transport.holonomy_append_rotate_eq_of_eq w w' h⟩
-
-/-- The paragraph after Lemma 2.7: for a monotone transport, the walk map of `w` carries
-pre-fixed points of the holonomy of `w w'` to pre-fixed points of the holonomy of `w' w`. -/
-theorem holonomy_rotation_le [∀ v, Preorder (Fiber v)] (T : Transport G Fiber)
-    (hT : T.IsMonotone) {b v : V} (w : G.Walk b v) (w' : G.Walk v b) (p : Fiber b)
-    (hp : T.holonomy (w.append w') p ≤ p) :
-    T.holonomy (w'.append w) (T.walkMap w p) ≤ T.walkMap w p :=
-  hT.holonomy_append_rotate_le w w' hp
 
 /-- **Remark 2.8** (`rem:categories`), sections. A section is an element of the limit of the
 functor `T.toPathFunctor` from the free category on `G`, the path category, to types. -/
@@ -302,20 +292,10 @@ theorem balance_is_switching {M : Type*} [Monoid M] (g : E → M)
   refine (hasTrivialCycleLabels_iff_exists_switch_one_of_hasEdgeReturns hG).trans ?_
   exact exists_congr fun η => by simp [funext_iff, switch_apply]
 
-/-- A closed walk *repeats no vertex*, `IsSimpleCycle`, when it is nonempty and no nonempty
-closed walk occurs in it as a proper segment. -/
-theorem def_simple_cycle {b : V} (c : G.Walk b b) :
-    c.IsSimpleCycle ↔ 0 < c.length ∧
-      ∀ (v : V) (before : G.Walk b v) (inner : G.Walk v v) (after : G.Walk v b),
-        c.edges = before.edges ++ inner.edges ++ after.edges → 0 < inner.length →
-          0 < before.length + after.length → False :=
-  Iff.rfl
-
 /-- The paragraph after Corollary 3.7: for a group labelling, traversed backwards along the
-inverse labels, balance is decided by the circles, the closed walks that repeat no vertex
-(`Maths.Paper.def_simple_cycle`) and are not a backtrack. The symmetrization `G.symmetrization`
-has an edge `(e, false)` along `e` and an edge `(e, true)` against it, and `symmetricGain` labels
-them by `g e` and its inverse. -/
+inverse labels, balance is decided by the circles, the cycles (`Maths.Paper.def_cycle`) that are
+not a backtrack. The symmetrization `G.symmetrization` has an edge `(e, false)` along `e` and an
+edge `(e, true)` against it, and `symmetricGain` labels them by `g e` and its inverse. -/
 theorem circles_decide_balance {M : Type*} [Monoid M] (g : E → Mˣ) :
     (∀ (b : V) (c : G.symmetrization.Walk b b), walkLabel (symmetricGain g) c = 1) ↔
       ∀ (b : V) (c : G.symmetrization.Walk b b), c.IsSimpleCycle →
@@ -324,9 +304,9 @@ theorem circles_decide_balance {M : Type*} [Monoid M] (g : E → Mˣ) :
   hasTrivialCycleLabels_symmetricGain_iff_forall_isSimpleCycle g
 
 /-- **Remark 3.8** (`rem:unique-games`), fixed points are weaker than flatness. For bijections
-`φ e` traversed both ways, on the symmetrization, on a connected graph, evaluation at `b` is a
-bijection from the sections onto the points fixed by every holonomy at `b`; and a loop labelled
-by a transposition of `Fin 3` is not flat but has a section. -/
+`φ e` traversed both ways, on a graph whose symmetrization is strongly connected, evaluation at
+`b` is a bijection from the sections onto the points fixed by every holonomy at `b`; and a loop
+labelled by a transposition of `Fin 3` is not flat but has a section. -/
 theorem fixed_points_are_weaker_than_flatness
     (φ : ∀ e, Fiber (G.source e) ≃ Fiber (G.target e))
     (hG : ∀ u v : V, Nonempty (G.symmetrization.Walk u v)) (b : V) :
@@ -626,16 +606,6 @@ theorem holonomy_generation_bellman [∀ v, CompleteLinearOrder (Fiber v)] [Fini
       (T.bellman (T.tightCycleLower low x))^[Nat.card E] (T.tightCycleLower low x) = x) :=
   ⟨Transport.bellman_eq_iff_forall_exists_isTightAt, Transport.iterate_bellman_tightCycleLower hT⟩
 
-/-- The remarks after Theorem 6.4: on chains the join of two solutions is a solution. -/
-theorem joins_of_solutions [∀ v, LinearOrder (Fiber v)] (T : Transport G Fiber)
-    (hT : T.IsMonotone) {low x y : ∀ v, Fiber v}
-    (hx : low ≤ x ∧ T.IsLaxSection x ∧ ∀ v, x v ≠ low v → ∃ e, G.target e = v ∧ T.IsTightAt x e)
-    (hy : low ≤ y ∧ T.IsLaxSection y ∧ ∀ v, y v ≠ low v → ∃ e, G.target e = v ∧ T.IsTightAt y e) :
-    low ≤ x ⊔ y ∧ T.IsLaxSection (x ⊔ y) ∧
-      ∀ v, (x ⊔ y) v ≠ low v → ∃ e, G.target e = v ∧ T.IsTightAt (x ⊔ y) e :=
-  ⟨hx.1.trans le_sup_left, hx.2.1.sup_of_linearOrder hT hy.2.1,
-    fun _ hv => Transport.exists_isTightAt_sup hT hx.2.1 hy.2.1 hx.2.2 hy.2.2 hv⟩
-
 /-- The remarks after Theorem 6.4: no continuity is involved. On `[0, ∞]` with `low = 0`, a loop
 sending `t < 1` to `(t + 1) / 2` and `t ≥ 1` to `2` has Bellman iterates increasing to `1`,
 which is not a solution; the only solution is `2`. -/
@@ -680,23 +650,10 @@ theorem chains_are_needed :
         ¬IsLeast {y | T.tightCycleLower ⊥ ⊤ ≤ y ∧ T.IsLaxSection y} ⊤ :=
   Transport.exists_bellman_eq_and_not_isLeast_tightCycleLower
 
-/-- **Corollary 6.5** (`cor:uniqueness`), uniqueness. On complete chains and finitely many edges,
-if the holonomy of every nonempty closed walk has exactly one fixed point, the max-equations
-have exactly one solution, the least lax section. -/
-theorem uniqueness [∀ v, CompleteLinearOrder (Fiber v)] [Finite E] (T : Transport G Fiber)
-    (hT : T.IsMonotone) (hc : ∀ (b : V) (c : G.Walk b b), 0 < c.length → ∃! t, T.holonomy c t = t)
-    (low x : ∀ v, Fiber v) :
-    T.bellman low x = x ↔ x = T.leastLaxMajorant low := by
-  refine ⟨Transport.eq_leastLaxMajorant_of_bellman_eq_of_existsUnique_holonomy hT
-    fun b c hcycle => hc b c hcycle.1, ?_⟩
-  rintro rfl
-  exact (least_lax_section T hT low).2.2.2.1.1
-
-/-- The paragraphs after Corollary 6.5: the hypothesis of Corollary 6.5 is needed only for the
-closed walks that repeat no vertex (`Maths.Paper.def_simple_cycle`), and only in the form that
-its proof uses, that each fixed point of the holonomy lies below each of its pre-fixed
+/-- The paragraph after Corollary 6.5: the proof of Corollary 6.5 uses its hypothesis only in the
+form that each fixed point of the holonomy of a cycle lies below each of its pre-fixed
 points. -/
-theorem uniqueness_of_simple_cycles [∀ v, CompleteLinearOrder (Fiber v)] [Finite E]
+theorem uniqueness_in_the_form_used [∀ v, CompleteLinearOrder (Fiber v)] [Finite E]
     (T : Transport G Fiber) (hT : T.IsMonotone)
     (hc : ∀ (b : V) (c : G.Walk b b), c.IsSimpleCycle →
       ∀ t s : Fiber b, T.holonomy c t = t → T.holonomy c s ≤ s → t ≤ s)
@@ -705,6 +662,17 @@ theorem uniqueness_of_simple_cycles [∀ v, CompleteLinearOrder (Fiber v)] [Fini
   refine ⟨Transport.eq_leastLaxMajorant_of_bellman_eq_of_isSimpleCycle_holonomy hT hc, ?_⟩
   rintro rfl
   exact (least_lax_section T hT low).2.2.2.1.1
+
+/-- **Corollary 6.5** (`cor:uniqueness`), uniqueness. On complete chains and finitely many edges,
+if the holonomy of every cycle (`Maths.Paper.def_cycle`) has exactly one fixed point, the
+max-equations have exactly one solution, the least lax section. -/
+theorem uniqueness [∀ v, CompleteLinearOrder (Fiber v)] [Finite E] (T : Transport G Fiber)
+    (hT : T.IsMonotone) (hc : ∀ (b : V) (c : G.Walk b b), c.IsSimpleCycle →
+      ∃! t, T.holonomy c t = t)
+    (low x : ∀ v, Fiber v) :
+    T.bellman low x = x ↔ x = T.leastLaxMajorant low :=
+  uniqueness_in_the_form_used T hT
+    (fun b c hcycle => (Transport.existsUnique_holonomy_eq_iff hT c).1 (hc b c hcycle)) low x
 
 /-- The paragraph after Corollary 6.5: a monotone map of a complete chain has exactly one fixed
 point exactly when each of its fixed points lies below each of its pre-fixed points. -/
@@ -748,7 +716,7 @@ theorem max_plus_eigenvectors {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [Is
 
 /-- **Example 6.7** (`ex:latch`), saturating feedback: with saturating amplifiers
 `t ↦ min 1 (a e * t + b e)` on `[0, 1]`, if the slopes multiply to less than `1` around every
-nonempty closed walk that repeats no vertex (`Maths.Paper.def_simple_cycle`), every solution of
+cycle (`Maths.Paper.def_cycle`), every solution of
 the max-equations is the least lax section. -/
 theorem saturating_feedback [Finite E] {T : Transport G fun _ => Set.Icc (0 : ℝ) 1}
     {a b : E → ℝ} (ha : ∀ e, 0 ≤ a e)
@@ -767,8 +735,9 @@ theorem saturating_feedback_latch :
   Transport.exists_bellman_eq_iff_eq_bot_or_eq_top
 
 /-- The definitions before Theorem 6.8: the *residue* `R v` at a vertex `v` is the set of points
-that are pre-fixed by the holonomy of every nonempty closed walk at `v` that repeats no vertex
-(`Maths.Paper.def_simple_cycle`). -/
+that are pre-fixed by the holonomy of every cycle at `v` (`Maths.Paper.def_cycle`). A *path* is
+a walk `w` that repeats no vertex, `w.visited.Nodup`, the list `w.visited` holding the vertices
+of `w` in order, the first included. -/
 theorem def_residue [∀ v, LinearOrder (Fiber v)] (T : Transport G Fiber) (v : V) :
     T.loopResidue v = {a | ∀ c : G.Walk v v, c.IsSimpleCycle → T.holonomy c a ≤ a} :=
   rfl
@@ -781,9 +750,8 @@ theorem def_component {α : Type*} [LinearOrder α] (R : Set α) (p : α) :
 
 /-- **Theorem 6.8** (`thm:residues`), residues and paths. A monotone transport whose fibers are
 chains, on finitely many edges, has a lax section exactly when there is a point `p v` of the
-residue at each vertex such that, for every walk `w : u → v` that repeats no vertex, some point
-of the component of `p u` is carried by `w` below some point of the component of `p v`. The
-list `w.visited` holds the vertices of `w` in order, the first included. -/
+residue at each vertex such that, for every path `w` from `u` to `v`, some point of the component
+of `p u` is carried by `w` below some point of the component of `p v`. -/
 theorem residues_and_paths [∀ v, LinearOrder (Fiber v)] [Finite E] (T : Transport G Fiber)
     (hT : T.IsMonotone) :
     (∃ x, T.IsLaxSection x) ↔ ∃ p : ∀ v, Fiber v, (∀ v, p v ∈ T.loopResidue v) ∧
@@ -801,9 +769,8 @@ theorem residues_and_paths [∀ v, LinearOrder (Fiber v)] [Finite E] (T : Transp
 
 /-- **Theorem 6.8** (`thm:residues`), residues and paths, for convex maps. When every fiber is the
 same linearly ordered field and the edge maps are monotone and convex, every residue is an
-interval, and a lax section exists exactly when, for every walk `w : u → v` that repeats no
-vertex, the empty walks included, some point of the residue at `u` is carried by `w` below some
-point of the residue at `v`. -/
+interval, and a lax section exists exactly when, for every path `w` from `u` to `v`, some point
+of the residue at `u` is carried by `w` below some point of the residue at `v`. -/
 theorem residues_and_paths_of_convex {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [Finite E] {T : Transport G fun _ => K} (hT : T.IsMonotone)
     (hc : ∀ e, ConvexOn K Set.univ (T.edgeMap e)) :
@@ -813,13 +780,16 @@ theorem residues_and_paths_of_convex {K : Type*} [Field K] [LinearOrder K]
   ⟨Transport.ordConnected_loopResidue_of_convexOn hT hc,
     Transport.exists_isLaxSection_iff_simplePaths_of_convexOn hT hc⟩
 
-/-- The paragraph after Theorem 6.8: residues need not be intervals, since the pre-fixed points of
-an increasing bijection of `ℝ`, the residue of a single loop carrying it, can form any closed
-set. Stated in its general form: the sets of pre-fixed points of the increasing bijections `f`
-with `f ≥ id` are exactly the closed sets. -/
-theorem residues_need_not_be_intervals (s : Set ℝ) :
-    IsClosed s ↔ ∃ f : ℝ ≃o ℝ, (∀ t, t ≤ f t) ∧ s = {t | f t ≤ t} :=
-  isClosed_iff_exists_orderIso_prefixed s
+/-- The paragraph after Theorem 6.8: the components cannot be replaced by the residues. On the
+vertices `0 → 1 → 2` of `ℝ`, with edges `t ↦ t + 5` and `t ↦ t` and loops `t ↦ 0`,
+`t ↦ max t (min (2 t) 10)` and `t ↦ 2 t - 7`, every path passes its test between the residues,
+and there is no lax section. -/
+theorem components_are_needed :
+    ∃ (H : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport H fun _ => ℝ), T.IsMonotone ∧
+      (∀ (u v : Fin 3) (w : H.Walk u v), w.visited.Nodup →
+        ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) ∧
+      ¬∃ x, T.IsLaxSection x :=
+  Transport.exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection
 
 end Maths.Paper
 
