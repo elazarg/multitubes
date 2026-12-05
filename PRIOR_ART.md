@@ -192,12 +192,12 @@ algorithmic and proves none.
   the generation statement to monotone edge maps on totally ordered fibers: every Bellman fixed
   point is the least lax majorant of its values on tight closed walks, which are holonomy fixed
   points, and it is rebuilt from them in as many Bellman rounds as there are edges.
-- **[verified, arXiv version]** The backward trace of tight edges until a vertex repeats, and
+- **[verified, full text]** The backward trace of tight edges until a vertex repeats, and
   the resulting formula by simple paths from the vertices where the solution is a cycle
   composite's fixed point, are in M. Pozza, A. Siconolfi, *Discounted Hamilton–Jacobi equations
-  on networks and asymptotic analysis*, Indiana Univ. Math. J. 70 (2021) 1103–1129
-  ([arXiv:1809.03872](https://arxiv.org/abs/1809.03872), Prop. 7.4, with the λ-Aubry set of
-  Def. 7.1), for the min-equation `U(x) = min ρ(U(o(e)), e)` on a finite graph with every edge
+  on networks and asymptotic analysis*, Indiana Univ. Math. J. 70 (2021) 1103–1129, Prop. 7.4,
+  with the λ-Aubry set of Def. 7.1 (journal version read; same numbering in
+  [arXiv:1809.03872](https://arxiv.org/abs/1809.03872)), for the min-equation `U(x) = min ρ(U(o(e)), e)` on a finite graph with every edge
   reversible, maps continuous and nondecreasing with `α ↦ ρ(α, e) − α` strictly decreasing,
   hence one fixed point per cycle and a unique solution. `Multitubes/HolonomyGeneration` has
   the same form for every solution, with lower data, arbitrary monotone maps of chains and no
