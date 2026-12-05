@@ -243,9 +243,9 @@ theorem injective_returns (T : Transport G Fiber) {b : V} (hb : ∀ v, Nonempty 
   rintro ⟨x, hx, rfl⟩ c
   exact hx.holonomy_eq c
 
-/-- **Example 3.3** (`ex:failures`), both hypotheses are needed. On the left, `false` reaches
-every vertex and every holonomy is the identity, but there is no section. On the right, every
-vertex also returns to `false` and every holonomy at `false` fixes `p`, but there is no
+/-- **Example 3.3** (`ex:failures`), returns must exist and be injective. On the left, `false`
+reaches every vertex and every holonomy is the identity, but there is no section. On the right,
+every vertex also returns to `false` and every holonomy at `false` fixes `p`, but there is no
 section. -/
 theorem both_hypotheses_are_needed :
     (∃ (H : EdgeGraph Bool Bool) (T : Transport H fun _ => ℤ),
