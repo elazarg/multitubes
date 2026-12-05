@@ -135,11 +135,25 @@ post-fixed points, not by closed-walk holonomy.
   inequalities for discrete and continuous magnetic Laplacians* (Calc. Var. PDE 2015;
   arXiv:1502.06299). Cheeger constant mixing frustration index and expansion; cyclic signatures,
   discrete U(1) magnetic Laplacians; links Harary balance to gauge invariance.
-- **[lead]** T. Gao, J. Brodzki, S. Mukherjee, *The geometry of synchronization problems and
-  learning group actions* (Discrete Comput. Geom. 2021). Synchronization as flat-bundle holonomy.
+- **[verified]** T. Gao, J. Brodzki, S. Mukherjee, *The geometry of synchronization problems and
+  learning group actions* (Discrete Comput. Geom. 65, 2021, 150–211;
+  [arXiv:1610.09051](https://arxiv.org/abs/1610.09051)). Synchronization as flat-bundle holonomy;
+  Cor. 2.1: on a connected undirected graph, an edge potential with ρ_ji = ρ_ij⁻¹ is
+  synchronizable iff its holonomy is trivial (the group case of switching).
+- **[verified, full text]** P. C. Kainen, *Graph cycles and diagram commutativity*, Diagrammes
+  67–68 (2012) 177–237, Thm 11.2: a diagram in a groupoid commutes iff it commutes around the
+  cycles of the underlying graph. Inverses assumed throughout; no monoid version.
+- **[verified]** Z. Zhang, Z. Liang, L. Wu, X. Zhou, Q. Huang, *Path-invariant map networks*
+  (CVPR 2019; [arXiv:1812.11647](https://arxiv.org/abs/1812.11647)), Defs. 1–3: a simple
+  directed graph with a domain per vertex, a map per edge and an identity loop at every vertex;
+  path invariance asks parallel paths to compose equally, which with the loops includes
+  flatness. Subject: path-invariance bases and their computation; no sections or criteria.
 
-All of the above assume invertible gains and one group at every vertex: prior art for the
-library's switching, balance, and frustration results in the group case only.
+All of the above except Zhang et al. assume invertible gains (a group or groupoid): prior art
+for the library's switching, balance, and frustration results in the group case only. A search
+of monoid-, semigroup- and category-labelled graphs (2026-12-05) found no balance theorem without
+inverses; the inverse-monoid synchronization of Arrigoni, Maset and Fusiello (ICIAP 2017) is
+algorithmic and proves none.
 
 ### Multiplicative gains, switching, duality
 
@@ -199,6 +213,56 @@ library's switching, balance, and frustration results in the group case only.
   existence: the loop `V ↦ V + 1` in the maximum problem leaves `x = max(0, x + 1)` without a
   real solution. In `Multitubes/HolonomyGeneration` terms the uniqueness is
   `isLeast_tightCycleLower` when no closed walk is tight, so the seed is the lower data.
+- **[verified, full text]** All solutions of x = Ax ⊕ b, max-plus: N. K. Krivulin, *Solution of
+  generalized linear vector equations in idempotent algebra*, Vestnik St. Petersburg Univ. Math.
+  39 (2006) 16–26 (archived author copy), Lemma 7 (general solution = minimal partial solution ⊕
+  general solution of x = Ax) and Thms 1–2 (x = A⁺b ⊕ A*v, A* the critical columns of the Kleene
+  star). Butkovič–Schneider–Sergeev 2012 (above), Thm 3.2(a) over semirings, credit Krivulin with
+  the first complete description. V. Dhingra, S. Gaubert, *How to solve large scale deterministic
+  games with mean payoff by policy iteration*, VALUETOOLS 2006 (author preprint), Prop. 2: for
+  χ(A) = 0 and Au ≤ u there is a unique eigenvector v with v_C = u_C on the critical nodes, and
+  v_N = A*_NN A_NC u_C, the least extension: `Multitubes/HolonomyGeneration` for translations.
+- **[verified, full text]** M. Akian, S. Gaubert, *Spectral theorem for convex monotone
+  homogeneous maps, and ergodic control*, Nonlinear Anal. 52 (2003) 637–679
+  ([arXiv:math/0110108](https://arxiv.org/abs/math/0110108)): for convex, monotone, additively
+  homogeneous maps of ℝⁿ with an eigenvector, an eigenvector is determined by its values on the
+  critical graph (union of final graphs of the matrices of ∂f(v)), and restriction there is an
+  isomorphism onto a convex inf-subsemilattice (Thms 1.1, 3.4); Lemma 3.3: for f(z) ≤ z,
+  lim fᵏ(z) is an eigenvector agreeing with z on the critical classes, the order dual of the
+  least lax section above the seed. Covers multivariate convex maps (not maxima of unary maps);
+  needs convexity, homogeneity and continuity.
+- **[verified, full text]** A. Adjé, S. Gaubert, E. Goubault, J. Math. Anal. Appl. 410 (2014)
+  227–240 ([arXiv:0806.1160](https://arxiv.org/abs/0806.1160)), Thm 3.2: for order-preserving
+  sup-norm nonexpansive maps of ℝᵈ a locally minimal fixed point is the smallest one; for min-max
+  maps, minimality is a spectral test on the semidifferential. M. Akian, S. Gaubert,
+  R. Nussbaum, Trans. Amer. Math. Soc. 368 (2016) 1271–1320
+  ([arXiv:1201.1536](https://arxiv.org/abs/1201.1536)), Thm 6.1: a fixed point of a nonexpansive
+  map, semidifferentiable there, is unique when the semidifferential fixes only 0. Local tests
+  under nonexpansiveness; `Multitubes/HolonomyGeneration`'s uniqueness is a global test on the
+  cycles with neither, and the two do not imply each other.
+- **[verified, full text]** A. Siconolfi, A. Sorrentino, *Global results for eikonal
+  Hamilton–Jacobi equations on networks*, Anal. PDE 11 (2018) 171–211
+  ([arXiv:1612.01152](https://arxiv.org/abs/1612.01152)), Thm 6.21: the critical discrete
+  equation u(x) = min_e (u(t(e)) + σ_c(−e)) has solutions determined by their trace on the
+  projected Aubry set (vertices on cycles of weight 0), v(x) = min_y (g(y) + S_c(y, x)): the
+  translation, order-dual case of `Multitubes/HolonomyGeneration`, beside Pozza–Siconolfi's
+  discounted (unique) case.
+- **[verified, full text]** D. P. Bertsekas, *Abstract Dynamic Programming*, 3rd ed. (Athena
+  Scientific, 2022), §3.1.1: for T J = min{b, a + J}, a = 0 makes the fixed points the interval
+  (−∞, b]; Prop. 3.5.12 (minimax shortest path, T of the max form): J* is the unique fixed point
+  when every irregular policy has a cycle of positive length. Also *Regular policies in abstract
+  dynamic programming*, SIAM J. Optim. 27 (2017) 1694–1727. Zero-length cycles as the source of
+  multiple Bellman solutions, and cycle conditions for uniqueness, for additive and minimax maps.
+- **[verified, report version]** R. H. Möhring, M. Skutella, F. Stork, *Scheduling with AND/OR
+  precedence constraints*, SIAM J. Comput. 33 (2004) 393–415 (TU Berlin Report 689/2000, Lemma 8;
+  Lemma 7.5 in the journal, as cited by Atserias–Maneva): the earliest schedule S ≥ 0 with
+  S_j ≥ max(S_w + d_wj) and S_w ≥ min(S_j + d_jw), integer lags, is polynomially equivalent to
+  mean-payoff games: the translation case of the two-player equivalence of the
+  [min-max note](Applications/Networks/algorithms/min-max-networks.md). M. Akian, S. Gaubert,
+  A. Guterman, *Tropical polyhedra are equivalent to mean payoff games*, Internat. J. Algebra
+  Comput. 22 (2012) 1250001 ([arXiv:0912.2462](https://arxiv.org/abs/0912.2462), Cor. 3.7).
+  Bezem–Nieuwenhuis–Rodríguez-Carbonell (LPAR 2008, Thm 6) relate the max-atom problem to
+  two-sided max-plus systems only; Atserias–Maneva (Inf. Comput. 2011) give one direction.
 - **[verified]** Howard policy iteration for max-plus spectral problems costs O(E) per
   iteration, and its authors conjecture an iteration count polynomial in E (Cochet-Terrasson,
   Cohen, Gaubert, Mc Gettrick, Quadrat, [notes](https://jpquadrat.github.io/Howard-Nantes.pdf)).
@@ -394,9 +458,36 @@ library's switching, balance, and frustration results in the group case only.
   minimal, globally consistent network; proof by a Helly-type lemma, not a cycle argument.
 - **[verified]** R. Dechter, *From local to global consistency* (AIJ 55, 1992): strong
   (|D|(r−1)+1)-consistency implies global consistency; refined by tightness in van Beek–Dechter.
+- **[verified, full text]** P. David, *Using pivot consistency to decompose and solve
+  functional CSPs* (J. Artificial Intelligence Res. 2, 1995, 447–474;
+  [arXiv:cs/9505101](https://arxiv.org/abs/cs/9505101)), Thm 1: if a finite functional CSP is
+  pivot consistent for a root set R reaching every variable along functional arcs, every
+  consistent instantiation of R extends to a solution without backtracking. A local sufficient
+  condition for all root values at once;
+  `Maths.Transport.existsUnique_isRootedSection_iff_pointwise_path_independence` is an iff for
+  one value at one root.
+- **[verified, full text]** P. Van Hentenryck, Y. Deville, C.-M. Teng, *A generic arc-consistency
+  algorithm and its specializations* (AIJ 57, 1992, 291–321): Def. 15 (monotonic constraints:
+  C(v, w) ⇒ C(v′, w′) for v′ ≤ v, w′ ≥ w, the shape T(x_u) ≤ x_v); Thm 35: for finite systems
+  of aX = bY + c, aX ≤ bY + c, aX ≥ bY + c with nonnegative coefficients, arc consistency
+  decides, and the least values of the reduced domains form a solution.
+- **[verified, second-hand]** P. G. Jeavons, M. C. Cooper, *Tractable constraints on ordered
+  domains* (AIJ 79, 1995, 327–339): max-closed constraint networks on finite ordered domains are
+  solved by generalized arc consistency followed by the maximal remaining values (as stated by
+  Cooper–Jeavons–Salamon, AIJ 174, 2010, and the Bodirsky–Mamino survey; the primary was not
+  reachable). The three edge constraints with a monotone map on chains are max- and min-closed,
+  so on finite chains this decides mixed sections and yields the least one: the finite case of
+  `Maths.Transport.leastMixedMajorant_eq_leastLaxMajorant`.
+- **[verified, full text]** Y. Deville, O. Barette, P. Van Hentenryck, *Constraint satisfaction
+  over connected row-convex constraints* (AIJ 109, 1999, 243–271): staircase ((α, β)-monotone)
+  constraints, which include T(x_u) ≤ x_v and x_v ≤ T(x_u) for monotone T, and their
+  intersections are connected row convex, and path consistency yields a minimal decomposable
+  network (Thm 18). Finite domains only.
 
 None characterizes global solvability by closed-walk holonomy; the tractable cases come from
-local consistency plus structural (convexity, topology, domain-size) hypotheses.
+local consistency plus structural (convexity, topology, domain-size) hypotheses. All of them are
+finite-domain; over chains without a top, such as ℝ, propagation need not stop, which is where
+`Maths.Transport.exists_isLaxSection_iff_loopResidue_components` applies.
 
 ### Monoid labels on control-flow graphs: algebraic program analysis
 
@@ -445,6 +536,22 @@ local consistency plus structural (convexity, topology, domain-size) hypotheses.
   interpretations are closed under induction along a family of Galois connections. A categorical
   antecedent for the library's lax morphisms (`Multitubes/Morphism`); it does not formulate
   invariants as sections or give closed-walk criteria.
+
+- **[verified, full text]** J. Hughes, J. Launchbury, *Reversing abstract interpretations*
+  (Sci. Comput. Programming 22, 1994, 307–326; ESOP '92). Def. 7: f^r is a safe reversal of f
+  if y ⊑ f x ⇒ f^r y ⊑ x; there is a best one; §3.3 "Reversible analyses are Galois
+  connections": the functions reversible with no loss of information are the components of
+  Galois connections. The one-edge step of
+  `Maths.Transport.isMixedSection_iff_laxification_of_galoisConnection`; no mixed systems on
+  graphs.
+- **[verified, full text]** J. Leroux, G. Sutre, *Accelerated data-flow analysis* (SAS 2007,
+  LNCS 4634, 184–199; [arXiv:0812.2011](https://arxiv.org/abs/0812.2011)). §3.1:
+  *bounded-increasing* maps of the extended integers, strictly increasing between their extreme
+  values (min and max excluded, Example 3.1); SolveBI alternates |C|+1 rounds of round-robin
+  iteration with an exact solution (CyclicSolve) of a cycle of the graph of last updates, and
+  Prop. 3.4 returns the least solution above any starting valuation; Thm 4.1: interval
+  constraints with full multiplication in O((|X|+|C|)³). The closest algorithmic relative of the
+  round bound of `Multitubes/HolonomyGeneration`, for the least solution only.
 
 ### Partial (non-invertible) maps: synchronization of partial matchings
 
