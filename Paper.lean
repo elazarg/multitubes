@@ -764,31 +764,23 @@ theorem def_residue [∀ v, LinearOrder (Fiber v)] (T : Transport G Fiber) (v : 
     T.loopResidue v = {a | ∀ c : G.Walk v v, c.IsSimpleCycle → T.holonomy c a ≤ a} :=
   rfl
 
-/-- The definitions before Theorem 6.8: the *interval* of a point `p` in a subset `R` of a chain
-is the set of points `q` such that `R` contains every point between `p` and `q`, which mathlib
-calls the order-connected component of `p` in `R`. -/
-theorem def_interval {α : Type*} [LinearOrder α] (R : Set α) (p : α) :
-    R.ordConnectedComponent p = {q | Set.uIcc p q ⊆ R} :=
-  rfl
+/-- The definitions before Theorem 6.8: an *interval* of a chain is a subset that contains every
+point between two of its points, which mathlib calls an order-connected subset. -/
+theorem def_interval {α : Type*} [LinearOrder α] (I : Set α) :
+    I.OrdConnected ↔ ∀ ⦃p⦄, p ∈ I → ∀ ⦃q⦄, q ∈ I → Set.Icc p q ⊆ I :=
+  Set.ordConnected_def
 
 /-- **Theorem 6.8** (`thm:residues`), residues and paths. A monotone transport whose fibers are
-chains, on finitely many edges, has a lax section exactly when there is a point `p v` of the
-residue at each vertex such that, for every path `w` from `u` to `v`, some point of the interval
-of `p u` is carried by `w` below some point of the interval of `p v`. -/
+chains, on finitely many edges, has a lax section exactly when there is an interval `I v` inside
+the residue at each vertex such that, for every path `w` from `u` to `v`, some point of `I u` is
+carried by `w` below some point of `I v`. -/
 theorem residues_and_paths [∀ v, LinearOrder (Fiber v)] [Finite E] (T : Transport G Fiber)
     (hT : T.IsMonotone) :
-    (∃ x, T.IsLaxSection x) ↔ ∃ p : ∀ v, Fiber v, (∀ v, p v ∈ T.loopResidue v) ∧
-      ∀ (u v : V) (w : G.Walk u v), w.visited.Nodup →
-        ∃ a ∈ (T.loopResidue u).ordConnectedComponent (p u),
-          ∃ b ∈ (T.loopResidue v).ordConnectedComponent (p v), T.walkMap w a ≤ b := by
-  rw [Transport.exists_isLaxSection_iff_loopResidue_components hT]
-  constructor
-  · rintro ⟨p, hp⟩
-    refine ⟨p, fun v => ?_, hp⟩
-    obtain ⟨a, ha, -⟩ := hp v v .nil (by simp)
-    exact Set.nonempty_ordConnectedComponent.1 ⟨a, ha⟩
-  · rintro ⟨p, -, hp⟩
-    exact ⟨p, hp⟩
+    (∃ x, T.IsLaxSection x) ↔ ∃ I : ∀ v, Set (Fiber v),
+      (∀ v, (I v).OrdConnected ∧ I v ⊆ T.loopResidue v) ∧
+        ∀ (u v : V) (w : G.Walk u v), w.visited.Nodup →
+          ∃ a ∈ I u, ∃ b ∈ I v, T.walkMap w a ≤ b :=
+  Transport.exists_isLaxSection_iff_exists_ordConnected_subset hT
 
 /-- **Theorem 6.8** (`thm:residues`), residues and paths, for convex maps. When every fiber is the
 same linearly ordered field and the edge maps are monotone and convex, every residue is an

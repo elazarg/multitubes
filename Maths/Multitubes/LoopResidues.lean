@@ -30,6 +30,9 @@ transported values gives one lax section. This uses neither endpoints nor contin
   inside order-connected domains satisfying all local simple loop residues.
 * `Maths.Transport.exists_isLaxSection_iff_loopResidue_components`: feasibility is equivalent
   to compatibility of one component per vertex along every simple path.
+* `Maths.Transport.exists_isLaxSection_iff_exists_ordConnected_subset`: feasibility is
+  equivalent to compatibility, along every simple path, of one order-connected subset of the loop
+  residue per vertex.
 
 ## References
 
@@ -110,6 +113,25 @@ theorem exists_isLaxSection_iff_loopResidue_components [Finite E] (hm : T.IsMono
     obtain ⟨x, hx, _⟩ := (exists_isLaxSection_mem_iff_simplePaths hm
       (fun v => (T.loopResidue v).ordConnectedComponent (p v)) (fun _ => inferInstance)
       (fun _ => Set.ordConnectedComponent_subset)).2 hp
+    exact ⟨x, hx⟩
+
+/-- Choose one order-connected subset of the loop residue at each vertex. The original monotone
+transport has a lax section if and only if some such choice passes all simple-path tests
+between the chosen subsets; singletons of a lax section do. The empty paths test their
+nonemptiness. -/
+theorem exists_isLaxSection_iff_exists_ordConnected_subset [Finite E] (hm : T.IsMonotone) :
+    (∃ x, T.IsLaxSection x) ↔ ∃ D : ∀ v, Set (F v),
+      (∀ v, (D v).OrdConnected ∧ D v ⊆ T.loopResidue v) ∧
+        ∀ u v (w : G.Walk u v), w.visited.Nodup → ∃ a ∈ D u, ∃ b ∈ D v, T.walkMap w a ≤ b := by
+  constructor
+  · rintro ⟨x, hx⟩
+    refine ⟨fun v => {x v}, fun v => ⟨Set.ordConnected_singleton, ?_⟩,
+      fun u v w _ => ⟨_, rfl, _, rfl, hx.walkMap_le hm w⟩⟩
+    rintro _ rfl c _
+    exact hx.walkMap_le hm c
+  · rintro ⟨D, hD, hp⟩
+    obtain ⟨x, hx, _⟩ := (exists_isLaxSection_mem_iff_simplePaths hm D (fun v => (hD v).1)
+      (fun v => (hD v).2)).2 hp
     exact ⟨x, hx⟩
 
 end Maths.Transport
