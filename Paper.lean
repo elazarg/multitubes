@@ -581,6 +581,8 @@ edges and `x` a solution of the max-equations for `low`, with seed `σ = T.tight
 (b) Every `x v` is the greatest of the values `T.walkMap w (σ u)` over the paths `w : u → v`,
 the walks whose vertices are pairwise distinct.
 (c) `x` is the least lax section above `σ`.
+(d) is `Maths.Paper.holonomy_generation_rounds`, on chains, where a round takes the right-hand
+side of the max-equations.
 Stated in the generality noted after the proof: the fibers are preordered, and a solution is a
 lax section above `low` each of whose values is its lower bound or is attained along an
 incoming edge (`Maths.Paper.max_equations`). -/
@@ -595,9 +597,10 @@ theorem holonomy_generation [∀ v, Preorder (Fiber v)] [Finite E] (T : Transpor
     Transport.isGreatest_walkMap_tightCycleLower_path hT hx.1 hx.2.1 hx.2.2,
     Transport.isLeast_tightCycleLower hT hx.1 hx.2.1 hx.2.2⟩
 
-/-- The remarks after Theorem 6.4 on complete chains: the solutions of the max-equations are the
-fixed points of the Bellman operator, and `|E|` rounds of `y ↦ T.bellman σ y`, started at the
-seed `σ`, reach the solution. On chains in general see `Maths.Paper.holonomy_generation_rounds`. -/
+/-- Theorem 6.4(d) on complete chains, with the remark before Theorem 6.4: the solutions of the
+max-equations are the fixed points of the Bellman operator, and `|E|` rounds of
+`y ↦ T.bellman σ y`, started at the seed `σ`, reach the solution. On chains in general see
+`Maths.Paper.holonomy_generation_rounds`. -/
 theorem holonomy_generation_bellman [∀ v, CompleteLinearOrder (Fiber v)] [Finite E]
     (T : Transport G Fiber) (hT : T.IsMonotone) (low x : ∀ v, Fiber v) :
     (T.bellman low x = x ↔
@@ -606,8 +609,8 @@ theorem holonomy_generation_bellman [∀ v, CompleteLinearOrder (Fiber v)] [Fini
       (T.bellman (T.tightCycleLower low x))^[Nat.card E] (T.tightCycleLower low x) = x) :=
   ⟨Transport.bellman_eq_iff_forall_exists_isTightAt, Transport.iterate_bellman_tightCycleLower hT⟩
 
-/-- The remarks after Theorem 6.4 on chains, complete or not, such as `ℝ`. A round
-`y ↦ T.finiteBellman σ y` takes at each vertex the greatest of `σ` there and the values
+/-- **Theorem 6.4(d)** (`thm:generation`) and its proof, on chains, complete or not, such as
+`ℝ`. A round `y ↦ T.finiteBellman σ y` takes at each vertex the greatest of `σ` there and the values
 transported in, the right-hand side of the max-equations
 (`Maths.Transport.finiteBellman_apply_le_iff`). `k` rounds started at `σ` give at `v` the greatest
 `T.walkMap w (σ u)` over the walks `w : u → v` with at most `k` edges. A path has at most `|E|`
