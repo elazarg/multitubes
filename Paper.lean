@@ -8,6 +8,7 @@ module
 public import Maths.Multitubes.Additive.CriticalGraph
 public import Maths.Multitubes.Additive.Mixed
 public import Maths.Multitubes.Category
+public import Maths.Multitubes.ConvexLoopResidues
 public import Maths.Multitubes.HolonomyGeneration
 public import Maths.Multitubes.Mixed.AdjointOrder
 public import Maths.Multitubes.Mixed.Bellman
@@ -16,6 +17,7 @@ public import Maths.Multitubes.RelationalCycles
 public import Maths.Multitubes.SCC
 public import Maths.Multitubes.Switching
 public import Maths.Multitubes.Symmetric
+public import Maths.Recursion.RealPrefixedSets
 public import Mathlib.Basic.ENNReal.Basic
 import Maths.Multitubes.Examples
 import Maths.Multitubes.MaxAffine.Farkas
@@ -83,6 +85,7 @@ graph, is described in the docstring.
 * `Maths.Paper.cycle_criterion`: Theorem 6.1.
 * `Maths.Paper.holonomy_generation`: Theorem 6.4.
 * `Maths.Paper.uniqueness`: Corollary 6.5.
+* `Maths.Paper.residues_and_paths`, `Maths.Paper.residues_and_paths_of_convex`: Theorem 6.8.
 -/
 
 @[expose] public section
@@ -762,6 +765,61 @@ theorem saturating_feedback_latch :
       (∀ t : Set.Icc (0 : ℝ) 1, (T.edgeMap () t : ℝ) = min 1 (2 * (t : ℝ))) ∧
         ∀ x, T.bellman ⊥ x = x ↔ x = ⊥ ∨ x = ⊤ :=
   Transport.exists_bellman_eq_iff_eq_bot_or_eq_top
+
+/-- The definitions before Theorem 6.8: the *residue* `R v` at a vertex `v` is the set of points
+that are pre-fixed by the holonomy of every nonempty closed walk at `v` that repeats no vertex
+(`Maths.Paper.def_simple_cycle`). -/
+theorem def_residue [∀ v, LinearOrder (Fiber v)] (T : Transport G Fiber) (v : V) :
+    T.loopResidue v = {a | ∀ c : G.Walk v v, c.IsSimpleCycle → T.holonomy c a ≤ a} :=
+  rfl
+
+/-- The definitions before Theorem 6.8: the *component* of a point `p` in a subset `R` of a chain
+is the set of points `q` such that `R` contains every point between `p` and `q`. -/
+theorem def_component {α : Type*} [LinearOrder α] (R : Set α) (p : α) :
+    R.ordConnectedComponent p = {q | Set.uIcc p q ⊆ R} :=
+  rfl
+
+/-- **Theorem 6.8** (`thm:residues`), residues and paths. A monotone transport whose fibers are
+chains, on finitely many edges, has a lax section exactly when there is a point `p v` of the
+residue at each vertex such that, for every walk `w : u → v` that repeats no vertex, some point
+of the component of `p u` is carried by `w` below some point of the component of `p v`. The
+list `w.visited` holds the vertices of `w` in order, the first included. -/
+theorem residues_and_paths [∀ v, LinearOrder (Fiber v)] [Finite E] (T : Transport G Fiber)
+    (hT : T.IsMonotone) :
+    (∃ x, T.IsLaxSection x) ↔ ∃ p : ∀ v, Fiber v, (∀ v, p v ∈ T.loopResidue v) ∧
+      ∀ (u v : V) (w : G.Walk u v), w.visited.Nodup →
+        ∃ a ∈ (T.loopResidue u).ordConnectedComponent (p u),
+          ∃ b ∈ (T.loopResidue v).ordConnectedComponent (p v), T.walkMap w a ≤ b := by
+  rw [Transport.exists_isLaxSection_iff_loopResidue_components hT]
+  constructor
+  · rintro ⟨p, hp⟩
+    refine ⟨p, fun v => ?_, hp⟩
+    obtain ⟨a, ha, -⟩ := hp v v .nil (by simp)
+    exact Set.nonempty_ordConnectedComponent.1 ⟨a, ha⟩
+  · rintro ⟨p, -, hp⟩
+    exact ⟨p, hp⟩
+
+/-- **Theorem 6.8** (`thm:residues`), residues and paths, for convex maps. When every fiber is the
+same linearly ordered field and the edge maps are monotone and convex, every residue is an
+interval, and a lax section exists exactly when, for every walk `w : u → v` that repeats no
+vertex, the empty walks included, some point of the residue at `u` is carried by `w` below some
+point of the residue at `v`. -/
+theorem residues_and_paths_of_convex {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] [Finite E] {T : Transport G fun _ => K} (hT : T.IsMonotone)
+    (hc : ∀ e, ConvexOn K Set.univ (T.edgeMap e)) :
+    (∀ v, (T.loopResidue v).OrdConnected) ∧
+      ((∃ x, T.IsLaxSection x) ↔ ∀ (u v : V) (w : G.Walk u v), w.visited.Nodup →
+        ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) :=
+  ⟨Transport.ordConnected_loopResidue_of_convexOn hT hc,
+    Transport.exists_isLaxSection_iff_simplePaths_of_convexOn hT hc⟩
+
+/-- The paragraph after Theorem 6.8: residues need not be intervals, since the pre-fixed points of
+an increasing bijection of `ℝ`, the residue of a single loop carrying it, can form any closed
+set. Stated in its general form: the sets of pre-fixed points of the increasing bijections `f`
+with `f ≥ id` are exactly the closed sets. -/
+theorem residues_need_not_be_intervals (s : Set ℝ) :
+    IsClosed s ↔ ∃ f : ℝ ≃o ℝ, (∀ t, t ≤ f t) ∧ s = {t | f t ≤ t} :=
+  isClosed_iff_exists_orderIso_prefixed s
 
 end Maths.Paper
 
