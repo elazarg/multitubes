@@ -56,6 +56,7 @@ public import Maths.Recursion.MobiusCycleProduct
 
 -- Linear programming: Fourier-Motzkin elimination and standard-form duality
 public import Maths.LinearProgramming.FourierMotzkin
+public import Maths.LinearProgramming.Feasibility
 public import Maths.LinearProgramming.CertificateCheck
 public import Maths.LinearProgramming.StandardForm
 public import Maths.LinearProgramming.Duality
@@ -97,6 +98,8 @@ public import Maths.Multitubes.WeightedSeeds
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
 public import Maths.Multitubes.RelationElimination
+public import Maths.Multitubes.VertexElimination
+public import Maths.Multitubes.PiecewiseAffineFeasibility
 public import Maths.Multitubes.RelationalClosure
 public import Maths.Multitubes.RelationalCycles
 public import Maths.Multitubes.Mixed.Closure
