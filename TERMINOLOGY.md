@@ -11,6 +11,10 @@ file maps them to the canonical term and the module that develops it.
 | Term | Meaning | Not |
 | --- | --- | --- |
 | directed multigraph | An `EdgeGraph`: edges are objects with a `source` and a `target`, so parallel edges stay distinct. | digraph (mathlib's `Digraph` has no parallel edges), edge graph |
+| hypergraph, hyperedge | A mathlib `Hypergraph` has a vertex set and a set of hyperedges, each a subset of its vertices. | |
+| incidence graph of a hypergraph | The directed multigraph with one edge from each hyperedge to each vertex it contains. | |
+| hyperedge constraint | A set of allowed tuples of values on the incident vertices. A solution restricts to an allowed tuple on each hyperedge. | |
+| weak coloring | A vertex coloring for which every hyperedge is nonmonochromatic, containing two vertices of distinct colors. | |
 | vertex, edge | The objects of the graph. | node, arc, transition, state |
 | source, target | The endpoints of an edge. | head, tail |
 | `start`, `finish` | Binder names for the endpoints of a walk. | `source`, `target` as vertex binders |

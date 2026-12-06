@@ -80,6 +80,13 @@ conditions give lax and oplax sections. A mixed section chooses one of these thr
 independently for each edge. More generally, `≤` can be replaced by a fiberwise relation `R`;
 the core definition does not assume that `R` is an order.
 
+Hypergraphs fit this picture by giving each hyperedge a fiber of allowed tuples. An incidence
+map reads a tuple at one vertex. Every satisfying vertex family extends uniquely to an exact
+section on this incidence graph. For weak coloring, the allowed tuples are the ones using at
+least two colors. On three vertices with two colors, every pair of colors extends to an allowed
+triple, even though an all-red triple is forbidden.
+[Hypergraph constraints](Maths/Multitubes/HypergraphConstraints.lean)
+
 In the ordered picture, a pair of lax and oplax constraints bounds an admissible tube along an
 edge, while exact compatibility is the zero-width case. The name *Multitubes* evokes the
 interacting tubes of a branching quiver. This is an intuition, not an assumption: the walk maps
