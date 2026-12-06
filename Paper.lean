@@ -568,9 +568,9 @@ the walks whose vertices are pairwise distinct.
 (c) `x` is the least lax section above `σ`.
 (d) is `Maths.Paper.holonomy_generation_rounds`, on chains, where a round takes the right-hand
 side of the max-equations.
-Stated in the generality noted after the proof: the fibers are preordered, and a solution is a
-lax section above `low` each of whose values is its lower bound or is attained along an
-incoming edge (`Maths.Paper.max_equations`). -/
+Parts (a)–(c) are stated in the generality noted after the proof: the fibers are preordered,
+and a solution is a lax section above `low` each of whose values is its lower bound or is
+attained along an incoming edge (`Maths.Paper.max_equations`). -/
 theorem holonomy_generation [∀ v, Preorder (Fiber v)] [Finite E] (T : Transport G Fiber)
     (hT : T.IsMonotone) (low x : ∀ v, Fiber v)
     (hx : low ≤ x ∧ T.IsLaxSection x ∧ ∀ v, x v ≠ low v → ∃ e, G.target e = v ∧ T.IsTightAt x e) :
