@@ -62,6 +62,36 @@ $ python3 cheapest_witness.py --input graph.json
 {"filtration": [["0", "1"], ["1"]], "witness": {"cost": "1", "vertex": 1, "seed": 0, "edges": [0, 1], "vector": ["1"], "value": "1"}}
 ```
 
+## Cheapest detected walk through each edge
+
+Which edges can occur in a detected walk, and what is the minimum cost for each? The same edge
+may occur several times. A walk through an edge certifies that it can participate in detection.
+Other walks may still detect the target after that edge is removed.
+
+Run the cost filtration from the seeds. Run it a second time on the reversed graph, starting
+at every target with its functional at cost zero and transporting covectors by transposed
+matrices. For an edge $e:u\to v$, consider an accepted prefix vector $p$ at $u$ and an accepted
+suffix covector $q$ at $v$. Among the pairs with $q(A_e p)\ne 0$, choose one minimizing
+$\operatorname{cost}(p)+c_e+\operatorname{cost}(q)$. Its two predecessor chains and the marked
+edge give the walk.
+
+To see optimality, cut any detected walk at the required occurrence. Its prefix vector is a
+linear combination of accepted prefixes each costing at most that prefix. Its suffix covector
+is a linear combination of accepted suffixes each costing at most that suffix. Bilinearity
+expands the detected scalar as a sum. Since it is nonzero, some pair in the expansion has
+nonzero pairing and gives a walk of at most the original cost. Conversely every nonzero pair
+reconstructs a detected walk. This also proves the test for absence on graphs with zero-cost
+cycles.
+
+Once the two filtrations are available, an edge uses at most $r_u$ matrix–vector products and
+$r_u s_v$ scalar pairings, where $r_u$ is the accepted forward rank and $s_v$ is the accepted
+backward rank. For total fiber dimension $D$, the returned walk has at most $2D-1$ edges. Each
+predecessor chain has at most $D-1$, and the output includes the marked edge between the chains.
+
+Set `"through_edges": true` on a graph request. Output entry $i$ is either `null` or a witness
+with its seed, terminal vertex, cost, value, edge sequence and the zero-based `marked_position`
+of edge $i$. Parallel edges retain their input indices.
+
 ## Relation to existing algorithms
 
 Schützenberger's theory of weighted automata over a field already contains the reduction of equivalence to the span of the forward vectors $\alpha M_w$. Tzeng gave an explicit polynomial-time equivalence algorithm for probabilistic automata, and cubic-time worklist versions compute a basis of the forward space, each basis vector labelled by a word, and test the final vector against it. Kiefer's notes present that worklist and the resulting bound $n_1+n_2-1$ on the length of a distinguishing word. With a first-in first-out queue and the independence test made on insertion, the accepted words appear in order of length, which is the unit-cost case of the procedure above. Cortes, Mohri and Rastogi test equivalence of probabilistic automata through Schützenberger's standardization in the same setting. Kiefer, Murawski, Ouaknine, Wachter and Worrell give a randomized parallel equivalence test that also outputs a counterexample word. Fomin, Lokshtanov, Panolan and Saurabh compute weighted representative families in linear matroids, another pruning of vector families that keeps minimum-weight members; the acceptance rule here keeps a basis that is of minimum cost at every threshold. [Schützenberger (1961)](https://doi.org/10.1016/S0019-9958(61)80020-X) · [Tzeng (1992)](https://doi.org/10.1137/0221017) · [Kiefer, §2](https://arxiv.org/abs/2009.01217) · [Cortes, Mohri and Rastogi](https://cs.nyu.edu/~mohri/pub/lpnorm.pdf) · [Kiefer et al.](https://arxiv.org/abs/1112.4644) · [Fomin et al., Theorem 3.7](https://sites.cs.ucsb.edu/~daniello/papers/efficientRepSetJ.pdf)
@@ -99,3 +129,9 @@ The independent checker uses its own matrix products and Gaussian elimination. O
 **Status** of [result 9](../../../RESULTS.md#result-9) of the results list. **[Lean](../../../RESULTS.md#status-tags)** for the correctness criterion and for the graded closure computed by the greedy, with at most $d$ acceptances per vertex; the declarations are below. **proof + check** for the algorithm and its operation count. The checker of the section above, with its own linear algebra, compares the results with exhaustive enumeration of every walk up to a cost bound on 400 seeded transports with up to four vertices and fibers of dimension up to three, and with the level iteration on 200 transports with zero-cost edges. On 300 automaton pairs, 100 of them built to be equivalent and 162 distinguished, it decides equivalence independently and compares the cheapest cost with exhaustive word enumeration, or with the level iteration when letters may cost zero.
 
 The correctness criterion is formalized: a witness of weight at most `c` exists exactly when the filtered closure at weight `c` leaves the kernel of the functional, and the cheapest witness weight is the least such `c` ([`isLeast_witnessWeight_iff`, `exists_witness_iff_exists_generator`](../../../Maths/Multitubes/CheapestWitness.lean)). Seeds with entry weights are covered by the weighted filtered closure ([`isLeast_weightedWitnessWeight_iff`](../../../Maths/Multitubes/WeightedSeeds.lean)). The invariant of the greedy is the generator criterion: accepted generators that are sound, and whose images along each edge lie below the join of the generators of cost at most their own cost plus the edge cost, join to the filtered closure at every bound, and the number of acceptances at a vertex is at most the dimension of its fiber ([`Maths.Transport.generatorJoin_eq_filteredClosure`, `Maths.Transport.acceptances_le_finrank`](../../../Maths/Multitubes/FilteredClosure.lean)). The algorithm itself, its witness scan and its operation count are not formalized.
+
+The per-edge extension has a bilinear proof above and an independent exact check. For each
+queried edge the checker doubles the graph to remember whether the walk has used it. It computes
+the reachable spans on that graph, checks minimum cost by level iteration, and replays each
+returned walk. Across 200 seeded graphs it found 320 witnesses and ruled out 360 edge queries.
+The Lean declarations above supply the one-sided filtration criterion.

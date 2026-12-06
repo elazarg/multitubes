@@ -70,6 +70,41 @@ modules [`Networks/MobiusFixedLevels`](../Maths/Networks/MobiusFixedLevels.lean)
 | Calendars and envelopes | [max-affine calendars](DiscreteEventSystems/algorithms/max-affine-calendars.md), [outage budgets](DiscreteEventSystems/algorithms/outage-budgets.md) |
 | Lower bounds | [Howard iterations](DiscreteEventSystems/algorithms/howard-iterations.md), [mean-payoff encoding](Networks/algorithms/min-max-networks.md) |
 
+## Algorithmic opportunities
+
+- **Recover a whole tolerance curve from sparse optimal certificates.** With fixed rational rows
+  and affine offsets, first test whether the normalized certificate polytope is empty. Otherwise
+  find the certificates with smallest and largest slopes, breaking ties by highest intercept.
+  Equal extreme slopes give a single piece. Otherwise query an exact optimizer where the lines
+  meet. Equality there certifies both lines up to
+  their crossing on the interval under examination, since every competitor is affine. A strict
+  improvement supplies a line between them. Maximizing slope among tied optimizers picks a line
+  active on an open interval. Recurse on each side. This takes a linear number of optimization
+  queries in the number of distinct affine pieces. An exact optimizer returning a basic
+  certificate would also give a sparse row witness per piece. The cellular-sheaf solver already
+  computes curves for replacing one unit-scale comparison. The broader opportunity is arbitrary
+  rational rows and simultaneous affine changes to their offsets.
+  [Envelope theorem](../Maths/LinearProgramming/FiniteInequality/CertificateEnvelope.lean) ·
+  [Calibration curves](CellularSheaves/algorithms/calibration-replacement.md) ·
+  [Dichotomic search in biobjective optimization](https://www.sciencedirect.com/science/article/abs/pii/S0377221725004825)
+- **Color directly from a rooted join tree.** Suppose every edge has at least two vertices and
+  each child contains a vertex outside its parent. Running intersection makes that vertex fresh
+  when the child is visited. Retain assigned colors, color all but one fresh vertex arbitrarily,
+  and give the last one the opposite color of another vertex in the edge. This extends any
+  nonmonochromatic root coloring in one traversal, linear in total incidences given the tree
+  (plus isolated vertices). The extra hypothesis matters for succinct constraints. Adding the
+  full vertex set as a central hyperedge to any simple graph with an edge gives a star join tree and
+  preserves exactly its proper colorings. A triangle already defeats unconditional two-coloring.
+  [Local coloring extension](../Maths/Graph/Hypergraph.lean) ·
+  [Join-tree extension](../Maths/Multitubes/Hypergraph/JoinTree.lean)
+- **Answer repeated floor changes under one cap.** The retuning solver computes a backward
+  bound vector and returns one coordinate. Under its positive-floor and feasible-cap hypotheses,
+  the full vector decides simultaneous floor increases by componentwise comparison. Keeping it
+  would let multiple queries share one relaxation. Candidate edges into distinct targets can
+  interact and require a separate test.
+  [Entry bounds](../Maths/Networks/EdgeRetuning.lean) ·
+  [Current solver](Networks/algorithms/edge_retuning.py)
+
 ## Transfer across the application packages
 
 R1 generation and lattice · R2 lasso formula and germs · R3 selection · R4 strongly polynomial ·

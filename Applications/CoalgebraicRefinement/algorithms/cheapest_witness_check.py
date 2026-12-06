@@ -7,7 +7,8 @@ from random import Random
 from time import perf_counter
 
 from cheapest_witness import (
-    barcode, cheapest_witness, cost_filtration, demo, distinguishing_word, transport,
+    barcode, cheapest_through_edges, cheapest_witness, cost_filtration, demo, distinguishing_word,
+    solve_graph, transport,
 )
 
 
@@ -359,6 +360,56 @@ def automaton_cases(count, rng):
     return stats
 
 
+def through_edge_cases(count, rng):
+    """Track whether the marked edge was used, then compute reachable spans on the doubled graph."""
+    possible = impossible = 0
+    for _ in range(count):
+        dims, edges, seeds, targets = random_transport(rng, [0, Q(1, 2), 1, 2])
+        checked, initial = transport(dims, edges, seeds)
+        forward = cost_filtration(dims, checked, initial)
+        answers = cheapest_through_edges(dims, checked, forward, targets)
+        assert len(answers) == len(edges)
+        n = len(dims)
+        for mark, answer in enumerate(answers):
+            doubled = []
+            for i, (u, v, matrix, cost) in enumerate(edges):
+                doubled.append((u, v + n if i == mark else v, matrix, cost))
+                doubled.append((u + n, v + n, matrix, cost))
+
+            def detected(spans):
+                return any(pair(f, x) for v, f in targets.items() for x in spans[v + n])
+
+            if answer is None:
+                assert not detected(reachable_span(dims * 2, doubled, seeds))
+                impossible += 1
+                continue
+            walk = answer["edges"]
+            assert walk[answer["marked_position"]] == mark and len(walk) <= 2 * sum(dims) - 1
+            v, x, cost = replay(dims, edges, seeds, answer["seed"], walk)
+            assert answer["vertex"] == v and answer["cost"] == cost
+            assert answer["value"] == pair(targets[v], x) != 0
+            levels = fixed_point_levels(dims * 2, doubled, seeds, 2, int(2 * cost))
+            assert detected(levels[-1]) and not any(map(detected, levels[:-1]))
+            possible += 1
+    return {"graphs": count, "witnesses": possible, "impossible": impossible}
+
+
+def through_edge_fixture():
+    # The only detected walk uses the marked loop twice. Its parallel zero map kills every walk.
+    graph = {"dims": [3], "through_edges": True,
+             "edges": [{"source": 0, "target": 0, "cost": "1/2",
+                        "matrix": [[0, 0, 0], [1, 0, 0], [0, 1, 0]]},
+                       {"source": 0, "target": 0, "cost": 0, "matrix": [[0] * 3] * 3}],
+             "seeds": [{"vertex": 0, "vector": [1, 0, 0], "cost": "1/2"}],
+             "targets": [{"vertex": 0, "functional": [0, 0, 1]}]}
+    live, dead = solve_graph(graph)["through_edges"]
+    assert live["edges"] == [0, 0] and live["cost"] == Q(3, 2) and live["value"] == 1
+    assert dead is None
+    assert solve_graph(dict(graph, targets=[]))["through_edges"] == [None, None]
+    assert solve_graph(dict(graph, seeds=[]))["through_edges"] == [None, None]
+    assert solve_graph(dict(graph, edges=[]))["through_edges"] == []
+
+
 def fixtures():
     data = demo()
     result = distinguishing_word(data)
@@ -398,6 +449,8 @@ def main():
     print("enumerated walks:", enumerated_cases(400, rng))
     print("zero costs:", zero_cost_cases(200, rng))
     print("automaton pairs:", automaton_cases(300, rng))
+    through_edge_fixture()
+    print("through each edge:", through_edge_cases(200, Random(4123)))
     if args.bench:
         benchmark()
 

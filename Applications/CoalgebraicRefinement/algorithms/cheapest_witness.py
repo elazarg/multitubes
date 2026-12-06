@@ -182,6 +182,50 @@ def cheapest_witness(accepted, functionals):
     return None
 
 
+def cheapest_through_edges(dims, edges, forward, functionals):
+    """One minimum-cost detected walk through each edge, or None if none exists.
+
+    forward is the cost filtration from the original seeds. Reverse paths start at an output
+    functional and transport it by transposed matrices, retaining the original edge numbers.
+    """
+    outputs = list(functionals.items())
+    reverse_edges = [Edge(e.target, e.source, tuple(zip(*e.matrix)), e.cost) for e in edges]
+    backward = cost_filtration(dims, reverse_edges, [(v, f, 0) for v, f in outputs])
+
+    prefixes = [[] for _ in dims]
+    suffixes = [[] for _ in dims]
+    for i, entry in enumerate(forward):
+        prefixes[entry.vertex].append(i)
+    for j, entry in enumerate(backward):
+        suffixes[entry.vertex].append(j)
+
+    result = []
+    for mark, edge in enumerate(edges):
+        best = None
+        for i in prefixes[edge.source]:
+            prefix = forward[i]
+            image = matvec(edge.matrix, prefix.vector)
+            for j in suffixes[edge.target]:
+                suffix = backward[j]
+                cost = prefix.cost + edge.cost + suffix.cost
+                if best is not None and cost >= best[0]:
+                    break
+                value = dot(suffix.vector, image)
+                if value:
+                    best = cost, i, j, value
+                    break  # Suffixes at this vertex are in nondecreasing cost order.
+        if best is None:
+            result.append(None)
+            continue
+        cost, i, j, value = best
+        seed, before = walk_of(forward, i)
+        output, reversed_after = walk_of(backward, j)
+        result.append({"cost": cost, "seed": seed, "vertex": outputs[output][0],
+                       "edges": [*before, mark, *reversed(reversed_after)],
+                       "marked_position": len(before), "value": value})
+    return result
+
+
 def barcode(dims, accepted):
     """Acceptance costs at each vertex: the rank of V_v(c) jumps by one at each."""
     result = [[] for _ in dims]
@@ -264,9 +308,9 @@ def solve_graph(data):
     )
     accepted = cost_filtration(dims, edges, seeds)
     result = {"filtration": barcode(dims, accepted)}
-    if "targets" in data:
+    if "targets" in data or data.get("through_edges"):
         functionals = {}
-        for target in data["targets"]:
+        for target in data.get("targets", []):
             v = target["vertex"]
             if type(v) is not int or not 0 <= v < len(dims) or v in functionals:
                 raise ValueError("targets need distinct valid vertices")
@@ -277,6 +321,8 @@ def solve_graph(data):
             "edges": list(witness.edges), "vector": list(witness.vector),
             "value": witness.value,
         }
+        if data.get("through_edges"):
+            result["through_edges"] = cheapest_through_edges(dims, edges, accepted, functionals)
     if data.get("bases"):
         result["bases"] = [
             {"cost": entry.cost, "vertex": entry.vertex, "vector": list(entry.vector),
