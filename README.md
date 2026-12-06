@@ -131,6 +131,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Frustration index and balancing deletions | [`Maths.Multitubes.Frustration`](Maths/Multitubes/Frustration.lean) |
 | Graphs of elements, derived graphs, path lifting, and monodromy | [`Maths.Multitubes.ElementsGraph`](Maths/Multitubes/ElementsGraph.lean) |
 | Graph morphisms and isomorphisms | [`Maths.Graph.Morphism`](Maths/Graph/Morphism.lean) |
+| Fixed-point objects under rotation of a closed walk | [Fixed-point rotation](Maths/Graph/FixedPointRotation.lean) |
 | Path categories, mathlib quivers, and flat functors on paths | [`Maths.Graph.PathCategory`](Maths/Graph/PathCategory.lean), [`Quiver`](Maths/Graph/Quiver.lean), and [`FlatPathFunctor`](Maths/Graph/FlatPathFunctor.lean) |
 | Max-plus cycle means, critical graphs, and eigenvectors | [`Additive.CycleMean`](Maths/Multitubes/Additive/CycleMean.lean), [`CriticalGraph`](Maths/Multitubes/Additive/CriticalGraph.lean), and [`Eigenvector`](Maths/Multitubes/Additive/Eigenvector.lean) |
 | Maximizing circulations and rotation sets of edge rewards | [Directed circulations](Maths/Multitubes/Additive/DirectedCirculation.lean) and [rotation sets](Maths/Multitubes/Additive/RotationSet.lean) |
@@ -249,6 +250,15 @@ The core library includes the following theorem families.
   assuming a group of labels. A functor on the path category that is flat at both ends of a walk
   with a return sends it to an isomorphism, which is an equivalence of fibers for transport and a
   unit for monoid labels.
+- **Fixed points under cyclic rotation.** For arrows $f:X\to Y$ and $g:Y\to X$, an equalizer of
+  $gf$ and the identity exists exactly when one exists for $fg$. The two legs induce inverse
+  isomorphisms between the fixed-point objects. If $gf=1_X$, then $f$ itself exhibits $X$ as
+  the fixed-point object of the projector $fg$ on $Y$.
+  [Lean statements and references](Maths/Graph/FixedPointRotation.lean) ·
+  [Set-level bijection in mathlib (Yury Kudryashov)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/FixedPoints/Basic.html#Function.bijOn_fixedPoints_comp) ·
+  [Universal property of equalizers (Emily Riehl, Definition 3.1.13)](https://emilyriehl.github.io/files/context.pdf#page=106) ·
+  [Equalizer API (Kim Morrison and Markus Himmel)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Shapes/Equalizers.html) ·
+  [Splitting idempotents (Joël Riou)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Idempotents/Basic.html)
 - **Lax closure.** On complete lattices, joins over all incoming walks give an explicit least lax
   section when edge maps preserve the required joins. For merely monotone maps, a Bellman
   operator gives the least lax majorant as a least fixed point. Fair schedules of local edge
