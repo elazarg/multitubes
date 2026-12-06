@@ -50,5 +50,9 @@ six score margins from the 2022 World Cup Group E, changing the Spain–Costa Ri
 +7 to any value in $[-2,2]$ reduces the best uniform error in an additive rating model from
 $3$ to $4/3$ goals. [Algorithm, data and exact certificates](algorithms/calibration-replacement.md)
 
+For signed rows with fixed rational normals, several offsets may change affinely with a common
+parameter. The general solver gives the full least-tolerance curve and the sparse comparisons
+that determine each piece. [Parametric tolerance curves](algorithms/tolerance-curve.md)
+
 Sheaf cohomology, topology, richer uncertainty models, and fusion algorithms remain outside the
 current scope.
