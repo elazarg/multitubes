@@ -131,6 +131,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Frustration index and balancing deletions | [`Maths.Multitubes.Frustration`](Maths/Multitubes/Frustration.lean) |
 | Graphs of elements, derived graphs, path lifting, and monodromy | [`Maths.Multitubes.ElementsGraph`](Maths/Multitubes/ElementsGraph.lean) |
 | Graph morphisms and isomorphisms | [`Maths.Graph.Morphism`](Maths/Graph/Morphism.lean) |
+| Limits from endomorphisms at one base object | [Base invariants](Maths/Graph/BaseInvariants.lean) |
 | Fixed-point objects under rotation of a closed walk | [Fixed-point rotation](Maths/Graph/FixedPointRotation.lean) |
 | Path categories, mathlib quivers, and flat functors on paths | [`Maths.Graph.PathCategory`](Maths/Graph/PathCategory.lean), [`Quiver`](Maths/Graph/Quiver.lean), and [`FlatPathFunctor`](Maths/Graph/FlatPathFunctor.lean) |
 | Max-plus cycle means, critical graphs, and eigenvectors | [`Additive.CycleMean`](Maths/Multitubes/Additive/CycleMean.lean), [`CriticalGraph`](Maths/Multitubes/Additive/CriticalGraph.lean), and [`Eigenvector`](Maths/Multitubes/Additive/Eigenvector.lean) |
@@ -259,6 +260,14 @@ The core library includes the following theorem families.
   [Universal property of equalizers (Emily Riehl, Definition 3.1.13)](https://emilyriehl.github.io/files/context.pdf#page=106) ·
   [Equalizer API (Kim Morrison and Markus Himmel)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Shapes/Equalizers.html) ·
   [Splitting idempotents (Joël Riou)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Idempotents/Basic.html)
+- **Limits from one base object.** Suppose every object is reachable from a base and has a return
+  arrow whose image under the diagram is monic. Evaluation at the base identifies cones of any
+  fixed apex with arrows fixed by every base endomorphism. The diagram has a limit exactly when
+  those endomorphism images have a wide equalizer, and its inclusion is the base projection.
+  For set-valued diagrams the return condition means injectivity. A return that identifies two
+  values can hide conflicting outward routes.
+  [Categorical criterion and sources](Maths/Graph/BaseInvariants.lean) ·
+  [Set-valued counterexample](Maths/Multitubes/Examples.lean)
 - **Lax closure.** On complete lattices, joins over all incoming walks give an explicit least lax
   section when edge maps preserve the required joins. For merely monotone maps, a Bellman
   operator gives the least lax majorant as a least fixed point. Fair schedules of local edge

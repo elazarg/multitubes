@@ -43,6 +43,7 @@ file maps them to the canonical term and the module that develops it.
 | transport | The structure `Transport G Fiber`: an edge map for every edge, read as *a transport on `G`*, like an action. As a verb, *transports a point along a walk*. | path action, operator-labelled quiver |
 | edge map | `T.edgeMap e : Fiber (source e) → Fiber (target e)`. | |
 | walk map | `T.walkMap w`, the chronological composite of the edge maps along `w`. | walk transport, return map |
+| base invariant | An arrow into the value of a diagram at a chosen base, fixed under postcomposition by the image of every endomorphism at that base. | |
 | fixed-point object | The equalizer of an endomorphism and the identity. A fixed-point fork is a cone over this pair. | |
 | holonomy | The walk map of a closed walk. With monoid labels it is the *cycle label*, and with additive data the *cycle sum*. Monodromy appears only for graphs of elements. | |
 | operator-labelled transition graph | Informal name for a graph together with a transport. | |
