@@ -10,6 +10,7 @@ public import Maths.Algebra.JoinSemidirect
 
 -- Graph and walk combinatorics
 public import Maths.Graph.EdgeGraph
+public import Maths.Graph.SymmetricWalk
 public import Maths.Graph.Hypergraph
 public import Maths.Graph.Hypergraph.JoinTree
 public import Maths.Graph.SimplePaths
@@ -102,6 +103,8 @@ public import Maths.Multitubes.CheapestWitness
 public import Maths.Multitubes.WeightedSeeds
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
+public import Maths.Multitubes.RelationalSymmetry
+public import Maths.Multitubes.BooleanConstraints
 public import Maths.Multitubes.RelationElimination
 public import Maths.Multitubes.VertexElimination
 public import Maths.Multitubes.PiecewiseAffineFeasibility

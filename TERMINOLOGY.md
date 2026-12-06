@@ -87,6 +87,7 @@ file maps them to the canonical term and the module that develops it.
 | capped lax majorant | A lax section between the lower data and a cap (`cappedLaxMajorants`); one exists exactly when the least lax majorant meets the cap. | |
 | entry bound, entry witness | The largest value at a vertex of a capped lax majorant (`entryBound`), and the least lax majorant with the lower data there raised to it (`entryWitness`), which decides every new edge into that vertex at once. | |
 | Bellman operator | `lower ⊔ incomingSup` (`bellman`). With finite edges, the finite Bellman operator (`finiteBellman`) uses only binary joins and the lower bound. | |
+| walk implication | A walk forces the terminal Boolean literal whenever it realizes the initial literal. Mutual walk implication identifies literals in the same ordered class. | |
 | loop residue | At a vertex, the common pre-fixed points of the holonomies of its simple cycles (`loopResidue`). For a binary constraint the residue is the allowed domain intersected with the diagonal of the loop relation. | |
 | joint support | A set of edges whose incoming contributions, together with the lower bound, have the given family value as their least upper bound at every vertex (`IsJointSupport`). | |
 | feedback vertex set | A set meeting every directed cycle. Prescribing its values lets `feedbackExtension` evaluate the other coordinates in topological order. | |
