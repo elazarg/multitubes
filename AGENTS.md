@@ -111,6 +111,7 @@ deliberately before pushing a large batch.
 
 ## Working rules
 
+- Commit and push completed changes after verification.
 - `Paper.lean` restates the statements of the paper in `overleaf/`, each under its number and
   label, and proves each by citing the library; every definition the paper makes is checked
   against the library's by `rfl`, and `#audit_namespace` (`Paper/Audit.lean`) checks its axioms
