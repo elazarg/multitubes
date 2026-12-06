@@ -74,6 +74,7 @@ public import Maths.LinearProgramming.FiniteInequality.Parametric
 public import Maths.LinearProgramming.FiniteInequality.Quantitative
 public import Maths.LinearProgramming.FiniteInequality.Sparse
 public import Maths.LinearProgramming.FiniteInequality.OptimalCertificate
+public import Maths.LinearProgramming.FiniteInequality.CertificateEnvelope
 
 -- Transport: the structural theory
 public import Maths.Multitubes.Basic

@@ -66,6 +66,8 @@ arguments in `Maths.FiniteInequality` and `Maths.Multitubes.MaxAffine` consume.
   `Maths.LinearProgramming.mem_extremePoints_standardFeasibleSet_of_linearIndependent`,
   `Maths.LinearProgramming.mem_extremePoints_standardFeasibleSet_iff`: extreme points
   are exactly the basic feasible solutions.
+* `Maths.LinearProgramming.finite_extremePoints_standardFeasibleSet`: supports distinguish the
+  finitely many extreme points.
 * `Maths.LinearProgramming.card_support_le_of_extreme_standardFeasible`: an extreme
   point is supported on at most `Fintype.card Row` coordinates.
 * `Maths.LinearProgramming.exists_extreme_standardOptimal_of_standardOptimal`: an
@@ -478,6 +480,26 @@ theorem mem_extremePoints_standardFeasibleSet_iff
   ⟨fun hz => ⟨extremePoints_subset hz,
       linearIndependent_supportColumns_of_extreme_standardFeasible A rhs hz⟩,
     fun hz => mem_extremePoints_standardFeasibleSet_of_linearIndependent A rhs hz.1 hz.2⟩
+
+/-- The support determines an extreme point of a fixed standard-form fiber uniquely. -/
+theorem injOn_support_extremePoints_standardFeasibleSet {Row Col : Type*} [Fintype Col]
+    (A : Matrix Row Col 𝕜) (rhs : Row → 𝕜) :
+    Set.InjOn Function.support ((standardFeasibleSet A rhs).extremePoints 𝕜) := by
+  intro x hx y hy hxy
+  apply sub_eq_zero.mp
+  apply eq_zero_of_extreme_standardFeasible A rhs hx
+  · intro j hj
+    have hj' : j ∉ Function.support y := hxy ▸ (show j ∉ Function.support x by simpa)
+    simp [Pi.sub_apply, hj, Function.notMem_support.mp hj']
+  · rw [Matrix.mulVec_sub, (extremePoints_subset hx).2, (extremePoints_subset hy).2, sub_self]
+
+/-- A standard-form fiber with finitely many columns has finitely many extreme points, even
+when the fiber is unbounded. -/
+theorem finite_extremePoints_standardFeasibleSet {Row Col : Type*} [Fintype Col]
+    (A : Matrix Row Col 𝕜) (rhs : Row → 𝕜) :
+    ((standardFeasibleSet A rhs).extremePoints 𝕜).Finite :=
+  Set.Finite.of_finite_image (Set.toFinite _)
+    (injOn_support_extremePoints_standardFeasibleSet A rhs)
 
 /-- **Extreme points are sparse**: an extreme point of a standard-form fiber is supported on at
 most `Fintype.card Row` coordinates, because its support columns are linearly independent in

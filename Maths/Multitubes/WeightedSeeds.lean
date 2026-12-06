@@ -20,10 +20,10 @@ It is the join, over the entry weights at most the bound, of the filtered closur
 entering at each entry weight at the bound reduced by that weight
 (`Maths.Transport.weightedFilteredClosure_eq_iSup_filteredClosure`), and for lower data not
 depending on the entry weight it is the filtered closure
-(`Maths.Transport.weightedFilteredClosure_const`).  For supremum-preserving edge maps it
+(`Maths.Transport.weightedFilteredClosure_const`).  For edge maps preserving nonempty suprema it
 satisfies the graded Bellman equation with the data entering at weights at most the bound in
-place of the lower data (`Maths.Transport.weightedFilteredClosure_eq_bellman`), and the
-generator criterion holds with seeds entering at their weights
+place of the lower data (`Maths.Transport.weightedFilteredClosure_eq_bellman_of_nonemptySup`).
+For maps preserving all suprema the generator criterion holds with seeds entering at their weights
 (`Maths.Transport.generatorJoin_eq_weightedFilteredClosure`).
 
 For a linear transport `L` and its subspace transport `T`, take weighted seeds
@@ -54,7 +54,8 @@ accepted generator of weight at most the bound leaves the kernel
 * `Maths.Transport.weightedFilteredClosure_le`: the weighted filtered closure is below every
   graded family dominating the data entered at weights at most the bound on which every edge
   raises the bound by at most its weight.
-* `Maths.Transport.weightedFilteredClosure_eq_bellman`: the graded Bellman equation.
+* `Maths.Transport.weightedFilteredClosure_eq_bellman_of_nonemptySup`: the graded Bellman
+  equation for maps preserving nonempty suprema.
 * `Maths.Transport.generatorJoin_eq_weightedFilteredClosure`: the generator criterion with
   weighted seeds.
 * `Maths.Transport.exists_weightedWitness_iff_not_weightedFilteredClosure_le_ker`: a witness of
@@ -164,25 +165,35 @@ theorem weightedFilteredClosure_le (hmono : T.IsMonotone)
     (fun edge level bound hle => hedge edge _ _ (by omega)) (bound - entry) vertex
   simpa only [Nat.sub_add_cancel hentry] using this
 
+/-- Entry at zero is available at every bound, so preservation of nonempty suprema suffices
+to transport the weighted closure across an edge. -/
+theorem edgeMap_weightedFilteredClosure_le_of_nonemptySup (hsup : T.PreservesNonemptySSup)
+    (lower : ∀ vertex, ℕ → Fiber vertex) (bound : ℕ) (edge : E) :
+    T.edgeMap edge (T.weightedFilteredClosure weight lower bound (G.source edge)) ≤
+      T.weightedFilteredClosure weight lower (bound + weight edge) (G.target edge) := by
+  have : Nonempty {entry : ℕ // entry ≤ bound} := ⟨⟨0, Nat.zero_le _⟩⟩
+  rw [weightedFilteredClosure_eq_iSup_filteredClosure,
+    iSup_subtype' (p := fun entry => entry ≤ bound), hsup.map_iSup,
+    weightedFilteredClosure_eq_iSup_filteredClosure]
+  refine iSup_le fun ⟨entry, he⟩ => le_iSup₂_of_le entry (he.trans (Nat.le_add_right ..)) ?_
+  exact (edgeMap_filteredClosure_le_of_nonemptySup weight hsup
+    (fun v => lower v entry) (bound - entry) edge).trans
+    (T.monotone_filteredClosure weight _ (by omega) _)
+
 /-- For supremum-preserving edge maps, an edge transports the weighted filtered closure at a
 bound below the weighted filtered closure at the bound raised by the edge's weight. -/
 theorem edgeMap_weightedFilteredClosure_le (hsup : T.PreservesSSup)
     (lower : ∀ vertex, ℕ → Fiber vertex) (bound : ℕ) (edge : E) :
     T.edgeMap edge (T.weightedFilteredClosure weight lower bound (G.source edge)) ≤
-      T.weightedFilteredClosure weight lower (bound + weight edge) (G.target edge) := by
-  change T.edgeMap edge (⨆ (start : V) (walk : G.Walk start (G.source edge)) (entry : ℕ)
-    (_ : entry + walkSum weight walk ≤ bound), T.walkMap walk (lower start entry)) ≤ _
-  simp only [hsup.map_iSup]
-  exact iSup₂_le fun start walk => iSup₂_le fun entry hwalk =>
-    T.walkMap_le_weightedFilteredClosure weight lower (walk.concat edge) (by
-      rw [walkSum_concat]
-      omega)
+      T.weightedFilteredClosure weight lower (bound + weight edge) (G.target edge) :=
+  edgeMap_weightedFilteredClosure_le_of_nonemptySup weight hsup.preservesNonemptySSup
+    lower bound edge
 
-/-- **Graded Bellman equation with weighted seeds.**  For supremum-preserving edge maps, the
+/-- For edge maps preserving nonempty suprema, the
 weighted filtered closure at a bound is the join of the data entering at weights at most the
 bound with the transports along the incoming edges of weight at most the bound of the weighted
 filtered closure at the bound reduced by that weight. -/
-theorem weightedFilteredClosure_eq_bellman (hsup : T.PreservesSSup)
+theorem weightedFilteredClosure_eq_bellman_of_nonemptySup (hsup : T.PreservesNonemptySSup)
     (lower : ∀ vertex, ℕ → Fiber vertex) (bound : ℕ) (vertex : V) :
     T.weightedFilteredClosure weight lower bound vertex =
       (⨆ (entry : ℕ) (_ : entry ≤ bound), lower vertex entry) ⊔
@@ -206,8 +217,23 @@ theorem weightedFilteredClosure_eq_bellman (hsup : T.PreservesSSup)
       T.le_weightedFilteredClosure weight lower hentry vertex)
       (iSup_le fun ⟨edge, hedge⟩ => iSup_le fun hle => ?_)
     subst hedge
-    exact (edgeMap_weightedFilteredClosure_le weight hsup lower _ edge).trans
+    exact (edgeMap_weightedFilteredClosure_le_of_nonemptySup weight hsup lower _ edge).trans
       (T.monotone_weightedFilteredClosure weight lower (Nat.sub_add_cancel hle).le _)
+
+/-- **Graded Bellman equation with weighted seeds.**  For supremum-preserving edge maps, the
+weighted filtered closure at a bound is the join of the data entering at weights at most the
+bound with the transports along the incoming edges of weight at most the bound of the weighted
+filtered closure at the bound reduced by that weight. -/
+theorem weightedFilteredClosure_eq_bellman (hsup : T.PreservesSSup)
+    (lower : ∀ vertex, ℕ → Fiber vertex) (bound : ℕ) (vertex : V) :
+    T.weightedFilteredClosure weight lower bound vertex =
+      (⨆ (entry : ℕ) (_ : entry ≤ bound), lower vertex entry) ⊔
+        ⨆ (edge : IncomingAt (G := G) vertex) (_ : weight edge.1 ≤ bound),
+          fiberCast Fiber edge.2 (T.edgeMap edge.1
+            (T.weightedFilteredClosure weight lower (bound - weight edge.1)
+              (G.source edge.1))) :=
+  weightedFilteredClosure_eq_bellman_of_nonemptySup weight hsup.preservesNonemptySSup
+    lower bound vertex
 
 /-- **Generator criterion with weighted seeds.**  For supremum-preserving edge maps, suppose
 every accepted element lies below the weighted filtered closure at its weight, the data entering

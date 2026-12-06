@@ -209,6 +209,8 @@ file maps them to the canonical term and the module that develops it.
 | cycle means | The mean weights of the simple cycles reached by plays of positional strategies (`HowardIteration.cycleMeans`); every mean of a mean–bias pair is one, and their number bounds the runs of Howard's algorithm. | |
 | critical | Only for the critical graph of a cycle mean (`IsCriticalEdge`, `IsCriticalVertex`). Other uses carry a qualifier: recession-critical rows, gauge-critical edges. | |
 | Farkas certificate | A nonnegative combination certifying infeasibility. | incompatibility certificate, obstruction (as a name for the certificate) |
+| basic normalized certificate | An extreme normalized certificate. The augmented columns on its support are linearly independent. | |
+| active parameter interval | The real parameters at which a basic normalized certificate attains the largest certificate value for affine row offsets. | |
 | theorem of the alternative | A statement that exactly one of a system and its certificate exists. | theorem of alternatives, strong duality |
 | feasible | Said of an inequality system. Equations are *solvable*. | solvable, for inequalities |
 | retention product | The product of retentions over a window (`retentionProd`, `pastRetentionProd`). | transport |

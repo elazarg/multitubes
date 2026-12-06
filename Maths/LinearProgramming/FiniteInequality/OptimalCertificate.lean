@@ -86,6 +86,21 @@ private theorem weighted_residual_eq
   rw [sum_mul_dotProduct]
   simp [hcertificate.2.2]
 
+/-- A normalized certificate bounds the residual level using only the rows on its support. -/
+theorem certificateValue_le_of_support_residual_le
+    {delta : Row → State → ℝ} {base : Row → ℝ} {c : Row → ℝ} {x : State → ℝ} {level : ℝ}
+    (hc : IsNormalizedCertificate delta c)
+    (hx : ∀ r, c r ≠ 0 → base r - dotProduct (delta r) x ≤ level) :
+    certificateValue base c ≤ level := by
+  calc
+    certificateValue base c = ∑ r, c r * (base r - dotProduct (delta r) x) :=
+      (weighted_residual_eq delta base x hc).symm
+    _ ≤ ∑ r, c r * level := Finset.sum_le_sum fun r _ => by
+      by_cases hr : c r = 0
+      · simp [hr]
+      · exact mul_le_mul_of_nonneg_left (hx r hr) (hc.1 r)
+    _ = level := by rw [← Finset.sum_mul, hc.2.1, one_mul]
+
 /-- Equality in weak duality holds exactly when every row in the positive certificate support is
 tight at the feasible point. -/
 theorem certificateValue_eq_iff_support_tight
@@ -193,14 +208,7 @@ theorem exists_rankSparse_subsystem_iff_worstResidualAtMost
       apply (worstResidualAtMost_iff_normalizedDual_le delta base level).2
       intro d hd
       refine ((hmax d hd).trans hac).trans ?_
-      calc
-        certificateValue base c = ∑ r, c r * (base r - dotProduct (delta r) x) :=
-          (weighted_residual_eq delta base x hc).symm
-        _ ≤ ∑ r, c r * level := Finset.sum_le_sum fun r _ => by
-          by_cases hr : c r = 0
-          · simp [hr]
-          · exact mul_le_mul_of_nonneg_left (hx r hr) (hc.1 r)
-        _ = level := by rw [← Finset.sum_mul, hc.2.1, one_mul]
+      exact certificateValue_le_of_support_residual_le hc hx
   · refine ⟨∅, by simp, fun level => ⟨fun _ => ⟨0, by simp⟩, fun _ => ?_⟩⟩
     exact (worstResidualAtMost_iff_normalizedDual_le delta base level).2
       fun c hc => (hex ⟨c, hc⟩).elim

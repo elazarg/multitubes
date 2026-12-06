@@ -275,7 +275,10 @@ The core library includes the following theorem families.
   checks externally supplied feasible points and infeasibility certificates, with soundness over
   both rational and real systems. Every attained least worst-residual level has a matching
   normalized balanced certificate; it can be supported on active rows with cardinality at most
-  the rank of the row-vector span plus one.
+  the rank of the row-vector span plus one. With fixed rows and affinely varying offsets, each
+  basic normalized certificate gives an affine function of the parameter. Their finite maximum
+  is the least feasible level, and each maximizing support tests feasibility throughout its active
+  parameter interval. If there are no normalized certificates, every real level is feasible.
 - **Max-affine transport.** Max-affine labels are closed under composition and support path
   summaries, scalar fixed-point classifications, contraction results, gauge feasibility,
   holonomy, duality, relaxation levels and thresholds, and spectral results. On finite graphs with
