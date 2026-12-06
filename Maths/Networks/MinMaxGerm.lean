@@ -71,6 +71,10 @@ stays in the neighborhood agrees with it near `θ₀`.
 sends a real family to the cast of the maximum of the lower data and the incoming join
 (`Maths.Transport.bellman_ofReal`).
 
+At higher orders the coefficient system uses the edges tight through the preceding order.
+The right and left expansions, including the exchange of players at odd orders on the left,
+are given in `Maths.Networks.MinMaxGermHigher`.
+
 ## Main definitions
 
 * `Maths.Transport.realMinMax`: the real min-max operator of a transport with real fibers.
@@ -109,12 +113,6 @@ takes the value `0`; no statement needs every vertex to have an incoming edge, e
 bridge to extended-real fibers, where the empty join is `⊥`.  The weighted norm is never formed:
 statements bound `|z v|` by `C * w v` at every vertex.  The unique fixed points come from the
 contraction principle for the sup metric on `V → ℝ`, after the change of variables `z ↦ z / w`.
-
-## TODO
-
-* Higher-order one-sided germs: the order-`m` coefficient solves the min-max affine system over
-  the options tight through order `m - 1`, with shifts from the jet transports
-  (`Maths.jetTransport`), and with the players exchanged at odd orders on the left.
 
 ## References
 

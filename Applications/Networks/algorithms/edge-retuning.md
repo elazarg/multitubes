@@ -58,3 +58,10 @@ All checks passed.
 ## Formalization
 
 **Status** of the retuning item of [result 15](../../../RESULTS.md#result-15) of the results list. **[Lean](../../../RESULTS.md#status-tags)** for the theorem, in [`EdgeRetuning`](../../../Maths/Networks/EdgeRetuning.lean): the supremum of the lax sections between the floors and the cap is one (`Maths.Transport.sSup_mem_cappedLaxMajorants`); the entry bound is the largest floor that keeps the cap (`Maths.Transport.le_entryBound_iff`); the entry witness is a lax section below the cap with the entry bound at the entry vertex (`Maths.Transport.entryWitness_mem_cappedLaxMajorants`, `Maths.Transport.entryWitness_apply_self`); necessity by scaling, from subhomogeneity alone (`Maths.Transport.le_entryBound_of_mem`); and the criterion for any family of candidates (`Maths.Transport.exists_cappedLaxMajorant_iff`). **proof + check** for computing the entry bound by backward relaxation; the decision oracle it comes from is formalized as `Maths.Transport.leastLaxMajorant_le_iff_of_isSubhomogeneous`.
+
+The same witness also tests monotone functions of the whole vertex family that are subhomogeneous
+under a common scaling of all inputs. Every candidate must enter the same target. Positivity of
+the least solution there suffices, so the prescribed floor may be zero.
+`Maths.Transport.exists_cappedLaxMajorant_familyTests_iff` proves this criterion.
+For changes to floors, every vertex can be retuned at once: the admissible increases are exactly
+those bounded coordinatewise by the entry bounds (`Maths.Transport.le_entryBounds_iff`).

@@ -93,8 +93,8 @@ vertices have inhabited fibers, every allowed tuple extends to a global solution
 
 A directed hyperedge can compute a target value from several inputs. In a monotone network on
 complete lattices, the least solution above given floors can be recovered by solving a fixed-point
-problem with one value per multi-input hyperedge, using ordinary transport closure for the unary
-edges. For finite arity and maps preserving nonempty suprema in each input, the least solution is
+problem with one value per distinct target of the multi-input hyperedges, using ordinary
+transport closure for the unary edges. For finite arity and maps preserving nonempty suprema in each input, the least solution is
 also the supremum of derivation-tree values. Pulling a ceiling back through a tree retains joint
 constraints on its inputs. When a hyperedge computes a join of unary contributions, those bounds
 split across the inputs.

@@ -6,6 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Multitubes.Exact
+public import Maths.Graph.Condensation
 
 /-!
 # Rigidity of monoid-valued transport potentials
@@ -30,6 +31,8 @@ form a torsor for the unit group, even though the ambient labels live in an arbi
 * `Maths.existsUnique_normalizedUnitPotential_of_trivialCycleLabels`: the
   potential normalized at the root is unique, so the potential space is a torsor for the
   unit group.
+* `Maths.unitPotentialEquivComponentFactors`: relative to a chosen potential, all potentials
+  are parametrized by one arbitrary unit on each weakly connected component.
 
 ## References
 
@@ -95,6 +98,36 @@ private theorem unit_ratio_eq_of_edge {first second : V → Mˣ}
             first (G.source edge) := by rw [hedge]
     _ = (second (G.source edge))⁻¹ * first (G.source edge) := by
       rw [← mul_assoc, inv_mul_cancel, one_mul]
+
+/-- The ratio of two unit potentials is invariant along walks in either orientation. -/
+theorem unitPotential_ratio_eq_of_symmetrization_walk {first second : V → Mˣ}
+    (hfirst : IsUnitPotential G label first) (hsecond : IsUnitPotential G label second)
+    {u v : V} (walk : G.symmetrization.Walk u v) :
+    (second v)⁻¹ * first v = (second u)⁻¹ * first u := by
+  induction walk with
+  | nil => rfl
+  | concat edge _ ih =>
+    obtain ⟨e, dir⟩ := edge
+    cases dir with
+    | false => exact (unit_ratio_eq_of_edge hfirst hsecond e).trans ih
+    | true => exact (unit_ratio_eq_of_edge hfirst hsecond e).symm.trans ih
+
+/-- Given one unit potential, the others correspond to arbitrary right factors indexed by
+the weakly connected components, including isolated vertices. -/
+def unitPotentialEquivComponentFactors {reference : V → Mˣ}
+    (href : IsUnitPotential G label reference) :
+    {p : V → Mˣ // IsUnitPotential G label p} ≃ (SCC G.symmetrization → Mˣ) where
+  toFun p := Quotient.lift
+    (fun v : ReachabilityVertex G.symmetrization => (reference v)⁻¹ * p.val v)
+    fun _ _ h => (unitPotential_ratio_eq_of_symmetrization_walk p.property href h.1.some).symm
+  invFun c := ⟨fun v => reference v * c (toSCC G.symmetrization v), fun e => by
+    have h : toSCC G.symmetrization (G.source e) = toSCC G.symmetrization (G.target e) :=
+      toSCC_eq_toSCC_iff_linkedTo.mpr ⟨⟨.singleton (e, false)⟩, ⟨.singleton (e, true)⟩⟩
+    change label e * ↑(reference _ * c _) = ↑(reference _ * c _)
+    rw [Units.val_mul, Units.val_mul, ← mul_assoc, isUnitPotential_iff.mp href e, h]⟩
+  left_inv p := Subtype.ext (funext fun v => mul_inv_cancel_left (reference v) (p.val v))
+  right_inv c := funext fun q => Quotient.inductionOn q fun v =>
+    inv_mul_cancel_left (reference v) (c (toSCC G.symmetrization v))
 
 /-- **The ratio of two unit potentials is constant.**  On every vertex reachable from the base
 the pointwise ratio of two potentials for the same labels is the same unit, namely its value at

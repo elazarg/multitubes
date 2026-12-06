@@ -6,11 +6,12 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Recursion.TwoSidedReflection
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Topology.MetricSpace.Lipschitz
 
 import Mathlib.Analysis.Normed.MulAction
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Topology.MetricSpace.Lipschitz
 
 /-!
 # Fixed points of clamped affine maps
@@ -28,6 +29,8 @@ for finite-buffer recurrences and for scalar obstacle operators.
 
 ## Main results
 
+* `Maths.TransferSummary.ClampedAffineSummary.lipschitzWith_apply_iff` characterizes all
+  Lipschitz bounds, including degenerate bands.
 * `Maths.TransferSummary.ClampedAffineSummary.apply_fixedPoint` - the candidate
   is a fixed point under a nonempty band and a slope below one.
 * `Maths.TransferSummary.ClampedAffineSummary.fixedPoint_unique` - the
@@ -47,6 +50,7 @@ noncomputable section
 namespace Maths.TransferSummary.ClampedAffineSummary
 
 open Filter Function Set
+open scoped NNReal
 
 /-! ## The explicit candidate -/
 
@@ -54,7 +58,8 @@ open Filter Function Set
 def fixedPoint (f : ClampedAffineSummary) : ℝ :=
   min f.hi (max f.lo (f.shift / (1 - f.slope)))
 
-private theorem lipschitz_apply {f : ClampedAffineSummary} :
+/-- Clamping preserves the Lipschitz bound of the affine branch. -/
+theorem lipschitz_apply {f : ClampedAffineSummary} :
     LipschitzWith ‖f.slope‖₊ f.apply := by
   have haffine : LipschitzWith ‖f.slope‖₊
       (fun x : ℝ => f.shift + f.slope * x) := by
@@ -65,6 +70,36 @@ private theorem lipschitz_apply {f : ClampedAffineSummary} :
       f.slope * (x - y) by ring, abs_mul]
     simp
   exact (haffine.const_max f.lo).const_min f.hi
+
+/-- On a band of positive width the optimal Lipschitz bound is the absolute slope.
+A singleton or reversed band gives a constant map. -/
+theorem lipschitzWith_apply_iff (f : ClampedAffineSummary) (K : ℝ≥0) :
+    LipschitzWith K f.apply ↔ f.hi ≤ f.lo ∨ ‖f.slope‖₊ ≤ K := by
+  constructor
+  · intro h
+    by_cases hband : f.hi ≤ f.lo
+    · exact Or.inl hband
+    right
+    by_cases hs : f.slope = 0
+    · simp [hs]
+    let x := (f.lo - f.shift) / f.slope
+    let y := (f.hi - f.shift) / f.slope
+    have hx : f.shift + f.slope * x = f.lo := by dsimp [x]; field_simp; ring
+    have hy : f.shift + f.slope * y = f.hi := by dsimp [y]; field_simp; ring
+    have hxy : x ≠ y := fun hxy => hband (by rw [← hy, ← hx, hxy])
+    have hdist := h.dist_le_mul x y
+    rw [Real.dist_eq, Real.dist_eq, apply, apply, hx, hy] at hdist
+    simp only [max_self, min_eq_right (le_of_not_ge hband), max_eq_right (le_of_not_ge hband),
+      min_self] at hdist
+    have hdiff : f.lo - f.hi = f.slope * (x - y) := by rw [← hx, ← hy]; ring
+    rw [hdiff, abs_mul] at hdist
+    exact_mod_cast (le_of_mul_le_mul_right hdist (abs_pos.mpr (sub_ne_zero.mpr hxy)))
+  · rintro (hb | hs)
+    · have hconst : f.apply = fun _ => f.hi := funext fun x =>
+        min_eq_left (hb.trans (le_max_left _ _))
+      rw [hconst]
+      exact (LipschitzWith.const _).weaken (by positivity)
+    · exact lipschitz_apply.weaken hs
 
 private theorem contracting (f : ClampedAffineSummary) (hcontract : |f.slope| < 1) :
     ContractingWith ‖f.slope‖₊ f.apply :=

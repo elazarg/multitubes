@@ -26,6 +26,8 @@ by the rank of the row vectors plus one.
   and normalized certificate certify global optimality.
 * `Maths.FiniteInequality.exists_rankSparse_normalizedCertificate_of_isLeast`: an optimal
   certificate can be chosen active at a supplied optimal point and rank-sparse.
+* `Maths.FiniteInequality.exists_rankSparse_subsystem_iff_worstResidualAtMost`: one subsystem
+  of at most the row rank plus one constraints preserves feasibility at every residual level.
 
 ## References
 
@@ -69,17 +71,9 @@ theorem exists_normalizedCertificate_value_eq_of_isLeast
     linarith
   obtain ⟨coefficient, hcertificate, hmaximal⟩ :=
     exists_maximizing_normalizedCertificate delta base hexists
-  refine ⟨coefficient, hcertificate, le_antisymm
-    (certificateValue_le_of_worstResidualAtMost hleast.1 hcertificate) ?_⟩
-  by_contra hnot
-  have hstrict : certificateValue base coefficient < level := lt_of_not_ge hnot
-  let intermediate := (certificateValue base coefficient + level) / 2
-  have hintermediate : WorstResidualAtMost delta base intermediate :=
-    (worstResidualAtMost_iff_normalizedDual_le delta base intermediate).mpr fun candidate hc => by
-      exact (hmaximal candidate hc).trans (by dsimp [intermediate]; linarith)
-  have := hleast.2 hintermediate
-  dsimp [intermediate] at this
-  linarith
+  exact ⟨coefficient, hcertificate, le_antisymm
+    (certificateValue_le_of_worstResidualAtMost hleast.1 hcertificate)
+    (hleast.2 ((worstResidualAtMost_iff_normalizedDual_le delta base _).2 hmaximal))⟩
 
 private theorem weighted_residual_eq
     (delta : Row → State → ℝ) (base : Row → ℝ) (point : State → ℝ)
@@ -177,6 +171,39 @@ theorem exists_rankSparse_normalizedCertificate_of_isLeast
     (certificateValue_eq_iff_support_tight delta base point level hcertificate hpoint).mp hvalue,
     ?_⟩
   exact support_card_le_rank_add_one_of_linearIndependent delta coefficient hlinear
+
+/-- A single subsystem of at most the row rank plus one preserves all feasible worst-residual
+levels. The potential witnessing feasibility may change when the deleted rows are restored. -/
+theorem exists_rankSparse_subsystem_iff_worstResidualAtMost
+    (delta : Row → State → ℝ) (base : Row → ℝ) :
+    ∃ rows : Set Row, rows.ncard ≤ (Set.range delta).finrank ℝ + 1 ∧
+      ∀ level, WorstResidualAtMost delta base level ↔
+        ∃ x : State → ℝ, ∀ r ∈ rows, base r - dotProduct (delta r) x ≤ level := by
+  classical
+  by_cases hex : ∃ c, IsNormalizedCertificate delta c
+  · obtain ⟨a, ha, hmax⟩ := exists_maximizing_normalizedCertificate delta base hex
+    obtain ⟨c, hc, hac, hind⟩ := exists_normalizedCertificate_linearIndependent_value_ge
+      delta base ha
+    let rows : Set Row := {r | c r ≠ 0}
+    refine ⟨rows, ?_, fun level => ⟨fun ⟨x, hx⟩ => ⟨x, fun r _ => hx r⟩, ?_⟩⟩
+    · change Nat.card {r // c r ≠ 0} ≤ _
+      rw [Nat.card_eq_fintype_card]
+      exact support_card_le_rank_add_one_of_linearIndependent delta c hind
+    · rintro ⟨x, hx⟩
+      apply (worstResidualAtMost_iff_normalizedDual_le delta base level).2
+      intro d hd
+      refine ((hmax d hd).trans hac).trans ?_
+      calc
+        certificateValue base c = ∑ r, c r * (base r - dotProduct (delta r) x) :=
+          (weighted_residual_eq delta base x hc).symm
+        _ ≤ ∑ r, c r * level := Finset.sum_le_sum fun r _ => by
+          by_cases hr : c r = 0
+          · simp [hr]
+          · exact mul_le_mul_of_nonneg_left (hx r hr) (hc.1 r)
+        _ = level := by rw [← Finset.sum_mul, hc.2.1, one_mul]
+  · refine ⟨∅, by simp, fun level => ⟨fun _ => ⟨0, by simp⟩, fun _ => ?_⟩⟩
+    exact (worstResidualAtMost_iff_normalizedDual_le delta base level).2
+      fun c hc => (hex ⟨c, hc⟩).elim
 
 end FiniteInequality
 

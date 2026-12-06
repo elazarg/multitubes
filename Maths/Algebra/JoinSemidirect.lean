@@ -6,6 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import Mathlib.Algebra.Group.Action.Defs
+public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Lattice
 
@@ -38,6 +39,8 @@ special case.
   agrees with composition of their actions.
 * `Maths.JoinSemidirectTransport.Label.instMulAction`: labels act on the
   underlying semilattice through `apply`.
+* `Maths.JoinSemidirectTransport.Label.isUnit_iff`: a label is invertible exactly when its floor
+  is bottom and its action is a unit.
 
 ## Tags
 
@@ -118,6 +121,23 @@ instance instMonoid : Monoid (Label L A) where
   one_mul := id_comp
   mul_one := comp_id
   mul_assoc := comp_assoc
+
+/-- The units of the label monoid are precisely the bottom-floor lifts of units of the
+acting monoid. -/
+theorem isUnit_iff (label : Label L A) :
+    IsUnit label ↔ label.floor = ⊥ ∧ IsUnit label.action := by
+  rw [isUnit_iff_exists, isUnit_iff_exists]
+  constructor
+  · rintro ⟨other, hr, hl⟩
+    have hfloor : label.floor ⊔ label.action • other.floor = ⊥ := congrArg Label.floor hr
+    exact ⟨le_bot_iff.mp (le_sup_left.trans hfloor.le),
+      other.action, congrArg Label.action hr, congrArg Label.action hl⟩
+  · rintro ⟨hf, a, hr, hl⟩
+    refine ⟨⟨⊥, a⟩, Label.ext ?_ hr, Label.ext ?_ hl⟩
+    · change label.floor ⊔ label.action • ⊥ = ⊥
+      simp [hf, SupBotMulAction.smul_bot]
+    · change ⊥ ⊔ a • label.floor = ⊥
+      simp [hf, SupBotMulAction.smul_bot]
 
 instance instSMul : SMul (Label L A) L where
   smul label point := label.apply point

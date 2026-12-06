@@ -57,6 +57,10 @@ shift is not subhomogeneous, and with such maps the same test is exact only for 
 * `Maths.Transport.le_entryBound_of_mem`: necessity of the test, by scaling.
 * `Maths.Transport.exists_cappedLaxMajorant_iff`: **one test per candidate edge**, with the
   entry witness serving every passing candidate at once.
+* `Maths.Transport.le_entryBounds_iff`: simultaneous increases in the lower data preserve the
+  cap exactly up to the entry bound at each vertex.
+* `Maths.Transport.exists_cappedLaxMajorant_familyTests_iff`: the same entry witness tests
+  monotone, jointly subhomogeneous functions of the entire family into a common target.
 
 ## Tags
 
@@ -126,6 +130,22 @@ theorem sSup_cappedLaxMajorants_apply (hmono : T.IsMonotone)
   · exact le_iSup₂_of_le _ (sSup_mem_cappedLaxMajorants hmono hcont hne) le_rfl
   · exact iSup₂_le fun family hfamily => le_sSup (α := V → ℝ≥0∞) hfamily vertex
 
+/-- A simultaneous increase of the lower data preserves the cap exactly when every requested
+value is at most the corresponding entry bound. -/
+theorem le_entryBounds_iff (hm : T.IsMonotone) (hc : ∀ e, Continuous (T.edgeMap e))
+    (hb : T.leastLaxMajorant lower ≤ cap) (levels : V → ℝ≥0∞) :
+    levels ≤ T.entryBound lower cap ↔ T.leastLaxMajorant (lower ⊔ levels) ≤ cap := by
+  have hne := Set.nonempty_of_mem (leastLaxMajorant_mem_cappedLaxMajorants hm hb)
+  obtain ⟨hl, hx, hu⟩ := sSup_mem_cappedLaxMajorants hm hc hne
+  constructor
+  · intro h
+    exact (leastLaxMajorant_le (sup_le hl fun v => (h v).trans
+      (sSup_cappedLaxMajorants_apply hm hc hne v).ge) hx).trans hu
+  · intro h v
+    have hx := le_leastLaxMajorant (T := T) (lower ⊔ levels)
+    exact ((le_sup_right.trans hx) v).trans (le_iSup₂_of_le _
+      ⟨le_sup_left.trans hx, isLaxSection_leastLaxMajorant hm _, h⟩ le_rfl)
+
 section Witness
 
 variable [DecidableEq V]
@@ -137,20 +157,8 @@ theorem le_entryBound_iff (hmono : T.IsMonotone) (hcont : ∀ edge, Continuous (
     (hbase : T.leastLaxMajorant lower ≤ cap) (vertex : V) (level : ℝ≥0∞) :
     level ≤ T.entryBound lower cap vertex ↔
       T.leastLaxMajorant (lower ⊔ Function.update ⊥ vertex level) ≤ cap := by
-  have hne : (T.cappedLaxMajorants lower cap).Nonempty :=
-    ⟨_, leastLaxMajorant_mem_cappedLaxMajorants hmono hbase⟩
-  have hsup := sSup_mem_cappedLaxMajorants hmono hcont hne
-  constructor
-  · intro hlevel
-    refine (leastLaxMajorant_le (sup_le hsup.1 (update_le_iff.2 ⟨?_, fun _ _ => bot_le⟩))
-      hsup.2.1).trans hsup.2.2
-    exact hlevel.trans (sSup_cappedLaxMajorants_apply hmono hcont hne vertex).ge
-  · intro hcap
-    have hle := le_leastLaxMajorant (T := T) (lower ⊔ Function.update ⊥ vertex level)
-    have hvertex : level ≤ T.leastLaxMajorant (lower ⊔ Function.update ⊥ vertex level) vertex :=
-      by simpa using (le_sup_right.trans hle) vertex
-    exact hvertex.trans (le_iSup₂_of_le _
-      ⟨le_sup_left.trans hle, isLaxSection_leastLaxMajorant hmono _, hcap⟩ le_rfl)
+  rw [← le_entryBounds_iff hmono hcont hbase, update_le_iff]
+  simp
 
 /-- The entry witness is a capped lax majorant. -/
 theorem entryWitness_mem_cappedLaxMajorants (hmono : T.IsMonotone)
@@ -171,6 +179,36 @@ theorem entryWitness_apply_self (hmono : T.IsMonotone)
     (lower ⊔ Function.update ⊥ vertex (T.entryBound lower cap vertex))
   simpa [entryWitness] using (le_sup_right.trans hle) vertex
 
+/-- The scaling test at an entry witness for a function of the entire vertex family.
+Positivity is required only of the tested family's value at the target. -/
+theorem le_entryBound_of_familyTest (hsub : ∀ e, IsSubhomogeneous (T.edgeMap e))
+    {v : V} {f : (V → ℝ≥0∞) → ℝ≥0∞} (hm : Monotone f)
+    (hs : ∀ k : ℝ≥0∞, 1 ≤ k → k ≠ ∞ → ∀ x, f (fun u => k * x u) ≤ k * f x)
+    {family : V → ℝ≥0∞} (hy : family ∈ T.cappedLaxMajorants lower cap)
+    (hpos : 0 < family v) (htest : f family ≤ family v) :
+    f (T.entryWitness lower cap v) ≤ T.entryBound lower cap v := by
+  set bound := T.entryBound lower cap v
+  rcases eq_or_ne bound ∞ with htop | htop
+  · exact htop ▸ le_top
+  have hle : family v ≤ bound := le_iSup₂_of_le family hy le_rfl
+  have hne0 : family v ≠ 0 := hpos.ne'
+  have hnetop : family v ≠ ∞ := ne_top_of_le_ne_top htop hle
+  set scale := bound / family v
+  have hscale1 : 1 ≤ scale := (ENNReal.le_div_iff_mul_le (Or.inl hne0) (Or.inl hnetop)).2
+    (by rwa [one_mul])
+  have hscaletop : scale ≠ ∞ := ENNReal.div_ne_top htop hne0
+  have hscale_v : scale * family v = bound := ENNReal.div_mul_cancel hne0 hnetop
+  have hlax : T.IsLaxSection fun w => scale * family w := fun edge =>
+    (hsub edge scale hscale1 hscaletop _).trans (mul_le_mul_right (hy.2.1 edge) scale)
+  have hwitness : T.entryWitness lower cap v ≤ fun w => scale * family w := by
+    refine leastLaxMajorant_le (sup_le (fun w => (hy.1 w).trans
+      (le_mul_of_one_le_left' hscale1)) (update_le_iff.2 ⟨hscale_v.ge, fun _ _ => bot_le⟩)) hlax
+  calc
+    f (T.entryWitness lower cap v) ≤ f (fun u => scale * family u) := hm hwitness
+    _ ≤ scale * f family := hs scale hscale1 hscaletop family
+    _ ≤ scale * family v := mul_le_mul_right htest scale
+    _ = bound := hscale_v
+
 /-- **Necessity by scaling.**  If a capped lax majorant `family` satisfies a candidate edge
 `u ↦ F (x u)` into `vertex`, where the lower data is positive, then the candidate passes the test
 at the entry witness.  Only subhomogeneity is used, of the edge maps and of `F`. -/
@@ -179,28 +217,27 @@ theorem le_entryBound_of_mem (hsub : ∀ edge, IsSubhomogeneous (T.edgeMap edge)
     (hFsub : IsSubhomogeneous F) {family : V → ℝ≥0∞}
     (hfamily : family ∈ T.cappedLaxMajorants lower cap)
     (hcand : F (family source) ≤ family vertex) :
-    F (T.entryWitness lower cap vertex source) ≤ T.entryBound lower cap vertex := by
-  set bound := T.entryBound lower cap vertex
-  rcases eq_or_ne bound ∞ with htop | htop
-  · exact htop ▸ le_top
-  have hle : family vertex ≤ bound := le_iSup₂_of_le family hfamily le_rfl
-  have hne0 : family vertex ≠ 0 := (hpos.trans_le (hfamily.1 vertex)).ne'
-  have hnetop : family vertex ≠ ∞ := ne_top_of_le_ne_top htop hle
-  set scale := bound / family vertex
-  have hscale1 : 1 ≤ scale := (ENNReal.le_div_iff_mul_le (Or.inl hne0) (Or.inl hnetop)).2
-    (by rwa [one_mul])
-  have hscaletop : scale ≠ ∞ := ENNReal.div_ne_top htop hne0
-  have hscale_v : scale * family vertex = bound := ENNReal.div_mul_cancel hne0 hnetop
-  have hlax : T.IsLaxSection fun w => scale * family w := fun edge =>
-    (hsub edge scale hscale1 hscaletop _).trans (mul_le_mul_right (hfamily.2.1 edge) scale)
-  have hwitness : T.entryWitness lower cap vertex ≤ fun w => scale * family w := by
-    refine leastLaxMajorant_le (sup_le (fun w => (hfamily.1 w).trans
-      (le_mul_of_one_le_left' hscale1)) (update_le_iff.2 ⟨hscale_v.ge, fun _ _ => bot_le⟩)) hlax
-  calc F (T.entryWitness lower cap vertex source)
-      ≤ F (scale * family source) := hFmono (hwitness source)
-    _ ≤ scale * F (family source) := hFsub scale hscale1 hscaletop _
-    _ ≤ scale * family vertex := mul_le_mul_right hcand scale
-    _ = bound := hscale_v
+    F (T.entryWitness lower cap vertex source) ≤ T.entryBound lower cap vertex :=
+  le_entryBound_of_familyTest hsub (f := fun x => F (x source))
+    (fun _ _ h => hFmono (h source)) (fun k hk hfin x => hFsub k hk hfin (x source))
+    hfamily (hpos.trans_le (hfamily.1 vertex)) hcand
+
+/-- All monotone jointly subhomogeneous tests into one target can be checked at one witness.
+Positivity at the least solution suffices even when the prescribed floor at the target is zero. -/
+theorem exists_cappedLaxMajorant_familyTests_iff (hm : T.IsMonotone)
+    (hc : ∀ e, Continuous (T.edgeMap e)) (hs : ∀ e, IsSubhomogeneous (T.edgeMap e))
+    (hb : T.leastLaxMajorant lower ≤ cap) {v : V} (hv : 0 < T.leastLaxMajorant lower v)
+    {ι : Type*} (f : ι → (V → ℝ≥0∞) → ℝ≥0∞) (hmono : ∀ i, Monotone (f i))
+    (hscale : ∀ i (k : ℝ≥0∞), 1 ≤ k → k ≠ ∞ → ∀ x, f i (fun u => k * x u) ≤ k * f i x) :
+    (∃ x ∈ T.cappedLaxMajorants lower cap, ∀ i, f i x ≤ x v) ↔
+      ∀ i, f i (T.entryWitness lower cap v) ≤ T.entryBound lower cap v := by
+  constructor
+  · rintro ⟨x, hx, htest⟩ i
+    exact le_entryBound_of_familyTest hs (hmono i) (hscale i) hx
+      (hv.trans_le (leastLaxMajorant_le hx.1 hx.2.1 v)) (htest i)
+  · intro h
+    exact ⟨_, entryWitness_mem_cappedLaxMajorants hm hc hb v, fun i =>
+      (h i).trans (entryWitness_apply_self hm hc hb v).ge⟩
 
 /-- **One test per candidate edge.**  For candidate edges `u i ↦ F i (x (u i))` into a vertex
 with positive lower data, with nondecreasing subhomogeneous maps, a capped lax majorant satisfying
@@ -213,13 +250,10 @@ theorem exists_cappedLaxMajorant_iff (hmono : T.IsMonotone)
     (F : ι → ℝ≥0∞ → ℝ≥0∞) (hFmono : ∀ i, Monotone (F i)) (hFsub : ∀ i, IsSubhomogeneous (F i)) :
     (∃ family ∈ T.cappedLaxMajorants lower cap, ∀ i, F i (family (source i)) ≤ family vertex) ↔
       ∀ i, F i (T.entryWitness lower cap vertex (source i)) ≤ T.entryBound lower cap vertex := by
-  constructor
-  · rintro ⟨family, hfamily, hcand⟩ i
-    exact le_entryBound_of_mem hsub hpos (hFmono i) (hFsub i) hfamily (hcand i)
-  · intro hpass
-    refine ⟨_, entryWitness_mem_cappedLaxMajorants hmono hcont hbase vertex, fun i => ?_⟩
-    rw [entryWitness_apply_self hmono hcont hbase vertex]
-    exact hpass i
+  exact exists_cappedLaxMajorant_familyTests_iff hmono hcont hsub hbase
+    (hpos.trans_le (le_leastLaxMajorant lower vertex)) (fun i x => F i (x (source i)))
+    (fun i _ _ h => hFmono i (h (source i)))
+    (fun i k hk hfin x => hFsub i k hk hfin (x (source i)))
 
 end Witness
 

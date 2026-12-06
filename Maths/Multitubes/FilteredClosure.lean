@@ -57,7 +57,8 @@ subspace transport of a linear transport falls under the criterion.
 
 * `Maths.Transport.monotone_filteredClosure`: the filtered closure increases with the bound.
 * `Maths.Transport.iSup_filteredClosure`: its join over all bounds is the path closure.
-* `Maths.Transport.filteredClosure_eq_bellman`: the graded Bellman equation.
+* `Maths.Transport.filteredClosure_eq_bellman_of_nonemptySup`: the graded Bellman equation
+  holds for maps preserving nonempty suprema, including maps with a positive floor.
 * `Maths.Transport.filteredClosure_le`: the filtered closure is below every graded family
   dominating the lower data on which every edge raises the bound by at most its weight.
 * `Maths.Transport.filteredClosure_isLeast`: it is the least monotone such family.
@@ -136,24 +137,35 @@ theorem iSup_filteredClosure (lower : ∀ vertex, Fiber vertex) :
 
 variable {T}
 
+/-- The empty walk is admissible at every bound, so nonempty suprema suffice to transport the
+filtered closure across an edge. -/
+theorem edgeMap_filteredClosure_le_of_nonemptySup (hsup : T.PreservesNonemptySSup)
+    (lower : ∀ vertex, Fiber vertex) (bound : ℕ) (edge : E) :
+    T.edgeMap edge (T.filteredClosure weight lower bound (G.source edge)) ≤
+      T.filteredClosure weight lower (bound + weight edge) (G.target edge) := by
+  let Walks := {p : (Σ start, G.Walk start (G.source edge)) // walkSum weight p.2 ≤ bound}
+  have : Nonempty Walks := ⟨⟨⟨_, .nil⟩, by simp⟩⟩
+  have heq : T.filteredClosure weight lower bound (G.source edge) =
+      ⨆ p : Walks, T.walkMap p.val.2 (lower p.val.1) := by
+    simp only [Walks, iSup_subtype, iSup_sigma, filteredClosure]
+  rw [heq, hsup.map_iSup]
+  refine iSup_le fun p => T.walkMap_le_filteredClosure weight lower (p.val.2.concat edge) ?_
+  rw [walkSum_concat]
+  exact Nat.add_le_add_right p.property _
+
 /-- For supremum-preserving edge maps, an edge transports the filtered closure at a bound below
 the filtered closure at the bound raised by the edge's weight. -/
 theorem edgeMap_filteredClosure_le (hsup : T.PreservesSSup) (lower : ∀ vertex, Fiber vertex)
     (bound : ℕ) (edge : E) :
     T.edgeMap edge (T.filteredClosure weight lower bound (G.source edge)) ≤
-      T.filteredClosure weight lower (bound + weight edge) (G.target edge) := by
-  change T.edgeMap edge (⨆ (start : V) (walk : G.Walk start (G.source edge))
-    (_ : walkSum weight walk ≤ bound), T.walkMap walk (lower start)) ≤ _
-  simp only [hsup.map_iSup]
-  exact iSup₂_le fun start walk => iSup_le fun hwalk =>
-    T.walkMap_le_filteredClosure weight lower (walk.concat edge) (by
-      rw [walkSum_concat]
-      omega)
+      T.filteredClosure weight lower (bound + weight edge) (G.target edge) :=
+  edgeMap_filteredClosure_le_of_nonemptySup weight hsup.preservesNonemptySSup lower bound edge
 
-/-- **Graded Bellman equation.**  For supremum-preserving edge maps, the filtered closure at a
+/-- For edge maps preserving nonempty suprema, the filtered closure at a
 bound is the lower data joined with the transports along the incoming edges of weight at most
 the bound of the filtered closure at the bound reduced by that weight. -/
-theorem filteredClosure_eq_bellman (hsup : T.PreservesSSup) (lower : ∀ vertex, Fiber vertex)
+theorem filteredClosure_eq_bellman_of_nonemptySup (hsup : T.PreservesNonemptySSup)
+    (lower : ∀ vertex, Fiber vertex)
     (bound : ℕ) (vertex : V) :
     T.filteredClosure weight lower bound vertex =
       lower vertex ⊔ ⨆ (edge : IncomingAt (G := G) vertex) (_ : weight edge.1 ≤ bound),
@@ -173,8 +185,19 @@ theorem filteredClosure_eq_bellman (hsup : T.PreservesSSup) (lower : ∀ vertex,
   · refine sup_le (T.le_filteredClosure weight lower bound vertex)
       (iSup_le fun ⟨edge, hedge⟩ => iSup_le fun hle => ?_)
     subst hedge
-    exact (edgeMap_filteredClosure_le weight hsup lower _ edge).trans
+    exact (edgeMap_filteredClosure_le_of_nonemptySup weight hsup lower _ edge).trans
       (T.monotone_filteredClosure weight lower (Nat.sub_add_cancel hle).le _)
+
+/-- **Graded Bellman equation.**  For supremum-preserving edge maps, the filtered closure at a
+bound is the lower data joined with the transports along the incoming edges of weight at most
+the bound of the filtered closure at the bound reduced by that weight. -/
+theorem filteredClosure_eq_bellman (hsup : T.PreservesSSup) (lower : ∀ vertex, Fiber vertex)
+    (bound : ℕ) (vertex : V) :
+    T.filteredClosure weight lower bound vertex =
+      lower vertex ⊔ ⨆ (edge : IncomingAt (G := G) vertex) (_ : weight edge.1 ≤ bound),
+        fiberCast Fiber edge.2 (T.edgeMap edge.1
+          (T.filteredClosure weight lower (bound - weight edge.1) (G.source edge.1))) :=
+  filteredClosure_eq_bellman_of_nonemptySup weight hsup.preservesNonemptySSup lower bound vertex
 
 /-- The filtered closure is below every graded family that dominates the lower data at every
 bound and on which every edge raises the bound by at most its weight.  The graded family need
