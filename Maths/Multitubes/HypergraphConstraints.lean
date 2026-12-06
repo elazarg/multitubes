@@ -79,6 +79,30 @@ def solutionEquivSection :
     | inl w => rfl
     | inr e => exact Subtype.ext (funext fun w => congrArg ULift.down (y.property ⟨e, w⟩).symm)
 
+/-- Two allowed tuples agree at every vertex shared by their hyperedges. -/
+def AgreeOnOverlap {e f : H.edgeSet} (a : R e) (b : R f) : Prop :=
+  ∀ (v : H.vertexSet) (he : v.val ∈ e.val) (hf : v.val ∈ f.val),
+    a.val ⟨v, he⟩ = b.val ⟨v, hf⟩
+
+/-- Consistent chosen tuples glue to a solution realizing every one of the choices. -/
+theorem exists_solution_realizing (hisolated : ∀ v : H.vertexSet, H.IsIsolated v → Nonempty (F v))
+    (t : (e : H.edgeSet) → R e) (hagree : ∀ e f, R.AgreeOnOverlap (t e) (t f)) :
+    ∃ x, R.IsSolution x ∧ ∀ (e : H.edgeSet) (w : (e : Set V)),
+      x (vertexOfIncidence H e w) = (t e).val w := by
+  classical
+  have hvalue (v : H.vertexSet) :
+      ∃ a : F v, ∀ (e : H.edgeSet) (he : v.val ∈ e.val), a = (t e).val ⟨v, he⟩ := by
+    by_cases h : ∃ e : H.edgeSet, v.val ∈ e.val
+    · obtain ⟨e, he⟩ := h
+      exact ⟨(t e).val ⟨v, he⟩, fun f hf => hagree e f v he hf⟩
+    · obtain ⟨a⟩ := hisolated v (fun e he hv => h ⟨⟨e, he⟩, hv⟩)
+      exact ⟨a, fun e he => (h ⟨e, he⟩).elim⟩
+  choose x hx using hvalue
+  refine ⟨x, fun e => ?_, fun e w => hx (vertexOfIncidence H e w) e w.property⟩
+  have htuple : (fun w => x (vertexOfIncidence H e w)) = (t e).val :=
+    funext fun w => hx (vertexOfIncidence H e w) e w.property
+  exact htuple ▸ (t e).property
+
 /-- A solution exists exactly when isolated vertices can be assigned values and one can choose
 an allowed tuple on each hyperedge so that the chosen tuples agree on every overlap. -/
 theorem exists_solution_iff :
@@ -91,18 +115,8 @@ theorem exists_solution_iff :
   · rintro ⟨x, hx⟩
     exact ⟨fun v _ => ⟨x v⟩, fun e => ⟨_, hx e⟩, fun _ _ _ _ _ => rfl⟩
   · rintro ⟨hisolated, t, hagree⟩
-    have hvalue (v : H.vertexSet) :
-        ∃ a : F v, ∀ (e : H.edgeSet) (he : v.val ∈ e.val), a = (t e).val ⟨v, he⟩ := by
-      by_cases h : ∃ e : H.edgeSet, v.val ∈ e.val
-      · obtain ⟨e, he⟩ := h
-        exact ⟨(t e).val ⟨v, he⟩, fun f hf => hagree v e f he hf⟩
-      · obtain ⟨a⟩ := hisolated v (fun e he hv => h ⟨⟨e, he⟩, hv⟩)
-        exact ⟨a, fun e he => (h ⟨e, he⟩).elim⟩
-    choose x hx using hvalue
-    refine ⟨x, fun e => ?_⟩
-    have htuple : (fun w => x (vertexOfIncidence H e w)) = (t e).val :=
-      funext fun w => hx (vertexOfIncidence H e w) e w.property
-    exact htuple ▸ (t e).property
+    obtain ⟨x, hx, _⟩ := R.exists_solution_realizing hisolated t (fun e f v => hagree v e f)
+    exact ⟨x, hx⟩
 
 end Constraint
 

@@ -11,6 +11,7 @@ public import Maths.Algebra.JoinSemidirect
 -- Graph and walk combinatorics
 public import Maths.Graph.EdgeGraph
 public import Maths.Graph.Hypergraph
+public import Maths.Graph.Hypergraph.JoinTree
 public import Maths.Graph.SimplePaths
 public import Maths.Graph.WalkLabel
 public import Maths.Graph.Condensation
@@ -98,7 +99,6 @@ public import Maths.Multitubes.CheapestWitness
 public import Maths.Multitubes.WeightedSeeds
 public import Maths.Multitubes.Morphism
 public import Maths.Multitubes.Relational
-public import Maths.Multitubes.HypergraphConstraints
 public import Maths.Multitubes.RelationElimination
 public import Maths.Multitubes.VertexElimination
 public import Maths.Multitubes.PiecewiseAffineFeasibility
@@ -115,6 +115,14 @@ public import Maths.Multitubes.Switching
 public import Maths.Multitubes.Symmetric
 public import Maths.Multitubes.Frustration
 public import Maths.Multitubes.ElementsGraph
+
+-- Hypergraph constraints and multi-input transport
+public import Maths.Multitubes.HypergraphConstraints
+public import Maths.Multitubes.Hypergraph.JoinTree
+public import Maths.Multitubes.Hypergraph.Directed
+public import Maths.Multitubes.Hypergraph.Reduction
+public import Maths.Multitubes.Hypergraph.Derivation
+public import Maths.Multitubes.Hypergraph.Backward
 
 -- Transport: additive specialization and max-plus spectra
 public import Maths.Multitubes.Additive.Budget

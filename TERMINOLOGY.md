@@ -14,6 +14,10 @@ file maps them to the canonical term and the module that develops it.
 | hypergraph, hyperedge | A mathlib `Hypergraph` has a vertex set and a set of hyperedges, each a subset of its vertices. | |
 | incidence graph of a hypergraph | The directed multigraph with one edge from each hyperedge to each vertex it contains. | |
 | hyperedge constraint | A set of allowed tuples of values on the incident vertices. A solution restricts to an allowed tuple on each hyperedge. | |
+| join tree | A tree on the hyperedges in which the hyperedges containing any particular vertex form a connected subtree whenever nonempty (the running intersection condition). | |
+| directed hyperedge | A map from a tuple of input values to one target value. Each input position specifies its source vertex. | |
+| derivation tree | A leaf carrying a vertex value, or a directed hyperedge applied to one subtree per input position. | |
+| join-separable hyperedge | A directed hyperedge whose output is the join of unary contributions, one per input position. | |
 | weak coloring | A vertex coloring for which every hyperedge is nonmonochromatic, containing two vertices of distinct colors. | |
 | vertex, edge | The objects of the graph. | node, arc, transition, state |
 | source, target | The endpoints of an edge. | head, tail |

@@ -87,6 +87,21 @@ least two colors. On three vertices with two colors, every pair of colors extend
 triple, even though an all-red triple is forbidden.
 [Hypergraph constraints](Maths/Multitubes/HypergraphConstraints.lean)
 
+On a join tree, if neighboring hyperedges allow the same tuples on their overlap and isolated
+vertices have inhabited fibers, every allowed tuple extends to a global solution.
+[Join-tree extension](Maths/Multitubes/Hypergraph/JoinTree.lean)
+
+A directed hyperedge can compute a target value from several inputs. In a monotone network on
+complete lattices, the least solution above given floors can be recovered by solving a fixed-point
+problem with one value per multi-input hyperedge, using ordinary transport closure for the unary
+edges. For finite arity and maps preserving nonempty suprema in each input, the least solution is
+also the supremum of derivation-tree values. Pulling a ceiling back through a tree retains joint
+constraints on its inputs. When a hyperedge computes a join of unary contributions, those bounds
+split across the inputs.
+[Reduction](Maths/Multitubes/Hypergraph/Reduction.lean) ·
+[Derivation trees](Maths/Multitubes/Hypergraph/Derivation.lean) ·
+[Backward constraints](Maths/Multitubes/Hypergraph/Backward.lean)
+
 In the ordered picture, a pair of lax and oplax constraints bounds an admissible tube along an
 edge, while exact compatibility is the zero-width case. The name *Multitubes* evokes the
 interacting tubes of a branching quiver. This is an intuition, not an assumption: the walk maps
