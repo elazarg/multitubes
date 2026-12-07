@@ -85,6 +85,8 @@ graph, is described in the docstring.
 * `Maths.Paper.holonomy_generation`: Theorem 5.4.
 * `Maths.Paper.uniqueness`: Corollary 5.5.
 * `Maths.Paper.residues_and_paths`, `Maths.Paper.residues_and_paths_of_convex`: Theorem 5.8.
+* `Maths.Paper.residues_and_paths_maximal`: the remark after Theorem 5.8, maximal intervals.
+* `Maths.Paper.maximal_intervals_fail`: the paragraph after it, in terms of maximal intervals.
 -/
 
 @[expose] public section
@@ -780,6 +782,16 @@ theorem residues_and_paths_of_convex {K : Type*} [Field K] [LinearOrder K]
   ⟨Transport.ordConnected_loopResidue_of_convexOn hT hc,
     Transport.exists_isLaxSection_iff_simplePaths_of_convexOn hT hc⟩
 
+/-- The remark after Theorem 5.8: the intervals may be taken maximal. A lax section exists exactly
+when one maximal interval of the residue at each vertex, the order-connected component of some
+point `p v`, passes every path test. -/
+theorem residues_and_paths_maximal [∀ v, LinearOrder (Fiber v)] [Finite E]
+    (T : Transport G Fiber) (hT : T.IsMonotone) :
+    (∃ x, T.IsLaxSection x) ↔ ∃ p : ∀ v, Fiber v, ∀ (u v : V) (w : G.Walk u v), w.visited.Nodup →
+      ∃ a ∈ (T.loopResidue u).ordConnectedComponent (p u),
+        ∃ b ∈ (T.loopResidue v).ordConnectedComponent (p v), T.walkMap w a ≤ b :=
+  Transport.exists_isLaxSection_iff_loopResidue_components hT
+
 /-- The paragraph after Theorem 5.8: the intervals cannot be replaced by the residues. On the
 vertices `0 → 1 → 2` of `ℝ`, with edges `t ↦ t + 5` and `t ↦ t` and loops `t ↦ 0`,
 `t ↦ max t (min (2 t) 10)` and `t ↦ 2 t - 7`, every path passes its test between the residues,
@@ -790,6 +802,21 @@ theorem intervals_are_needed :
         ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) ∧
       ¬∃ x, T.IsLaxSection x :=
   Transport.exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection
+
+/-- The paragraph after Theorem 5.8, in terms of maximal intervals: in its example every path
+passes its test between the residues, yet no choice of one maximal interval of each residue
+passes every path test. -/
+theorem maximal_intervals_fail :
+    ∃ (H : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport H fun _ => ℝ), T.IsMonotone ∧
+      (∀ (u v : Fin 3) (w : H.Walk u v), w.visited.Nodup →
+        ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) ∧
+      ∀ p : Fin 3 → ℝ, ¬∀ (u v : Fin 3) (w : H.Walk u v), w.visited.Nodup →
+        ∃ a ∈ (T.loopResidue u).ordConnectedComponent (p u),
+          ∃ b ∈ (T.loopResidue v).ordConnectedComponent (p v), T.walkMap w a ≤ b := by
+  obtain ⟨H, T, hm, hp, hn⟩ :=
+    Transport.exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection
+  exact ⟨H, T, hm, hp, fun p hq =>
+    hn ((Transport.exists_isLaxSection_iff_loopResidue_components hm).2 ⟨p, hq⟩)⟩
 
 end Maths.Paper
 
