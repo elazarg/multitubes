@@ -445,6 +445,18 @@ algorithmic and proves none.
     an iff and not as a solvability criterion; in the shortest-path case it amounts to "no
     negative cycle", though the paper does not say so. The earliest found use of a
     closed-walk hypothesis for lax constraints on lattices.
+- **Boolean binary constraints.** Each forbidden pair is a 2-CNF clause. The two implication
+  paths in the Aspvall–Plass–Tarjan inconsistency criterion project to two closed walks at
+  one input vertex, excluding its two values separately. Classical propositional compactness
+  also yields finite certificates for infinite instances by restricting to a finite
+  inconsistent subformula. The Lean proof works directly with walk implications and a
+  linear extension of their ordered classes. The contribution here is the formal
+  certificate in the original edge relations. The finite decision criterion, its
+  compactness consequence and Montanari’s three-color obstruction have classical explanations.
+  [Aspvall, Plass and Tarjan](https://doi.org/10.1016/0020-0190%2879%2990002-4) ·
+  [Propositional compactness](https://lara.epfl.ch/w/sav08/compactness_theorem) ·
+  [Lean proof](Maths/Multitubes/BooleanConstraints.lean) ·
+  [Sharp two-walk example](Applications/THEORY_DICTIONARY.md#walks-in-logic-and-type-theory).
 - **[verified, full text]** P. Ladkin, R. Maddux, *On binary constraint problems*
   (JACM 41(3), 1994). One universe shared by all variables (no per-vertex domains); a complete
   digraph with one edge per ordered pair, i.e. an n×n matrix over a relation algebra with
@@ -660,6 +672,26 @@ finite-domain; over chains without a top, such as ℝ, propagation need not stop
   Network calculus: J.-Y. Le Boudec, P. Thiran, *Network Calculus* (2001); C.-S. Chang,
   *Performance Guarantees in Communication Networks* (2000); R. Cruz (IEEE Trans. Inf. Theory
   1991). Not verified.
+
+### Rewriting, graph quotients and the inertia groupoid
+
+Kraus and von Raumer derive coherence from well-foundedness and local confluence diagrams.
+The rooted path-independence theorem here assumes agreement on all parallel rooted walks
+and characterizes extension of one value. A local test for a given class of directed edge
+maps would require a proof that its chosen diagrams imply that agreement.
+[Rewriting coherence theorem](https://arxiv.org/abs/2107.01594) ·
+[Rooted criterion](Maths/Multitubes/Exact.lean).
+
+The HoTT graph-quotient eliminator gives the section interpretation for families with
+equivalence-valued edge transport. Willerton describes the inertia groupoid as functors
+from the integer groupoid in the finite setting. The equivalence by evaluation at the
+generator is classical and its proof uses no finiteness. The Lean result realizes it with
+mathlib actions and identity-functor algebras. The higher-dimensional circle example uses
+the separate HoTT formalization.
+[Coq-HoTT graph quotients](https://hott.github.io/Coq-HoTT/coqdoc-html/HoTT.Colimits.GraphQuotient.html) ·
+[Willerton, §1.3](https://doi.org/10.2140/agt.2008.8.1419) ·
+[Inertia in Lean](Maths/CategoryTheory/Inertia.lean) ·
+[Circle in Coq-HoTT](https://github.com/HoTT/Coq-HoTT/blob/master/theories/Spaces/Circle.v).
 
 ## Gaps and open questions
 

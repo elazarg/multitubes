@@ -25,6 +25,74 @@ physical direction represented by the edge. General relation comparisons need no
 | [Transport morphism and lax morphism](../Maths/Multitubes/Morphism.lean) | Intertwining maps, change of representation, sound abstraction, one-sided comparison of systems. | Exact commuting maps and lax or oplax morphisms have different strength. A lax morphism need not be a bisimulation, invertible encoding, or complete abstraction. |
 | [Adjoint reversal](../Maths/Multitubes/Mixed/AdjointOrder.lean) | Strongest-postcondition/weakest-precondition conversion; dilation/erosion residuation; backward constraint propagation. | The chosen maps must satisfy an order adjunction. An order adjoint is neither an inverse nor a Hilbert-space adjoint. |
 
+## Walks in logic and type theory
+
+**Reduction graphs.** Vertices are well-typed terms and edges are single reductions. An
+edge label can measure a computation. For example, adding one per step asks whether a
+vertex can have a path-independent step count from the root. In full β-reduction, take
+a term `(λx. c) ((λy. y) d)` with `x` absent from `c`. Contracting the outer redex
+reaches `c` in one step. Contracting the inner redex first reaches it in two. Thus a
+root value of zero forces both 1 and 2 at the same vertex. Strong normalization of the
+simply typed calculus rules out every nonempty directed closed walk. Parallel walks can
+therefore disprove an exact cost assignment even on a terminating graph. The cost example
+illustrates the checked rooted theorem: when the root reaches every vertex, a prescribed
+value extends uniquely exactly when all parallel walks out of the root agree on it.
+[Rooted sections](../Maths/Multitubes/Exact.lean) ·
+[Strong normalization, Cornell CS 6110](https://www.cs.cornell.edu/courses/cs6110/2022sp/lectures/lec24.pdf) ·
+[Kraus and von Raumer on coherence from local confluence diagrams](https://arxiv.org/abs/2107.01594).
+
+**Constraint graphs.** A section assigns one value per vertex. A realization of a walk
+may use different values on repeated visits to an intermediate vertex. For parallel walks
+starting at value $a$, a common possible endpoint is equivalent to a closed realization
+from $a$ back to $a$ along the first walk and the reverse of the second. Each backward
+step reads the converse relation. For arbitrary binary Boolean relations, a section exists
+exactly when each vertex has **one value that survives every closed walk there** in the
+symmetrized graph. At three colors, Montanari’s tetrahedron has every color on every
+closed-walk diagonal and still has no proper coloring.
+[Parallel walks](../Maths/Multitubes/RelationalSymmetry.lean) ·
+[Boolean theorem](../Maths/Multitubes/BooleanConstraints.lean) ·
+[Three-color counterexample](../Maths/Multitubes/RelationalCycles.lean).
+
+**Why two walks can be necessary.** Put two edges from one Boolean vertex to itself.
+One forbids only $(0,0)$ and the other forbids only $(1,1)$. They demand opposite values
+from a section. Yet every individual closed walk admits a diagonal value. On an even-length
+walk, flip the bit at every step. On an odd-length walk, start at the diagonal value
+allowed by the first edge, stay there on that step, then flip on the remaining even
+number of steps. Both relations are symmetric, so this also covers reverse traversals.
+The two one-edge walks together exclude both values. This elementary example shows that
+two is a sharp worst-case bound for certificates made of diagonal exclusions.
+
+For a finite instance, turn each forbidden pair into a two-literal clause. When the
+implication graph has paths from a literal to its negation and back, keep the originating
+edge and orientation for each implication. Projecting the paths gives two closed walks on
+the input graph. A checker can replay each walk from its claimed excluded bit, maintaining
+the subset of reachable bits, then check that the initial bit is absent at the end. With
+four-entry Boolean relation tables this takes linear time in the supplied walk lengths.
+The Lean theorem proves that certificates exist even on infinite graphs. The extraction
+and replay above describe how to use the finite algorithm.
+[Aspvall, Plass and Tarjan (1979)](https://doi.org/10.1016/0020-0190%2879%2990002-4) ·
+[Certificate theorem](../Maths/Multitubes/BooleanConstraints.lean).
+
+**Identity paths in homotopy type theory.** Realizing a quiver as a graph quotient turns
+each generating edge into a path. A family over the realization transports by equivalences.
+For set-valued fibers, graph induction asks for a vertex value and an equality along each
+edge. These are precisely the data of an exact section. Over a connected graph the possible
+root values are the common holonomy fixed points. For higher fibers the equality witness
+can carry information: a section of the constant circle family over the circle with specified
+base value can send the generating loop around the fiber any integer number of times. Adding
+a 2-cell between parallel paths also requires agreement along that cell.
+[Bijection-valued transport](../Maths/Multitubes/Symmetric.lean) ·
+[Graph quotient induction in Coq-HoTT](https://hott.github.io/Coq-HoTT/coqdoc-html/HoTT.Colimits.GraphQuotient.html) ·
+[Circle universal property and loop-space calculation](https://github.com/HoTT/Coq-HoTT/blob/master/theories/Spaces/Circle.v).
+
+At the groupoid level the checked Lean counterpart is the inertia groupoid. A functor from
+the one-object groupoid of the integers picks an object and a particular automorphism.
+A natural transformation gives an arrow intertwining those choices. Two parallel arrows
+give such an automorphism by traversing one and returning along the inverse of the other.
+It is the identity exactly when the arrows agree.
+[Inertia equivalence](../Maths/CategoryTheory/Inertia.lean) ·
+[Willerton, §1.3](https://doi.org/10.2140/agt.2008.8.1419).
+
 ## Aggregation, feasibility, and reduction
 
 | Concept | Domain meanings and names | What the name needs |

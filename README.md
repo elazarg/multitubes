@@ -248,6 +248,9 @@ The core library includes the following theorem families.
   native walk relations agree exactly with ordinary walk maps under the existential-image
   embedding into powersets; point-valued relational sections become singleton-valued oplax
   sections, and optional path closure is exact reachability.
+  For Boolean fibers, inconsistency has a certificate of two closed walks at one vertex,
+  each ruling out one of its values. A one-vertex example needs both walks.
+  [Certificates, reduction graphs and the HoTT interpretation](Applications/THEORY_DICTIONARY.md#walks-in-logic-and-type-theory)
 - **Exact transport.** Trivial holonomy, path independence, rooted and strongly connected normal
   forms, categorical retract formulations, and rigidity of potentials are developed without
   assuming a group of labels. A functor on the path category that is flat at both ends of a walk
