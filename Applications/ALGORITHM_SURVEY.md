@@ -63,6 +63,11 @@ queries. It leaves open whether a catalogue of graph shapes pays for itself acro
 instances. The candidate workloads above test that question without assuming the same summary
 works for all four.
 
+The [two-port orbit experiment](DataMigration/algorithms/boundary-orbits.md) follows up on
+the third workload. A two-record context detects every difference in port reachability.
+On repeated wiring with fresh conversions, direct search or a whole-graph SCC index won
+the measured all-seed workloads. Exact reuse of labelled pieces changed that outcome.
+
 ## Reproduction
 
 The morphology checker compares range queries and outage solutions against direct answers.

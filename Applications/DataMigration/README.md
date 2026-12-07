@@ -17,3 +17,10 @@ component. This lets one audit whole stores through a smallest store and compute
 route-independent readback even when an outward conversion has several possible aliases
 across different routes. A separate linear scan classifies individual records and gives
 counterexample walks. [Algorithms, hypotheses and checks](algorithms/round-trip-audit.md)
+
+## Which records can come back to one store?
+
+For a supplied decomposition, port-to-port record reachability determines every external
+round-trip stability test. A fresh store with two records can distinguish any difference.
+The experiment compares boundary tables with direct search and an all-seed SCC index.
+[Proof, measurements and reproduction](algorithms/boundary-orbits.md)
