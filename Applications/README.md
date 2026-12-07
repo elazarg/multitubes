@@ -51,6 +51,7 @@ domain would read the library's constructions, with the mapping in [CONCEPTS.md]
 | [Data migration](DataMigration/) | Route consistency and adjoint migration | 1 algorithm note |
 | [Formal concept analysis](FormalConceptAnalysis/) | Transport among concept lattices | perspective only |
 | [Conic finance](ConicFinance/) | Solvency orders and attainable portfolio increments | Lean package |
+| [Automata](Automata/) | Transition-closed representatives of a deterministic quotient and copies of its minimal automaton | Lean package and shortest-conflict search |
 | [Coalgebraic refinement](CoalgebraicRefinement/) | Simulations transported by relation liftings | Lean package; 1 algorithm note |
 | [Games and model checking](GamesModelChecking/) | Alternating fixed points and limits of local sections | Lean package |
 | [Obstacle problems](ObstacleProblems/) | Contact and continuation for two-sided recurrences | Lean package; 5 algorithm notes |
@@ -66,6 +67,7 @@ The algorithms and complexity proofs are documented in the linked application do
 
 | Application | Computation |
 | --- | --- |
+| [Automaton quotients](Automata/algorithms/) | Return a rooted section or two conflicting words of minimum possible maximum length. |
 | [Multilayer optics](MultilayerOptics/algorithms/reflectance-bounds.md) | Compute the exact supremum reflectance of allowed finite stacks, with a layer sequence explaining the bound. |
 | [Binary privacy](DifferentialPrivacy/algorithms/binary-privacy.md) | Construct the least feasible binary mechanism or return a chain of neighbors whose privacy requirements violate a cap. |
 | [Musical tuning](MusicalTuning/algorithms/README.md) | Compute a minimax tuning with rational arithmetic and return a simple cycle of intervals forcing its worst error. |

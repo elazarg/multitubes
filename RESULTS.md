@@ -65,3 +65,17 @@ A detector continues to run when its reports are suppressed. For each report, a 
 On a finite graph, suppose each edge carries a continuous nondecreasing map $f_e$ on the real line, given by explicit rational affine pieces and breakpoints. One can find rational vertex values satisfying $f_e(x_u) \le x_v$ on every edge $e:u\to v$, or decide that no real solution exists, in strongly polynomial time. For decision, one constraint per piece suffices by the bend algorithm of Bodirsky and Mamino. To construct a witness, a breakpoint search crosses each outgoing breakpoint at most once per source vertex and solves linear systems with at most two variables per inequality. This also works when the values allowed by the loops at a vertex form several disjoint intervals.
 
 *Lean* for the bend reduction, rational feasibility, and endpoint lemmas. *Proof + check* for the breakpoint search and its call bound. Hochbaum–Naor gives the strongly polynomial bound for those calls. The reference implementation uses exact Fourier–Motzkin elimination. [Proof, implementation and checks](Applications/Networks/algorithms/piecewise-affine-feasibility.md)
+
+### <a id="result-18"></a>18. Sharp witness lengths for deterministic automaton quotients
+
+Choose a representative above the start of an accessible deterministic quotient with $n$ states.
+If it cannot extend to a transition-preserving choice at every state, two words end together in
+the quotient and apart in the implementation. One has length at most $n$, the other at most
+$n-1$. If every quotient state can return to the start and each upper letter acts injectively,
+one return word of length at most $2n-1$ witnesses failure by moving the representative. Both
+bounds are attained for every positive $n$, including the return bound with permutation letters.
+
+*Lean* for the criteria, sharp bounds and earliest conflict depth. *Proof + check* for the
+breadth-first search returning a section or a minimum-depth pair.
+[Proofs and sharp examples](Applications/Automata/README.md#formalization) ·
+[Algorithm and checks](Applications/Automata/algorithms/)

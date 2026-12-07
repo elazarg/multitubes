@@ -35,6 +35,15 @@ file maps them to the canonical term and the module that develops it.
 | strongly connected | Every vertex reaches every other (`EdgeGraph.IsStronglyConnected`, matching mathlib's `Quiver.IsStronglyConnected`); `LinkedTo` is mutual reachability of two vertices. | recurrent |
 | weakly connected | Connected after forgetting edge directions, as for circulation supports. | connected, when the weak sense is meant |
 
+## Deterministic automata
+
+| Term | Meaning |
+| --- | --- |
+| access word | A word taking the initial state to a specified state. |
+| return word | In a rooted automaton, a word taking the initial state back to itself. A return from another state is a continuation from that state to the initial state. |
+| reachable fiber | The states above a quotient state reached from a prescribed upper representative. |
+| right language | The suffixes accepted from a state. After an access word this is the left quotient of the initial language by that word. |
+
 ## Transports
 
 | Term | Meaning | Not |

@@ -20,3 +20,6 @@ An executable algorithm finds the cheapest distinguishing word of two weighted a
 generally, it computes the cost filtration and the cheapest detected walk of any linear
 transport, accepting walk vectors in cost order when they enlarge the span at their vertex.
 [Cheapest distinguishing words](algorithms/cheapest-distinguishing-word.md)
+
+For transition-preserving representatives of a deterministic quotient, including the
+Myhill–Nerode projection, see [Automata](../Automata/).

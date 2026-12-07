@@ -157,6 +157,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Reachability criteria for max-affine eigenvectors | [`MaxAffine.ReachableLowerBounds`](Maths/Multitubes/MaxAffine/ReachableLowerBounds.lean) and [`ReducibleExamples`](Maths/Multitubes/MaxAffine/ReducibleExamples.lean) |
 | Strict contractive gauges from finite closed-walk checks | [`MaxAffine.ContractiveGauge`](Maths/Multitubes/MaxAffine/ContractiveGauge.lean) |
 | Least max-affine radii and contractive Bellman iteration | [`MaxAffine.RadiusFixedPoint`](Maths/Multitubes/MaxAffine/RadiusFixedPoint.lean) |
+| Deterministic quotient splitting, short conflicting words and the Myhill–Nerode projection | [Automata dossier](Applications/Automata/) and [sharp witness bounds](RESULTS.md#result-18) |
 | Executable finite-state reachability | [`ProgramSemantics.FiniteReachability`](Applications/ProgramSemantics/ProgramSemantics/FiniteReachability.lean) |
 | Finite abstract analysis of infinite concrete state spaces | [`ProgramSemantics.AbstractAnalysis`](Applications/ProgramSemantics/ProgramSemantics/AbstractAnalysis.lean) |
 | Affine sensor consistency and optimal uniform tolerance | [`CellularSheaves.OptimalTolerance`](Applications/CellularSheaves/CellularSheaves/OptimalTolerance.lean) |

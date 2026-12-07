@@ -63,7 +63,7 @@ modules [`Networks/MobiusFixedLevels`](../Maths/Networks/MobiusFixedLevels.lean)
 | Strongly polynomial | [strongly polynomial networks](Networks/algorithms/strongly-polynomial-networks.md), [families](Networks/algorithms/piecewise-linear-networks.md), [exact intervals](ProgramSemantics/algorithms/exact-intervals.md), [least radius](SwitchedHybridControl/algorithms/least-radius.md), [multilayer optics](MultilayerOptics/algorithms/reflectance-bounds.md) |
 | Selection | [stable equilibrium](Networks/algorithms/stable-equilibrium.md), [concave selection](Networks/algorithms/concave-selection.md), [trust states](WebOfTrust/algorithms/trust-states.md) |
 | Germs | [parametric germs](SwitchedHybridControl/algorithms/parametric-germs.md), [equilibrium sensitivity](Networks/algorithms/equilibrium-sensitivity.md), [min-max sensitivity](Networks/algorithms/minmax-sensitivity.md), [radius germs](SwitchedHybridControl/algorithms/radius-germs.md), [trust states](WebOfTrust/algorithms/trust-states.md) |
-| Rooted exact sections | [Crystallographic extinction from return phases](Crystallography/) |
+| Rooted exact sections | [Crystallographic extinction from return phases](Crystallography/), [shortest conflicting automaton runs](Automata/algorithms/) ([result 18](../RESULTS.md#result-18)) |
 | Least lax majorant between bounds | [Binary privacy promises](DifferentialPrivacy/algorithms/binary-privacy.md) |
 | Additive residual and cycle mean | [Minimax interval tuning](MusicalTuning/algorithms/README.md) |
 | Filtered closure | [cheapest distinguishing words](CoalgebraicRefinement/algorithms/cheapest-distinguishing-word.md), [quantum report sensitivity](../RESULTS.md#result-16), cheapest exciting switching sequence ([switched control](SwitchedHybridControl/algorithms/README.md)) |
@@ -100,12 +100,13 @@ maps, whether it lives in the package or in another dossier, as the [network alg
 and the outage budgets do),
 **T** transfers (applies, not yet implemented), **C** transfers with a caveat, **—** does not apply,
 and **·** marks a transfer that has not been assessed.
-The crystallography, binary privacy and musical tuning dossiers use the rooted-section,
-least-majorant and additive residual results listed above, respectively.
+The automata and crystallography dossiers apply rooted exact sections. Binary privacy uses
+least majorants and musical tuning uses additive residuals.
 
 | Package | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | AffineOperatingPoints | A | C | — | C | — | — | — | C | — | — |
+| Automata | — | — | — | — | — | — | — | — | — | — |
 | CellularSheaves | — | — | — | — | — | — | — | C | — | — |
 | CoalgebraicRefinement | — | — | — | — | — | — | A | — | — | — |
 | ConicFinance | — | — | — | — | — | — | — | — | — | — |

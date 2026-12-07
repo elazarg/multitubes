@@ -775,6 +775,18 @@ Open questions:
    Shostak / Cohen–Megiddo path-plus-cycle certificate phenomenon. Shostak's closure is an alternative *cyclewise* complete
    test (after adding residue edges) to the library's linear one.
 
+## Deterministic automaton quotients
+
+The rooted word-pair criterion is factorization through an accessible automaton's right
+congruence on words. The residual specialization uses the classical construction by right
+languages. The shortest-access proof gives sharp witness lengths for a prescribed
+representative. In the permutation case, the access-edge-return construction also has a
+classical graph analogue in the maximal-tree generators of the fundamental group. The
+automata dossier treats the bounds as consequences of these methods and gives explicit
+extremal families. [Pin, §§2.3–2.4 and 4.1](https://www.irif.fr/~jep/PDF/Automata.pdf) ·
+[Hatcher, §1.A](https://pi.math.cornell.edu/~hatcher/AT/AT-doublepage.pdf#page=47) ·
+[Result 18](RESULTS.md#result-18).
+
 ## Candidate new results
 
 A ledger of results that a literature search did not find stated elsewhere. "Unreferenced"
