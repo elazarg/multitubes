@@ -59,7 +59,7 @@ closure, the statement spells the object out.
 
 The library's names differ from the paper's in three places: the least lax section above `low`
 is its *least lax majorant*, the join over walks of Theorem 4.1(c) is the *path closure* of
-`low`, and the seed of Definition 5.3 is `Maths.Transport.tightCycleLower`. A tight edge is
+`low`, and the seed of Definition 6.1 is `Maths.Transport.tightCycleLower`. A tight edge is
 `Maths.Transport.IsTightAt`, and `Maths.Transport.IsTightCycleVertex x` is the set `S(x)`.
 
 A formal statement more general than the printed one is stated in its general form, and the
@@ -82,12 +82,12 @@ graph, is described in the docstring.
 * `Maths.Paper.laxification`, `Maths.Paper.least_mixed_sections`: the reversal of edges before
   Theorem 5.1.
 * `Maths.Paper.cycle_criterion`: Theorem 5.1.
-* `Maths.Paper.holonomy_generation`: Theorem 5.4.
-* `Maths.Paper.uniqueness`: Corollary 5.5.
-* `Maths.Paper.residues_and_paths`, `Maths.Paper.residues_and_paths_of_convex`: Theorem 5.8.
-* `Maths.Paper.residues_and_paths_maximal`: the remark after Theorem 5.8, maximal intervals.
+* `Maths.Paper.residues_and_paths`, `Maths.Paper.residues_and_paths_of_convex`: Theorem 5.3.
+* `Maths.Paper.residues_and_paths_maximal`: the remark after Theorem 5.3, maximal intervals.
 * `Maths.Paper.maximal_intervals_fail`: the paragraph after it, in terms of maximal intervals.
 * `Maths.Paper.maximal_intervals_fail_edges`: there, the test each maximal interval fails.
+* `Maths.Paper.holonomy_generation`: Theorem 6.2.
+* `Maths.Paper.uniqueness`: Corollary 6.3.
 -/
 
 @[expose] public section
@@ -414,7 +414,7 @@ theorem the_empty_join (α : Type*) [CompleteLattice α] [Nontrivial α] :
 
 end Lax
 
-/-! ## §5 What closed walks determine -/
+/-! ## §5 Testing closed walks one at a time -/
 
 /-- The paragraph before Theorem 5.1 (`sec:translations`): a *mixed section* meets on every edge
 the condition of its mode, a lower condition, an equation or an upper condition. -/
@@ -541,8 +541,97 @@ theorem three_colours_on_four_vertices :
     ¬∃ x : Fin 4 → Fin 3, threeColoring.IsSection x :=
   ⟨threeColoring_edgeRelation_subset_walkRelation, not_exists_isSection_threeColoring⟩
 
+/-- The definitions before Theorem 5.3: the *residue* `R v` at a vertex `v` is the set of points
+that are pre-fixed by the holonomy of every cycle at `v` (`Maths.Paper.def_cycle`). A *path* is
+a walk `w` that repeats no vertex, `w.visited.Nodup`, the list `w.visited` holding the vertices
+of `w` in order, the first included. -/
+theorem def_residue [∀ v, LinearOrder (Fiber v)] (T : Transport G Fiber) (v : V) :
+    T.loopResidue v = {a | ∀ c : G.Walk v v, c.IsSimpleCycle → T.holonomy c a ≤ a} :=
+  rfl
+
+/-- The definitions before Theorem 5.3: an *interval* of a chain is a subset that contains every
+point between two of its points, which mathlib calls an order-connected subset. -/
+theorem def_interval {α : Type*} [LinearOrder α] (I : Set α) :
+    I.OrdConnected ↔ ∀ ⦃p⦄, p ∈ I → ∀ ⦃q⦄, q ∈ I → Set.Icc p q ⊆ I :=
+  Set.ordConnected_def
+
+/-- **Theorem 5.3** (`thm:residues`), residues and paths. A monotone transport whose fibers are
+chains, on finitely many edges, has a lax section exactly when there is an interval `I v` inside
+the residue at each vertex such that, for every path `w` from `u` to `v`, some point of `I u` is
+carried by `w` below some point of `I v`. -/
+theorem residues_and_paths [∀ v, LinearOrder (Fiber v)] [Finite E] (T : Transport G Fiber)
+    (hT : T.IsMonotone) :
+    (∃ x, T.IsLaxSection x) ↔ ∃ I : ∀ v, Set (Fiber v),
+      (∀ v, (I v).OrdConnected ∧ I v ⊆ T.loopResidue v) ∧
+        ∀ (u v : V) (w : G.Walk u v), w.visited.Nodup →
+          ∃ a ∈ I u, ∃ b ∈ I v, T.walkMap w a ≤ b :=
+  Transport.exists_isLaxSection_iff_exists_ordConnected_subset hT
+
+/-- **Theorem 5.3** (`thm:residues`), residues and paths, for convex maps. When every fiber is the
+same linearly ordered field and the edge maps are monotone and convex, every residue is an
+interval, and a lax section exists exactly when, for every path `w` from `u` to `v`, some point
+of the residue at `u` is carried by `w` below some point of the residue at `v`. -/
+theorem residues_and_paths_of_convex {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] [Finite E] {T : Transport G fun _ => K} (hT : T.IsMonotone)
+    (hc : ∀ e, ConvexOn K Set.univ (T.edgeMap e)) :
+    (∀ v, (T.loopResidue v).OrdConnected) ∧
+      ((∃ x, T.IsLaxSection x) ↔ ∀ (u v : V) (w : G.Walk u v), w.visited.Nodup →
+        ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) :=
+  ⟨Transport.ordConnected_loopResidue_of_convexOn hT hc,
+    Transport.exists_isLaxSection_iff_simplePaths_of_convexOn hT hc⟩
+
+/-- The remark after Theorem 5.3: the intervals may be taken maximal. A lax section exists exactly
+when one maximal interval of the residue at each vertex, the order-connected component of some
+point `p v`, passes every path test. -/
+theorem residues_and_paths_maximal [∀ v, LinearOrder (Fiber v)] [Finite E]
+    (T : Transport G Fiber) (hT : T.IsMonotone) :
+    (∃ x, T.IsLaxSection x) ↔ ∃ p : ∀ v, Fiber v, ∀ (u v : V) (w : G.Walk u v), w.visited.Nodup →
+      ∃ a ∈ (T.loopResidue u).ordConnectedComponent (p u),
+        ∃ b ∈ (T.loopResidue v).ordConnectedComponent (p v), T.walkMap w a ≤ b :=
+  Transport.exists_isLaxSection_iff_loopResidue_components hT
+
+/-- The paragraph after Theorem 5.3: the intervals cannot be replaced by the residues. On the
+vertices `0 → 1 → 2` of `ℝ`, with edges `t ↦ t + 5` and `t ↦ t` and loops `t ↦ 0`,
+`t ↦ max t (min (2 t) 10)` and `t ↦ 2 t - 7`, every path passes its test between the residues,
+and there is no lax section. -/
+theorem intervals_are_needed :
+    ∃ (H : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport H fun _ => ℝ), T.IsMonotone ∧
+      (∀ (u v : Fin 3) (w : H.Walk u v), w.visited.Nodup →
+        ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) ∧
+      ¬∃ x, T.IsLaxSection x :=
+  Transport.exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection
+
+/-- The paragraph after Theorem 5.3, in terms of maximal intervals: in its example every path
+passes its test between the residues, yet no choice of one maximal interval of each residue
+passes every path test. -/
+theorem maximal_intervals_fail :
+    ∃ (H : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport H fun _ => ℝ), T.IsMonotone ∧
+      (∀ (u v : Fin 3) (w : H.Walk u v), w.visited.Nodup →
+        ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) ∧
+      ∀ p : Fin 3 → ℝ, ¬∀ (u v : Fin 3) (w : H.Walk u v), w.visited.Nodup →
+        ∃ a ∈ (T.loopResidue u).ordConnectedComponent (p u),
+          ∃ b ∈ (T.loopResidue v).ordConnectedComponent (p v), T.walkMap w a ≤ b := by
+  obtain ⟨H, T, hm, hp, hn⟩ :=
+    Transport.exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection
+  exact ⟨H, T, hm, hp, fun p hq =>
+    hn ((Transport.exists_isLaxSection_iff_loopResidue_components hm).2 ⟨p, hq⟩)⟩
+
+/-- The paragraph after Theorem 5.3: in its example the residue at `v` lies in
+`(-∞, 0] ∪ [10, ∞)` and meets both; the edge from `u` carries every point of the residue at `u`
+above `(-∞, 0]`, and no point of `[10, ∞)` is carried by the edge to `z` below a point of the
+residue at `z`. -/
+theorem maximal_intervals_fail_edges :
+    ∃ (H : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport H fun _ => ℝ), T.IsMonotone ∧
+      (∀ p ∈ T.loopResidue 1, p ≤ 0 ∨ 10 ≤ p) ∧ (0 : ℝ) ∈ T.loopResidue 1 ∧
+      (10 : ℝ) ∈ T.loopResidue 1 ∧
+      (∀ a ∈ T.loopResidue 0, ∀ b : ℝ, b ≤ 0 → ¬T.edgeMap (.inr 0) a ≤ b) ∧
+      ∀ a : ℝ, 10 ≤ a → ∀ b ∈ T.loopResidue 2, ¬T.edgeMap (.inr 1) a ≤ b :=
+  Transport.exists_loopResidue_components_fail
+
+/-! ## §6 Holonomy generation -/
+
 open scoped Classical in
-/-- **Definition 5.3** (`def:tight`). An edge is tight at `x` when its edge map carries the source
+/-- **Definition 6.1** (`def:tight`). An edge is tight at `x` when its edge map carries the source
 value to the target value; `S(x)` is the set of bases of nonempty closed walks of tight edges;
 the seed of `x` over `low` is `x` on `S(x)` and `low` elsewhere. -/
 theorem def_tight (T : Transport G Fiber) (low x : ∀ v, Fiber v) :
@@ -552,18 +641,18 @@ theorem def_tight (T : Transport G Fiber) (low x : ∀ v, Fiber v) :
     ∀ v, T.tightCycleLower low x v = if T.IsTightCycleVertex x v then x v else low v :=
   ⟨fun _ => Iff.rfl, fun _ => Iff.rfl, fun _ => rfl⟩
 
-/-- The max-equations of §5 ask that `x v` be the greatest of `low v` and the values
+/-- The max-equations of §6 ask that `x v` be the greatest of `low v` and the values
 `T.edgeMap e (x (G.source e))` over the edges `e` into `v`, carried to `Fiber v` by
 `fiberCast` along `G.target e = v`. For preordered fibers this says that `x` is a lax section
 above `low` each of whose values is its lower bound or is attained along an incoming edge, the
-form in which Theorem 5.4 is stated. -/
+form in which Theorem 6.2 is stated. -/
 theorem max_equations [∀ v, Preorder (Fiber v)] (T : Transport G Fiber) (low x : ∀ v, Fiber v) :
     (∀ v, IsGreatest (insert (low v) (Set.range fun e : {e : E // G.target e = v} =>
       fiberCast Fiber e.2 (T.edgeMap e.1 (x (G.source e.1))))) (x v)) ↔
     low ≤ x ∧ T.IsLaxSection x ∧ ∀ v, x v ≠ low v → ∃ e, G.target e = v ∧ T.IsTightAt x e :=
   Transport.forall_isGreatest_iff_forall_exists_isTightAt
 
-/-- **Theorem 5.4** (`thm:generation`), holonomy generation. Let `T` be monotone on finitely many
+/-- **Theorem 6.2** (`thm:generation`), holonomy generation. Let `T` be monotone on finitely many
 edges and `x` a solution of the max-equations for `low`, with seed `σ = T.tightCycleLower low x`.
 (a) For every `b ∈ S(x)`, `x b` is a fixed point of the holonomy of a nonempty closed walk at `b`.
 (b) Every `x v` is the greatest of the values `T.walkMap w (σ u)` over the paths `w : u → v`,
@@ -585,7 +674,7 @@ theorem holonomy_generation [∀ v, Preorder (Fiber v)] [Finite E] (T : Transpor
     Transport.isGreatest_walkMap_tightCycleLower_path hT hx.1 hx.2.1 hx.2.2,
     Transport.isLeast_tightCycleLower hT hx.1 hx.2.1 hx.2.2⟩
 
-/-- Theorem 5.4(d) on complete chains, with the remark before Theorem 5.4: the solutions of the
+/-- Theorem 6.2(d) on complete chains, with the remark before Theorem 6.2: the solutions of the
 max-equations are the fixed points of the Bellman operator, and `|E|` rounds of
 `y ↦ T.bellman σ y`, started at the seed `σ`, reach the solution. On chains in general see
 `Maths.Paper.holonomy_generation_rounds`. -/
@@ -597,7 +686,7 @@ theorem holonomy_generation_bellman [∀ v, CompleteLinearOrder (Fiber v)] [Fini
       (T.bellman (T.tightCycleLower low x))^[Nat.card E] (T.tightCycleLower low x) = x) :=
   ⟨Transport.bellman_eq_iff_forall_exists_isTightAt, Transport.iterate_bellman_tightCycleLower hT⟩
 
-/-- **Theorem 5.4(d)** (`thm:generation`) and its proof, on chains, complete or not, such as
+/-- **Theorem 6.2(d)** (`thm:generation`) and its proof, on chains, complete or not, such as
 `ℝ`. A round `y ↦ T.finiteBellman σ y` takes at each vertex the greatest of `σ` there and the values
 transported in, the right-hand side of the max-equations
 (`Maths.Transport.finiteBellman_apply_le_iff`). `k` rounds started at `σ` give at `v` the greatest
@@ -616,7 +705,7 @@ theorem holonomy_generation_rounds [∀ v, LinearOrder (Fiber v)] [Finite E]
     Transport.iterate_finiteBellman_tightCycleLower hT hx.1 hx.2.1 hx.2.2,
     fun _ => Transport.iterate_card_sub_one_finiteBellman_tightCycleLower hT hx.1 hx.2.1 hx.2.2⟩
 
-/-- The remarks after Theorem 5.4: no continuity is involved. On `[0, ∞]` with `low = 0`, a loop
+/-- The remarks after Theorem 6.2: no continuity is involved. On `[0, ∞]` with `low = 0`, a loop
 sending `t < 1` to `(t + 1) / 2` and `t ≥ 1` to `2` has Bellman iterates increasing to `1`,
 which is not a solution; the only solution is `2`. -/
 theorem no_continuity_is_involved :
@@ -625,7 +714,7 @@ theorem no_continuity_is_involved :
         ∀ x, T.bellman ⊥ x = x ↔ x = fun _ => 2 :=
   Transport.exists_iSup_iterate_bellman_ne_fixedPoint
 
-/-- The remarks after Theorem 5.4: an identity loop beside a loop of constant value `⊤` on any
+/-- The remarks after Theorem 6.2: an identity loop beside a loop of constant value `⊤` on any
 complete lattice leaves the single solution `⊤`, though the identity loop fixes every point. -/
 theorem identity_and_constant_loops (α : Type*) [CompleteLattice α] :
     ∃ (H : EdgeGraph Unit Bool) (T : Transport H fun _ => α), T.IsMonotone ∧
@@ -633,13 +722,13 @@ theorem identity_and_constant_loops (α : Type*) [CompleteLattice α] :
         ∀ x, T.bellman ⊥ x = x ↔ x = ⊤ :=
   Transport.exists_holonomy_eq_id_and_bellman_eq_iff α
 
-/-- The remarks after Theorem 5.4: on `ℝ` a single loop `t ↦ t + 1` leaves no lax section. -/
+/-- The remarks after Theorem 6.2: on `ℝ` a single loop `t ↦ t + 1` leaves no lax section. -/
 theorem no_lax_section_on_the_line :
     ∃ (H : EdgeGraph Unit Unit) (T : Transport H fun _ => ℝ),
       T.IsMonotone ∧ ¬∃ x, T.IsLaxSection x :=
   Transport.exists_isMonotone_and_not_exists_isLaxSection
 
-/-- The remarks after Theorem 5.4: finitely many edges are needed. On an infinite path with
+/-- The remarks after Theorem 6.2: finitely many edges are needed. On an infinite path with
 identity maps, any chain of two points `a < b`, `low = a` and `x = b`, the family `x` is a
 solution that is not the least lax section above its seed. -/
 theorem finitely_many_edges_are_needed {α : Type*} [Preorder α] {a b : α} (hab : a < b) :
@@ -649,7 +738,7 @@ theorem finitely_many_edges_are_needed {α : Type*} [Preorder α] {a b : α} (ha
       ¬IsLeast {y | T.tightCycleLower low x ≤ y ∧ T.IsLaxSection y} x :=
   Transport.exists_forall_exists_isTightAt_and_not_isLeast_tightCycleLower hab
 
-/-- The remarks after Theorem 5.4: the total order is needed. On the subsets of `Bool` with the
+/-- The remarks after Theorem 6.2: the total order is needed. On the subsets of `Bool` with the
 loops `X ↦ X ∩ {false}` and `X ↦ X ∩ {true}`, which preserve all joins, every family solves the
 Bellman equation for `low = ⊥`, but no loop is tight at `⊤`, which is not the least lax section
 above its seed. -/
@@ -660,7 +749,7 @@ theorem chains_are_needed :
         ¬IsLeast {y | T.tightCycleLower ⊥ ⊤ ≤ y ∧ T.IsLaxSection y} ⊤ :=
   Transport.exists_bellman_eq_and_not_isLeast_tightCycleLower
 
-/-- The paragraph after Corollary 5.5: the proof of Corollary 5.5 uses its hypothesis only in the
+/-- The paragraph after Corollary 6.3: the proof of Corollary 6.3 uses its hypothesis only in the
 form that each fixed point of the holonomy of a cycle lies below each of its pre-fixed
 points. -/
 theorem uniqueness_in_the_form_used [∀ v, CompleteLinearOrder (Fiber v)] [Finite E]
@@ -673,7 +762,7 @@ theorem uniqueness_in_the_form_used [∀ v, CompleteLinearOrder (Fiber v)] [Fini
   rintro rfl
   exact (least_lax_section T hT low).2.2.2.1.1
 
-/-- **Corollary 5.5** (`cor:uniqueness`), uniqueness. On complete chains and finitely many edges,
+/-- **Corollary 6.3** (`cor:uniqueness`), uniqueness. On complete chains and finitely many edges,
 if the holonomy of every cycle (`Maths.Paper.def_cycle`) has exactly one fixed point, the
 max-equations have exactly one solution, the least lax section. -/
 theorem uniqueness [∀ v, CompleteLinearOrder (Fiber v)] [Finite E] (T : Transport G Fiber)
@@ -684,7 +773,7 @@ theorem uniqueness [∀ v, CompleteLinearOrder (Fiber v)] [Finite E] (T : Transp
   uniqueness_in_the_form_used T hT
     (fun b c hcycle => (Transport.existsUnique_holonomy_eq_iff hT c).1 (hc b c hcycle)) low x
 
-/-- The paragraph after Corollary 5.5: a monotone map of a complete chain has exactly one fixed
+/-- The paragraph after Corollary 6.3: a monotone map of a complete chain has exactly one fixed
 point exactly when each of its fixed points lies below each of its pre-fixed points. -/
 theorem one_fixed_point [∀ v, CompleteLattice (Fiber v)] (T : Transport G Fiber)
     (hT : T.IsMonotone) {b : V} (c : G.Walk b b) :
@@ -692,7 +781,7 @@ theorem one_fixed_point [∀ v, CompleteLattice (Fiber v)] (T : Transport G Fibe
       ∀ t s : Fiber b, T.holonomy c t = t → T.holonomy c s ≤ s → t ≤ s :=
   Transport.existsUnique_holonomy_eq_iff hT c
 
-/-- The paragraph after Corollary 5.5: completeness is needed. On `ℝ` with `low = -1`, the loop
+/-- The paragraph after Corollary 6.3: completeness is needed. On `ℝ` with `low = -1`, the loop
 sending `t < 0` to `t - 1` and `t ≥ 0` to `t / 2` has nonempty iterates with exactly one fixed
 point, and the max-equation has the two solutions `-1` and `0`. -/
 theorem completeness_is_needed :
@@ -703,7 +792,7 @@ theorem completeness_is_needed :
         x = (fun _ => -1) ∨ x = fun _ => 0 :=
   Transport.exists_existsUnique_holonomy_eq_and_two_solutions
 
-/-- **Example 5.6** (`ex:maxplus`), max-plus eigenvectors: a closed walk of tight edges of a
+/-- **Example 6.4** (`ex:maxplus`), max-plus eigenvectors: a closed walk of tight edges of a
 translation transport has weight zero. -/
 theorem max_plus_tight_closed_walks {A : Type*} [AddMonoid A] [IsLeftCancelAdd A] (d : E → A)
     (x : V → A) {b : V} (c : G.Walk b b)
@@ -711,7 +800,7 @@ theorem max_plus_tight_closed_walks {A : Type*} [AddMonoid A] [IsLeftCancelAdd A
     walkSum d c = 0 :=
   walkSum_eq_zero_of_forall_isTightAt c hc
 
-/-- **Example 5.6** (`ex:maxplus`), max-plus eigenvectors: an eigenvector `φ` with eigenvalue
+/-- **Example 6.4** (`ex:maxplus`), max-plus eigenvectors: an eigenvector `φ` with eigenvalue
 `lam` (`AdditiveTransport.IsGraphEigenvector`), with weights in a linearly ordered field, is,
 at every vertex `v`, the greatest of `φ b + maxRootedWeight G (d - lam) b v` over the critical
 vertices `b` that reach `v`, where `maxRootedWeight` is the greatest weight of a walk from `b` to
@@ -724,7 +813,7 @@ theorem max_plus_eigenvectors {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [Is
       r = φ b + AdditiveTransport.maxRootedWeight G (fun e => d e - lam) b v} (φ v) :=
   AdditiveTransport.isGreatest_criticalColumns hφ v
 
-/-- **Example 5.7** (`ex:latch`), saturating feedback: with saturating amplifiers
+/-- **Example 6.5** (`ex:latch`), saturating feedback: with saturating amplifiers
 `t ↦ min 1 (a e * t + b e)` on `[0, 1]`, if the slopes multiply to less than `1` around every
 cycle (`Maths.Paper.def_cycle`), every solution of
 the max-equations is the least lax section. -/
@@ -736,100 +825,13 @@ theorem saturating_feedback [Finite E] {T : Transport G fun _ => Set.Icc (0 : �
     x = T.leastLaxMajorant low :=
   Transport.eq_leastLaxMajorant_of_bellman_eq_of_walkProd_slope_lt_one ha hT hprod hx
 
-/-- **Example 5.7** (`ex:latch`), saturating feedback: one vertex with the loop
+/-- **Example 6.5** (`ex:latch`), saturating feedback: one vertex with the loop
 `t ↦ min 1 (2 t)` on `[0, 1]` and `low = ⊥` has the two solutions `⊥` and `⊤`. -/
 theorem saturating_feedback_latch :
     ∃ (H : EdgeGraph Unit Unit) (T : Transport H fun _ => Set.Icc (0 : ℝ) 1), T.IsMonotone ∧
       (∀ t : Set.Icc (0 : ℝ) 1, (T.edgeMap () t : ℝ) = min 1 (2 * (t : ℝ))) ∧
         ∀ x, T.bellman ⊥ x = x ↔ x = ⊥ ∨ x = ⊤ :=
   Transport.exists_bellman_eq_iff_eq_bot_or_eq_top
-
-/-- The definitions before Theorem 5.8: the *residue* `R v` at a vertex `v` is the set of points
-that are pre-fixed by the holonomy of every cycle at `v` (`Maths.Paper.def_cycle`). A *path* is
-a walk `w` that repeats no vertex, `w.visited.Nodup`, the list `w.visited` holding the vertices
-of `w` in order, the first included. -/
-theorem def_residue [∀ v, LinearOrder (Fiber v)] (T : Transport G Fiber) (v : V) :
-    T.loopResidue v = {a | ∀ c : G.Walk v v, c.IsSimpleCycle → T.holonomy c a ≤ a} :=
-  rfl
-
-/-- The definitions before Theorem 5.8: an *interval* of a chain is a subset that contains every
-point between two of its points, which mathlib calls an order-connected subset. -/
-theorem def_interval {α : Type*} [LinearOrder α] (I : Set α) :
-    I.OrdConnected ↔ ∀ ⦃p⦄, p ∈ I → ∀ ⦃q⦄, q ∈ I → Set.Icc p q ⊆ I :=
-  Set.ordConnected_def
-
-/-- **Theorem 5.8** (`thm:residues`), residues and paths. A monotone transport whose fibers are
-chains, on finitely many edges, has a lax section exactly when there is an interval `I v` inside
-the residue at each vertex such that, for every path `w` from `u` to `v`, some point of `I u` is
-carried by `w` below some point of `I v`. -/
-theorem residues_and_paths [∀ v, LinearOrder (Fiber v)] [Finite E] (T : Transport G Fiber)
-    (hT : T.IsMonotone) :
-    (∃ x, T.IsLaxSection x) ↔ ∃ I : ∀ v, Set (Fiber v),
-      (∀ v, (I v).OrdConnected ∧ I v ⊆ T.loopResidue v) ∧
-        ∀ (u v : V) (w : G.Walk u v), w.visited.Nodup →
-          ∃ a ∈ I u, ∃ b ∈ I v, T.walkMap w a ≤ b :=
-  Transport.exists_isLaxSection_iff_exists_ordConnected_subset hT
-
-/-- **Theorem 5.8** (`thm:residues`), residues and paths, for convex maps. When every fiber is the
-same linearly ordered field and the edge maps are monotone and convex, every residue is an
-interval, and a lax section exists exactly when, for every path `w` from `u` to `v`, some point
-of the residue at `u` is carried by `w` below some point of the residue at `v`. -/
-theorem residues_and_paths_of_convex {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] [Finite E] {T : Transport G fun _ => K} (hT : T.IsMonotone)
-    (hc : ∀ e, ConvexOn K Set.univ (T.edgeMap e)) :
-    (∀ v, (T.loopResidue v).OrdConnected) ∧
-      ((∃ x, T.IsLaxSection x) ↔ ∀ (u v : V) (w : G.Walk u v), w.visited.Nodup →
-        ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) :=
-  ⟨Transport.ordConnected_loopResidue_of_convexOn hT hc,
-    Transport.exists_isLaxSection_iff_simplePaths_of_convexOn hT hc⟩
-
-/-- The remark after Theorem 5.8: the intervals may be taken maximal. A lax section exists exactly
-when one maximal interval of the residue at each vertex, the order-connected component of some
-point `p v`, passes every path test. -/
-theorem residues_and_paths_maximal [∀ v, LinearOrder (Fiber v)] [Finite E]
-    (T : Transport G Fiber) (hT : T.IsMonotone) :
-    (∃ x, T.IsLaxSection x) ↔ ∃ p : ∀ v, Fiber v, ∀ (u v : V) (w : G.Walk u v), w.visited.Nodup →
-      ∃ a ∈ (T.loopResidue u).ordConnectedComponent (p u),
-        ∃ b ∈ (T.loopResidue v).ordConnectedComponent (p v), T.walkMap w a ≤ b :=
-  Transport.exists_isLaxSection_iff_loopResidue_components hT
-
-/-- The paragraph after Theorem 5.8: the intervals cannot be replaced by the residues. On the
-vertices `0 → 1 → 2` of `ℝ`, with edges `t ↦ t + 5` and `t ↦ t` and loops `t ↦ 0`,
-`t ↦ max t (min (2 t) 10)` and `t ↦ 2 t - 7`, every path passes its test between the residues,
-and there is no lax section. -/
-theorem intervals_are_needed :
-    ∃ (H : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport H fun _ => ℝ), T.IsMonotone ∧
-      (∀ (u v : Fin 3) (w : H.Walk u v), w.visited.Nodup →
-        ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) ∧
-      ¬∃ x, T.IsLaxSection x :=
-  Transport.exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection
-
-/-- The paragraph after Theorem 5.8, in terms of maximal intervals: in its example every path
-passes its test between the residues, yet no choice of one maximal interval of each residue
-passes every path test. -/
-theorem maximal_intervals_fail :
-    ∃ (H : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport H fun _ => ℝ), T.IsMonotone ∧
-      (∀ (u v : Fin 3) (w : H.Walk u v), w.visited.Nodup →
-        ∃ a ∈ T.loopResidue u, ∃ b ∈ T.loopResidue v, T.walkMap w a ≤ b) ∧
-      ∀ p : Fin 3 → ℝ, ¬∀ (u v : Fin 3) (w : H.Walk u v), w.visited.Nodup →
-        ∃ a ∈ (T.loopResidue u).ordConnectedComponent (p u),
-          ∃ b ∈ (T.loopResidue v).ordConnectedComponent (p v), T.walkMap w a ≤ b := by
-  obtain ⟨H, T, hm, hp, hn⟩ :=
-    Transport.exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection
-  exact ⟨H, T, hm, hp, fun p hq =>
-    hn ((Transport.exists_isLaxSection_iff_loopResidue_components hm).2 ⟨p, hq⟩)⟩
-
-/-- The paragraph after Theorem 5.8: in its example the residue at `v` lies in
-`(-∞, 0] ∪ [10, ∞)` and meets both; the edge from `u` carries every point of the residue at `u`
-above `(-∞, 0]`, and no point of `[10, ∞)` is carried by the edge to `z` below a point of the
-residue at `z`. -/
-theorem maximal_intervals_fail_edges :
-    ∃ (H : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport H fun _ => ℝ), T.IsMonotone ∧
-      (∀ p ∈ T.loopResidue 1, p ≤ 0 ∨ 10 ≤ p) ∧ (0 : ℝ) ∈ T.loopResidue 1 ∧
-      (10 : ℝ) ∈ T.loopResidue 1 ∧
-      (∀ a ∈ T.loopResidue 0, ∀ b : ℝ, b ≤ 0 → ¬T.edgeMap (.inr 0) a ≤ b) ∧
-      ∀ a : ℝ, 10 ≤ a → ∀ b ∈ T.loopResidue 2, ¬T.edgeMap (.inr 1) a ≤ b :=
-  Transport.exists_loopResidue_components_fail
 
 end Maths.Paper
 
