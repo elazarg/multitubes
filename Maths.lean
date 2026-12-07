@@ -5,6 +5,9 @@ Authors: Elazar Gershuni
 -/
 module
 
+-- Groupoids
+public import Maths.CategoryTheory.Inertia
+
 -- Label algebra
 public import Maths.Algebra.JoinSemidirect
 

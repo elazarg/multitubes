@@ -131,6 +131,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Frustration index and balancing deletions | [`Maths.Multitubes.Frustration`](Maths/Multitubes/Frustration.lean) |
 | Graphs of elements, derived graphs, path lifting, and monodromy | [`Maths.Multitubes.ElementsGraph`](Maths/Multitubes/ElementsGraph.lean) |
 | Graph morphisms and isomorphisms | [`Maths.Graph.Morphism`](Maths/Graph/Morphism.lean) |
+| Parallel relational walks and closed-walk certificates for Boolean constraints | [Relational symmetry](Maths/Multitubes/RelationalSymmetry.lean) and [Boolean constraints](Maths/Multitubes/BooleanConstraints.lean) |
+| Functors from the integer groupoid and the inertia groupoid | [Inertia](Maths/CategoryTheory/Inertia.lean) |
 | Limits from endomorphisms at one base object | [Base invariants](Maths/Graph/BaseInvariants.lean) |
 | Fixed-point objects under rotation of a closed walk | [Fixed-point rotation](Maths/Graph/FixedPointRotation.lean) |
 | Path categories, mathlib quivers, and flat functors on paths | [`Maths.Graph.PathCategory`](Maths/Graph/PathCategory.lean), [`Quiver`](Maths/Graph/Quiver.lean), and [`FlatPathFunctor`](Maths/Graph/FlatPathFunctor.lean) |
@@ -420,7 +422,7 @@ algebraic or analytic dependencies and make theorem search more focused.
 
 ## Repository layout
 
-Six groups sit under the `Maths` namespace. The first four are reusable foundations built on
+The six graph, transport and network groups sit under the `Maths` namespace. The first four are reusable foundations built on
 mathlib; the Multitubes layer consumes them, and the Networks layer builds on all five.
 
 | Directory | Contents |
@@ -431,6 +433,9 @@ mathlib; the Multitubes layer consumes them, and the Networks layer builds on al
 | `Maths/Algebra/` | The join-semidirect label algebra |
 | `Maths/Multitubes/` | Generic, exact, lax, oplax, mixed, relational, additive, gain-graph, and max-affine transport; the Bellman operator of a monotone transport, holonomy generation of its fixed points, and backward relaxation |
 | `Maths/Networks/` | The network theory of the capstone results: Bellman fixed points of concave, Möbius and subhomogeneous networks, min-max networks, germs, dynamics, mean-payoff games; in `StrategyIteration/`, strategy iteration and Howard's algorithm |
+
+The standalone category-theory module in [`Maths/CategoryTheory/`](Maths/CategoryTheory/) depends
+only on mathlib.
 
 The umbrella module [`Maths.lean`](Maths.lean) imports everything. Each group is also a separate
 Lake target: `MathsGraph`, `MathsRecursion`, `MathsLinearProgramming`, `MathsAlgebra`,
