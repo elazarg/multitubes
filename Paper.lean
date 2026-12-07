@@ -71,7 +71,7 @@ graph, is described in the docstring.
 
 * `Maths.Paper.difference_constraints`: Theorem 1.1.
 * `Maths.Paper.propagation_section`, `Maths.Paper.propagation_lax`,
-  `Maths.Paper.propagation_oplax`: Lemma 2.7.
+  `Maths.Paper.propagation_oplax`: Observation 2.7.
 * `Maths.Paper.rooted_sections`: Theorem 3.1.
 * `Maths.Paper.injective_returns`: Proposition 3.2.
 * `Maths.Paper.flat_transports_are_constant_on_components`: Theorem 3.5.
@@ -177,14 +177,14 @@ theorem gains {M X : Type*} [Monoid M] [MulAction M X] (g : E → M) :
   ⟨fun _ _ => rfl, fun _ => rfl, fun _ _ => rfl,
     fun w t => walkMap_ofSMul_eq_walkLabel_smul g w t⟩
 
-/-- **Lemma 2.7(a)** (`lem:propagation`). Only the edges of the walk are consulted. -/
+/-- **Observation 2.7(a)** (`obs:propagation`). Only the edges of the walk are consulted. -/
 theorem propagation_section (T : Transport G Fiber) (x : ∀ v, Fiber v) {u v : V}
     (w : G.Walk u v) (hw : ∀ e ∈ w.edges, T.edgeMap e (x (G.source e)) = x (G.target e)) :
     T.walkMap w (x u) = x v :=
   Transport.walkMap_rel_of_forall_mem_edges (T := T) (family := x) (R := fun _ => Eq)
     (fun _ => rfl) (fun _ => Eq.trans) w (fun _ _ => congrArg _) hw
 
-/-- **Lemma 2.7(b)** (`lem:propagation`). -/
+/-- **Observation 2.7(b)** (`obs:propagation`). -/
 theorem propagation_lax [∀ v, Preorder (Fiber v)] (T : Transport G Fiber) (hT : T.IsMonotone)
     (x : ∀ v, Fiber v) {u v : V} (w : G.Walk u v)
     (hw : ∀ e ∈ w.edges, T.edgeMap e (x (G.source e)) ≤ x (G.target e)) :
@@ -192,7 +192,7 @@ theorem propagation_lax [∀ v, Preorder (Fiber v)] (T : Transport G Fiber) (hT 
   Transport.walkMap_rel_of_forall_mem_edges (T := T) (family := x) (R := fun _ a b => a ≤ b)
     (fun _ => le_rfl) (fun _ => le_trans) w (fun e _ => fun h => hT e h) hw
 
-/-- **Lemma 2.7(c)** (`lem:propagation`). -/
+/-- **Observation 2.7(c)** (`obs:propagation`). -/
 theorem propagation_oplax [∀ v, Preorder (Fiber v)] (T : Transport G Fiber)
     (hT : T.IsMonotone) (x : ∀ v, Fiber v) {u v : V} (w : G.Walk u v)
     (hw : ∀ e ∈ w.edges, x (G.target e) ≤ T.edgeMap e (x (G.source e))) :
