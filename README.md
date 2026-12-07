@@ -129,6 +129,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Additive difference constraints and cycle feasibility | [`Additive.Potentials`](Maths/Multitubes/Additive/Potentials.lean) and [`Additive.Mixed`](Maths/Multitubes/Additive/Mixed.lean) |
 | Gain-graph and voltage-graph switching and balance | [`Maths.Multitubes.Switching`](Maths/Multitubes/Switching.lean) and [`Symmetric`](Maths/Multitubes/Symmetric.lean) |
 | Frustration index and balancing deletions | [`Maths.Multitubes.Frustration`](Maths/Multitubes/Frustration.lean) |
+| Interchangeability under external round trips | [Port reachability and the two-record test](RESULTS.md#result-19) |
 | Graphs of elements, derived graphs, path lifting, and monodromy | [`Maths.Multitubes.ElementsGraph`](Maths/Multitubes/ElementsGraph.lean) |
 | Graph morphisms and isomorphisms | [`Maths.Graph.Morphism`](Maths/Graph/Morphism.lean) |
 | Parallel relational walks and closed-walk certificates for Boolean constraints | [Relational symmetry](Maths/Multitubes/RelationalSymmetry.lean) and [Boolean constraints](Maths/Multitubes/BooleanConstraints.lean) |

@@ -133,7 +133,7 @@ two-record probe.
 python3 Applications/DataMigration/algorithms/boundary_orbits_check.py --bench
 ```
 
-## Relation to earlier work and the Lean library
+## Related work
 
 Tarjan constructs path expressions by solving graph components and combining the results.
 Jade Master's open algebraic path problem treats the composition of open networks under gluing.
@@ -149,9 +149,29 @@ algebraic paths in recursive state machines of constant treewidth. The measured 
 come from the two-port experiment. [Goranci et al.](https://arxiv.org/abs/1702.01136) ·
 [Chatterjee et al.](https://arxiv.org/abs/1410.7724)
 
-Lean already identifies relational path closure with reachability along a typed walk and, for
-deterministic automaton quotients, the return orbit with the range of closed-walk holonomy.
-The external two-record test and the counting bound above have mathematical proofs and finite
-executable checks here. Their general statements have yet to be formalized in Lean.
+## Formalization
+
+The graph lemma first forgets the grouping of records into stores.
+`Maths.EdgeGraph.glue_reaches_iff` proves that a walk between surrounding vertices exists
+exactly when one can use surrounding edges and port-to-port excursions. A walk can switch
+sides any number of times. The two boundary maps can identify vertices.
+[Graph theorem](../../../Maths/Graph/BoundaryReachability.lean)
+
+For a piece given by total conversions, `Maths.Transport.boundaryReach_elementsGraph_iff`
+identifies an entry of the port relation with a typed walk carrying its input to its output.
+`Maths.Transport.boundaryReach_eq_iff_stableAfterGluing` proves the interchangeability theorem
+for every surrounding transport of total conversions and every seed at an external store.
+The distinguishing context is itself a transport with two edges.
+`Maths.Transport.stable_boundaryProbe_iff` proves that its false seed is stable exactly when
+the selected input cannot reach the selected output. These theorems allow infinite graphs
+and fibers. The equality test on an arbitrary output fiber uses classical decidability.
+[Transport theorems](../../../Maths/Multitubes/BoundaryStability.lean)
+
+Two related results identify relational path closure with reachability along a typed walk and,
+for deterministic automaton quotients, the return orbit with the range of closed-walk holonomy.
 [Relational closure](../../../Maths/Multitubes/RelationalClosure.lean) ·
 [Return orbits](../../Automata/Automata/Orbits.lean)
+
+The counting lower bound has a written proof above and an exhaustive three-record Python check.
+General Lean verification of the bound and of the Python algorithms remains open.
+[Checker](boundary_orbits_check.py)

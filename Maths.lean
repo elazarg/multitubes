@@ -13,6 +13,7 @@ public import Maths.Algebra.JoinSemidirect
 
 -- Graph and walk combinatorics
 public import Maths.Graph.EdgeGraph
+public import Maths.Graph.BoundaryReachability
 public import Maths.Graph.SymmetricWalk
 public import Maths.Graph.Hypergraph
 public import Maths.Graph.Hypergraph.JoinTree
@@ -124,6 +125,7 @@ public import Maths.Multitubes.Switching
 public import Maths.Multitubes.Symmetric
 public import Maths.Multitubes.Frustration
 public import Maths.Multitubes.ElementsGraph
+public import Maths.Multitubes.BoundaryStability
 
 -- Hypergraph constraints and multi-input transport
 public import Maths.Multitubes.HypergraphConstraints

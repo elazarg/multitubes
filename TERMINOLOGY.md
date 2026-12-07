@@ -52,6 +52,9 @@ file maps them to the canonical term and the module that develops it.
 | --- | --- | --- |
 | fiber | The type `Fiber v` carried by a vertex. *State space* may gloss it once. | fibre, carrier, value type |
 | transport | The structure `Transport G Fiber`: an edge map for every edge, read as *a transport on `G`*, like an action. As a verb, *transports a point along a walk*. | path action, operator-labelled quiver |
+| port | A named vertex through which a piece meets its surroundings. A port record is a point of its fiber. | |
+| boundary reachability | The relation on marked points given by the existence of a finite walk between them, including an empty walk. | |
+| stable seed | A fiber point that every return to its vertex brings back unchanged. | |
 | edge map | `T.edgeMap e : Fiber (source e) → Fiber (target e)`. | |
 | walk map | `T.walkMap w`, the chronological composite of the edge maps along `w`. | walk transport, return map |
 | base invariant | An arrow into the value of a diagram at a chosen base, fixed under postcomposition by the image of every endomorphism at that base. | |

@@ -85,3 +85,13 @@ can leave $d=1$ even when the minimum is arbitrarily large.
 breadth-first search returning a section or a minimum-depth pair.
 [Proofs and sharp examples](Applications/Automata/README.md#formalization) ·
 [Algorithm and checks](Applications/Automata/algorithms/)
+
+### <a id="result-19"></a>19. What external round trips can observe about a graph piece
+
+Two pieces preserve the same external round-trip stability tests in every surrounding network
+of total conversions exactly when they agree on which ordered pairs of port records are
+connected by a directed walk. One fresh two-record store with two conversions can detect any
+difference, even for infinite graphs and fibers.
+
+*Lean* for the characterization and the two-record test. *Proof + check* for the finite
+counting lower bound. [Proofs and checks](Applications/DataMigration/algorithms/boundary-orbits.md#formalization)

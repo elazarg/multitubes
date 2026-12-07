@@ -795,6 +795,14 @@ An injective return on each nonempty reachable fiber makes the root orbit a larg
 [Hartley (1928)](https://doi.org/10.1002/j.1538-7305.1928.tb01236.x) ·
 [Result 18](RESULTS.md#result-18).
 
+## External reachability under gluing
+
+Master studies the algebraic path problem for open networks under gluing. For Boolean
+reachability, a walk may traverse the same interface several times. Here the observation asks
+only whether an external seed can return changed. Two total conversions suffice to test any
+ordered pair of port records with that observation.
+[Master (2021)](https://doi.org/10.4230/LIPIcs.CALCO.2021.20) · [Result 19](RESULTS.md#result-19).
+
 ## Candidate new results
 
 A ledger of results that a literature search did not find stated elsewhere. "Unreferenced"
