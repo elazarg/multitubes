@@ -222,10 +222,21 @@ The core library includes the following theorem families.
   realization, infinite walks, zero-charge lassos, and the condensation into strongly connected
   components. Bounded potentials and walk budgets belong to the additive
   specialization.
-- **Additive potentials.** For finite edge types, potential feasibility is characterized by
-  closed-walk weights under the stated ordered-cancellation assumptions. There are circulation
-  duals, strongly connected decompositions, shortest closed-walk witnesses, quantitative defect
-  bounds, and mixed-mode closed-walk and path-closure criteria.
+- **Additive potentials.** On an arbitrary real-weighted graph, a potential above lower data
+  exists exactly when the starting value plus walk weight is bounded above at each destination.
+  The vertexwise suprema give the least such potential. With zero lower data these are the
+  ordinary incoming walk weights. One uniform bound on all walk weights characterizes a
+  potential bounded above and below. With finitely many vertices, an unrestricted real
+  potential exists exactly when the edge weights are bounded above and closed walks have
+  nonpositive weight. With finitely many edges the cycle test alone works over a linearly
+  ordered additive monoid when translations preserve order and left translations reflect it.
+  For partially ordered additive groups, binary joins suffice in place of a linear order.
+  [Potential criteria](Maths/Multitubes/Additive/Potentials.lean) ·
+  [Uniform walk budgets](Maths/Multitubes/Additive/Budget.lean) ·
+  [Infinite-graph counterexamples](Maths/Multitubes/Examples.lean).
+  The additive theory also includes circulation duals, strongly connected decompositions, shortest
+  closed-walk witnesses, quantitative defect bounds, and mixed-mode closed-walk and path-closure
+  criteria.
 - **Max-plus spectral theory.** The additive layer includes cycle means, Karp's formula, critical
   graphs, Kleene-star generators, subeigenvectors, and eigenvectors.
 - **Gain graphs.** Monoid-valued walk labels compose in path order. Switching acts through

@@ -13,9 +13,14 @@ public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Basic.Real.Basic
 
 import Mathlib.Algebra.Order.BigOperators.Group.List
+import Mathlib.Algebra.Order.Group.OrderIso
+import Mathlib.Order.Bounds.OrderIso
 import Mathlib.Basic.Finite.Prod
+import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Fintype.Order
+import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Set.Finite.List
+import Mathlib.Data.Set.Finite.Range
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
@@ -26,19 +31,19 @@ import Mathlib.Tactic.Ring
 
 A directed multigraph is represented by `Maths.EdgeGraph`, so parallel
 edges keep their identities, and its finite walks are endpoint-indexed typed
-walks.  Here every edge additionally carries a weight in an ordered additive
-commutative monoid `𝕜`, and the weight of a walk is the sum of its edge weights.
+walks. Every edge carries a weight in an additive monoid. A walk sums its edge weights
+in traversal order.
 
 A **potential** is a `𝕜`-valued function on vertices satisfying the edge
-increment inequality `φ (source e) + weight e ≤ φ (target e)`.  The central
-result is the duality between potentials and closed walks: with finitely many
-edges, a potential exists exactly when no closed walk has strictly positive
-weight.  The vertex type is arbitrary - a walk visiting pairwise distinct
-vertices traverses pairwise distinct edges, so the edge count already bounds
-every pruned walk.  The scalars are arbitrary too: the witness is a maximum over
-the finitely many walks that traverse pairwise distinct edges, so no supremum,
-and hence no completeness, is involved.  The quantitative form of the duality
-measures, for an arbitrary candidate function, how badly some edge of a positive
+increment inequality `φ (source e) + weight e ≤ φ (target e)`. On an arbitrary graph with
+real weights, a potential above given lower data exists exactly when the starting value plus
+walk weight is bounded above at each destination. The supremum at each destination gives the
+least such potential. With finitely many edges and linearly ordered weights, a potential
+exists exactly when all closed walks have nonpositive weight, provided translations preserve
+order and left translations reflect it. A walk visiting distinct vertices uses distinct edges,
+so the edge count bounds the length of every pruned walk even when the vertex type is infinite.
+The maximum is attained among the finitely many weights of edge-simple walks. The quantitative
+form of the duality measures how badly some edge of a positive
 closed walk must fail the inequality.
 
 A potential is also called a feasible node potential, a feasible price vector, a
@@ -63,6 +68,7 @@ component in question reaches the whole graph.
 
 ## Main definitions
 
+- `Maths.AdditiveTransport.incomingValues`: lower data plus the weights of arriving walks.
 - `Maths.translationTransport` - additive edge data acting by translation
 - `Maths.AdditiveTransport.IsPotential` - the edge increment inequality, a lax section of the
   translation transport
@@ -78,9 +84,23 @@ component in question reaches the whole graph.
 
 ## Main results
 
+- `Maths.AdditiveTransport.exists_potential_ge_iff_bddAbove_incomingValues` and
+  `Maths.AdditiveTransport.exists_nonnegativePotential_iff_bddAbove_incomingWeights`:
+  pointwise bounds characterize existence above prescribed or zero lower data on arbitrary
+  graphs with values in a conditionally complete lattice-ordered additive group.
+- `Maths.AdditiveTransport.isLeast_potentials_of_isGreatest_incomingValues` and
+  `Maths.AdditiveTransport.isLeast_potentials_of_isLUB_incomingValues`: attained maxima
+  or preserved suprema of arriving values give the least potential above the lower data.
+- `Maths.AdditiveTransport.sSup_incomingValues_le_iff`: the Bellman upper-bound test
+  needs boundedness only at the vertex being tested.
 - `Maths.AdditiveTransport.exists_isPotential_iff_forall_closedWalk_nonpos` - the
-  duality, for finitely many edges, an arbitrary vertex type and ordered
-  additive commutative monoid with cancellation of weights
+  duality, for finitely many edges, an arbitrary vertex type and linearly ordered
+  additive monoid with order-reflecting left translations
+- `Maths.AdditiveTransport.exists_isPotential_iff_bddAbove_edgeWeights_and_closedWalk_nonpos`:
+  for finitely many vertices, bounded edge weights and nonpositive closed walks characterize
+  existence over a conditionally complete lattice-ordered additive group.
+- `Maths.AdditiveTransport.exists_isPotential_iff_closedWalk_nonpos_of_semilatticeSup`: on finite
+  edge sets, binary joins suffice for weights in a partially ordered additive group.
 - `Maths.AdditiveTransport.walkSum_add_le_of_forall_mem_edges` and
   `Maths.AdditiveTransport.IsPotential.walkSum_add_le` - the additive-monoid
   walk propagation inequality, from the edge inequality on one walk's edges
@@ -88,8 +108,8 @@ component in question reaches the whole graph.
   walk, `maxIncomingWeight` is the greatest weight of a walk arriving at a vertex
 - `Maths.AdditiveTransport.isLeast_nonnegativePotentials` - the same envelope is
   the least nonnegative potential
-- `Maths.AdditiveTransport.maxIncomingWeight_eq_sSup` - over `ℝ` it is therefore
-  the supremum of the weights of all arriving walks
+- `Maths.AdditiveTransport.maxIncomingWeight_eq_sSup` - in a conditionally complete linear order,
+  the attained maximum equals the supremum of all arriving weights
 - `Maths.AdditiveTransport.exists_edge_defect_ge` - a closed walk of weight at
   least `γ` forces some edge to fail the inequality by at least `γ` divided by
   the length of that walk, for every candidate function
@@ -106,17 +126,16 @@ reversed graph.  `Maths.Multitubes.Additive.Budget` studies the potentials of
 bounded range, whose existence needs no finiteness of the edge type.
 
 The predicates `IsPotential` and `IsSubeigenvector` themselves need only
-addition and a comparison relation. Walk propagation uses an ordered additive
-commutative monoid `𝕜`, and cancellation is assumed only for the closed-walk
-duality.
+addition and a comparison relation. Propagation along walks needs monotonicity of right
+translations. Deleting a closed subwalk also uses monotonicity of left translations, and
+inferring a closed-walk bound from a potential uses order reflection on the left.
 Multiplication is used only in the cycle *means* of the
 quantitative and matrix sections; the duality itself is purely additive.  The
 candidate potential is a `Finset.max'` over the weights of the walks arriving
 at a vertex without repeating an edge, of which `[Finite E]` leaves only
 finitely many.  Over `ℝ` this maximum is the supremum of the weights of *all*
-arriving walks (`maxIncomingWeight_eq_sSup`), which is the shape the
-conditionally complete lattice literature states; that identification is the
-only place where completeness is used, and it is a corollary, not a step.
+arriving walks (`maxIncomingWeight_eq_sSup`), whereas on infinite graphs pointwise bounds give
+suprema in conditionally complete fibers. The finite-edge criterion uses no completeness.
 
 ## References
 
@@ -177,7 +196,6 @@ end Translation
 
 namespace AdditiveTransport
 
-variable {𝕜 : Type*} [AddCommMonoid 𝕜] [LinearOrder 𝕜] [IsOrderedAddMonoid 𝕜]
 variable {V : Type uV} {E : Type uE} {G : EdgeGraph V E}
 
 section Potential
@@ -209,23 +227,24 @@ end Potential
 
 section AddGroup
 
-variable {𝕜g : Type*} [AddCommGroup 𝕜g] [Preorder 𝕜g] [IsOrderedAddMonoid 𝕜g]
+variable {𝕜g : Type*}
 
 /-- The amount by which a candidate function fails the increment inequality at
 one edge.  Also called the reduced weight of the edge; it is the negative of the
 slack of the edge inequality.  A potential is exactly a function whose defects are all
 nonpositive. -/
-def defect (G : EdgeGraph V E) (weight : E → 𝕜g) (φ : V → 𝕜g) (e : E) : 𝕜g :=
+def defect [Add 𝕜g] [Sub 𝕜g] (G : EdgeGraph V E) (weight : E → 𝕜g) (φ : V → 𝕜g) (e : E) : 𝕜g :=
   φ (G.source e) + weight e - φ (G.target e)
 
-theorem isPotential_iff_forall_defect_nonpos (G : EdgeGraph V E) (weight : E → 𝕜g)
-    (φ : V → 𝕜g) : IsPotential G weight φ ↔ ∀ e : E, defect G weight φ e ≤ 0 := by
+/-- A potential is exactly a vertex function with nonpositive edge defects. -/
+theorem isPotential_iff_forall_defect_nonpos [AddGroup 𝕜g] [Preorder 𝕜g] [AddRightMono 𝕜g]
+    (G : EdgeGraph V E) (weight : E → 𝕜g) (φ : V → 𝕜g) :
+    IsPotential G weight φ ↔ ∀ e : E, defect G weight φ e ≤ 0 := by
   simp [isPotential_iff, defect]
 
-omit [Preorder 𝕜g] [IsOrderedAddMonoid 𝕜g] in
 /-- Telescoping along a walk: the defects of the traversed edges sum to the
 weight of the walk corrected by the endpoint values. -/
-theorem sum_defect_eq (weight : E → 𝕜g) (φ : V → 𝕜g) {start finish : V}
+theorem sum_defect_eq [AddCommGroup 𝕜g] (weight : E → 𝕜g) (φ : V → 𝕜g) {start finish : V}
     (walk : G.Walk start finish) :
     (walk.edges.map (defect G weight φ)).sum
       = walkSum weight walk + φ start - φ finish := by
@@ -241,19 +260,31 @@ end AddGroup
 
 section OrderedMonoid
 
-variable {𝕜o : Type*} [AddCommMonoid 𝕜o] [Preorder 𝕜o] [IsOrderedAddMonoid 𝕜o]
+/-- Edge inequalities along one walk bound the starting value plus the chronological walk sum. -/
+theorem add_walkSum_le_of_forall_mem_edges {A : Type*} [AddMonoid A] [Preorder A] [AddRightMono A]
+    {weight : E → A} {φ : V → A} {u v : V} (p : G.Walk u v)
+    (h : ∀ e ∈ p.edges, φ (G.source e) + weight e ≤ φ (G.target e)) :
+    φ u + walkSum weight p ≤ φ v := by
+  simpa only [walkMap_translationTransport] using
+    (translationTransport G weight).walkMap_rel_of_forall_mem_edges (family := φ)
+      (R := fun _ => (· ≤ ·)) (fun _ => le_rfl) (fun _ => le_trans) p
+      (fun e _ _ _ hxy => monotone_edgeMap_translationTransport weight e hxy) h
 
-/-- A vertex function satisfying the edge inequality of a potential on the edges of one walk
-bounds that walk after adding the value at its starting vertex: walk propagation of the lax
-section along the translation transport, needed only on the edges the walk traverses. -/
+/-- A potential bounds the starting value plus the walk sum under right-monotone addition. -/
+theorem IsPotential.add_walkSum_le {A : Type*} [AddMonoid A] [Preorder A] [AddRightMono A]
+    {weight : E → A} {φ : V → A} (hφ : IsPotential G weight φ) {u v : V} (p : G.Walk u v) :
+    φ u + walkSum weight p ≤ φ v :=
+  add_walkSum_le_of_forall_mem_edges p fun e _ => hφ e
+
+variable {𝕜o : Type*} [AddCommMonoid 𝕜o] [Preorder 𝕜o] [AddRightMono 𝕜o]
+
+/-- In a commutative monoid the starting value can also be added on the right. -/
 theorem walkSum_add_le_of_forall_mem_edges {weight : E → 𝕜o} {φ : V → 𝕜o} {start finish : V}
     (walk : G.Walk start finish)
     (hedge : ∀ e ∈ walk.edges, φ (G.source e) + weight e ≤ φ (G.target e)) :
     walkSum weight walk + φ start ≤ φ finish := by
-  have h := (translationTransport G weight).walkMap_rel_of_forall_mem_edges (family := φ)
-    (R := fun _ => (· ≤ ·)) (fun _ => le_rfl) (fun _ => le_trans) walk
-    (fun edge _ _ _ hxy => monotone_edgeMap_translationTransport weight edge hxy) hedge
-  rwa [walkMap_translationTransport, add_comm] at h
+  rw [add_comm]
+  exact add_walkSum_le_of_forall_mem_edges walk hedge
 
 /-- A potential bounds a walk after adding the value at its starting vertex: walk propagation
 of the lax section along the translation transport. -/
@@ -269,22 +300,16 @@ theorem IsPotential.walkSum_le {𝕜g : Type*} [AddCommGroup 𝕜g] [Preorder �
     walkSum weight walk ≤ φ finish - φ start :=
   le_sub_iff_add_le.2 (hφ.walkSum_add_le walk)
 
-section CancelOrder
+end OrderedMonoid
 
-variable [IsOrderedCancelAddMonoid 𝕜o]
-
-omit [IsOrderedAddMonoid 𝕜o] in
-/-- Weak duality: a potential forbids closed walks of positive weight. -/
-theorem IsPotential.closedWalk_nonpos {weight : E → 𝕜o} {φ : V → 𝕜o}
+/-- A potential forces nonpositive weight on every closed walk when left translations
+reflect the order and right translations preserve it. -/
+theorem IsPotential.closedWalk_nonpos {𝕜o : Type*} [AddMonoid 𝕜o] [Preorder 𝕜o]
+    [AddRightMono 𝕜o] [AddLeftReflectLE 𝕜o] {weight : E → 𝕜o} {φ : V → 𝕜o}
     (hφ : IsPotential G weight φ) {vertex : V} (cycle : G.Walk vertex vertex) :
     walkSum weight cycle ≤ 0 := by
-  have h := hφ.walkSum_add_le cycle
-  have h' : walkSum weight cycle + φ vertex ≤ 0 + φ vertex := by simpa using h
-  exact le_of_add_le_add_right h'
-
-end CancelOrder
-
-end OrderedMonoid
+  apply le_of_add_le_add_left (a := φ vertex)
+  simpa only [add_zero] using hφ.add_walkSum_le cycle
 
 /-! ### The duality
 
@@ -294,34 +319,174 @@ closed-subwalk extraction `Maths.EdgeGraph.Walk.exists_closedSubwalk_of_not_nodu
 - lives in `Maths.EdgeGraph`. -/
 
 /-- Weights of the finite walks arriving at a vertex. -/
-def incomingWeights (G : EdgeGraph V E) (weight : E → 𝕜) (vertex : V) : Set 𝕜 :=
+def incomingWeights {𝕜 : Type*} [AddMonoid 𝕜] (G : EdgeGraph V E) (weight : E → 𝕜)
+    (vertex : V) : Set 𝕜 :=
   {r | ∃ (start : V) (walk : G.Walk start vertex), walkSum weight walk = r}
 
-omit [LinearOrder 𝕜] in
-theorem zero_mem_incomingWeights (weight : E → 𝕜) (vertex : V) :
+/-- The empty walk has weight zero. -/
+theorem zero_mem_incomingWeights {𝕜 : Type*} [AddMonoid 𝕜] (weight : E → 𝕜) (vertex : V) :
     (0 : 𝕜) ∈ incomingWeights G weight vertex :=
   ⟨vertex, .nil, rfl⟩
 
+section WalkBounds
+
+variable {A : Type*} {weight : E → A} {lower φ : V → A}
+
+/-- Values obtained by starting at the prescribed lower data and following a walk to a vertex. -/
+def incomingValues [AddMonoid A] (G : EdgeGraph V E) (weight : E → A) (lower : V → A)
+    (v : V) : Set A :=
+  {a | ∃ (u : V) (p : G.Walk u v), lower u + walkSum weight p = a}
+
+/-- The empty walk contributes the lower datum at its endpoint. -/
+theorem lower_mem_incomingValues [AddMonoid A] (v : V) :
+    lower v ∈ incomingValues G weight lower v :=
+  ⟨v, .nil, add_zero _⟩
+
+/-- From zero lower data the arriving values are exactly the walk weights. -/
+@[simp] theorem incomingValues_zero [AddMonoid A] (G : EdgeGraph V E) (weight : E → A)
+    (v : V) : incomingValues G weight 0 v = incomingWeights G weight v := by
+  simp [incomingValues, incomingWeights]
+
+/-- Appending an edge transports each arriving value to another arriving value. -/
+theorem add_mem_incomingValues [AddMonoid A] (e : E) {a : A}
+    (ha : a ∈ incomingValues G weight lower (G.source e)) :
+    a + weight e ∈ incomingValues G weight lower (G.target e) := by
+  obtain ⟨u, p, rfl⟩ := ha
+  exact ⟨u, p.concat e, by rw [walkSum_concat, add_assoc]⟩
+
+/-- A potential above the lower data bounds every arriving value at its endpoint. -/
+theorem IsPotential.upperBounds_incomingValues [AddMonoid A] [Preorder A] [AddRightMono A]
+    (hφ : IsPotential G weight φ) (hl : lower ≤ φ) (v : V) :
+    φ v ∈ upperBounds (incomingValues G weight lower v) := by
+  rintro _ ⟨u, p, rfl⟩
+  exact (add_le_add_left (hl u) _).trans (hφ.add_walkSum_le p)
+
+/-- The arriving suprema give the least potential if translation along each edge preserves
+the particular supremum at its source. -/
+theorem isLeast_potentials_of_isLUB_image [AddMonoid A] [Preorder A] [AddRightMono A]
+    (h : ∀ v, IsLUB (incomingValues G weight lower v) (φ v))
+    (hedge : ∀ e, IsLUB ((· + weight e) '' incomingValues G weight lower (G.source e))
+      (φ (G.source e) + weight e)) :
+    IsLeast {x | lower ≤ x ∧ IsPotential G weight x} φ := by
+  refine ⟨⟨fun v => (h v).1 (lower_mem_incomingValues v), fun e => (hedge e).2 ?_⟩, ?_⟩
+  · rintro _ ⟨_, ha, rfl⟩
+    exact (h _).1 (add_mem_incomingValues e ha)
+  · rintro x ⟨hl, hx⟩ v
+    exact (h v).2 (hx.upperBounds_incomingValues hl v)
+
+/-- Attained greatest arriving values give the least potential above the lower data.
+Only right monotonicity of addition is needed. -/
+theorem isLeast_potentials_of_isGreatest_incomingValues [AddMonoid A] [Preorder A] [AddRightMono A]
+    (h : ∀ v, IsGreatest (incomingValues G weight lower v) (φ v)) :
+    IsLeast {x | lower ≤ x ∧ IsPotential G weight x} φ := by
+  apply isLeast_potentials_of_isLUB_image (fun v => (h v).isLUB)
+  intro e
+  exact ((monotone_edgeMap_translationTransport (G := G) weight e).map_isGreatest (h _)).isLUB
+
+/-- Suprema of arriving values give the least potential above the lower data when right
+translations are order isomorphisms. The suprema need only exist for these particular sets. -/
+theorem isLeast_potentials_of_isLUB_incomingValues [AddGroup A] [Preorder A] [AddRightMono A]
+    (h : ∀ v, IsLUB (incomingValues G weight lower v) (φ v)) :
+    IsLeast {x | lower ≤ x ∧ IsPotential G weight x} φ := by
+  apply isLeast_potentials_of_isLUB_image h
+  exact fun e => (OrderIso.addRight (weight e)).isLUB_image'.mpr (h _)
+
+/-- Pointwise bounded arrivals have suprema giving the least potential above the lower data. -/
+theorem isLeast_sSup_incomingValues [AddGroup A] [ConditionallyCompleteLattice A] [AddRightMono A]
+    (hb : ∀ v, BddAbove (incomingValues G weight lower v)) :
+    IsLeast {x | lower ≤ x ∧ IsPotential G weight x}
+      (fun v => sSup (incomingValues G weight lower v)) :=
+  isLeast_potentials_of_isLUB_incomingValues fun v =>
+    isLUB_csSup ⟨_, lower_mem_incomingValues v⟩ (hb v)
+
+/-- Over a conditionally complete lattice-ordered additive group, a potential above given
+lower data exists exactly when the arriving values are bounded above at each endpoint. -/
+theorem exists_potential_ge_iff_bddAbove_incomingValues [AddGroup A]
+    [ConditionallyCompleteLattice A] [AddRightMono A] :
+    (∃ φ, lower ≤ φ ∧ IsPotential G weight φ) ↔
+      ∀ v, BddAbove (incomingValues G weight lower v) := by
+  constructor
+  · rintro ⟨φ, hl, hφ⟩ v
+    exact ⟨φ v, hφ.upperBounds_incomingValues hl v⟩
+  · intro hb
+    exact ⟨_, (isLeast_sSup_incomingValues hb).1⟩
+
+/-- With unrestricted signs a potential exists exactly when some choice of starting values
+makes the arrivals bounded at every endpoint. -/
+theorem exists_potential_iff_exists_bddAbove_incomingValues [AddGroup A]
+    [ConditionallyCompleteLattice A] [AddRightMono A] :
+    (∃ φ, IsPotential G weight φ) ↔ ∃ lower : V → A,
+      ∀ v, BddAbove (incomingValues G weight lower v) := by
+  constructor
+  · rintro ⟨φ, hφ⟩
+    exact ⟨φ, exists_potential_ge_iff_bddAbove_incomingValues.mp ⟨φ, le_rfl, hφ⟩⟩
+  · rintro ⟨_, hb⟩
+    obtain ⟨φ, _, hφ⟩ := exists_potential_ge_iff_bddAbove_incomingValues.mpr hb
+    exact ⟨φ, hφ⟩
+
+/-- A nonnegative potential exists exactly when walk weights are bounded above separately
+at each endpoint. -/
+theorem exists_nonnegativePotential_iff_bddAbove_incomingWeights [AddGroup A]
+    [ConditionallyCompleteLattice A] [AddRightMono A] :
+    (∃ φ : V → A, 0 ≤ φ ∧ IsPotential G weight φ) ↔
+      ∀ v, BddAbove (incomingWeights G weight v) := by
+  simpa using exists_potential_ge_iff_bddAbove_incomingValues (G := G) (weight := weight)
+    (lower := 0)
+
+/-- A bound at the target of an edge gives a bound at its source by subtracting the weight. -/
+theorem bddAbove_incomingValues_source [AddGroup A] [Preorder A] [AddRightMono A] (e : E)
+    (hb : BddAbove (incomingValues G weight lower (G.target e))) :
+    BddAbove (incomingValues G weight lower (G.source e)) := by
+  obtain ⟨b, hb⟩ := hb
+  exact ⟨b - weight e, fun _ ha => le_sub_iff_add_le.mpr (hb (add_mem_incomingValues e ha))⟩
+
+/-- The Bellman upper-bound test at one vertex needs bounded incoming values only there. -/
+theorem sSup_incomingValues_le_iff [AddGroup A] [ConditionallyCompleteLattice A] [AddRightMono A]
+    {v : V} (hb : BddAbove (incomingValues G weight lower v)) (c : A) :
+    sSup (incomingValues G weight lower v) ≤ c ↔ lower v ≤ c ∧
+      ∀ e : E, G.target e = v →
+        sSup (incomingValues G weight lower (G.source e)) + weight e ≤ c := by
+  constructor
+  · intro h
+    refine ⟨(le_csSup hb (lower_mem_incomingValues v)).trans h, ?_⟩
+    rintro e rfl
+    apply le_sub_iff_add_le.mp
+    exact csSup_le ⟨_, lower_mem_incomingValues _⟩ fun _ ha =>
+      le_sub_iff_add_le.mpr ((le_csSup hb (add_mem_incomingValues e ha)).trans h)
+  · rintro ⟨hl, he⟩
+    apply csSup_le ⟨_, lower_mem_incomingValues _⟩
+    rintro _ ⟨u, p, rfl⟩
+    cases p with
+    | nil => simpa using hl
+    | concat e p =>
+      rw [walkSum_concat, ← add_assoc]
+      exact (add_le_add_left (le_csSup (bddAbove_incomingValues_source e hb) ⟨u, p, rfl⟩) _).trans
+        (he e rfl)
+
+end WalkBounds
+
+section EdgeSimple
+
+variable {𝕜 : Type*} [AddMonoid 𝕜]
+
 /-- Weights of the finite walks arriving at a vertex that traverse pairwise
-distinct edges.  Pruning makes this subfamily cofinal in `incomingWeights`, and
-with finitely many edges it is finite, so its maximum is attained without any
-completeness assumption on the weights. -/
+distinct edges. Nonpositive closed walks make this subfamily cofinal in `incomingWeights`.
+With finitely many edges the subfamily is finite. -/
 def nodupIncomingWeights (G : EdgeGraph V E) (weight : E → 𝕜) (vertex : V) : Set 𝕜 :=
   {r | ∃ (start : V) (walk : G.Walk start vertex),
     walk.edges.Nodup ∧ walkSum weight walk = r}
 
-omit [LinearOrder 𝕜] in
+/-- Edge-simple walks contribute ordinary incoming weights. -/
 theorem nodupIncomingWeights_subset (weight : E → 𝕜) (vertex : V) :
     nodupIncomingWeights G weight vertex ⊆ incomingWeights G weight vertex := by
   rintro r ⟨start, walk, -, rfl⟩
   exact ⟨start, walk, rfl⟩
 
-omit [LinearOrder 𝕜] in
+/-- The empty walk is edge-simple. -/
 theorem zero_mem_nodupIncomingWeights (weight : E → 𝕜) (vertex : V) :
     (0 : 𝕜) ∈ nodupIncomingWeights G weight vertex :=
   ⟨vertex, .nil, by simp, rfl⟩
 
-omit [LinearOrder 𝕜] in
 /-- With finitely many edges there are only finitely many weights of walks that
 repeat no edge, since such a walk is determined by a duplicate-free list of
 edges. -/
@@ -333,7 +498,13 @@ theorem finite_nodupIncomingWeights [Finite E] (weight : E → 𝕜) (vertex : V
   rintro r ⟨start, walk, hnd, rfl⟩
   exact ⟨walk.edges, hnd.length_le_card, rfl⟩
 
-/-- Pruning: with no closed walk of positive weight, every walk is dominated by
+end EdgeSimple
+
+section Pruning
+
+variable {𝕜 : Type*} [AddMonoid 𝕜] [Preorder 𝕜] [AddLeftMono 𝕜] [AddRightMono 𝕜]
+
+/-- When every closed walk has nonpositive weight, every walk is dominated by
 one that visits pairwise distinct vertices. -/
 theorem exists_nodup_visited_walkSum_le {weight : E → 𝕜}
     (hcyc : ∀ (vertex : V) (cycle : G.Walk vertex vertex), walkSum weight cycle ≤ 0) :
@@ -370,15 +541,78 @@ theorem exists_nodup_visited_walkSum_le {weight : E → 𝕜}
           walkSum weight walk = walkSum weight before + walkSum weight cycle
               + walkSum weight after := hweights
           _ ≤ walkSum weight before + walkSum weight after := by
-            have h := add_le_add_right (add_le_add_right this (walkSum weight before))
-                (walkSum weight after)
-            simpa [add_assoc, add_comm, add_left_comm] using h
+            apply add_le_add_left
+            simpa using add_le_add_right this (walkSum weight before)
           _ ≤ walkSum weight (before.append after) := by
             rw [walkSum_append]
+
+/-- When closed walks have nonpositive weight, edge-simple arrivals have the same
+upper bounds as all arrivals, even with infinitely many edges. -/
+theorem upperBounds_nodupIncomingWeights_eq {weight : E → 𝕜}
+    (hcyc : ∀ v (c : G.Walk v v), walkSum weight c ≤ 0) (v : V) :
+    upperBounds (nodupIncomingWeights G weight v) = upperBounds (incomingWeights G weight v) := by
+  apply Set.Subset.antisymm _ (upperBounds_mono_set (nodupIncomingWeights_subset weight v))
+  rintro b hb _ ⟨u, p, rfl⟩
+  obtain ⟨q, hq, hle⟩ := exists_nodup_visited_walkSum_le hcyc p.length p le_rfl
+  exact hle.trans (hb ⟨u, q, q.edges_nodup_of_visited_nodup hq, rfl⟩)
+
+/-- An upper bound on edge weights and a length bound on vertex-simple walks give an explicit
+bound on every walk when closed walks have nonpositive weight. -/
+theorem walkSum_le_of_bounded_simpleWalks {weight : E → 𝕜} {cap : 𝕜} {n : ℕ}
+    (hcyc : ∀ v (c : G.Walk v v), walkSum weight c ≤ 0) (hcap : ∀ e, weight e ≤ cap)
+    (hc : 0 ≤ cap)
+    (hlen : ∀ {u v} (p : G.Walk u v), p.visited.Nodup → p.length ≤ n)
+    {u v : V} (walk : G.Walk u v) : walkSum weight walk ≤ n • cap := by
+  obtain ⟨pruned, hnd, hle⟩ :=
+    exists_nodup_visited_walkSum_le hcyc walk.length walk le_rfl
+  have hsum : walkSum weight pruned ≤ pruned.length • cap := by
+    have hbound (x : 𝕜) (hx : x ∈ pruned.edges.map weight) : x ≤ cap := by
+      rw [List.mem_map] at hx
+      obtain ⟨e, _, rfl⟩ := hx
+      exact hcap e
+    have := List.sum_le_length_nsmul (pruned.edges.map weight) (cap) hbound
+    simpa [walkSum, EdgeGraph.Walk.edges_length] using this
+  exact hle.trans (hsum.trans (nsmul_le_nsmul_left hc (hlen pruned hnd)))
+
+end Pruning
+
+/-- With finitely many vertices and arbitrary edges, a potential exists exactly when the
+edge weights are bounded above and every closed walk has nonpositive weight. -/
+theorem exists_isPotential_iff_bddAbove_edgeWeights_and_closedWalk_nonpos {A : Type*}
+    [AddGroup A] [ConditionallyCompleteLattice A] [AddLeftMono A] [AddRightMono A] [Finite V]
+    (weight : E → A) : (∃ φ, IsPotential G weight φ) ↔ BddAbove (Set.range weight) ∧
+      ∀ v (c : G.Walk v v), walkSum weight c ≤ 0 := by
+  constructor
+  · rintro ⟨φ, hφ⟩
+    obtain ⟨hi, hhi⟩ := (Set.finite_range φ).bddAbove
+    obtain ⟨lo, hlo⟩ := (Set.finite_range φ).bddBelow
+    refine ⟨⟨-lo + hi, ?_⟩, fun _ c => hφ.closedWalk_nonpos c⟩
+    rintro _ ⟨e, rfl⟩
+    have h : lo + weight e ≤ hi :=
+      (add_le_add_left (hlo (Set.mem_range_self _)) _).trans
+        ((hφ e).trans (hhi (Set.mem_range_self _)))
+    simpa only [neg_add_cancel_left] using add_le_add_right h (-lo)
+  · rintro ⟨⟨cap, hcap⟩, hcyc⟩
+    cases nonempty_fintype V
+    have hb (v : V) : BddAbove (incomingWeights G weight v) := by
+      refine ⟨Fintype.card V • (cap ⊔ 0), ?_⟩
+      rintro _ ⟨u, p, rfl⟩
+      apply walkSum_le_of_bounded_simpleWalks hcyc
+        (fun e => (hcap (Set.mem_range_self e)).trans le_sup_left) le_sup_right _ p
+      intro a b q hq
+      have hlen := hq.length_le_card
+      rw [EdgeGraph.Walk.length_visited] at hlen
+      exact Nat.le_of_succ_le hlen
+    obtain ⟨φ, _, hφ⟩ := exists_nonnegativePotential_iff_bddAbove_incomingWeights.mpr hb
+    exact ⟨φ, hφ⟩
 
 section Finite
 
 variable [Finite E]
+
+section Maximum
+
+variable {𝕜 : Type*} [AddMonoid 𝕜] [LinearOrder 𝕜]
 
 /-- The canonical potential: the greatest weight of a walk arriving at a vertex
 without repeating an edge.  With no closed walk of positive weight this is also
@@ -392,7 +626,6 @@ def maxIncomingWeight (G : EdgeGraph V E) (weight : E → 𝕜) (vertex : V) : �
     ((Set.Finite.toFinset_nonempty (finite_nodupIncomingWeights (G := G) weight vertex)).2
       ⟨0, zero_mem_nodupIncomingWeights (G := G) weight vertex⟩)
 
-omit [IsOrderedAddMonoid 𝕜] in
 /-- The canonical potential is itself the weight of a walk arriving at the
 vertex without repeating an edge. -/
 theorem maxIncomingWeight_mem (weight : E → 𝕜) (vertex : V) :
@@ -400,7 +633,6 @@ theorem maxIncomingWeight_mem (weight : E → 𝕜) (vertex : V) :
   (Set.Finite.mem_toFinset (finite_nodupIncomingWeights (G := G) weight vertex)).1
     (Finset.max'_mem _ _)
 
-omit [IsOrderedAddMonoid 𝕜] in
 /-- The canonical potential dominates the weight of every walk arriving at the
 vertex without repeating an edge. -/
 theorem le_maxIncomingWeight {weight : E → 𝕜} {vertex : V} {r : 𝕜}
@@ -409,38 +641,47 @@ theorem le_maxIncomingWeight {weight : E → 𝕜} {vertex : V} {r : 𝕜}
   Finset.le_max' _ _
     ((Set.Finite.mem_toFinset (finite_nodupIncomingWeights (G := G) weight vertex)).2 hr)
 
-/-- Under the no-positive-cycle hypothesis the weights of all walks are bounded
-above by one explicit constant. -/
+end Maximum
+
+section UniformBound
+
+variable {𝕜 : Type*} [AddMonoid 𝕜] [Preorder 𝕜] [IsDirectedOrder 𝕜]
+variable [AddLeftMono 𝕜] [AddRightMono 𝕜]
+
+/-- Finite edges bound the lengths of pruned walks and the individual edge weights. -/
 theorem exists_bound_walkSum (weight : E → 𝕜)
     (hcyc : ∀ (vertex : V) (cycle : G.Walk vertex vertex), walkSum weight cycle ≤ 0) :
     ∃ bound : 𝕜, ∀ (start finish : V) (walk : G.Walk start finish),
       walkSum weight walk ≤ bound := by
   cases nonempty_fintype E
   obtain ⟨cap, hcap⟩ := Finite.exists_le weight
-  refine ⟨Fintype.card E • max cap 0, ?_⟩
-  intro start finish walk
-  obtain ⟨pruned, hnd, hle⟩ :=
-    exists_nodup_visited_walkSum_le hcyc walk.length walk le_rfl
-  refine hle.trans ?_
-  have hlen : pruned.length ≤ Fintype.card E := by
-    have hcard := (pruned.edges_nodup_of_visited_nodup hnd).length_le_card
-    rwa [EdgeGraph.Walk.edges_length] at hcard
-  have hsum : walkSum weight pruned ≤ pruned.length • max cap 0 := by
-    have hbound (x : 𝕜) (hx : x ∈ pruned.edges.map weight) : x ≤ max cap 0 := by
-      rw [List.mem_map] at hx
-      obtain ⟨e, _, rfl⟩ := hx
-      exact (hcap e).trans (le_max_left _ _)
-    have := List.sum_le_length_nsmul (pruned.edges.map weight) (max cap 0) hbound
-    simpa [walkSum, EdgeGraph.Walk.edges_length] using this
-  refine hsum.trans (nsmul_le_nsmul_left (le_max_right _ _) hlen)
+  obtain ⟨b, hb, hzero⟩ := exists_ge_ge cap 0
+  refine ⟨_, fun _ _ p => walkSum_le_of_bounded_simpleWalks hcyc
+    (fun e => (hcap e).trans hb) hzero
+    (n := Fintype.card E) (fun q hq => ?_) p⟩
+  simpa using (q.edges_nodup_of_visited_nodup hq).length_le_card
 
-theorem bddAbove_incomingWeights {weight : E → 𝕜}
-    (hcyc : ∀ (vertex : V) (cycle : G.Walk vertex vertex), walkSum weight cycle ≤ 0)
-    (vertex : V) : BddAbove (incomingWeights G weight vertex) := by
-  obtain ⟨bound, hbound⟩ := exists_bound_walkSum weight hcyc
-  refine ⟨bound, ?_⟩
-  rintro r ⟨start, walk, rfl⟩
-  exact hbound start vertex walk
+end UniformBound
+
+/-- With finitely many edges, binary joins of weights suffice for the closed-walk criterion
+in an ordered additive group. The join of the edge-simple walk weights need not be attained. -/
+theorem exists_isPotential_iff_closedWalk_nonpos_of_semilatticeSup {A : Type*}
+    [AddGroup A] [SemilatticeSup A] [AddLeftMono A] [AddRightMono A]
+    (weight : E → A) : (∃ φ, IsPotential G weight φ) ↔
+      ∀ v (c : G.Walk v v), walkSum weight c ≤ 0 := by
+  refine ⟨fun ⟨_, hφ⟩ _ c => hφ.closedWalk_nonpos c, fun hcyc => ?_⟩
+  have hex (v : V) : ∃ a, IsLUB (incomingValues G weight 0 v) a := by
+    rw [incomingValues_zero]
+    have hfin := finite_nodupIncomingWeights (G := G) weight v
+    have hne := hfin.toFinset_nonempty.mpr ⟨_, zero_mem_nodupIncomingWeights weight v⟩
+    refine ⟨hfin.toFinset.sup' hne id, ?_⟩
+    change IsLeast (upperBounds _) _
+    rw [← upperBounds_nodupIncomingWeights_eq hcyc v]
+    simpa only [IsLUB, Set.Finite.coe_toFinset] using Finset.isLUB_sup' hne
+  choose φ hφ using hex
+  exact ⟨φ, (isLeast_potentials_of_isLUB_incomingValues hφ).1.2⟩
+
+variable {𝕜 : Type*} [AddMonoid 𝕜] [LinearOrder 𝕜] [AddLeftMono 𝕜] [AddRightMono 𝕜]
 
 /-- Pruning again: with no closed walk of positive weight the canonical
 potential dominates the weight of *every* arriving walk, not only of those that
@@ -449,8 +690,10 @@ theorem walkSum_le_maxIncomingWeight {weight : E → 𝕜}
     (hcyc : ∀ (vertex : V) (cycle : G.Walk vertex vertex), walkSum weight cycle ≤ 0)
     {start finish : V} (walk : G.Walk start finish) :
     walkSum weight walk ≤ maxIncomingWeight G weight finish := by
-  obtain ⟨pruned, hnd, hle⟩ := exists_nodup_visited_walkSum_le hcyc walk.length walk le_rfl
-  exact hle.trans (le_maxIncomingWeight ⟨_, pruned, pruned.edges_nodup_of_visited_nodup hnd, rfl⟩)
+  have h : maxIncomingWeight G weight finish ∈ upperBounds (nodupIncomingWeights G weight finish) :=
+    fun _ => le_maxIncomingWeight
+  rw [upperBounds_nodupIncomingWeights_eq hcyc finish] at h
+  exact h ⟨start, walk, rfl⟩
 
 /-- With no closed walk of positive weight, the canonical potential is the
 greatest weight of a walk arriving at the vertex - the maximum over walks that
@@ -463,23 +706,19 @@ theorem isGreatest_incomingWeights {weight : E → 𝕜}
     rintro r ⟨start, walk, rfl⟩
     exact walkSum_le_maxIncomingWeight hcyc walk⟩
 
-/-- Over the reals the canonical potential is the supremum of the weights of the
-walks arriving at a vertex.  This is the only statement of the file that uses
-completeness of `ℝ`, and it is a corollary of `isGreatest_incomingWeights`,
-not a step towards the duality. -/
-theorem maxIncomingWeight_eq_sSup {weight : E → ℝ}
+/-- A finite edge set and nonpositive closed walks bound arrivals at each vertex. -/
+theorem bddAbove_incomingWeights {weight : E → 𝕜}
+    (hcyc : ∀ (vertex : V) (cycle : G.Walk vertex vertex), walkSum weight cycle ≤ 0)
+    (vertex : V) : BddAbove (incomingWeights G weight vertex) :=
+  ⟨_, (isGreatest_incomingWeights hcyc vertex).2⟩
+
+/-- In a conditionally complete linear order the attained maximum equals the supremum. -/
+theorem maxIncomingWeight_eq_sSup {A : Type*} [AddMonoid A] [ConditionallyCompleteLinearOrder A]
+    [AddLeftMono A] [AddRightMono A] {weight : E → A}
     (hcyc : ∀ (vertex : V) (cycle : G.Walk vertex vertex), walkSum weight cycle ≤ 0)
     (vertex : V) :
     maxIncomingWeight G weight vertex = sSup (incomingWeights G weight vertex) :=
   ((isGreatest_incomingWeights hcyc vertex).csSup_eq).symm
-
-theorem maxIncomingWeight_isPotential {weight : E → 𝕜}
-    (hcyc : ∀ (vertex : V) (cycle : G.Walk vertex vertex), walkSum weight cycle ≤ 0) :
-    IsPotential G weight (maxIncomingWeight G weight) := by
-  intro e
-  obtain ⟨start, walk, -, hwalk⟩ := maxIncomingWeight_mem weight (G.source e)
-  have hle := walkSum_le_maxIncomingWeight hcyc (walk.concat e)
-  rwa [walkSum_concat, hwalk] at hle
 
 /-- The incoming path closure is the least nonnegative potential.  Thus its
 maximum-over-paths description and its minimum-over-feasible-potentials
@@ -488,30 +727,23 @@ theorem isLeast_nonnegativePotentials {weight : E → 𝕜}
     (hcyc : ∀ (vertex : V) (cycle : G.Walk vertex vertex), walkSum weight cycle ≤ 0) :
     IsLeast {potential : V → 𝕜 | (0 : V → 𝕜) ≤ potential ∧ IsPotential G weight potential}
       (maxIncomingWeight G weight) := by
-  constructor
-  · exact ⟨fun vertex ↦ le_maxIncomingWeight
-      (zero_mem_nodupIncomingWeights weight vertex),
-      maxIncomingWeight_isPotential hcyc⟩
-  · rintro potential ⟨hnonnegative, hpotential⟩ vertex
-    obtain ⟨start, walk, -, hwalk⟩ := maxIncomingWeight_mem weight vertex
-    rw [← hwalk]
-    calc
-      walkSum weight walk = walkSum weight walk + 0 := (add_zero _).symm
-      _ ≤ walkSum weight walk + potential start :=
-        by
-          simpa [add_comm] using
-            add_le_add_left (hnonnegative start) (walkSum weight walk)
-      _ ≤ potential vertex := hpotential.walkSum_add_le walk
+  apply isLeast_potentials_of_isGreatest_incomingValues
+  simpa only [incomingValues_zero] using isGreatest_incomingWeights hcyc
+
+/-- Finite edges and nonpositive closed walks provide a potential by attained maxima. -/
+theorem maxIncomingWeight_isPotential {weight : E → 𝕜}
+    (hcyc : ∀ (vertex : V) (cycle : G.Walk vertex vertex), walkSum weight cycle ≤ 0) :
+    IsPotential G weight (maxIncomingWeight G weight) :=
+  (isLeast_nonnegativePotentials hcyc).1.2
 
 section CancelOrder
 
-variable [IsOrderedCancelAddMonoid 𝕜]
+variable [AddLeftReflectLE 𝕜]
 
-omit [IsOrderedAddMonoid 𝕜] in
 /-- **Tropical Farkas duality.**  Over finitely many edges a potential exists
 exactly when no closed walk has strictly positive weight; the vertex type and
-the ordered cancellative additive commutative monoid of weights are arbitrary.
-The witness in the forward direction is `maxIncomingWeight`.  This is the
+the linearly ordered additive monoid with order-reflecting left translations are arbitrary.
+The potential constructed from the cycle bounds is `maxIncomingWeight`.  This is the
 Bellman--Ford criterion and the mean-payoff feasibility criterion. -/
 theorem exists_isPotential_iff_forall_closedWalk_nonpos (weight : E → 𝕜) :
     (∃ φ : V → 𝕜, IsPotential G weight φ) ↔
@@ -559,8 +791,7 @@ end Quantitative
 
 section CancelPreorder
 
-variable {𝕜c : Type*} [AddCommMonoid 𝕜c] [Preorder 𝕜c]
-variable [IsOrderedCancelAddMonoid 𝕜c]
+variable {𝕜c : Type*} [AddMonoid 𝕜c] [Preorder 𝕜c] [AddRightMono 𝕜c] [AddLeftReflectLE 𝕜c]
 
 /-- A closed walk of strictly positive weight excludes every potential. -/
 theorem not_exists_isPotential_of_pos_closedWalk {weight : E → 𝕜c} {vertex : V}

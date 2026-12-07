@@ -23,12 +23,12 @@ The main theorem is a duality with no hypothesis on the vertex or edge type: a b
 exists exactly when the walk weights are bounded above, and then the budget is the least
 oscillation of a bounded potential.  The least value is attained by the supremum of the weights
 of the walks arriving at each vertex, which is also the least nonnegative potential.
+Pointwise upper bounds on arrivals suffice for this least-potential conclusion. The uniform
+budget controls its oscillation over all vertices.
 
-`Maths.AdditiveTransport.exists_isPotential_iff_forall_closedWalk_nonpos` characterizes the
-existence of a possibly unbounded potential by the absence of a positive closed walk, and needs
-finitely many edges; boundedness of the potential is what replaces that finiteness here.  The
-two criteria differ: a bounded potential forbids every positive closed walk, but it also
-forbids arbitrarily heavy open walks.
+With finitely many edges, nonpositive closed walks give a uniform bound on walk weights.
+With infinitely many edges, even an acyclic graph can have arbitrarily heavy walks between
+a single pair of vertices.
 
 ## Main definitions
 
@@ -43,6 +43,10 @@ forbids arbitrarily heavy open walks.
 
 ## Main results
 
+* `Maths.AdditiveTransport.isLeast_supIncomingWeight_of_bddAbove`: pointwise boundedness
+  gives the least nonnegative potential even when its range is unbounded above.
+* `Maths.AdditiveTransport.hasFiniteBudget_iff_forall_closedWalk_nonpos`: on finite edge sets,
+  nonpositive closed walks characterize a finite budget.
 * `Maths.AdditiveTransport.hasFiniteBudget_iff_exists_boundedPotential`: the budget is finite
   exactly when a bounded potential exists.
 * `Maths.AdditiveTransport.budget_eq_oscillation_supIncomingWeight` and
@@ -176,20 +180,33 @@ theorem bddAbove_incomingWeights_of_hasFiniteBudget (h : HasFiniteBudget G weigh
     (vertex : V) : BddAbove (incomingWeights G weight vertex) :=
   h.mono (incomingWeights_subset_walkWeights vertex)
 
-/-- Under a finite budget, `supIncomingWeight` is nonnegative. -/
+/-- The supremum at an endpoint is nonnegative whenever the incoming weights there are bounded. -/
+theorem supIncomingWeight_nonneg_of_bddAbove {v : V} (hb : BddAbove (incomingWeights G weight v)) :
+    0 ≤ supIncomingWeight G weight v :=
+  le_csSup hb (zero_mem_incomingWeights weight v)
+
+/-- A finite budget gives a nonnegative supremum at every endpoint. -/
 theorem supIncomingWeight_nonneg (h : HasFiniteBudget G weight) (vertex : V) :
     0 ≤ supIncomingWeight G weight vertex :=
-  le_csSup (bddAbove_incomingWeights_of_hasFiniteBudget h vertex)
-    (zero_mem_incomingWeights weight vertex)
+  supIncomingWeight_nonneg_of_bddAbove (bddAbove_incomingWeights_of_hasFiniteBudget h vertex)
 
-/-- Under a finite budget, a walk arriving at a vertex weighs at most `supIncomingWeight`
-there. -/
+/-- Bounding arrivals at the endpoint suffices to bound a walk by their supremum. -/
+theorem walkSum_le_supIncomingWeight_of_bddAbove {u v : V}
+    (hb : BddAbove (incomingWeights G weight v)) (p : G.Walk u v) :
+    walkSum weight p ≤ supIncomingWeight G weight v :=
+  le_csSup hb (walkSum_mem_incomingWeights p)
+
+/-- A finite budget bounds a walk by the supremum at its endpoint. -/
 theorem walkSum_le_supIncomingWeight (h : HasFiniteBudget G weight) {start finish : V}
     (walk : G.Walk start finish) : walkSum weight walk ≤ supIncomingWeight G weight finish :=
-  le_csSup (bddAbove_incomingWeights_of_hasFiniteBudget h finish)
-    (walkSum_mem_incomingWeights walk)
+  walkSum_le_supIncomingWeight_of_bddAbove (bddAbove_incomingWeights_of_hasFiniteBudget h _) walk
 
-/-- A nonnegative bound on every walk arriving at a vertex bounds `supIncomingWeight` there. -/
+/-- Any common upper bound on arrivals bounds their supremum. The empty walk supplies zero. -/
+theorem supIncomingWeight_le_of_forall {c : ℝ} {v : V}
+    (h : ∀ {u : V} (p : G.Walk u v), walkSum weight p ≤ c) : supIncomingWeight G weight v ≤ c :=
+  csSup_le ⟨_, zero_mem_incomingWeights weight v⟩ (by rintro _ ⟨u, p, rfl⟩; exact h p)
+
+/-- A nonnegative bound on every walk arriving at a vertex bounds its supremum there. -/
 theorem supIncomingWeight_le {c : ℝ} {finish : V} (hc : 0 ≤ c)
     (hwalk : ∀ {start : V} (walk : G.Walk start finish), walkSum weight walk ≤ c) :
     supIncomingWeight G weight finish ≤ c :=
@@ -198,7 +215,7 @@ theorem supIncomingWeight_le {c : ℝ} {finish : V} (hc : 0 ≤ c)
 /-- Under a finite budget, `supIncomingWeight` never exceeds the budget. -/
 theorem supIncomingWeight_le_budget (h : HasFiniteBudget G weight) (vertex : V) :
     supIncomingWeight G weight vertex ≤ budget G weight :=
-  supIncomingWeight_le budget_nonneg fun walk => walkSum_le_budget h walk
+  supIncomingWeight_le_of_forall fun walk => walkSum_le_budget h walk
 
 /-! ### Bounded potentials -/
 
@@ -227,21 +244,18 @@ theorem budget_le_oscillation {φ : V → ℝ} (hφ : IsBoundedPotential G weigh
 
 /-! ### The supremum of arriving weights is an optimal potential -/
 
-/-- Under a finite budget, `supIncomingWeight` obeys the edge increment inequality.  No
-maximizing walk is assumed: an arbitrary walk arriving at the source is extended by the
-edge. -/
+/-- Pointwise bounded arrivals yield the least nonnegative potential, their vertexwise supremum. -/
+theorem isLeast_supIncomingWeight_of_bddAbove (hb : ∀ v, BddAbove (incomingWeights G weight v)) :
+    IsLeast {φ : V → ℝ | 0 ≤ φ ∧ IsPotential G weight φ} (supIncomingWeight G weight) := by
+  change IsLeast _ (fun v => sSup (incomingWeights G weight v))
+  simpa only [incomingValues_zero] using
+    isLeast_sSup_incomingValues (G := G) (weight := weight) (lower := 0)
+      (by simpa only [incomingValues_zero] using hb)
+
+/-- A finite budget supplies the pointwise bounds for the supremum potential. -/
 theorem isPotential_supIncomingWeight (h : HasFiniteBudget G weight) :
-    IsPotential G weight (supIncomingWeight G weight) := by
-  refine isPotential_iff.2 fun edge => ?_
-  have hedge : weight edge ≤ supIncomingWeight G weight (G.target edge) := by
-    simpa using walkSum_le_supIncomingWeight h (EdgeGraph.Walk.singleton (G := G) edge)
-  have key : supIncomingWeight G weight (G.source edge) ≤
-      supIncomingWeight G weight (G.target edge) - weight edge := by
-    refine supIncomingWeight_le (by linarith) fun walk => ?_
-    have := walkSum_le_supIncomingWeight h (walk.concat edge)
-    rw [walkSum_concat] at this
-    linarith
-  linarith
+    IsPotential G weight (supIncomingWeight G weight) :=
+  (isLeast_supIncomingWeight_of_bddAbove (bddAbove_incomingWeights_of_hasFiniteBudget h)).1.2
 
 /-- Under a finite budget, `supIncomingWeight` is a bounded potential. -/
 theorem isBoundedPotential_supIncomingWeight (h : HasFiniteBudget G weight) :
@@ -260,11 +274,32 @@ theorem sSup_range_supIncomingWeight_le_budget (h : HasFiniteBudget G weight) :
     rintro x ⟨vertex, rfl⟩
     exact supIncomingWeight_le_budget h vertex) budget_nonneg
 
+/-- Under pointwise bounds, the least nonnegative potential has infimum zero: subtracting
+its infimum preserves the edge inequalities and leaves a nonnegative potential. -/
+theorem sInf_range_supIncomingWeight_of_bddAbove (hb : ∀ v, BddAbove (incomingWeights G weight v)) :
+    sInf (Set.range (supIncomingWeight G weight)) = 0 := by
+  rcases isEmpty_or_nonempty V with hempty | hne
+  · simp [Set.range_eq_empty, Real.sInf_empty]
+  obtain ⟨v⟩ := hne
+  let φ := supIncomingWeight G weight
+  let m := sInf (Set.range φ)
+  have h := isLeast_supIncomingWeight_of_bddAbove hb
+  have hbelow : 0 ∈ lowerBounds (Set.range φ) := by
+    rintro _ ⟨u, rfl⟩
+    exact h.1.1 u
+  have hm : ∀ u, m ≤ φ u := fun u => csInf_le ⟨0, hbelow⟩ (Set.mem_range_self u)
+  have hshift : IsPotential G weight (fun u => φ u - m) := by
+    intro e
+    have he : φ (G.source e) + weight e ≤ φ (G.target e) := h.1.2 e
+    change φ (G.source e) - m + weight e ≤ φ (G.target e) - m
+    linarith
+  have hv : φ v ≤ φ v - m := h.2 ⟨fun u => sub_nonneg.mpr (hm u), hshift⟩ v
+  exact le_antisymm (by change m ≤ 0; linarith) (le_csInf ⟨φ v, v, rfl⟩ fun _ hu => hbelow hu)
+
+/-- A finite budget makes the infimum of the arriving-weight suprema nonnegative. -/
 theorem sInf_range_supIncomingWeight_nonneg (h : HasFiniteBudget G weight) :
     0 ≤ sInf (Set.range (supIncomingWeight G weight)) :=
-  Real.le_sInf (by
-    rintro x ⟨vertex, rfl⟩
-    exact supIncomingWeight_nonneg h vertex) le_rfl
+  (sInf_range_supIncomingWeight_of_bddAbove (bddAbove_incomingWeights_of_hasFiniteBudget h)).ge
 
 /-- The oscillation of `supIncomingWeight` is at most the budget. -/
 theorem oscillation_supIncomingWeight_le_budget (h : HasFiniteBudget G weight) :
@@ -306,12 +341,8 @@ theorem sSup_range_supIncomingWeight (h : HasFiniteBudget G weight) :
 
 /-- `supIncomingWeight` has infimum zero. -/
 theorem sInf_range_supIncomingWeight (h : HasFiniteBudget G weight) :
-    sInf (Set.range (supIncomingWeight G weight)) = 0 := by
-  have hA := sSup_range_supIncomingWeight_le_budget h
-  have hB := sInf_range_supIncomingWeight_nonneg h
-  have hosc := budget_eq_oscillation_supIncomingWeight h
-  simp only [oscillation] at hosc
-  linarith
+    sInf (Set.range (supIncomingWeight G weight)) = 0 :=
+  sInf_range_supIncomingWeight_of_bddAbove (bddAbove_incomingWeights_of_hasFiniteBudget h)
 
 /-! ### Bellman characterization -/
 
@@ -319,58 +350,45 @@ theorem sInf_range_supIncomingWeight (h : HasFiniteBudget G weight) :
 needed: the potential itself bounds the weights of the walks arriving at each vertex. -/
 theorem supIncomingWeight_le_of_isPotential {φ : V → ℝ} (hnonneg : 0 ≤ φ)
     (hφ : IsPotential G weight φ) (vertex : V) : supIncomingWeight G weight vertex ≤ φ vertex :=
-  supIncomingWeight_le (hnonneg vertex) fun {start} walk => by
-    have := hφ.walkSum_add_le walk
-    have : (0 : ℝ) ≤ φ start := hnonneg start
-    linarith
+  csSup_le ⟨_, zero_mem_incomingWeights weight vertex⟩ (by
+    have h := hφ.upperBounds_incomingValues hnonneg vertex
+    rw [incomingValues_zero] at h
+    exact fun _ hx => h hx)
 
 /-- **Bellman characterization.**  Under a finite budget, `supIncomingWeight` is the least
 nonnegative potential, in the pointwise order. -/
 theorem isLeast_supIncomingWeight (h : HasFiniteBudget G weight) :
     IsLeast {φ : V → ℝ | 0 ≤ φ ∧ IsPotential G weight φ} (supIncomingWeight G weight) :=
-  ⟨⟨supIncomingWeight_nonneg h, isPotential_supIncomingWeight h⟩,
-    fun _ hφ vertex => supIncomingWeight_le_of_isPotential hφ.1 hφ.2 vertex⟩
+  isLeast_supIncomingWeight_of_bddAbove (bddAbove_incomingWeights_of_hasFiniteBudget h)
 
-/-- The local Bellman equation, in elimination form: `supIncomingWeight` at a vertex is the
-least number that is nonnegative and dominates `supIncomingWeight (source e) + weight e` for
-every edge `e` entering the vertex. -/
+/-- The finite-budget specialization of the one-vertex Bellman upper-bound test. -/
 theorem supIncomingWeight_le_iff (h : HasFiniteBudget G weight) (vertex : V) (c : ℝ) :
     supIncomingWeight G weight vertex ≤ c ↔
       0 ≤ c ∧ ∀ edge : E, G.target edge = vertex →
         supIncomingWeight G weight (G.source edge) + weight edge ≤ c := by
-  constructor
-  · intro hle
-    refine ⟨(supIncomingWeight_nonneg h vertex).trans hle, ?_⟩
-    rintro edge rfl
-    exact (isPotential_supIncomingWeight h edge).trans hle
-  · rintro ⟨hc, hedge⟩
-    refine supIncomingWeight_le hc fun walk => ?_
-    revert hedge
-    cases walk with
-    | nil => intro _; simpa using hc
-    | concat edge walk =>
-        intro hedge
-        have h1 := hedge edge rfl
-        have h2 := walkSum_le_supIncomingWeight h walk
-        rw [walkSum_concat]
-        linarith
+  have hb := bddAbove_incomingWeights_of_hasFiniteBudget h vertex
+  simpa only [incomingValues_zero, Pi.zero_apply, supIncomingWeight] using
+    sSup_incomingValues_le_iff (lower := 0) (by simpa only [incomingValues_zero] using hb) c
 
 /-! ### Positive closed walks destroy every bounded potential -/
 
 /-- A closed walk of positive weight forces an infinite budget. -/
 theorem not_hasFiniteBudget_of_positive_cycle {base : V} (cycle : G.Walk base base)
     (hcycle : 0 < walkSum weight cycle) : ¬ HasFiniteBudget G weight := by
-  intro h
-  obtain ⟨n, hn⟩ := exists_nat_gt (budget G weight / walkSum weight cycle)
-  have hle : (n : ℝ) * walkSum weight cycle ≤ budget G weight := by
-    simpa using walkSum_le_budget h (cycle.iterate n)
-  rw [div_lt_iff₀ hcycle] at hn
-  linarith
+  rintro h
+  exact hcycle.not_ge ((isPotential_supIncomingWeight h).closedWalk_nonpos cycle)
 
 /-- A closed walk of positive weight excludes bounded potentials. -/
 theorem not_exists_boundedPotential_of_positive_cycle {base : V} (cycle : G.Walk base base)
     (hcycle : 0 < walkSum weight cycle) : ¬ ∃ φ : V → ℝ, IsBoundedPotential G weight φ :=
-  fun ⟨_, hφ⟩ => not_hasFiniteBudget_of_positive_cycle cycle hcycle hφ.hasFiniteBudget
+  fun ⟨_, hφ⟩ => hcycle.not_ge (hφ.isPotential.closedWalk_nonpos cycle)
+
+/-- On a finite edge set, a finite budget is equivalent to nonpositivity of all closed walks. -/
+theorem hasFiniteBudget_iff_forall_closedWalk_nonpos [Finite E] :
+    HasFiniteBudget G weight ↔ ∀ v (c : G.Walk v v), walkSum weight c ≤ 0 := by
+  refine ⟨fun h _ c => (isPotential_supIncomingWeight h).closedWalk_nonpos c, fun h => ?_⟩
+  obtain ⟨b, hb⟩ := exists_bound_walkSum weight h
+  exact ⟨b, by rintro _ ⟨u, v, p, rfl⟩; exact hb u v p⟩
 
 /-! ### The budget as an extended nonnegative real -/
 

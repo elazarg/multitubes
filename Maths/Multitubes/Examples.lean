@@ -45,6 +45,11 @@ Exact sections.
 
 Lax and mixed sections.
 
+* `Maths.AdditiveTransport.exists_potential_and_unbounded_incomingWeights`: on an infinite
+  inward star an unrestricted potential exists while incoming weights at the center are unbounded.
+* `Maths.AdditiveTransport.exists_acyclic_not_exists_isPotential`: unbounded parallel edges
+  rule out even an unrestricted potential on a two-vertex acyclic graph.
+
 * `Maths.Transport.exists_preservesNonemptySSup_and_not_exists_isLaxSection`: an edge map
   preserving nonempty joins, a point that is a pre-fixed point of every holonomy at a vertex,
   and no lax section through it; the edge map does not preserve `⊥`.
@@ -863,5 +868,40 @@ theorem walkSum_eq_zero_of_forall_isTightAt {V E A : Type*} {G : EdgeGraph V E} 
   have hfixed := Transport.walkMap_eq_of_forall_isTightAt cycle hcycle
   rw [walkMap_translationTransport] at hfixed
   exact add_eq_left.1 hfixed
+
+namespace AdditiveTransport
+
+/-- The edges from leaf `n` to the center of an infinite star have weight `n`. The potential
+with leaf values `-n` and center value zero realizes every edge with equality. -/
+theorem exists_potential_and_unbounded_incomingWeights :
+    ∃ (G : EdgeGraph (Option ℕ) ℕ) (w : ℕ → ℝ),
+      (∃ φ, IsPotential G w φ) ∧ ¬ BddAbove (incomingWeights G w none) := by
+  let G : EdgeGraph (Option ℕ) ℕ := ⟨some, fun _ => none⟩
+  refine ⟨G, Nat.cast, ⟨fun v => v.elim 0 (fun n => -(n : ℝ)), fun e => ?_⟩, ?_⟩
+  · change -(e : ℝ) + e ≤ 0
+    simp
+  · rintro ⟨b, hb⟩
+    obtain ⟨n, hn⟩ := exists_nat_gt b
+    exact hn.not_ge (hb ⟨some n, .singleton n, by simp⟩)
+
+/-- Parallel edges of weight `n` between two distinct vertices have no nonempty closed walk
+and admit no real potential. -/
+theorem exists_acyclic_not_exists_isPotential :
+    ∃ (G : EdgeGraph Bool ℕ) (w : ℕ → ℝ),
+      (∀ v (c : G.Walk v v), c.length = 0) ∧ ¬ ∃ φ, IsPotential G w φ := by
+  let G : EdgeGraph Bool ℕ := ⟨fun _ => false, fun _ => true⟩
+  refine ⟨G, Nat.cast, fun v c => ?_, ?_⟩
+  · by_contra hn
+    obtain ⟨e, _, hstart, _⟩ :=
+      c.reverse.exists_last_edge (by simpa using Nat.pos_of_ne_zero hn)
+    obtain ⟨f, _, hend, _⟩ := c.exists_last_edge (Nat.pos_of_ne_zero hn)
+    exact Bool.false_ne_true (hstart.trans hend.symm)
+  · rintro ⟨φ, hφ⟩
+    obtain ⟨⟨b, hb⟩, _⟩ :=
+      (exists_isPotential_iff_bddAbove_edgeWeights_and_closedWalk_nonpos _).mp ⟨φ, hφ⟩
+    obtain ⟨n, hn⟩ := exists_nat_gt b
+    exact hn.not_ge (hb (Set.mem_range_self n))
+
+end AdditiveTransport
 
 end Maths
