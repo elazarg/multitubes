@@ -73,6 +73,9 @@ products of slopes.
 
 ## Main results
 
+* `Maths.Transport.isMonotone_iff_monotone_walkMap`: monotonicity on edges is equivalent to
+  monotonicity on all walks.
+
 * `Maths.Transport.walkMap_castStart` and `Maths.Transport.walkMap_castFinish` -
   endpoint reindexing commutes with transport.
 * `Maths.Transport.walkMap_append` - path composition.
@@ -223,6 +226,14 @@ variable {start finish middle finish' base : V}
 
 @[simp] theorem walkMap_singleton (edge : E) (point : Fiber (G.source edge)) :
     T.walkMap (EdgeGraph.Walk.singleton (G := G) edge) point = T.edgeMap edge point := rfl
+
+/-- An invariant preserved by the edges of one walk holds at the transported endpoint. -/
+theorem walkMap_mem_of_forall_mem_edges {P : ∀ v, Set (Fiber v)} (p : G.Walk start finish)
+    (hstep : ∀ e ∈ p.edges, Set.MapsTo (T.edgeMap e) (P (G.source e)) (P (G.target e)))
+    {x : Fiber start} (hx : x ∈ P start) : T.walkMap p x ∈ P finish := by
+  induction p with
+  | nil => exact hx
+  | concat e p ih => exact hstep e (by simp) (ih fun f hf => hstep f (by simp [hf]))
 
 /-- Retyping the start of a walk retypes its transported input. -/
 @[simp] theorem walkMap_castStart {start' : V} (walk : G.Walk start finish)
@@ -532,12 +543,23 @@ variable [∀ vertex : V, Preorder (Fiber vertex)]
 def IsMonotone (T : Transport G Fiber) : Prop :=
   ∀ edge : E, Monotone (T.edgeMap edge)
 
-/-- Transport along a walk is monotone when every edge map is. -/
-theorem IsMonotone.walkMap (hmono : T.IsMonotone) (walk : G.Walk start finish) :
-    Monotone (T.walkMap walk) := by
+/-- Monotonicity of the edges traversed by a walk makes its composite monotone. -/
+theorem monotone_walkMap_of_forall_mem_edges (walk : G.Walk start finish)
+    (hm : ∀ e ∈ walk.edges, Monotone (T.edgeMap e)) : Monotone (T.walkMap walk) := by
   induction walk with
   | nil => exact monotone_id
-  | concat edge walk ih => exact (hmono edge).comp ih
+  | concat e p ih =>
+    exact (hm e (by simp)).comp (ih fun f hf => hm f (by simp [hf]))
+
+/-- Transport along a walk is monotone when every edge map is. -/
+theorem IsMonotone.walkMap (hmono : T.IsMonotone) (walk : G.Walk start finish) :
+    Monotone (T.walkMap walk) :=
+  monotone_walkMap_of_forall_mem_edges walk fun e _ => hmono e
+
+/-- All walk maps are monotone exactly when the edge maps are monotone. -/
+theorem isMonotone_iff_monotone_walkMap :
+    T.IsMonotone ↔ ∀ (u v : V) (p : G.Walk u v), Monotone (T.walkMap p) :=
+  ⟨fun hm _ _ p => hm.walkMap p, fun h e => h _ _ (.singleton e)⟩
 
 /-- An exact section is a lax section. -/
 theorem IsSection.isLaxSection (hfamily : T.IsSection family) : T.IsLaxSection family :=
@@ -552,8 +574,8 @@ terminal vertex of every walk. -/
 theorem IsLaxSection.walkMap_le (hmono : T.IsMonotone)
     (hfamily : T.IsLaxSection family) (walk : G.Walk start finish) :
     T.walkMap walk (family start) ≤ family finish :=
-  IsSectionFor.walkMap_rel (R := fun _ => (· ≤ ·)) (fun _ => le_rfl) (fun _ => le_trans)
-    (fun edge _ _ hxy => hmono edge hxy) hfamily walk fun _ _ _ => id
+  walkMap_mem_of_forall_mem_edges (P := fun v => Set.Iic (family v)) walk
+    (fun e _ _ hx => (hmono e hx).trans (hfamily e)) le_rfl
 
 /-- A lax section marks a pre-fixed point of every closed-walk holonomy. -/
 theorem IsLaxSection.holonomy_le (hmono : T.IsMonotone)
@@ -566,10 +588,8 @@ the terminal vertex of every walk. -/
 theorem IsOplaxSection.le_walkMap (hmono : T.IsMonotone)
     (hfamily : T.IsOplaxSection family) (walk : G.Walk start finish) :
     family finish ≤ T.walkMap walk (family start) :=
-  IsSectionFor.walkMap_rel (relation := fun _ => (· ≥ ·)) (R := fun _ => (· ≥ ·))
-    (fun _ => le_rfl)
-    (fun _ _ _ _ hxy hyz => le_trans hyz hxy) (fun edge _ _ hxy => hmono edge hxy) hfamily walk
-    fun _ _ _ => id
+  walkMap_mem_of_forall_mem_edges (P := fun v => Set.Ici (family v)) walk
+    (fun e _ _ hx => (hfamily e).trans (hmono e hx)) le_rfl
 
 /-- An oplax section marks a post-fixed point of every closed-walk holonomy. -/
 theorem IsOplaxSection.le_holonomy (hmono : T.IsMonotone)
@@ -577,15 +597,22 @@ theorem IsOplaxSection.le_holonomy (hmono : T.IsMonotone)
     family base ≤ T.holonomy cycle (family base) :=
   hfamily.le_walkMap hmono cycle
 
+/-- Monotonicity of the first leg transports a pre-fixed point to the rotated closed walk. -/
+theorem holonomy_append_rotate_le_of_monotone {turn : V}
+    (first : G.Walk base turn) (second : G.Walk turn base) (hm : Monotone (T.walkMap first))
+    {point : Fiber base} (hp : T.holonomy (first.append second) point ≤ point) :
+    T.holonomy (second.append first) (T.walkMap first point) ≤ T.walkMap first point := by
+  rw [holonomy_append_rotate]
+  exact hm hp
+
 /-- With monotone edge maps, a pre-fixed point of a closed walk's holonomy is carried by the
 first leg to a pre-fixed point of the rotated walk's holonomy.  So whether a closed walk admits
 a pre-fixed point does not depend on where it starts. -/
 theorem IsMonotone.holonomy_append_rotate_le (hmono : T.IsMonotone) {turn : V}
     (first : G.Walk base turn) (second : G.Walk turn base) {point : Fiber base}
     (hprefixed : T.holonomy (first.append second) point ≤ point) :
-    T.holonomy (second.append first) (T.walkMap first point) ≤ T.walkMap first point := by
-  rw [holonomy_append_rotate]
-  exact hmono.walkMap first hprefixed
+    T.holonomy (second.append first) (T.walkMap first point) ≤ T.walkMap first point :=
+  holonomy_append_rotate_le_of_monotone first second (hmono.walkMap first) hprefixed
 
 end Ordered
 

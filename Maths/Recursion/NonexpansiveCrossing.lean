@@ -95,16 +95,22 @@ structure IsMonotoneNonexpansive (G : ℝ → ℝ) : Prop where
   /-- The map minus the identity is nonincreasing. -/
   antitone_sub : Antitone fun y => G y - y
 
+/-- The displacement is antitone exactly when every increment is at most its input increment. -/
+theorem antitone_sub_iff_apply_sub_apply_le {A : Type*} [AddCommGroup A] [Preorder A]
+    [IsOrderedAddMonoid A] {G : A → A} :
+    (Antitone fun x => G x - x) ↔ ∀ ⦃x y⦄, x ≤ y → G y - G x ≤ y - x := by
+  unfold Antitone
+  simp only [sub_le_sub_iff]
+  constructor <;> intro h x y hxy <;> simpa only [add_comm (G x) y] using h hxy
+
 namespace IsMonotoneNonexpansive
 
 variable {G H : ℝ → ℝ}
 
 /-- A monotone nonexpansive map increases by at most the increase of its input. -/
 theorem apply_sub_apply_le (hG : IsMonotoneNonexpansive G) {x y : ℝ} (hxy : x ≤ y) :
-    G y - G x ≤ y - x := by
-  have := hG.antitone_sub hxy
-  simp only at this
-  linarith
+    G y - G x ≤ y - x :=
+  antitone_sub_iff_apply_sub_apply_le.mp hG.antitone_sub hxy
 
 /-- The identity is monotone nonexpansive. -/
 theorem id : IsMonotoneNonexpansive _root_.id :=

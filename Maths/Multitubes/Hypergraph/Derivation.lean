@@ -26,6 +26,9 @@ above the lower data. Nullary hyperedges need no children.
 
 ## Main results
 
+* `Maths.HypergraphTransport.Derivation.eval_mem_of_forall_mem_edges` propagates an invariant
+  through the hyperedges of a derivation.
+
 * `Maths.HypergraphTransport.isLeast_treeClosure` gives the least solution as a supremum
   over derivation trees.
 * `Maths.HypergraphTransport.treeClosure_eq_lfp` identifies that supremum with the Bellman
@@ -56,14 +59,40 @@ def Derivation.eval {D : HypergraphTransport V E I F} (lower : ∀ v, F v) {v : 
   | .leaf v => lower v
   | .node e children => D.edgeMap e (fun i => (children i).eval lower)
 
+/-- The set of hyperedges occurring at nodes of a derivation. -/
+def Derivation.edges {D : HypergraphTransport V E I F} {v : V} : D.Derivation v → Set E
+  | .leaf _ => ∅
+  | .node e children => insert e (⋃ i, (children i).edges)
+
+/-- The vertices at the leaves of a derivation. A nullary node has no leaves. -/
+def Derivation.leaves {D : HypergraphTransport V E I F} {v : V} : D.Derivation v → Set V
+  | .leaf v => {v}
+  | .node _ children => ⋃ i, (children i).leaves
+
+/-- Leaf values and closure under the hyperedges of a tree suffice to propagate a fiberwise
+invariant. The node test concerns tuples of evaluated children. -/
+theorem Derivation.eval_mem_of_forall_mem_edges {D : HypergraphTransport V E I F}
+    {lower : ∀ v, F v} {P : ∀ v, Set (F v)} {v : V} (t : D.Derivation v)
+    (hl : ∀ u ∈ t.leaves, lower u ∈ P u)
+    (hn : ∀ e ∈ t.edges, ∀ children : (i : I e) → D.Derivation (D.source e i),
+      (∀ i, (children i).eval lower ∈ P (D.source e i)) →
+      D.edgeMap e (fun i => (children i).eval lower) ∈ P (D.target e)) :
+    t.eval lower ∈ P v := by
+  induction t with
+  | leaf v => exact hl v (Set.mem_singleton v)
+  | node e children ih =>
+    apply hn e (Set.mem_insert _ _) children
+    intro i
+    exact ih i (fun u hu => hl u (Set.mem_iUnion_of_mem i hu))
+      fun f hf => hn f (Set.mem_insert_of_mem _ (Set.mem_iUnion_of_mem i hf))
+
 /-- Every derivation is bounded by every lax section above its leaf values. -/
 theorem Derivation.eval_le {D : HypergraphTransport V E I F}
     [∀ v, Preorder (F v)] (hm : D.IsMonotone)
     {lower x : ∀ v, F v} (hl : lower ≤ x) (hx : D.IsLaxSection x) {v : V}
-    (t : D.Derivation v) : t.eval lower ≤ x v := by
-  induction t with
-  | leaf v => exact hl v
-  | node e _ ih => exact (hm e ih).trans (hx e)
+    (t : D.Derivation v) : t.eval lower ≤ x v :=
+  t.eval_mem_of_forall_mem_edges (P := fun v => Set.Iic (x v)) (fun v _ => hl v)
+    fun e _ _ ih => (hm e ih).trans (hx e)
 
 variable [∀ v, CompleteLattice (F v)]
 

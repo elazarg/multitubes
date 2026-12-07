@@ -13,6 +13,7 @@ public import Maths.Multitubes.Additive.Potentials
 public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.CompleteLatticeIntervals
+public import Mathlib.Data.Fintype.Order
 
 import Mathlib.Basic.ENNReal.Inv
 import Mathlib.Data.Fin.VecNotation
@@ -63,6 +64,11 @@ Lax and mixed sections.
   residues, and no lax section.
 
 Bellman fixed points and their generation by holonomy fixed points.
+
+* `Maths.Transport.exists_monotone_bellman_not_isMonotone`: parallel Boolean loops have monotone
+  Bellman operators for all seeds although one loop reverses the order.
+* `Maths.Transport.exists_forall_isLaxSection_leastLaxMajorant_and_no_bellman_fixedPoint`: a
+  negating Boolean loop has least lax majorants for all seeds and no Bellman fixed point at bottom.
 
 * `Maths.Transport.exists_isMonotone_and_not_exists_isLaxSection`: a loop on `ℝ` with no lax
   section, so that the max-equations have no solution.
@@ -502,6 +508,49 @@ theorem exists_isMonotone_and_not_exists_isLaxSection :
     linarith
   · have hloop : family () + 1 ≤ family () := hfamily ()
     linarith
+
+/-- On two Boolean loops a constant top contribution makes the assembled Bellman operator
+monotone even when the other loop reverses the order. -/
+theorem exists_monotone_bellman_not_isMonotone :
+    ∃ (G : EdgeGraph Unit Bool) (T : Transport G fun _ => Bool),
+      (∀ lower, Monotone (T.bellman lower)) ∧ ¬ T.IsMonotone := by
+  let G : EdgeGraph Unit Bool := ⟨fun _ => (), fun _ => ()⟩
+  let T : Transport G fun _ => Bool := ⟨fun e x => if e then true else !x⟩
+  refine ⟨G, T, ?_, ?_⟩
+  · intro lower x y _ v
+    cases v
+    have h : ⊤ ≤ T.incomingSup y () := edgeMap_le_incomingSup (T := T) y true
+    exact le_top.trans (h.trans le_sup_right)
+  · intro hm
+    exact (by decide : ¬ (true ≤ false)) (hm false (show false ≤ true by decide))
+
+/-- A single negating Boolean loop has a least lax majorant for every seed, but the Bellman
+operator with bottom seed has no fixed point. -/
+theorem exists_forall_isLaxSection_leastLaxMajorant_and_no_bellman_fixedPoint :
+    ∃ (G : EdgeGraph Unit Unit) (T : Transport G fun _ => Bool),
+      (∀ lower, T.IsLaxSection (T.leastLaxMajorant lower)) ∧ ¬ ∃ x, T.bellman ⊥ x = x := by
+  let G : EdgeGraph Unit Unit := ⟨fun _ => (), fun _ => ()⟩
+  let T : Transport G fun _ => Bool := ⟨fun _ x => !x⟩
+  have ht (x : Unit → Bool) (hx : T.IsLaxSection x) : true ≤ x () := by
+    have h : (!x ()) ≤ x () := hx ()
+    cases hval : x ()
+    · simpa only [hval, Bool.not_false] using h
+    · exact le_rfl
+  refine ⟨G, T, ?_, ?_⟩
+  · intro lower
+    have h : (⊤ : Unit → Bool) ≤ T.leastLaxMajorant lower := by
+      apply le_sInf
+      exact fun x hx _ => ht x hx.2
+    rw [top_unique h]
+    exact fun _ => le_top
+  · rintro ⟨x, hx⟩
+    have hl := ((bellman_le_iff (T := T)).1 hx.le).2
+    have h : x () = true := top_unique (ht x hl)
+    have hi : T.incomingSup x ≤ ⊥ := incomingSup_le_iff.2 fun e => by
+      change (!x ()) ≤ false
+      simp [h]
+    have hb : T.bellman ⊥ x ≤ ⊥ := sup_le le_rfl hi
+    exact (by decide : ¬ (true ≤ false)) (by simpa [hx, h] using hb ())
 
 /-- **Iteration from the lower data need not reach a solution.**  One vertex with fiber
 `[0, ∞]`, lower data `0`, and one loop sending `t < 1` to `(t + 1) / 2` and `t ≥ 1` to `2`, a

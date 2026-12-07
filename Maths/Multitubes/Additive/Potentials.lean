@@ -260,15 +260,23 @@ end AddGroup
 
 section OrderedMonoid
 
+/-- Edge inequalities propagate along a walk if translation by each traversed weight is monotone. -/
+theorem add_walkSum_le_of_monotone_on_edges {A : Type*} [AddMonoid A] [Preorder A]
+    {weight : E → A} {φ : V → A} {u v : V} (p : G.Walk u v)
+    (hm : ∀ e ∈ p.edges, Monotone (· + weight e))
+    (h : ∀ e ∈ p.edges, φ (G.source e) + weight e ≤ φ (G.target e)) :
+    φ u + walkSum weight p ≤ φ v := by
+  simpa only [Set.mem_Iic, walkMap_translationTransport] using
+    (translationTransport G weight).walkMap_mem_of_forall_mem_edges
+      (P := fun v => Set.Iic (φ v)) p (fun e he _ hx => (hm e he hx).trans (h e he))
+      (x := φ u) le_rfl
+
 /-- Edge inequalities along one walk bound the starting value plus the chronological walk sum. -/
 theorem add_walkSum_le_of_forall_mem_edges {A : Type*} [AddMonoid A] [Preorder A] [AddRightMono A]
     {weight : E → A} {φ : V → A} {u v : V} (p : G.Walk u v)
     (h : ∀ e ∈ p.edges, φ (G.source e) + weight e ≤ φ (G.target e)) :
-    φ u + walkSum weight p ≤ φ v := by
-  simpa only [walkMap_translationTransport] using
-    (translationTransport G weight).walkMap_rel_of_forall_mem_edges (family := φ)
-      (R := fun _ => (· ≤ ·)) (fun _ => le_rfl) (fun _ => le_trans) p
-      (fun e _ _ _ hxy => monotone_edgeMap_translationTransport weight e hxy) h
+    φ u + walkSum weight p ≤ φ v :=
+  add_walkSum_le_of_monotone_on_edges p (fun _ _ _ _ hxy => add_le_add_left hxy _) h
 
 /-- A potential bounds the starting value plus the walk sum under right-monotone addition. -/
 theorem IsPotential.add_walkSum_le {A : Type*} [AddMonoid A] [Preorder A] [AddRightMono A]
@@ -354,12 +362,41 @@ theorem add_mem_incomingValues [AddMonoid A] (e : E) {a : A}
   obtain ⟨u, p, rfl⟩ := ha
   exact ⟨u, p.concat e, by rw [walkSum_concat, add_assoc]⟩
 
+/-- Monotonicity of the translations by edge weights suffices for a potential to bound
+all arrivals from lower data. -/
+theorem IsPotential.upperBounds_incomingValues_of_monotone [AddMonoid A] [Preorder A]
+    (hφ : IsPotential G weight φ) (hm : ∀ e, Monotone (· + weight e)) (hl : lower ≤ φ) (v : V) :
+    φ v ∈ upperBounds (incomingValues G weight lower v) := by
+  rintro _ ⟨u, p, rfl⟩
+  simpa only [Set.mem_Iic, walkMap_translationTransport] using
+    (translationTransport G weight).walkMap_mem_of_forall_mem_edges
+      (P := fun w => Set.Iic (φ w)) p (fun e _ _ hx => (hm e hx).trans (hφ e)) (hl u)
+
 /-- A potential above the lower data bounds every arriving value at its endpoint. -/
 theorem IsPotential.upperBounds_incomingValues [AddMonoid A] [Preorder A] [AddRightMono A]
     (hφ : IsPotential G weight φ) (hl : lower ≤ φ) (v : V) :
-    φ v ∈ upperBounds (incomingValues G weight lower v) := by
-  rintro _ ⟨u, p, rfl⟩
-  exact (add_le_add_left (hl u) _).trans (hφ.add_walkSum_le p)
+    φ v ∈ upperBounds (incomingValues G weight lower v) :=
+  hφ.upperBounds_incomingValues_of_monotone (fun _ _ _ h => add_le_add_left h _) hl v
+
+/-- For monotone edge translations, the arriving suprema form the least potential above the
+lower data exactly when they satisfy the edge inequalities. -/
+theorem isLeast_potentials_iff_of_isLUB [AddMonoid A] [Preorder A]
+    (hm : ∀ e, Monotone (· + weight e)) (h : ∀ v, IsLUB (incomingValues G weight lower v) (φ v)) :
+    IsLeast {x | lower ≤ x ∧ IsPotential G weight x} φ ↔ IsPotential G weight φ := by
+  refine ⟨fun hx => hx.1.2, fun hx => ⟨⟨fun v => (h v).1 (lower_mem_incomingValues v), hx⟩, ?_⟩⟩
+  rintro x ⟨hl, hφ⟩ v
+  exact (h v).2 (hφ.upperBounds_incomingValues_of_monotone hm hl v)
+
+/-- Suprema of arrivals satisfy every edge inequality when each translation preserves the
+supremum at its source. -/
+theorem isPotential_of_isLUB_image [AddMonoid A] [Preorder A]
+    (h : ∀ v, IsLUB (incomingValues G weight lower v) (φ v))
+    (hedge : ∀ e, IsLUB ((· + weight e) '' incomingValues G weight lower (G.source e))
+      (φ (G.source e) + weight e)) : IsPotential G weight φ := by
+  intro e
+  apply (hedge e).2
+  rintro _ ⟨_, ha, rfl⟩
+  exact (h _).1 (add_mem_incomingValues e ha)
 
 /-- The arriving suprema give the least potential if translation along each edge preserves
 the particular supremum at its source. -/
@@ -367,12 +404,9 @@ theorem isLeast_potentials_of_isLUB_image [AddMonoid A] [Preorder A] [AddRightMo
     (h : ∀ v, IsLUB (incomingValues G weight lower v) (φ v))
     (hedge : ∀ e, IsLUB ((· + weight e) '' incomingValues G weight lower (G.source e))
       (φ (G.source e) + weight e)) :
-    IsLeast {x | lower ≤ x ∧ IsPotential G weight x} φ := by
-  refine ⟨⟨fun v => (h v).1 (lower_mem_incomingValues v), fun e => (hedge e).2 ?_⟩, ?_⟩
-  · rintro _ ⟨_, ha, rfl⟩
-    exact (h _).1 (add_mem_incomingValues e ha)
-  · rintro x ⟨hl, hx⟩ v
-    exact (h v).2 (hx.upperBounds_incomingValues hl v)
+    IsLeast {x | lower ≤ x ∧ IsPotential G weight x} φ :=
+  (isLeast_potentials_iff_of_isLUB (fun _ _ _ hxy => add_le_add_left hxy _) h).2
+    (isPotential_of_isLUB_image h hedge)
 
 /-- Attained greatest arriving values give the least potential above the lower data.
 Only right monotonicity of addition is needed. -/

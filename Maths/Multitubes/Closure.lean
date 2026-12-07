@@ -32,7 +32,8 @@ even when separate witnesses for individual closed walks are not.
 
 * `Maths.Transport.incomingSup` and `Maths.Transport.incomingInf`: the join and the meet of the
   values transported into each vertex.
-* `Maths.Transport.leastLaxMajorant`: the least lax section above a given lower bound.
+* `Maths.Transport.leastLaxMajorant` and `Maths.Transport.laxMajorantInfClosure`: the infimum of
+  the lax sections above lower data and its closure operator for arbitrary edge maps.
 * `Maths.Transport.leastLaxMajorantClosure`: the closure operator of the Moore family of lax
   sections.
 * `Maths.Transport.bellman` and `Maths.Transport.bellmanOrderHom`: the Bellman operator of a
@@ -43,6 +44,11 @@ even when separate witnesses for individual closed walks are not.
   a given lower bound.
 
 ## Main results
+
+* `Maths.Transport.forall_isLaxSection_leastLaxMajorant_iff`: infima of lax majorants are
+  solutions for all lower data exactly when lax sections are closed under arbitrary infima.
+* `Maths.Transport.leastLaxMajorant_eq_lfp_of_monotone`: monotonicity of the assembled Bellman
+  operator suffices for its least fixed point characterization.
 
 * `Maths.Transport.exists_bellman_eq_between_iff_of_le_incomingSup` characterizes fixed points
   between supported seeds and upper bounds.
@@ -224,6 +230,54 @@ theorem leastLaxMajorant_le {lower family : ∀ vertex, Fiber vertex} (hlower : 
     (hfamily : T.IsLaxSection family) : T.leastLaxMajorant lower ≤ family :=
   sInf_le ⟨hlower, hfamily⟩
 
+/-- Raising lower data raises the infimum of their lax majorants. -/
+theorem monotone_leastLaxMajorant : Monotone T.leastLaxMajorant := by
+  intro x y h
+  exact le_sInf fun z hz => leastLaxMajorant_le (h.trans hz.1) hz.2
+
+/-- Every lax section is fixed by the infimum of lax majorants. -/
+theorem IsLaxSection.leastLaxMajorant_eq {x : ∀ v, Fiber v} (hx : T.IsLaxSection x) :
+    T.leastLaxMajorant x = x :=
+  le_antisymm (leastLaxMajorant_le le_rfl hx) (le_leastLaxMajorant x)
+
+/-- Taking the infimum of the lax majorants twice gives the same family. -/
+@[simp] theorem leastLaxMajorant_idem (x : ∀ v, Fiber v) :
+    T.leastLaxMajorant (T.leastLaxMajorant x) = T.leastLaxMajorant x := by
+  apply le_antisymm _ (le_leastLaxMajorant _)
+  exact le_sInf fun z hz => leastLaxMajorant_le (leastLaxMajorant_le hz.1 hz.2) hz.2
+
+/-- Infima of lax majorants define a closure operator for arbitrary edge maps. -/
+def laxMajorantInfClosure (T : Transport G Fiber) : ClosureOperator (∀ v, Fiber v) where
+  toFun := T.leastLaxMajorant
+  monotone' := monotone_leastLaxMajorant
+  le_closure' := le_leastLaxMajorant
+  idempotent' := leastLaxMajorant_idem
+
+/-- Applying the infimum closure takes the infimum of the lax majorants of the input. -/
+@[simp] theorem laxMajorantInfClosure_apply (x : ∀ v, Fiber v) :
+    T.laxMajorantInfClosure x = T.leastLaxMajorant x := rfl
+
+/-- The infimum is a least lax majorant of the given data exactly when it is lax. -/
+theorem leastLaxMajorant_isLeast_iff (lower : ∀ v, Fiber v) :
+    IsLeast {x | lower ≤ x ∧ T.IsLaxSection x} (T.leastLaxMajorant lower) ↔
+      T.IsLaxSection (T.leastLaxMajorant lower) :=
+  ⟨fun h => h.1.2, fun h => ⟨⟨le_leastLaxMajorant lower, h⟩,
+    fun _ hx => leastLaxMajorant_le hx.1 hx.2⟩⟩
+
+/-- The infimum of lax majorants is lax for all lower data exactly when lax sections are
+closed under arbitrary infima. -/
+theorem forall_isLaxSection_leastLaxMajorant_iff :
+    (∀ x, T.IsLaxSection (T.leastLaxMajorant x)) ↔
+      ∀ S : Set (∀ v, Fiber v), (∀ x ∈ S, T.IsLaxSection x) → T.IsLaxSection (sInf S) := by
+  constructor
+  · intro h S hS
+    have heq : T.leastLaxMajorant (sInf S) = sInf S := by
+      exact (le_sInf fun z hz => leastLaxMajorant_le (sInf_le hz) (hS z hz)).antisymm
+        (le_leastLaxMajorant _)
+    exact heq ▸ h (sInf S)
+  · intro h x
+    exact h _ fun z hz => hz.2
+
 /-- The least lax majorant is a lax section. -/
 theorem isLaxSection_leastLaxMajorant (hmono : T.IsMonotone)
     (lower : ∀ vertex, Fiber vertex) : T.IsLaxSection (T.leastLaxMajorant lower) :=
@@ -232,8 +286,15 @@ theorem isLaxSection_leastLaxMajorant (hmono : T.IsMonotone)
 /-- Monotone edge maps admit a least lax section dominating any prescribed lower data. -/
 theorem leastLaxMajorant_isLeast (hmono : T.IsMonotone) (lower : ∀ vertex, Fiber vertex) :
     IsLeast {family | lower ≤ family ∧ T.IsLaxSection family} (T.leastLaxMajorant lower) :=
-  ⟨⟨le_leastLaxMajorant lower, isLaxSection_leastLaxMajorant hmono lower⟩,
-    fun _ hfamily => leastLaxMajorant_le hfamily.1 hfamily.2⟩
+  (leastLaxMajorant_isLeast_iff lower).2 (isLaxSection_leastLaxMajorant hmono lower)
+
+/-- If the infimum above given lower data is lax, it tests feasibility below every cap. -/
+theorem exists_isLaxSection_between_iff_of_isLaxSection_leastLaxMajorant
+    {lower : ∀ v, Fiber v} (hlax : T.IsLaxSection (T.leastLaxMajorant lower))
+    (upper : ∀ v, Fiber v) :
+    (∃ x, T.IsLaxSection x ∧ lower ≤ x ∧ x ≤ upper) ↔ T.leastLaxMajorant lower ≤ upper :=
+  ⟨fun ⟨_, hx, hl, hu⟩ => (leastLaxMajorant_le hl hx).trans hu,
+    fun hu => ⟨_, hlax, le_leastLaxMajorant lower, hu⟩⟩
 
 /-- A lax section between lower data and an upper bound exists exactly when the least lax
 majorant of the lower data lies below the upper bound. -/
@@ -241,22 +302,20 @@ theorem exists_isLaxSection_between_iff_leastLaxMajorant_le (hmono : T.IsMonoton
     (lower upper : ∀ vertex, Fiber vertex) :
     (∃ family, T.IsLaxSection family ∧ lower ≤ family ∧ family ≤ upper) ↔
       T.leastLaxMajorant lower ≤ upper :=
-  ⟨fun ⟨_, hfamily, hlower, hupper⟩ => (leastLaxMajorant_le hlower hfamily).trans hupper,
-    fun hle => ⟨_, isLaxSection_leastLaxMajorant hmono lower, le_leastLaxMajorant lower, hle⟩⟩
+  exists_isLaxSection_between_iff_of_isLaxSection_leastLaxMajorant
+    (isLaxSection_leastLaxMajorant hmono lower) upper
 
 /-- The least lax majorant as the closure operator of the Moore family of lax sections.  The
 closure-operator API supplies monotonicity, extensivity, and idempotence. -/
 def leastLaxMajorantClosure (hmono : T.IsMonotone) :
     ClosureOperator (∀ vertex : V, Fiber vertex) :=
-  ClosureOperator.ofCompletePred T.IsLaxSection fun _ => isLaxSection_sInf hmono
+  ClosureOperator.ofPred T.leastLaxMajorant T.IsLaxSection le_leastLaxMajorant
+    (isLaxSection_leastLaxMajorant hmono) fun _ _ => leastLaxMajorant_le
 
 /-- Applying the bundled closure operator computes the least lax majorant. -/
 @[simp] theorem leastLaxMajorantClosure_apply (hmono : T.IsMonotone)
     (lower : ∀ vertex : V, Fiber vertex) :
-    leastLaxMajorantClosure hmono lower = T.leastLaxMajorant lower := by
-  change (⨅ family : {family // lower ≤ family ∧ T.IsLaxSection family}, family.1) = _
-  exact (sInf_eq_iInf' {family : ∀ vertex, Fiber vertex |
-    lower ≤ family ∧ T.IsLaxSection family}).symm
+    leastLaxMajorantClosure hmono lower = T.leastLaxMajorant lower := rfl
 
 /-- A family is fixed by least-majorant closure exactly when it is a lax section. -/
 theorem leastLaxMajorant_eq_self_iff (hmono : T.IsMonotone)
@@ -291,17 +350,30 @@ theorem bellman_le_iff {lower family : ∀ vertex, Fiber vertex} :
     T.bellman lower family ≤ family ↔ lower ≤ family ∧ T.IsLaxSection family := by
   rw [bellman, sup_le_iff, isLaxSection_iff_incomingSup_le]
 
+/-- For fixed lower data, monotonicity of the Bellman operator gives the least fixed point. -/
+theorem leastLaxMajorant_eq_lfp_of_monotone {lower : ∀ v, Fiber v}
+    (hm : Monotone (T.bellman lower)) :
+    T.leastLaxMajorant lower = OrderHom.lfp ⟨T.bellman lower, hm⟩ :=
+  congrArg sInf <| Set.ext fun _ => bellman_le_iff.symm
+
+/-- The infimum of lax majorants is fixed whenever the Bellman operator for these data is
+monotone. -/
+theorem bellman_leastLaxMajorant_of_monotone {lower : ∀ v, Fiber v}
+    (hm : Monotone (T.bellman lower)) :
+    T.bellman lower (T.leastLaxMajorant lower) = T.leastLaxMajorant lower := by
+  rw [leastLaxMajorant_eq_lfp_of_monotone hm]
+  exact (⟨T.bellman lower, hm⟩ : _ →o _).map_lfp
+
 /-- **Knaster--Tarski.**  The least lax majorant is the least fixed point of the Bellman
 operator. -/
 theorem leastLaxMajorant_eq_lfp (hmono : T.IsMonotone) (lower : ∀ vertex, Fiber vertex) :
     T.leastLaxMajorant lower = OrderHom.lfp (bellmanOrderHom hmono lower) :=
-  congrArg sInf <| Set.ext fun _ => bellman_le_iff.symm
+  leastLaxMajorant_eq_lfp_of_monotone (hmono.monotone_bellman lower)
 
 /-- The least lax majorant is a fixed point of the Bellman operator. -/
 theorem bellman_leastLaxMajorant (hmono : T.IsMonotone) (lower : ∀ vertex, Fiber vertex) :
-    T.bellman lower (T.leastLaxMajorant lower) = T.leastLaxMajorant lower := by
-  rw [leastLaxMajorant_eq_lfp hmono]
-  exact (bellmanOrderHom hmono lower).map_lfp
+    T.bellman lower (T.leastLaxMajorant lower) = T.leastLaxMajorant lower :=
+  bellman_leastLaxMajorant_of_monotone (hmono.monotone_bellman lower)
 
 /-- If each seed value is supported by incoming values of the seed, closing above it
 gives a fixed point for the original lower data. -/
@@ -470,13 +542,19 @@ theorem isLaxSection_pathClosure (hsup : T.PreservesNonemptySSup)
   rw [hsigma, hsup.map_iSup]
   exact iSup_le fun walk ↦ le_iSup_of_le walk.1 <| le_iSup_of_le (walk.2.concat edge) le_rfl
 
+/-- The path closure stays below a bound if each edge preserves its lower interval. -/
+theorem pathClosure_le_of_mapsTo_Iic {lower bound : ∀ v, Fiber v} (hl : lower ≤ bound)
+    (hstep : ∀ e, Set.MapsTo (T.edgeMap e) (Set.Iic (bound (G.source e)))
+      (Set.Iic (bound (G.target e)))) : T.pathClosure lower ≤ bound :=
+  fun _ => iSup_le fun u => iSup_le fun p =>
+    walkMap_mem_of_forall_mem_edges (P := fun v => Set.Iic (bound v)) p (fun e _ => hstep e) (hl u)
+
 /-- The path closure is below every lax section that dominates the lower
 data.  Only monotonicity is needed for this half. -/
 theorem pathClosure_le_of_isLaxSection (hmono : T.IsMonotone)
     {lower family : ∀ vertex, Fiber vertex} (hlower : lower ≤ family)
     (hfamily : T.IsLaxSection family) : T.pathClosure lower ≤ family :=
-  fun _ ↦ iSup_le fun source ↦ iSup_le fun walk ↦
-    (hmono.walkMap walk (hlower source)).trans (hfamily.walkMap_le hmono walk)
+  pathClosure_le_of_mapsTo_Iic hlower fun e _ hx => (hmono e hx).trans (hfamily e)
 
 /-- **Path-closure theorem.**  For edge maps preserving nonempty suprema, the explicit join over
 all forward walks is the least lax section dominating the prescribed lower data. -/

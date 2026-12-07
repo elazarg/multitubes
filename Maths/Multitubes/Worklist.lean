@@ -30,6 +30,9 @@ asserted.
 
 ## Main results
 
+* `Maths.Transport.relaxEdge_le_iff` and `Maths.Transport.scheduledRelaxation_le_iff` test a bound
+  against the seed and the contributions actually made by the updates.
+
 * `Maths.Transport.exists_scheduledRelaxation_eq_leastLaxMajorant` - a fair scheduled relaxation
   reaches the least lax majorant under the ascending chain condition.
 * `Maths.Transport.isLaxSection_of_relaxSweep_eq` - a covering fixed sweep is a lax section.
@@ -106,18 +109,29 @@ theorem monotone_relaxEdge (edge : E) (hmono : Monotone (T.edgeMap edge)) :
       T.relaxEdge_apply_of_ne second edge hvertex]
     exact hle vertex
 
+/-- An edge update lies below a bound exactly when the old state and the new edge
+contribution both lie below it. -/
+theorem relaxEdge_le_iff {family bound : ∀ v, Fiber v} (e : E) :
+    T.relaxEdge family e ≤ bound ↔ family ≤ bound ∧
+      T.edgeMap e (family (G.source e)) ≤ bound (G.target e) := by
+  constructor
+  · intro h
+    refine ⟨(T.le_relaxEdge family e).trans h, ?_⟩
+    exact le_sup_right.trans (T.relaxEdge_target family e ▸ h (G.target e))
+  · rintro ⟨hle, he⟩ v
+    by_cases hv : v = G.target e
+    · subst v
+      rw [relaxEdge_target]
+      exact sup_le (hle _) he
+    · rw [T.relaxEdge_apply_of_ne _ _ hv]
+      exact hle v
+
 /-- Relaxation stays below any lax section that already bounds the current family. -/
 theorem relaxEdge_le_of_le {family majorant : ∀ vertex, Fiber vertex} (edge : E)
     (hmono : Monotone (T.edgeMap edge)) (hle : family ≤ majorant)
     (hmaj : T.IsLaxSection majorant) :
-    T.relaxEdge family edge ≤ majorant := by
-  intro vertex
-  by_cases hvertex : vertex = G.target edge
-  · subst vertex
-    simp only [relaxEdge_target]
-    exact sup_le (hle _) ((hmono (hle _)).trans (hmaj edge))
-  · rw [T.relaxEdge_apply_of_ne family edge hvertex]
-    exact hle vertex
+    T.relaxEdge family edge ≤ majorant :=
+  (T.relaxEdge_le_iff edge).2 ⟨hle, (hmono (hle _)).trans (hmaj edge)⟩
 
 /-- A schedule is fair when every edge is processed at arbitrarily late times. -/
 def IsFairSchedule (schedule : ℕ → Option E) : Prop :=
@@ -156,19 +170,54 @@ theorem monotone_scheduledRelaxation (schedule : ℕ → Option E)
   · exact le_rfl
   · exact T.le_relaxEdge _ _
 
+/-- A finite scheduled run lies below a bound exactly when its seed and each contribution
+actually processed before the final state do. -/
+theorem scheduledRelaxation_le_iff {schedule : ℕ → Option E} {seed bound : ∀ v, Fiber v}
+    (n : ℕ) : T.scheduledRelaxation schedule seed n ≤ bound ↔ seed ≤ bound ∧
+      ∀ k < n, ∀ e, schedule k = some e →
+        T.edgeMap e (T.scheduledRelaxation schedule seed k (G.source e)) ≤ bound (G.target e) := by
+  constructor
+  · intro h
+    have hle (k : ℕ) (hk : k ≤ n) := (T.monotone_scheduledRelaxation schedule seed hk).trans h
+    refine ⟨hle 0 (Nat.zero_le n), fun k hk e he => ?_⟩
+    have hs := hle (k + 1) hk
+    rw [scheduledRelaxation_succ, he] at hs
+    exact ((T.relaxEdge_le_iff e).1 hs).2
+  · rintro ⟨hs, hsteps⟩
+    induction n with
+    | zero => exact hs
+    | succ n ih =>
+      have hprev := ih fun k hk => hsteps k (Nat.lt_succ_of_lt hk)
+      rw [scheduledRelaxation_succ]
+      split
+      · exact hprev
+      · rename_i e he
+        exact (T.relaxEdge_le_iff e).2 ⟨hprev, hsteps n n.lt_succ_self e he⟩
+
+/-- A bound is invariant through a schedule prefix if the edges scheduled in that prefix
+send the lower interval at their source into the lower interval at their target. -/
+theorem scheduledRelaxation_le_of_mapsTo_Iic {schedule : ℕ → Option E}
+    {seed bound : ∀ v, Fiber v} (hs : seed ≤ bound) (n : ℕ)
+    (hstep : ∀ k < n, ∀ e, schedule k = some e → Set.MapsTo (T.edgeMap e)
+      (Set.Iic (bound (G.source e))) (Set.Iic (bound (G.target e)))) :
+    T.scheduledRelaxation schedule seed n ≤ bound := by
+  induction n with
+  | zero => exact hs
+  | succ n ih =>
+    have hprev := ih fun k hk => hstep k (Nat.lt_succ_of_lt hk)
+    rw [scheduledRelaxation_succ]
+    split
+    · exact hprev
+    · rename_i e he
+      exact (T.relaxEdge_le_iff e).2 ⟨hprev, hstep n n.lt_succ_self e he (hprev _)⟩
+
 /-- Every scheduled state remains below a lax majorant of the seed. -/
 theorem scheduledRelaxation_le_of_le {schedule : ℕ → Option E}
     {seed majorant : ∀ vertex, Fiber vertex} (hseed : seed ≤ majorant)
     (hmono : T.IsMonotone)
     (hmaj : T.IsLaxSection majorant) (n : ℕ) :
-    T.scheduledRelaxation schedule seed n ≤ majorant := by
-  induction n with
-  | zero => exact hseed
-  | succ n ih =>
-      rw [T.scheduledRelaxation_succ]
-      split
-      · exact ih
-      · exact T.relaxEdge_le_of_le _ (hmono _) ih hmaj
+    T.scheduledRelaxation schedule seed n ≤ majorant :=
+  T.scheduledRelaxation_le_of_mapsTo_Iic hseed n fun _ _ e _ _ hx => (hmono e hx).trans (hmaj e)
 
 /-- If a fair scheduled run is constant from one time onward, its stable value is lax. -/
 theorem isLaxSection_of_scheduledRelaxation_stable {schedule : ℕ → Option E}
@@ -247,16 +296,23 @@ theorem le_relaxSweep (edges : List E) (family : ∀ vertex, Fiber vertex) :
       rw [T.relaxSweep_cons]
       exact (T.le_relaxEdge family edge).trans (ih _)
 
+/-- A sweep preserves a bound when the listed edges preserve its lower intervals. -/
+theorem relaxSweep_le_of_mapsTo_Iic {family bound : ∀ v, Fiber v} (edges : List E)
+    (hle : family ≤ bound) (hstep : ∀ e ∈ edges, Set.MapsTo (T.edgeMap e)
+      (Set.Iic (bound (G.source e))) (Set.Iic (bound (G.target e)))) :
+    T.relaxSweep edges family ≤ bound := by
+  induction edges generalizing family with
+  | nil => exact hle
+  | cons e edges ih =>
+    exact ih ((T.relaxEdge_le_iff e).2 ⟨hle, hstep e (by simp) (hle _)⟩)
+      (fun f hf => hstep f (List.mem_cons_of_mem _ hf))
+
 /-- A sweep stays below every lax majorant that bounds its input. -/
 theorem relaxSweep_le_of_le {family majorant : ∀ vertex, Fiber vertex}
     (hmono : T.IsMonotone)
     (edges : List E) (hle : family ≤ majorant) (hmaj : T.IsLaxSection majorant) :
-    T.relaxSweep edges family ≤ majorant := by
-  induction edges generalizing family with
-  | nil => exact hle
-  | cons edge edges ih =>
-      rw [T.relaxSweep_cons]
-      exact ih (T.relaxEdge_le_of_le edge (hmono edge) hle hmaj)
+    T.relaxSweep edges family ≤ majorant :=
+  T.relaxSweep_le_of_mapsTo_Iic edges hle fun e _ _ hx => (hmono e hx).trans (hmaj e)
 
 /-- A fixed sweep over a covering edge list is a lax section. -/
 theorem isLaxSection_of_relaxSweep_eq {edges : List E}

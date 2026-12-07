@@ -284,13 +284,18 @@ The core library includes the following theorem families.
   values can hide conflicting outward routes.
   [Categorical criterion and sources](Maths/Graph/BaseInvariants.lean) ·
   [Set-valued counterexample](Maths/Multitubes/Examples.lean)
-- **Lax closure.** On complete lattices, joins over all incoming walks give an explicit least lax
-  section when edge maps preserve the required joins. For merely monotone maps, a Bellman
-  operator gives the least lax majorant as a least fixed point. Fair schedules of local edge
-  relaxations eventually reach it when the product order satisfies ACC. Repeated finite sweeps
-  have the same conclusion when each sweep list covers every edge. Filtering the path closure
-  by a natural-number walk weight gives a graded Bellman equation and a least graded lax
-  section. A set of weighted generators computes it exactly when the edge image of each
+- **Lax closure.** On complete lattices, the infimum of all lax sections above given lower
+  data defines a closure operator for arbitrary edge maps. It gives a lax section for every
+  choice of lower data exactly when lax sections are closed under arbitrary infima. Monotone
+  edge maps guarantee this. For fixed lower data, monotonicity of the assembled Bellman operator
+  makes this infimum its least fixed point. Edge maps preserving the required joins also give an
+  explicit formula as a join over walks. For monotone edge maps, fair schedules of local
+  relaxations eventually reach the least lax majorant when the product order satisfies ACC.
+  Repeated finite sweeps have the same conclusion when each sweep list covers every edge.
+  A bound on a finite run can be checked against the seed and the edge contributions actually
+  processed. [Closure](Maths/Multitubes/Closure.lean) · [Worklists](Maths/Multitubes/Worklist.lean).
+  Filtering the path closure by a natural-number walk weight gives a graded Bellman equation
+  and a least graded lax section. A set of weighted generators computes it exactly when the edge image of each
   generator lies below the join of the generators whose weight is at most its own plus the
   edge weight. This is the correctness criterion of Dijkstra-ordered greedy closure, and the
   height of the fiber bounds its number of acceptances.
