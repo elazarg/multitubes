@@ -10,6 +10,9 @@ with formal theorem anchors, transport directions, and qualifications for prospe
 The [results map](RESULTS_MAP.md) states which theorems and algorithms apply in which package,
 with their status, and the complexity line where the methods stop.
 
+The [algorithm survey](ALGORITHM_SURVEY.md) compares what existing solvers precompute, what
+information they keep at boundaries, and which workloads could test a small-graph cache.
+
 ## Specializations and applications
 
 A **specialization** adds reusable mathematical structure, such as additive weights, complete
