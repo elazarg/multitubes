@@ -32,6 +32,18 @@ def wordWalk (A : DFA α Q) (q : Q) : (w : List α) → (transitionGraph A).Walk
   | [] => .nil
   | a :: w => (Maths.EdgeGraph.Walk.singleton (q, a)).append (wordWalk A (A.step q a) w)
 
+/-- The labels of the walk obtained by reading a word recover that word. -/
+theorem letters_wordWalk (A : DFA α Q) (q : Q) (w : List α) :
+    (wordWalk A q w).edges.map Prod.snd = w := by
+  induction w generalizing q with
+  | nil => rfl
+  | cons a w ih =>
+    let edge := Maths.EdgeGraph.Walk.singleton (G := transitionGraph A) (q, a)
+    have he := Maths.EdgeGraph.Walk.edges_append edge (wordWalk A (A.step q a) w)
+    change (edge.append (wordWalk A (A.step q a) w)).edges.map Prod.snd = _
+    rw [he, List.map_append]
+    exact congrArg (a :: ·) (ih (A.step q a))
+
 /-- Reading the labels of a transition walk recovers its endpoint. -/
 theorem evalFrom_walk_letters {q r : Q} (w : (transitionGraph A).Walk q r) :
     A.evalFrom q (w.edges.map Prod.snd) = r := by

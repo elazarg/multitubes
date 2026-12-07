@@ -66,7 +66,7 @@ On a finite graph, suppose each edge carries a continuous nondecreasing map $f_e
 
 *Lean* for the bend reduction, rational feasibility, and endpoint lemmas. *Proof + check* for the breakpoint search and its call bound. Hochbaum–Naor gives the strongly polynomial bound for those calls. The reference implementation uses exact Fourier–Motzkin elimination. [Proof, implementation and checks](Applications/Networks/algorithms/piecewise-affine-feasibility.md)
 
-### <a id="result-18"></a>18. Sharp witness lengths for deterministic automaton quotients
+### <a id="result-18"></a>18. Sharp witness lengths and recovery costs for deterministic automaton quotients
 
 Choose a representative above the start of an accessible deterministic quotient with $n$ states.
 If it cannot extend to a transition-preserving choice at every state, two words end together in
@@ -75,7 +75,13 @@ $n-1$. If every quotient state can return to the start and each upper letter act
 one return word of length at most $2n-1$ witnesses failure by moving the representative. Both
 bounds are attained for every positive $n$, including the return bound with permutation letters.
 
-*Lean* for the criteria, sharp bounds and earliest conflict depth. *Proof + check* for the
+For exact recovery of the implementation state from the quotient state and an auxiliary message,
+suppose each nonempty reachable fiber admits a return word that is injective on that fiber.
+If $d$ implementation states can be reached by return words from the chosen representative,
+with $d$ finite, the minimum message length is $\lceil\log_2 d\rceil$ bits. Merging returns
+can leave $d=1$ even when the minimum is arbitrarily large.
+
+*Lean* for the criteria, sharp bounds, earliest conflict depth and exact recovery cost. *Proof + check* for the
 breadth-first search returning a section or a minimum-depth pair.
 [Proofs and sharp examples](Applications/Automata/README.md#formalization) ·
 [Algorithm and checks](Applications/Automata/algorithms/)

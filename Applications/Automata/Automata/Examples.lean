@@ -5,7 +5,7 @@ Authors: Elazar Gershuni
 -/
 module
 
-public import Automata.ReturnWords
+public import Automata.Recovery
 
 /-!
 # Sharp bounds and reset examples
@@ -17,6 +17,7 @@ word-pair bound for every positive quotient size.
 ## Main results
 
 * `Automata.Examples.reset_fixed_without_section` separates return words from word pairs.
+* `Automata.Examples.resetOn_isLeast_recoveryBits` realizes any bit budget with one root lift.
 * `Automata.Examples.counter_sharp` gives the exact obstruction lengths for finite counters.
 -/
 
@@ -24,19 +25,28 @@ word-pair bound for every positive quotient size.
 
 namespace Automata.Examples
 
-/-- Both letters toggle the quotient state. -/
-def toggle : DFA Bool Bool := ⟨fun q _ ↦ !q, false, Set.univ⟩
+/-- A two-state observation which toggles on every letter. -/
+def toggleOn (α : Type*) : DFA α Bool := ⟨fun q _ ↦ !q, false, Set.univ⟩
 
-/-- From the root each letter selects its own state. The next letter resets to the root. -/
-def reset : DFA Bool (Option Bool) :=
+/-- Alternate between the root and a state remembering the most recent letter. -/
+def resetOn (α : Type*) : DFA α (Option α) :=
   ⟨fun q a ↦ match q with
     | none => some a
     | some _ => none, none, Set.univ⟩
 
-/-- Forgetting which letter selected a nonroot state commutes with the transitions. -/
-theorem reset_projection : RespectsStep reset toggle Option.isSome := by
+/-- Forgetting the remembered letter preserves transitions on every input alphabet. -/
+theorem resetOn_projection (α : Type*) : RespectsStep (resetOn α) (toggleOn α) Option.isSome := by
   intro q a
   cases q <;> rfl
+
+/-- Both Boolean letters toggle the quotient state. -/
+def toggle : DFA Bool Bool := toggleOn Bool
+
+/-- From the root each Boolean letter selects its own state. The next letter resets. -/
+def reset : DFA Bool (Option Bool) := resetOn Bool
+
+/-- Forgetting which Boolean letter selected a nonroot state commutes with the transitions. -/
+theorem reset_projection : RespectsStep reset toggle Option.isSome := resetOn_projection Bool
 
 /-- Every return fixes the seed, although the one-letter words disagree above their target. -/
 theorem reset_fixed_without_section :
@@ -50,6 +60,46 @@ theorem reset_fixed_without_section :
   · rintro ⟨s, hs⟩
     have he := (hs.eval [false]).symm.trans (hs.eval [true])
     exact Bool.noConfusion (Option.some.inj he)
+
+/-- The return orbit consists of the root alone, for any alphabet size. -/
+theorem resetOn_returnOrbit (α : Type*) :
+    returnOrbit (toggleOn α) (resetOn α) none = {none} := by
+  ext b
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    have he := ((resetOn_projection α).evalFrom none w).trans hw
+    cases hv : (resetOn α).evalFrom none w with
+    | none => rfl
+    | some a => rw [hv] at he; contradiction
+  · rintro rfl
+    exact ⟨[], rfl, rfl⟩
+
+/-- Over the other observable state every input letter is remembered and reachable. -/
+theorem resetOn_otherFiber (α : Type*) :
+    reachableFiber (toggleOn α) (resetOn α) none true = Set.range some := by
+  ext b
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    have he := ((resetOn_projection α).evalFrom none w).trans hw
+    cases hv : (resetOn α).evalFrom none w with
+    | none => rw [hv] at he; contradiction
+    | some a => exact ⟨a, rfl⟩
+  · rintro ⟨a, rfl⟩
+    exact ⟨[a], rfl, rfl⟩
+
+/-- With a letter for each string of `m` bits, recovery needs exactly `m` bits even though the
+root orbit is a singleton. -/
+theorem resetOn_isLeast_recoveryBits (m : ℕ) :
+    IsLeast {k : ℕ | CanRecoverWith (toggleOn (Fin m → Bool)) (resetOn (Fin m → Bool)) none
+      (Fin k → Bool)} m := by
+  let α := Fin m → Bool
+  have fits (k : ℕ) : CanRecoverWith (toggleOn α) (resetOn α) none (Fin k → Bool) ↔ m ≤ k := by
+    rw [canRecoverWith_bits_iff, Bool.forall_bool]
+    change (Nat.card (returnOrbit (toggleOn α) (resetOn α) none) ≤ 2 ^ k ∧ _) ↔ _
+    rw [resetOn_returnOrbit, resetOn_otherFiber,
+      Nat.card_range_of_injective (Option.some_injective α)]
+    simp [α, Nat.pow_le_pow_iff_right, Nat.one_le_two_pow]
+  exact ⟨(fits _).2 le_rfl, fun k hk ↦ (fits k).1 hk⟩
 
 /-- The unary automaton counting letters up to a cap. It has `k + 1` states. -/
 def counter (k : ℕ) : DFA Unit (Fin (k + 1)) where

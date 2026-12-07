@@ -787,6 +787,14 @@ extremal families. [Pin, §§2.3–2.4 and 4.1](https://www.irif.fr/~jep/PDF/Aut
 [Hatcher, §1.A](https://pi.math.cornell.edu/~hatcher/AT/AT-doublepage.pdf#page=47) ·
 [Result 18](RESULTS.md#result-18).
 
+For reversible transport, the orbit of a point under closed walks is the classical monodromy
+description of reachable lifts. The directed comparison uses injections in opposite directions
+and Schröder–Bernstein. Fixed-length recovery uses Hartley's count of distinguishable states.
+An injective return on each nonempty reachable fiber makes the root orbit a largest fiber.
+[Hatcher, §1.3](https://pi.math.cornell.edu/~hatcher/AT/AT-doublepage.pdf#page=39) ·
+[Hartley (1928)](https://doi.org/10.1002/j.1538-7305.1928.tb01236.x) ·
+[Result 18](RESULTS.md#result-18).
+
 ## Candidate new results
 
 A ledger of results that a literature search did not find stated elsewhere. "Unreferenced"

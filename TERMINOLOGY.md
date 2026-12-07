@@ -42,6 +42,8 @@ file maps them to the canonical term and the module that develops it.
 | access word | A word taking the initial state to a specified state. |
 | return word | In a rooted automaton, a word taking the initial state back to itself. A return from another state is a continuation from that state to the initial state. |
 | reachable fiber | The states above a quotient state reached from a prescribed upper representative. |
+| return orbit | The hidden states reached from a seed by words that return to the initial observable state. |
+| fixed-length recovery | Decoding the hidden state exactly from the observable state and a message of a prescribed bit length, for every reachable pair. |
 | right language | The suffixes accepted from a state. After an access word this is the left quotient of the initial language by that word. |
 
 ## Transports
