@@ -87,6 +87,7 @@ graph, is described in the docstring.
 * `Maths.Paper.residues_and_paths`, `Maths.Paper.residues_and_paths_of_convex`: Theorem 5.8.
 * `Maths.Paper.residues_and_paths_maximal`: the remark after Theorem 5.8, maximal intervals.
 * `Maths.Paper.maximal_intervals_fail`: the paragraph after it, in terms of maximal intervals.
+* `Maths.Paper.maximal_intervals_fail_edges`: there, the test each maximal interval fails.
 -/
 
 @[expose] public section
@@ -817,6 +818,18 @@ theorem maximal_intervals_fail :
     Transport.exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection
   exact ⟨H, T, hm, hp, fun p hq =>
     hn ((Transport.exists_isLaxSection_iff_loopResidue_components hm).2 ⟨p, hq⟩)⟩
+
+/-- The paragraph after Theorem 5.8: in its example the residue at `v` lies in
+`(-∞, 0] ∪ [10, ∞)` and meets both; the edge from `u` carries every point of the residue at `u`
+above `(-∞, 0]`, and no point of `[10, ∞)` is carried by the edge to `z` below a point of the
+residue at `z`. -/
+theorem maximal_intervals_fail_edges :
+    ∃ (H : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport H fun _ => ℝ), T.IsMonotone ∧
+      (∀ p ∈ T.loopResidue 1, p ≤ 0 ∨ 10 ≤ p) ∧ (0 : ℝ) ∈ T.loopResidue 1 ∧
+      (10 : ℝ) ∈ T.loopResidue 1 ∧
+      (∀ a ∈ T.loopResidue 0, ∀ b : ℝ, b ≤ 0 → ¬T.edgeMap (.inr 0) a ≤ b) ∧
+      ∀ a : ℝ, 10 ≤ a → ∀ b ∈ T.loopResidue 2, ¬T.edgeMap (.inr 1) a ≤ b :=
+  Transport.exists_loopResidue_components_fail
 
 end Maths.Paper
 

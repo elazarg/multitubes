@@ -59,6 +59,8 @@ Lax and mixed sections.
   map has no lower adjoint.
 * `Maths.Transport.exists_forall_exists_holonomy_eq_and_not_exists_isLaxSection`: two increasing
   affine bijections of `ℝ` on two loops, every holonomy with a fixed point, and no lax section.
+* `Maths.Transport.exists_loopResidue_components_fail`: in that example each maximal interval of
+  the middle residue fails a one-edge test.
 * `Maths.Transport.exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection`: a path of
   three vertices of `ℝ` with a loop at each, every simple path passing its test between the loop
   residues, and no lax section.
@@ -492,6 +494,78 @@ theorem exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection :
     have h3 : x 1 ≤ x 2 := hx (.inr 1)
     have h4 : 2 * x 2 - 7 ≤ x 2 := hx (.inl 2)
     rcases min_le_iff.1 (max_le_iff.1 h2).2 with h | h <;> linarith
+
+/-- **Each maximal interval of the middle residue fails a test.**  In the example of
+`Maths.Transport.exists_forall_simplePath_loopResidue_and_not_exists_isLaxSection`, the loop
+residue at `1` lies in `(-∞, 0] ∪ [10, ∞)` and meets both parts, at `0` and at `10`.  The edge
+from `0` carries every point of the residue at `0` to at least `5`, above every point of
+`(-∞, 0]`; and no point of `[10, ∞)` lies below a point of the residue at `2`, which the edge to
+`2` would need. -/
+theorem exists_loopResidue_components_fail :
+    ∃ (G : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2)) (T : Transport G fun _ => ℝ), T.IsMonotone ∧
+      (∀ p ∈ T.loopResidue 1, p ≤ 0 ∨ 10 ≤ p) ∧ (0 : ℝ) ∈ T.loopResidue 1 ∧
+      (10 : ℝ) ∈ T.loopResidue 1 ∧
+      (∀ a ∈ T.loopResidue 0, ∀ b : ℝ, b ≤ 0 → ¬T.edgeMap (.inr 0) a ≤ b) ∧
+      ∀ a : ℝ, 10 ≤ a → ∀ b ∈ T.loopResidue 2, ¬T.edgeMap (.inr 1) a ≤ b := by
+  let G : EdgeGraph (Fin 3) (Fin 3 ⊕ Fin 2) :=
+    ⟨Sum.elim id Fin.castSucc, Sum.elim id Fin.succ⟩
+  let loop : Fin 3 → ℝ → ℝ :=
+    ![fun _ => 0, fun t => max t (min (2 * t) 10), fun t => 2 * t - 7]
+  let step : Fin 2 → ℝ → ℝ := ![fun t => t + 5, fun t => t]
+  let T : Transport G fun _ => ℝ := ⟨Sum.elim loop step⟩
+  have hm : T.IsMonotone := by
+    rintro (i | j) s t hst
+    · fin_cases i
+      · exact le_refl (0 : ℝ)
+      · change max s (min (2 * s) 10) ≤ max t (min (2 * t) 10)
+        exact max_le_max hst (min_le_min (by linarith) le_rfl)
+      · change 2 * s - 7 ≤ 2 * t - 7
+        linarith
+    · fin_cases j
+      · change s + 5 ≤ t + 5
+        linarith
+      · exact hst
+  have hinc (e : Fin 3 ⊕ Fin 2) : G.source e ≤ G.target e := by
+    rcases e with i | j
+    · exact le_rfl
+    · exact (Fin.castSucc_lt_succ (i := j)).le
+  have hwalk {s t : Fin 3} (w : G.Walk s t) : s ≤ t := by
+    induction w with
+    | nil => rfl
+    | concat e _ ih => exact ih.trans (hinc e)
+  have hres (s : Fin 3) (p : ℝ) (hp : loop s p ≤ p) : p ∈ T.loopResidue s := by
+    have key {t : Fin 3} (w : G.Walk s t) (h : s = t) : T.walkMap w p ≤ p := by
+      induction w with
+      | nil => exact le_rfl
+      | concat e w ih =>
+        have hs : G.source e = s := le_antisymm ((hinc e).trans h.ge) (hwalk w)
+        rw [walkMap_concat]
+        rcases e with i | j
+        · change i = s at hs
+          subst hs
+          exact (hm _ (ih rfl)).trans hp
+        · exact absurd (hs.trans h) (Fin.castSucc_lt_succ (i := j)).ne
+    exact fun c _ => key c rfl
+  have hloop (i : Fin 3) (p : ℝ) (hp : p ∈ T.loopResidue i) : loop i p ≤ p := by
+    let c : G.Walk i i := .concat (Sum.inl i : Fin 3 ⊕ Fin 2) .nil
+    have hc : c.IsSimpleCycle :=
+      EdgeGraph.Walk.isSimpleCycle_of_sources_nodup c Nat.one_pos (List.nodup_singleton _)
+    have h := hp c hc
+    exact h
+  refine ⟨G, T, hm, fun p hp => ?_, hres 1 0 ?_, hres 1 10 ?_, fun a ha b hb h => ?_,
+    fun a ha b hb h => ?_⟩
+  · have h2 : max p (min (2 * p) 10) ≤ p := hloop 1 p hp
+    rcases min_le_iff.1 (max_le_iff.1 h2).2 with h | h
+    · left; linarith
+    · right; linarith
+  · norm_num [loop]
+  · norm_num [loop]
+  · have h0 : (0 : ℝ) ≤ a := hloop 0 a ha
+    change a + 5 ≤ b at h
+    linarith
+  · have h2 : 2 * b - 7 ≤ b := hloop 2 b hb
+    change a ≤ b at h
+    linarith
 
 /-! ### Holonomy generation -/
 
