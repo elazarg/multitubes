@@ -86,6 +86,7 @@ graph, is described in the docstring.
 * `Maths.Paper.residues_and_paths_maximal`: the remark after Theorem 5.3, maximal intervals.
 * `Maths.Paper.maximal_intervals_fail`: the paragraph after it, in terms of maximal intervals.
 * `Maths.Paper.maximal_intervals_fail_edges`: there, the test each maximal interval fails.
+* `Maths.Paper.all_or_none`: Corollary 5.4.
 * `Maths.Paper.holonomy_generation`: Theorem 6.2.
 * `Maths.Paper.uniqueness`: Corollary 6.3.
 -/
@@ -627,6 +628,18 @@ theorem maximal_intervals_fail_edges :
       (∀ a ∈ T.loopResidue 0, ∀ b : ℝ, b ≤ 0 → ¬T.edgeMap (.inr 0) a ≤ b) ∧
       ∀ a : ℝ, 10 ≤ a → ∀ b ∈ T.loopResidue 2, ¬T.edgeMap (.inr 1) a ≤ b :=
   Transport.exists_loopResidue_components_fail
+
+/-- **Corollary 5.4** (`cor:all-or-none`), all or none. Let `T` be monotone, with nonempty chains
+as fibers, on finitely many edges, and let the holonomy of every cycle pre-fix every point or
+none. Then `T` has a lax section exactly when the holonomy of every cycle has a pre-fixed
+point. -/
+theorem all_or_none [∀ v, LinearOrder (Fiber v)] [∀ v, Nonempty (Fiber v)] [Finite E]
+    (T : Transport G Fiber) (hT : T.IsMonotone)
+    (h : ∀ v (c : G.Walk v v), c.IsSimpleCycle →
+      (∀ a, T.holonomy c a ≤ a) ∨ ∀ a, ¬T.holonomy c a ≤ a) :
+    (∃ x, T.IsLaxSection x) ↔
+      ∀ v (c : G.Walk v v), c.IsSimpleCycle → ∃ a, T.holonomy c a ≤ a :=
+  Transport.exists_isLaxSection_iff_cyclewise hT h
 
 /-! ## §6 Holonomy generation -/
 

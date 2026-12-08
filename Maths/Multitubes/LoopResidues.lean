@@ -33,6 +33,8 @@ transported values gives one lax section. This uses neither endpoints nor contin
 * `Maths.Transport.exists_isLaxSection_iff_exists_ordConnected_subset`: feasibility is
   equivalent to compatibility, along every simple path, of one order-connected subset of the loop
   residue per vertex.
+* `Maths.Transport.exists_isLaxSection_iff_cyclewise`: when every simple-cycle holonomy pre-fixes
+  every point or none, each simple cycle may be tested alone.
 
 ## References
 
@@ -133,5 +135,24 @@ theorem exists_isLaxSection_iff_exists_ordConnected_subset [Finite E] (hm : T.Is
     obtain ⟨x, hx, _⟩ := (exists_isLaxSection_mem_iff_simplePaths hm D (fun v => (hD v).1)
       (fun v => (hD v).2)).2 hp
     exact ⟨x, hx⟩
+
+/-- **Cyclewise test.** Suppose the holonomy of every simple cycle pre-fixes every point of its
+fiber or none, as a translation of a linearly ordered group does. On nonempty chains and
+finitely many edges, a monotone transport then has a lax section if and only if the holonomy of
+every simple cycle has a pre-fixed point of its own: each cycle may be tested alone. -/
+theorem exists_isLaxSection_iff_cyclewise [Finite E] [∀ v, Nonempty (F v)] (hm : T.IsMonotone)
+    (h : ∀ v (c : G.Walk v v), c.IsSimpleCycle →
+      (∀ a, T.holonomy c a ≤ a) ∨ ∀ a, ¬T.holonomy c a ≤ a) :
+    (∃ x, T.IsLaxSection x) ↔
+      ∀ v (c : G.Walk v v), c.IsSimpleCycle → ∃ a, T.holonomy c a ≤ a := by
+  constructor
+  · rintro ⟨x, hx⟩ v c _
+    exact ⟨x v, hx.walkMap_le hm c⟩
+  · intro hc
+    refine (exists_isLaxSection_iff_exists_ordConnected_subset hm).2
+      ⟨fun _ => Set.univ, fun v => ⟨Set.ordConnected_univ, fun a _ c hs => ?_⟩,
+        fun u v w _ => ⟨Classical.arbitrary _, trivial, _, trivial, le_rfl⟩⟩
+    obtain ⟨b, hb⟩ := hc v c hs
+    exact ((h v c hs).resolve_right fun hn => hn b hb) a
 
 end Maths.Transport
