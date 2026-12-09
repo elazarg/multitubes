@@ -98,6 +98,7 @@ public import Maths.Multitubes.BoundedHolonomy
 public import Maths.Multitubes.HolonomyGeneration
 public import Maths.Multitubes.PrescribedCycles
 public import Maths.Multitubes.JointSupport
+public import Maths.Multitubes.SimpleCycleSeeds
 public import Maths.Multitubes.LoopResidues
 public import Maths.Multitubes.ConvexLoopResidues
 public import Maths.Multitubes.BackwardRelaxation

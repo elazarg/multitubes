@@ -20,6 +20,9 @@ many simple paths when the edge set is finite, even with infinitely many isolate
 * `Maths.EdgeGraph.Walk.nodup_concat_or_simpleCycle`: decomposition of a one-edge extension.
 * `Maths.EdgeGraph.Walk.finite_simplePathsFrom` and `Maths.EdgeGraph.Walk.finite_simplePathsTo`:
   finiteness with one endpoint free.
+* `Maths.EdgeGraph.Walk.exists_isSimpleCycle_same_base`: pruning a nonempty closed walk to a
+  simple cycle at its base.
+* `Maths.EdgeGraph.Walk.finite_simpleCyclesAt`: finitely many simple cycles at each base.
 -/
 
 @[expose] public section
@@ -84,6 +87,27 @@ theorem nodup_concat_or_simpleCycle (e : E) (w : G.Walk u (G.source e)) (hw : w.
     rintro a ha b hb rfl
     exact hm ((List.mem_singleton.mp hb) ▸ ha)
 
+/-- Every nonempty closed walk contains the edges of a simple cycle at the same base. -/
+theorem exists_isSimpleCycle_same_base (w : G.Walk u u) (hp : 0 < w.length) :
+    ∃ c : G.Walk u u, c.IsSimpleCycle ∧ c.edges ⊆ w.edges := by
+  obtain ⟨e, before, rfl, he⟩ := w.exists_last_edge hp
+  obtain ⟨p, hn, hsub⟩ := before.exists_visited_nodup_subset
+  refine ⟨p.concat e, isSimpleCycle_of_sources_nodup _ (by simp) ?_, ?_⟩
+  · simpa [visited_eq_sources] using hn
+  · rw [edges_concat, he]
+    simp only [List.subset_def, List.mem_append, List.mem_singleton] at *
+    exact fun h => h.imp (fun hmem => hsub hmem) id
+
+/-- A vertex predicate met by every simple cycle using admissible edges is met by every
+nonempty closed walk using admissible edges. -/
+theorem meets_of_forall_isSimpleCycle {P : E → Prop} {Q : V → Prop}
+    (hit : ∀ b (c : G.Walk b b), c.IsSimpleCycle → (∀ e ∈ c.edges, P e) →
+      ∃ e ∈ c.edges, Q (G.target e)) (b : V) (w : G.Walk b b) (hp : 0 < w.length)
+    (hw : ∀ e ∈ w.edges, P e) : ∃ e ∈ w.edges, Q (G.target e) := by
+  obtain ⟨c, hc, hsub⟩ := w.exists_isSimpleCycle_same_base hp
+  obtain ⟨e, he, h⟩ := hit b c hc fun e he => hw e (hsub he)
+  exact ⟨e, hsub he, h⟩
+
 private theorem finite_encoding [Finite E] {α : Type*} (encode : α → List E)
     (hi : Function.Injective encode) (hn : ∀ x, (encode x).Nodup) : Finite α := by
   let := Fintype.ofFinite E
@@ -111,5 +135,14 @@ instance finite_simplePathsTo [Finite E] (v : V) :
   obtain ⟨rfl, _⟩ := heq_of_edges_eq a.reverse b.reverse (by simp [h])
   cases Walk.ext h
   rfl
+
+/-- Only finitely many simple cycles are based at a fixed vertex of a finite-edge graph. -/
+instance finite_simpleCyclesAt [Finite E] (u : V) :
+    Finite {c : G.Walk u u // c.IsSimpleCycle} := by
+  apply finite_encoding (fun c => c.val.edges) (fun _ _ h => Subtype.ext (Walk.ext h))
+  intro c
+  have hn := c.property.visited_dropLast_nodup
+  rw [visited_eq_sources, List.dropLast_concat] at hn
+  exact hn.of_map _
 
 end Maths.EdgeGraph.Walk
