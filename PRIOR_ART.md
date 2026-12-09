@@ -328,6 +328,15 @@ algorithmic and proves none.
   monotone affine right-hand sides one LP per strongly connected component suffices (Adjé,
   Gaubert, Goubault, [survey](https://www.lix.polytechnique.fr/Labo/Eric.Goubault/papers/abs.int.meets.convex.opt.pdf)),
   and the authors state that no uniform polynomial-time algorithm is known.
+- **[verified, full text]** T. M. Gawlitza, H. Seidl, *Numerical invariants through convex
+  relaxation and max-strategy iteration*, Form. Methods Syst. Des. 44 (2014) 101–148
+  ([arXiv:1204.1147](https://arxiv.org/abs/1204.1147), numbered differently). Journal §4.1 runs
+  max-strategy improvement on arbitrary monotone equations over complete chains, with no
+  continuity assumed; Lemma 12 (arXiv Lemma 14): the result is the least solution whenever the
+  loop terminates; Theorem 1: at most |X|·|Σ| improvements for ∨-morcave systems in standard
+  form. Nothing on solutions other than the least, on cycles determining a solution, or on round
+  bounds for plain iteration. The tight edges of a solution give a max-strategy whose equations
+  it satisfies; `Multitubes/HolonomyGeneration` describes every solution through one.
 
 ### Two-variable-per-inequality (TVPI) systems: affine edge maps
 
