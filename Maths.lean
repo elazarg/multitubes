@@ -20,6 +20,7 @@ public import Maths.Graph.Hypergraph.JoinTree
 public import Maths.Graph.SimplePaths
 public import Maths.Graph.WalkLabel
 public import Maths.Graph.Condensation
+public import Maths.Graph.ForcedActivation
 public import Maths.Graph.PathCategory
 public import Maths.Graph.FlatPathFunctor
 public import Maths.Graph.FixedPointRotation
@@ -126,6 +127,7 @@ public import Maths.Multitubes.Switching
 public import Maths.Multitubes.Symmetric
 public import Maths.Multitubes.Frustration
 public import Maths.Multitubes.ElementsGraph
+public import Maths.Multitubes.ThresholdGraph
 public import Maths.Multitubes.BoundaryStability
 
 -- Hypergraph constraints and multi-input transport
