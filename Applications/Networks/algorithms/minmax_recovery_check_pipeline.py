@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end test of the uniform algorithm of Theorem A (Theorem 8 replaced by stand-ins).
+"""Test the recovery rule of Theorem A at a fixed scale with stand-ins for the oracle.
 
 Algorithm, on every network (no (K), no finiteness oracle, no identity-cycle detection):
   1. P = positivity (Boolean iteration); edges from zero vertices become constants T(0);
@@ -7,7 +7,7 @@ Algorithm, on every network (no (K), no finiteness oracle, no identity-cycle det
   3. an approximate fixed point y of B~ in log coordinates (stand-in for Theorem 8):
        (a) points around the exact fixed point x~ whose residual is <= eps_req, and
        (b) Kleene iteration from the top of the box;
-  4. Min options tight within gap/2 at y -> tau  (zero vertices: options worth 0);
+  4. Original Min options within eta/8 in log score at y -> tau  (zero vertices: options worth 0);
   5. x-hat = lfp(B_tau) by the strongly polynomial max-only solver (T5B).
 Checks: x-hat = x* exactly (zeros and infinities included), Proposition R on B~, and the
 uniqueness certificate when it applies (x-hat finite, fixed, zero exactly off P, no identity
@@ -22,8 +22,8 @@ import time
 from collections import Counter
 from decimal import Decimal, getcontext
 
-from minmax_recovery_core import (DINF, INF, F, Surd, compare, dec, holonomy, is_fixed, lfp_bruteforce,
-                     log_dist, log_residual, make_net, option_gap, positivity, prop_r_bound,
+from minmax_recovery_core import (INF, F, Surd, compare, dec, holonomy, is_fixed, lfp_bruteforce,
+                     log_dist, log_residual, make_net, positivity, prop_r_bound,
                      prop_r_constants, random_net, recover, red_bellman, reduce_network, same,
                      simple_cycles)
 
@@ -87,22 +87,20 @@ def main():
             if log_residual(red, yt, box, eta) > Decimal(10) ** -90:
                 failures += 1
                 print("FAIL: x~ is not a fixed point of B~", raw)
-            gap = option_gap(net, xstar)
-            tol = gap / 2 if gap < DINF else Decimal("0.2")
+            # Both tolerances use the discount alone. The exact solution is only a reference.
+            tol = eta / 8
+            eps_req = eta / 4
             # Proposition R constants of the perturbed capped network (edges scaled by 1 - eta)
             scaled = type(red)(red.keep, red.is_min,
                                [None if c is None else c * (1 - ETA) for c in red.const],
                                [(s, t, type(m).make(m.a * (1 - ETA), m.b * (1 - ETA), m.c, m.d))
                                 for s, t, m in red.edges])
             cond = prop_r_constants(scaled, box)
-            eps_req = min(cond.eps0, float(tol) / (8.1 * nv * (1 + cond.kappa)))
-            stats["min eps_req (log10)"] = min(stats.get("min eps_req (log10)", 0),
-                                               round(float(Decimal(eps_req).log10()), 1))
             # (a) points around x~ with residual <= eps_req
             for _ in range(3):
                 u = [Decimal(rng.uniform(-1, 1)) for _ in range(nv)]
                 u[rng.randrange(nv)] = Decimal(rng.choice([-1, 1]))
-                z = [min(box[1].ln(), max(box[0].ln(), t.ln() + Decimal(eps_req) * s / 4))
+                z = [min(box[1].ln(), max(box[0].ln(), t.ln() + eps_req * s / 4))
                      for t, s in zip(yt, u)]
                 y = [t.exp() for t in z]
                 r = log_residual(red, y, box, eta)
@@ -110,7 +108,8 @@ def main():
                     stats["perturbed point above eps_req (skipped)"] += 1
                     continue
                 d = log_dist(y, yt)
-                if float(d) > prop_r_bound(cond, nv, float(r)) * (1 + 1e-9):
+                if (float(r) <= cond.eps0 and
+                        float(d) > prop_r_bound(cond, nv, float(r)) * (1 + 1e-9)):
                     failures += 1
                     print("FAIL Prop R on B~", raw)
                 got, _ = recover(net, pos, allfin, red, y, tol, rng)
@@ -123,14 +122,14 @@ def main():
             y = [box[1]] * nv
             for _ in range(250):
                 y = red_bellman(red, y, box, eta)
-            if log_dist(y, yt) < tol / 4:
+            if log_residual(red, y, box, eta) <= eps_req:
                 got, _ = recover(net, pos, allfin, red, y, tol, rng)
                 stats["recoveries from Kleene (top)"] += 1
                 if not same(got, xstar):
                     failures += 1
                     print("FAIL recovery from Kleene", raw)
             else:
-                stats["Kleene (top) not within gap/4 after 250 steps"] += 1
+                stats["Kleene (top) above residual tolerance after 250 steps"] += 1
             # certificate
             if (not ident and all(x is not INF for x in xstar)):
                 okc = (is_fixed(net, xstar) and all(

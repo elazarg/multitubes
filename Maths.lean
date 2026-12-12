@@ -56,6 +56,7 @@ public import Maths.Recursion.StrategyIteration
 public import Maths.Recursion.ConcaveWindow
 public import Maths.Recursion.NonexpansiveCrossing
 public import Maths.Recursion.Subhomogeneous
+public import Maths.Recursion.ClippedComparison
 public import Maths.Recursion.ConcavePiecewiseLinear
 public import Maths.Recursion.MonomialMap
 public import Maths.Recursion.LivenessRounds
@@ -237,6 +238,8 @@ public import Maths.Networks.MinMaxGermExamples
 public import Maths.Networks.MobiusTightCycle
 public import Maths.Networks.MinMaxRecovery
 public import Maths.Networks.EquilibriumCount
+public import Maths.Networks.ClippedUpper
+public import Maths.Networks.ClippedRecovery
 public import Maths.Networks.EquilibriumExamples
 public import Maths.Networks.MinMaxClippedCorrection
 

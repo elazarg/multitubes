@@ -19,7 +19,14 @@ It extends to concave piecewise-linear maps, minima of Möbius maps, and minimiz
 Deciding whether the least solution of a min-max network of affine maps with positive rational data is finite is polynomial-time equivalent to solving mean-payoff games: weights $w$ become gains $1+\varepsilon w'$ of $O(\log nW)$ bits, and back by rounding $K\ln g$. With gains $\lambda^w$ the finite set does not depend on $\lambda>1$, and $(\lambda-1)x_v(\lambda)\to-1/\mathrm{val}(v)$ as $\lambda\to1^+$. *Lean*, with positional values in place of game values; *proof + check* for the limit. [Note](Applications/Networks/algorithms/min-max-networks.md)
 
 ### <a id="result-5"></a>5. Two-player networks: small residuals, exact recovery, certificates
-For min-max networks of nonnegative Möbius maps without a cycle of linear maps whose gains multiply to exactly 1, the operator is sup-norm nonexpansive in log coordinates, and a point with residual $\varepsilon$ lies within $(1+2\kappa)n\varepsilon$ of the least solution, with $\kappa=2^{O(nL)}$. A close enough approximation is therefore rounded to the exact solution by one one-player solve (result 2), and a candidate is certified by substitution alone, with no game solver. *Lean* for the certificate and the recovery; *proof + check* for the rest; polynomial time *conditional* on a 2026 preprint (OpenAI). [Note](Applications/Networks/algorithms/minmax-recovery.md)
+For rational nonnegative Möbius maps, one approximate fixed point on a logarithmic box
+and one maximizing-player solve recover the exact least solution. Identity cycles, zero
+and infinite values are allowed. With a common scale for the box and discount, this
+rounding rule needs $\Theta(nL)$ bits of residual precision in the worst case for $n$
+vertices and $L$-bit data, even on strongly connected affine graphs.
+Without identity cycles on the positive support, a finite candidate with that support can also be certified by substitution.
+
+*Lean* for recovery under scalar and separation bounds and the certificate. *Proof + check* for the Möbius reduction and sharp precision. Polynomial bit time is *conditional* on a polynomial-time approximate fixed-point solver. [Note](Applications/Networks/algorithms/minmax-recovery.md)
 
 ### <a id="result-6"></a>6. Strongly polynomial two-player networks, given mean-payoff games
 If integer mean-payoff games are solvable in polynomial time, least solutions of min-max networks of nonnegative Möbius maps, infinite values included and with no cycle condition, are computable in strongly polynomial time; conversely, strongly polynomial finiteness for affine networks would make mean-payoff games polynomial. The proof decides multiplicative cycle signs by an ellipsoid search with integer proxy rewards and adapts policy halving to log coordinates. *Proof + check*, the implementation steps *proof*; *conditional* on mean-payoff games, claimed polynomial by a 2026 preprint (OpenAI). [Note](Applications/Networks/algorithms/minmax-strong-polynomiality.md)

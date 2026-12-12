@@ -1,18 +1,25 @@
 # Two-player networks from approximate fixed points
 
-The [min-max note](min-max-networks.md) computes least fixed points of two-player networks of nonnegative Möbius maps by nested strategy iteration, with no polynomial bound, and shows that deciding finiteness is polynomial-time equivalent to mean-payoff games. Its remark on a 2026 claim notes that networks with slopes below one are deterministic discounted games, and leaves open two cases: Möbius maps, and affine maps whose closed walks can have gain products of at least one. This note treats both with one method.
+A single approximate fixed point on a logarithmic box suffices to recover the
+least fixed point of a rational two-player Möbius network exactly, including
+zeros, infinite coordinates and identity cycles. The reduction uses a Boolean
+support pass, one approximate call and one [one-player solve](strongly-polynomial-networks.md).
+It complements the [nested strategy iteration](min-max-networks.md) approach.
 
-Three results are unconditional:
+Theorem A′ gives the unconditional reduction. Lemma D controls a discounted,
+clipped residual directly and permits approximate minimizing choices.
+The precision bound is sharp in order for the common scale in Algorithm A.
+Proposition R and the substitution certificate are separate results for the
+case without identity cycles.
 
-- In logarithmic coordinates the network operator is nonexpansive in the sup norm. A point with small residual is close to $x^*$, with condition number $2^{O(nL)}$, unless the network has an *identity cycle* (Proposition R). Condition (K) is not needed.
-- From a close enough point, $x^*$ is recovered exactly by one strongly polynomial max-only solve (Lemmas T and S).
-- A finite candidate is certified by substitution alone, with no game solver, whenever the network has no identity cycle on the support of $x^*$, in particular under (K) (the certificate in Section 5).
-
-Conditionally on Theorem 8 of the 2026 preprint *Strongly polynomial linear programming* (OpenAI, a lead in [PRIOR_ART.md](../../../PRIOR_ART.md), proofs not verified here), which approximates fixed points of nonexpansive maps in polynomial bit time, these give a polynomial-time algorithm in the bit model for every such network (Theorem A). It is not strongly polynomial. Every claim below is labelled as proved, conditional, or a sketch.
+Polynomial bit time for the entire algorithm remains **conditional** on a
+polynomial-time solver for the stated nonexpansive fixed-point problem.
+Theorem 8 of the 2026 preprint *Strongly polynomial linear programming*
+(OpenAI) is an unverified lead in [PRIOR_ART.md](../../../PRIOR_ART.md).
 
 ## Model
 
-As in the min-max note: a Max vertex $v$ takes $\max(\ell_v,\max_eT_e(x_u))$ and a Min vertex takes $\min(\mu_v,\min_eT_e(x_u))$, with $T_e(y)=(ay+b)/(cy+d)$ nonnegative Möbius, $\ell_v\in\mathbb Q_{\ge0}$ and $\mu_v\in\mathbb Q_{\ge0}\cup\{\infty\}$. The object is $x^*=\operatorname{lfp}B$ on $[0,\infty]^V$. Affine maps are the case $c=0$, with gains $g_e=a/d$ of any size. Write $n$ and $m$ for the numbers of vertices and edges, and $L$ for the bit length of the numerators and denominators.
+A Max vertex $v$ takes $\max(\ell_v,\max_eT_e(x_u))$ and a Min vertex takes $\min(\mu_v,\min_eT_e(x_u))$. The map $T_e(y)=(ay+b)/(cy+d)$ has rational coefficients $a,b,c\ge0$, $d>0$, $ad\ge bc$ and takes its limiting value at infinity. The data satisfy $\ell_v\in\mathbb Q_{\ge0}$ and $\mu_v\in\mathbb Q_{\ge0}\cup\{\infty\}$. The object is $x^*=\operatorname{lfp}B$ on $[0,\infty]^V$. Affine maps are the case $c=0$, with gains $g_e=a/d$ of any size. Write $n$ for the number of vertices and $L$ for the bit length of the numerators and denominators.
 
 ## 1. Logarithmic coordinates
 
@@ -22,9 +29,9 @@ This is the Thompson-metric nonexpansiveness of order-preserving subhomogeneous 
 
 The box cannot simply include $0$. A loop $\min(1,2y)$ has $x^*=0$, but its clamped logarithmic operator on $[10^{-30},10]$ has the single fixed point $1$ (example E3). Zeros are therefore removed first.
 
-**Lemma 2 (positivity, two players; proved).** $P=\{x^*>0\}$ is the least Boolean fixed point of the following rule. A Max vertex is positive when some option is positive, and a Min vertex when every option is. An edge is positive when $b>0$, or when $a>0$ and its source is in $P$, and a constant when it is positive. On $P$, $x^*$ is the least fixed point of the network $N_P$ in which every edge from outside $P$, and every constant map ($a=0$), becomes the constant $b/d$ at its target.
+**Lemma 2 (positivity, two players; proved).** $P=\{x^*>0\}$ is the least Boolean fixed point of the following rule. A Max vertex is positive when some option is positive, and a Min vertex when every option is. An edge is positive when $b>0$, or when $a>0$ and its source is in $P$, and a constant when it is positive. On $P$, $x^*$ is the least fixed point of the network $N_P$ in which every edge from outside $P$, and every constant map ($ad=bc$), becomes the constant $b/d$ at its target.
 
-*Proof.* The sign pattern of $B(x)$ depends only on that of $x$, so the supports of the Kleene iterates are the Boolean iterates. $x^*|_P$ is a fixed point of $B_P$, so $\operatorname{lfp}B_P\le x^*|_P$. Extended by $0$ off $P$, $\operatorname{lfp}B_P$ is a pre-fixed point of $B$. This takes $O(nm)$ operations. It is Lemma L2 of the [strongly polynomial note](strongly-polynomial-networks.md) with a clause for Min vertices. $\square$
+*Proof.* The sign pattern of $B(x)$ depends only on that of $x$, so the supports of the Kleene iterates are the Boolean iterates. $x^*|_P$ is a fixed point of $B_P$, so $\operatorname{lfp}B_P\le x^*|_P$. Extended by $0$ off $P$, $\operatorname{lfp}B_P$ is a pre-fixed point of $B$. This takes $O(n(n+|E_{\rm graph}|))$ operations by scanning all vertices and edges per round. It is Lemma L2 of the [strongly polynomial note](strongly-polynomial-networks.md) with a clause for Min vertices. $\square$
 
 ## 2. Small residual means close: Proposition R
 
@@ -40,7 +47,7 @@ For each simple cycle $C$, read from each of its vertices as base, let its holon
 | $\beta=0<\gamma$, $\alpha\le\delta$ | — | $\ln(1+m\gamma/(2\delta))$ |
 | $\beta=\gamma=0$, $\alpha\ne\delta$ | — | $\tfrac12\lvert\ln(\alpha/\delta)\rvert$ |
 
-Put $\kappa=\max(1,\max_C\kappa_C)$ and $\varepsilon_0=\min_C\mathrm{room}_C/n$. All of these are $2^{\pm O(nL)}$, and those involving $M$ are $2^{\pm O(nL+q)}$ when $M=2^q$.
+Put $\kappa=\max(1,\max_C\kappa_C)$ and $\varepsilon_0=\min_C\mathrm{room}_C/n$. Take the empty minimum as infinity. The finite positive cycle constants are $2^{\pm O(nL+q)}$ for $m=2^{-q}$ and $M=2^q$, with $\kappa\le2^{O(nL)}$.
 
 **Proposition R (proved).** Let the edges be nonnegative Möbius maps with $a>0$ and the constants as above, let $\tilde B=\min(M,\max(m,B))$ with $0<m<M$, and suppose there is no identity cycle. Let $x\in[m,M]^V$ be a fixed point of $\tilde B$ and $y\in[m,M]^V$ satisfy $\|\ln\tilde B(y)-\ln y\|_\infty\le\varepsilon\le\varepsilon_0$. Then
 
@@ -59,7 +66,7 @@ which is at most $(1+2\kappa)n\varepsilon$ when $\kappa n\varepsilon\le1/4$. In 
 
 Forward along the walk, $y_v\le e^\varepsilon T(y_u)\le e^\varepsilon(1+\rho)T(x_u)\le e^\varepsilon(1+\rho)x_v$, by subhomogeneity, for at most $n$ steps.
 
-*Proof of the lower bound.* It is dual, with $\sigma$ attaining the Max choices at $x$.
+*Proof of the lower bound.* It is dual, with $\sigma$ attaining the Max choices at $x$ and $\lambda^\prime=e^{-k\varepsilon}$. Follow a discrepancy only while $x>y$, stopping if order is restored. On a cycle $x_b\le h(x_b)$ and $\lambda^\prime h(y_b)\le y_b$.
 
 - If $\beta>0$ and $\pi<\infty$, then $x_b\le\pi$, and the chord from $0$ to $\pi$ gives $\pi(\lambda'h)\ge\pi(1-\kappa_C(1-\lambda'))$.
 - If $\beta>0$ and $\pi=\infty$, then $h-\mathrm{id}\ge r_C$ on $[0,M]$, which contradicts $\lambda'h(y)\le y$.
@@ -82,31 +89,149 @@ Each vertex involves only one cycle, so the condition numbers do not compound ac
 
 So no strategy pair is needed. Evaluating a pair through its functional graph fails in two ways. An identity cycle leaves every value fixed (E1). A tight cycle with $h(0)=0$ has two fixed points (E5): $\max(1,2y/(y+1))$ has $x^*=1$, but the pair that follows the loop evaluates to its least root $0$. One max-only solve by T5B of the strongly polynomial note handles both.
 
-**Lemma S (separation; proved).** By Lemma T and Lemma B of the strongly polynomial note, every finite $x^*_v$ and every option value at $x^*$ has the form $p+q\sqrt r$ with rationals of $O(nL)$ bits. A nonzero difference of two such numbers is a root of an integer polynomial of degree $4$ with $O(nL)$-bit coefficients. Cauchy's bound therefore gives $|\ln o(x^*)-\ln x^*_v|\ge g_0=2^{-O(nL)}$ for every option $o$ that is not tight. Selecting the options within $g_0/2$ of the best at $y$ is exact once $\|\ln y-\ln x^*\|<g_0/4$ on the finite positive vertices.
+**Lemma S (uniform separation).** Work on $P$ and assume $n\ge1$, $L\ge2$.
+Put $U=2^{1000nL}$, a deliberately loose bound. For **every** Min strategy $\tau$,
+each positive finite coordinate of $y^\tau=\operatorname{lfp} B_\tau$ lies in
+$[1/U,U]$. The same holds for $x^*$ by Lemma T. Two distinct finite values in this
+list differ by at least $1/U$. In particular a strict increase from one positive
+finite value to another has ratio at least $1+1/U^2$.
+
+*Proof.* Clear the four denominators separately for each edge by multiplying by
+their product. Each integer matrix entry is at most $2^{4L}$. Products along at
+most $2n$ edges have entries at most $Z=2^{10nL}$, including the empty product.
+Consequently every nonzero entry ratio and every positive difference of a gain
+from one lies between $1/Z$ and $Z$. The same bounds apply to the reciprocal of
+a nonzero entry ratio. A positive finite threshold of a simple cycle solves
+$c t^2+(d-a)t-b=0$ for its product matrix. The identity has threshold zero.
+Cauchy's bound applied in both directions, after removing zero roots, bounds
+positive finite thresholds between $1/(2Z)$ and $2Z$.
+
+Pinning increases the least fixed point, so every strategy is positive on $P$.
+By [T3](strongly-polynomial-networks.md), a strategy value is a simple path
+image of lower data or a simple-cycle threshold. Lower data include constants
+from the support reduction, each a ratio of integers at most $Z$, and possibly
+infinity. For a nonconstant path map, substitute its inverse
+$(d t-b)/(a-c t)$ into the seed polynomial and clear the denominator.
+The resulting nonzero polynomial has degree at most two and height at most
+$8Z^3$. Images of infinity and constant images are entry ratios when finite.
+For two finite values with polynomials $p,q$, their difference is a root of
+$\operatorname{Res}_t(p(t),q(t-X))$, a nonzero polynomial of degree at most four.
+Its coefficients are at most $24(32Z^3)^4$ in absolute value by expanding the
+Sylvester determinant and bounding each entry by its coefficient sum.
+Removing powers of $X$ and applying the reciprocal root bound gives the claims.
+This estimate counts only the original coefficients, independently of the
+number of strategies. $\square$
 
 ## 4. Infinite values
 
-**Lemma D (sketch; a gap).** Let $\tilde x$ be the fixed point of $\tilde B=\min(M,\max(m,(1-\eta)B_P))$, $J=\{x^*=\infty\}$ and $F=P\setminus J$.
+Write $B=B_P$, $a_0=1-\eta$ with $0<\eta<1$, and
+$\widetilde B=\min(M,\max(m,a_0 B))$, where $0<m<M$.
+Let $J=\{v:x^*_v=\infty\}$ and $F=P\setminus J$.
+The argument works directly with an approximate point. It never needs a
+condition number for a cycle of the perturbed network.
 
-1. $\tilde x\le x^*$.
-2. On $J$, $\tilde x\ge2^{-O(nL)}\min(M,1/\eta)$.
-3. On $F$, $|\ln\tilde x-\ln x^*|\le2^{O(nL)}(\eta+1/M)$.
+**Lemma D (clipped residual and policy recovery).** Suppose $w\in[m,M]^P$,
+$\lambda,\beta\ge1$ and
+$$
+ w\le\lambda\widetilde B(w),\qquad \widetilde B(w)\le\lambda w,\qquad
+ B_\tau(w)\le\beta B(w).
+$$
+The last inequality permits approximate minimizing choices among the original
+options. An exact choice always exists with $\beta=1$. Assume
+$\lambda m\le1/U$, $\lambda a_0<1$ and, writing
+$r=\beta\lambda/a_0$, $\delta=1-1/r$, assume $E=\delta+1/M\le U^{-10}$.
+Then $w\le x^*$ and **the chosen strategy recovers the exact least fixed point**,
+$y^\tau=x^*$. Moreover
+$$
+ w_j\ge \frac{1}{16U^3 E}\quad(j\in J),\qquad
+ 0\le\ln(x^*_i/w_i)\le64U^3 E\quad(i\in F).
+$$
+In particular, taking $\lambda=\beta=1$ gives the fixed-point estimates
+$2^{-O(nL)}\min(M,1/\eta)$ on $J$ and $2^{O(nL)}(\eta+1/M)$ on $F$.
+A clipped fixed point exists by monotonicity on the box. The estimates apply
+to every such point, including when the original network has identity cycles.
 
-*Sketch.* Write $\tilde x$ as the minimum over $\tau'$ of the least fixed points of max-only operators, and compare their threshold lassos (T3) with those of $B_\tau$.
+*Proof of the upper bound.* If $w\not\le x^*$, choose $i$ maximizing
+$R=w_i/x^*_i>1$ over $F$. Then $w\le R x^*$ everywhere, also on $J$.
+Monotonicity and subhomogeneity give $B(w)_i\le R x^*_i=w_i$. Hence
+$w_i\le\max(\lambda m,\lambda a_0 w_i)<w_i$, a contradiction.
+Strictness matters. At $\lambda a_0=1$ the point $(5,5)$ of E1 meets both
+residual inequalities for a sufficiently wide box and can give the wrong policy.
 
-- The perturbation costs a factor $(1-\eta)^{2n}$ along walks and a relative change $O(\kappa\eta)$ in thresholds.
-- An expanding threshold either stays $\infty$ or becomes at least $2^{-O(nL)}/\eta$.
-- A path through a capped vertex is worth at least $2^{-2nL}M$ along affine edges, the only ones $\infty$ propagates through, or within $2^{O(nL)}/M$ of $T(\infty)$ along bounded composites.
+*Reduction to two scalar estimates.* Put
+$$
+ H=\frac1{8U^2 E},\qquad D=H/U,\qquad K=1+32U^3 E.
+$$
+We have $\lambda H\le M$ and $1\le r\le K$. Whenever $w_i<H$,
+$\widetilde B(w)_i\le\lambda w_i<M$, so $B_\tau(w)_i\le r w_i$.
+The pinned network is a maximum of the retained edges and lower data,
+including a chosen constant at a Min vertex. Write $y=y^\tau$. We will show
+$$
+ \min(D,y_v)\le K r^{2n} w_v. \tag{1}
+$$
+Two tests on the original maps suffice.
 
-The case analysis is not written out in full. The checks below measure it: over 260 networks with infinite values, the least value of $\tilde x/M$ on $J$ was $0.25$, and $M$ times the largest error on $F$ was at most $3.67$. Over 34 networks with identity cycles, the distance from $x^*_\eta$ to $x^*$ divided by $\eta$ was at most $4.0$.
+1. For every walk map $f$ of length at most $2n$,
+   $\min(D,f(\infty))\le K f(H)$.
+2. For every simple cycle of length $k$ based at $i$, with holonomy $h$ and
+   threshold $\pi$, if $t=w_i<H$ and $h(t)\le r^k t$, then $\pi\le Kt$.
 
-Consequence: at Min vertices in $F$, options from $J$ along affine edges are huge and never near tight. Bounded edges from $J$ come within $2^{O(nL)}/M$ of their value $T(\infty)$, and at Min vertices in $J$ every option is tight. So $J$ never has to be computed.
+To see this, realize $y_v$ by a simple path from lower data or a threshold,
+using T3. In the threshold case prepend one turn of the cycle. The new walk
+still gives at least $y_v$ from the same seed because a positive threshold
+is fixed, including an infinite threshold, and $h(0)\ge0$. Its length is at
+most $2n$. If a visited vertex has $w_i\ge H$, take the suffix after the
+last such visit. With suffix map $f$ and length $l$, monotonicity gives
+$y_v\le f(\infty)$ and $f(H)\le r^l w_v$. The second inequality follows by
+induction since each later target is below $H$ and each edge satisfies
+$T(r^j z)\le r^j T(z)$. Test 1 gives (1), even for the empty suffix.
+Otherwise every visited vertex is below $H$. The lower data at the start
+are at most $r w_i$, and one turn of a seed cycle gives $h(w_i)\le r^k w_i$.
+Thus either seed is at most $K w_i$ by Test 2 or $r\le K$.
+Propagate along the original path to obtain (1). Only one factor $K$ is used.
+
+*Test 1.* Write $f(t)=(at+b)/(ct+d)$. If $c>0$,
+$$
+ f(H)\ge (1-d/(cH)) f(\infty)\ge(1-8U^3 E) f(\infty).
+$$
+If $c=0<a$, then $f(H)\ge H/U=D$. Constant maps satisfy the test directly.
+
+*Test 2.* Set $s=r^{-k}$, so $1-s\le n\delta$ and $s\ge1/2$.
+We have $s h(t)\le t$ and $t>0$. Write $(a,b,c,d)$ for the cycle matrix.
+Thresholds at most $t$ already pass, including the zero threshold of an identity.
+
+- For $t<\pi<\infty$ and $b>0$, concavity gives
+  $h(t)\ge t+(1-t/\pi)h(0)$. Hence
+  $1-t/\pi\le(1-s)\pi/(s h(0))\le2U^3 E$.
+- For $t<\pi<\infty$ and $b=0$, necessarily $c>0$ and $a>d$.
+  Cancelling $t$ gives $t\ge(sa-d)/c=\pi-(1-s)a/c$, so
+  $1-t/\pi\le(1-s)a/(a-d)\le U^2 E$.
+- An infinite threshold requires $h(t)=g t+z$. If $g>1$, the entry bounds
+  give $g-1\ge1/U$ and $g\le U$, hence $sg>1$, impossible.
+  Otherwise $g=1$ and $z>0$. Then $t\ge sz/(1-s)\ge1/(2U^2 E)>H$,
+  also impossible.
+
+These estimates prove the tests since $(1-8U^3 E)^{-1}\le K$.
+
+*Separation.* Bernoulli's inequality gives
+$r^{2n}\le(1-2n\delta)^{-1}$, so $K r^{2n}\le1+64U^3 E<1+1/U^2$.
+Pinning only increases the least fixed point, hence $y\ge x^*$.
+At a finite coordinate $i$, (1) and $w_i\le x^*_i$ exclude $y_i=\infty$
+because $D>2U$. Since $D>U$, Lemma S excludes any strict finite increase
+as well. At infinite coordinates equality is automatic. Thus $y=x^*$,
+and (1) gives both estimates. $\square$
+
+For example, take $x_0=\max(1,x_0+1)$ and an outgoing map $t/(1+t)$.
+When $M>1/\eta$ and $m$ is small, the clipped source equals $(1-\eta)/\eta$
+for $\eta<1/2$. The outgoing option differs from its limit by exactly $\eta$.
+This explains why $1/M$ alone cannot control bounded edges from $J$.
+The policy argument avoids identifying $J$ or reconstructing every tie.
 
 **E4 (the cap must be large).** Take $v_0=\max(0,2x_0+1)$, so $x^*_0=\infty$, and $v_1=\min(14/5,\,3x_0/(x_0+1))$. With $M=10$ the capped point is $(10,30/11)$, and recovery returns $(\infty,3)$, which is wrong. With $M=10^6$ it returns $(\infty,14/5)$.
 
 **Proposition F (finiteness as a game; conditional on a mean-payoff solver).** On $N_P$, replace every bounded edge ($c>0$ or $a=0$) by the constant $T(\infty)$. This does not change $J$, because scaling $x^*$ on $F$ by a large $\lambda$ gives a finite pre-fixed point. Build a game on $P$ with two absorbing positions, *win* with a loop of weight $+1$ and *lose* with a loop of weight $-1$. A finite constant moves to *lose*, and an infinite ceiling to *win*.
 
-At $v$ the owner moves along a reversed affine edge with weight $w'_e=(2n+1)\sum_j\alpha_{e,j}\operatorname{round}(K\ln q_j)+[b_e>0]$. Here $q_j$ is a coprime base of the numerators and denominators of the gains, $g_e=\prod_jq_j^{\alpha_{e,j}}$, and $K=(\beta n+1)2^{\beta n+1}$. With this base, the cycle sums of $\sum_j\alpha_j\operatorname{round}(K\ln q_j)$ vanish exactly when the gain product is $1$.
+At $v$ the owner moves along a reversed affine edge with weight $w'_e=(2n+1)\sum_j\alpha_{e,j}\operatorname{round}(K\ln q_j)+[b_e>0]$. Here $\beta$ in Proposition F bounds the sum of bit lengths of a reduced gain numerator and denominator, $q_j$ is a coprime base of the numerators and denominators of the gains, $g_e=\prod_jq_j^{\alpha_{e,j}}$, and $K=(\beta n+1)2^{\beta n+1}$. With this base, the cycle sums of $\sum_j\alpha_j\operatorname{round}(K\ln q_j)$ vanish exactly when the gain product is $1$.
 
 Then $x^*_v=\infty$ exactly when the game value at $v$ is positive. The proof applies T3 to each $B_\tau$ and uses positional determinacy. The weights have $O(\beta n+\log\beta n)$ bits, and the coprime base takes polynomial time by factor refinement. Under (K), the plain weights $\operatorname{round}(K\ln g_e)+n$ of Result A2 of the min-max note are already exact, because cycles with zero offsets have gain products below one.
 
@@ -114,31 +239,119 @@ With a polynomial mean-payoff solver, claimed by Theorem 11 of the preprint, or 
 
 ## 5. The algorithm
 
+**Theorem A′ (unconditional reduction).** Computing $x^*$ for rational nonnegative
+Möbius maps reduces in deterministic polynomial time to at most one call for a
+point of sup-norm residual at most $2^{-k}$ of a sup-norm nonexpansive self-map
+of $[-1,1]^P$, with $k=O(nL)$. The map is supplied by a polynomial-time
+approximate evaluation oracle. This holds for arbitrary gains, zero and infinite
+values, and identity cycles.
+
 **Algorithm A.**
 
-1. Compute $P$ and form $N_P$ (Lemma 2).
-2. Put $q=c\,nL$, $M=2^q$, $m=\eta=2^{-q}$ and $\tilde B=\min(M,\max(m,(1-\eta)B_P))$. After this scaling there is no identity cycle, because a linear cycle with gain product above $1$ has product at least $1+2^{-nL}>(1-\eta)^{-n}$.
-3. Apply Theorem 8, in its nonexpansive version, to $f(u)=\tfrac1q\log_2\tilde B(2^{qu})$ on $[-1,1]^P$ with accuracy $k=c'nL$. The oracle costs time polynomial in $n$, $m$, $L$ and the bits requested. It evaluates logarithms, exponentials and Möbius maps whose elasticities lie in $[0,1]$, so relative errors do not grow.
-4. Select the Min options within $g_0/2$ of the best at the returned point. Outside $P$, take an option of value $0$.
-5. Return $\hat x=\operatorname{lfp}B_\tau$, computed by T5B.
+1. Compute $P$ and form $N_P$. If $P$ is empty return zero.
+2. With $U$ from Lemma S choose $q=12\log_2 U$, $M=2^q$, $m=\eta=2^{-q}$
+   and $k=2q$. These conservative constants make the reduction explicit.
+3. Request a point $u$ of residual at most $2^{-k}$ for
+   $f(u)=q^{-1}\log_2\widetilde B(2^{qu})$. Write $w=2^{qu}$.
+4. At each Min vertex in $P$ minimize the **original** option scores at $w$,
+   including the original upper data. Use natural logarithms accurate to
+   $\eta/16$ in absolute error, treating infinity separately. Any minimizer
+   of the computed scores suffices. Neither artificial clamp is a choice.
+5. Solve the pinned network on $P$ once by [T5B](strongly-polynomial-networks.md)
+   and return zero on the other vertices.
 
-**Theorem A (conditional on Theorem 8; complete except Lemma D).** Algorithm A returns $x^*$ exactly for every two-player network of rational nonnegative Möbius maps, affine maps with any gains included. Condition (K) is not assumed. The bit complexity is polynomial in $n$, $m$ and $L$.
+*Proof.* Lemma 1 gives the nonexpansive self-map. The residual factor is
+$\lambda=2^{q2^{-k}}\le1+\eta/2$. Comparing two scores incurs log error at
+most $\eta/8$, so $\beta=\exp(\eta/8)\le1+\eta/4$ suffices. Every finite Min
+option on the positive box is positive by Lemma 2. If all are infinite any
+choice works. These parameters give $\lambda(1-\eta)<1$, $\lambda m\le1/U$
+and $\delta+1/M\le4\eta\le U^{-10}$. Lemma D proves the claim.
 
-*Proof.* Proposition R applies to $\tilde B$ with constants $2^{\pm O(nL+q)}$. Lemma D makes $\tilde x$ close to $x^*$ on $F$ and the options from $J$ not tight. Choosing $c$, and then $c'$, large makes the total error below $g_0/4$. Selection is then exact, and Lemma T gives $\hat x=x^*$. The costs are $O(nm)$ for step 1, polynomial in $n$ and $k$ for Theorem 8, and $O(n^3(n+m)^2)$ operations on surds of $O(nL)$ bits for T5B. $\square$
+The Boolean pass takes at most $n$ scans. For rational cube inputs, evaluate
+the logarithms of positive numerator and denominator terms separately,
+using $\log(\exp u+\exp v)=\max(u,v)+\log(1+\exp(-|u-v|))$.
+Zero terms and infinite options are handled symbolically. The logarithms
+have magnitude $O(q+L)$ before the final division. Range reduction and
+Taylor series on bounded intervals give polynomial cost in the requested
+precision, $q$, $L$ and the query length. Normalize a positive rational to
+$[1,2]$ and expand its logarithm in $(x-1)/(x+1)\le1/3$. For exponentials
+divide the argument by a power of two, use the factorial series and square
+back with $O(q+L)$ guard bits. Maxima, minima and log-sums of exponentials
+are nonexpansive in their log inputs. A rational oracle answer can be rounded
+to $O(k)$ bits with a constant increase in the requested $k$ by nonexpansiveness.
+T5B uses $O(n^3(n+|E_{\rm graph}|)^2)$ operations on quadratic surds of
+$O(nL)$ bits. No finiteness oracle or Proposition R is required. $\square$
 
-When $N_P$ has no identity cycle, in particular under (K), the cap and the perturbation are not needed once $J$ is known. With $J$ from Proposition F, $x^*|_F$ is a fixed point of the clamped operator in a box of $2^{\pm O(nL)}$, and Proposition R alone controls the error. Theorem A then holds without Lemma D, conditionally on Theorem 8 and a polynomial mean-payoff solver.
+A contraction oracle also suffices. Set $\epsilon=2^{-k}$ and
+$g=(1-\epsilon/4)f$. This is a cube self-map with contraction factor
+$1-\epsilon/4$. A point within $\epsilon/4$ of its fixed point has
+$g$-residual at most $\epsilon/2$ and hence $f$-residual at most
+$3\epsilon/4$. This uses $k+2$ bits for both the contraction gap and
+the distance tolerance.
+
+**Theorem A (conditional).** If the approximate fixed-point problem in A′
+has a polynomial bit-time algorithm in this oracle model, Algorithm A computes
+$x^*$ in polynomial bit time. The proposed application of Theorem 8 in the
+2026 preprint remains conditional on that external claim and its oracle model.
+
+**Sharp precision for Algorithm A.** For a single common integer $q\ge1$ with
+$m=\eta=2^{-q}$, $M=2^q$, a guarantee for **every** permitted residual answer
+and approximate choice requires $k=\Omega(nL)$ in the worst case. This holds
+even with exact option comparisons, on a **strongly connected affine graph**.
+It concerns this scaling and policy rule. It places no restriction on algorithms
+using different scales at different vertices or different rounding rules.
+
+Take $A=2^l$ with $l\ge3$ and $d\ge2$. Connect a chain to the two vertices
+of E1 by the following equations.
+$$
+ z_0=\max(1,x_1/8),\quad z_i=A z_{i-1}\ (1\le i\le d),\quad
+ u=\min(z_d,2z_{d-1}),\quad
+ x_0=\min(5,x_1,u),\quad x_1=\max(1,x_0).
+$$
+The chain vertices are Max vertices with zero lower data after $z_0$.
+The edges through $z_0,\ldots,z_d,u,x_0,x_1,z_0$ visit all vertices in a
+single cycle. The least solution has $x_0=x_1=z_0=1$, $z_i=A^i$ and
+$u=2A^{d-1}$. These values satisfy the equations, and the two lower data
+force the indicated lower bounds along the chain and back to $x_0$.
+Here $n=d+4$, $L=\Theta(l)$. Put $Q=(l-1)(d-1)$. In both cases below
+the return input to $z_0$ stays below one. Use the exact clipped update for
+$u$ on the displayed chain values.
+
+- If $q\le Q$, even the exact clipped fixed point ranks the wrong option.
+  Take $(w_{x_0},w_{x_1})=(\max(m,a_0^2),a_0)$.
+  With $a_0=1-\eta$, the chain has $w_{z_i}=\min(M,a_0^{i+1}A^i)$.
+  For $q=1$ the first step already reaches the cap. For $q\ge2$,
+  $a_0^d 2^{d-1}\ge(3/4)^d 2^{d-1}>1$. Hence $w_{z_{d-1}}=w_{z_d}=M$ and $w_u=a_0M\ge1$, as required at $x_0$.
+  Min strictly prefers $M$ to $2M$ although $A^d>2A^{d-1}$.
+- If $q>Q$, use the same clipped chain formula and $(5,5+\eta)$ at $(x_0,x_1)$.
+  Now $a_0\ge7/8$ and $M\ge8$, so $w_{z_{d-1}}\ge(7/8)^2\,8>6$
+  and $w_{z_d}\ge8$. Thus $w_u\ge7$, leaving the upper datum available.
+  Both entries of the pair are in the box since $q\ge3$. Their image is
+  $(5a_0,5a_0)$, so the cube residual is at most
+  $\log_2(1+2\eta)/q<4\eta$. Min strictly prefers the upper datum $5$,
+  returning $(5,5)$ instead of $(1,1)$. Thus $k\le q-2$ fails.
+
+In both cases strict preference and slack in the residual bound allow
+rational approximations of the cube points. This proves the matching order of precision, even though the constant
+in the sufficient bound is very loose.
 
 **E6 (not a discounted game).** A Min vertex $v_0=\min(10,\,2x_0+1,\,x_1)$ with a loop of gain $2$, and a Max vertex $v_1=\max(1,\,x_0/2+1)$, have $x^*=(2,2)$. Min avoids the expanding loop. The network has no contractive gauge, so it is not a discounted game. Recovery from $(2.0000001,\,1.9999999)$ is exact.
 
-**Theorem A′ (unconditional reduction).** Computing $x^*$ reduces in deterministic polynomial time to one instance of the following problem: find a point with residual at most $2^{-k}$ for a sup-norm nonexpansive self-map of the cube, given by an evaluation oracle, with dimension at most $n$ and $k=O(nL)$. The rest is a Boolean pass and one strongly polynomial T5B solve. This is complete as stated when $N_P$ has no identity cycle and $J$ is supplied. In general it rests on Lemma D.
+**The certificate (proved).** Suppose $\hat x$ is finite, $B(\hat x)=\hat x$,
+$\{\hat x>0\}=P$, and $N_P$ has no identity cycle. Then $\hat x=x^*$.
+Indeed $\hat x\ge x^*$ makes $x^*$ finite. Enclose both positive restrictions
+in one box and apply Proposition R with $\varepsilon=0$. Condition (K)
+suffices for the cycle hypothesis. The hypothesis is separate from substitution.
+Detecting a cycle of gain at least one alone does not decide whether some
+simple cycle has gain exactly one.
 
-**The certificate (proved).** Suppose $\hat x$ is finite, $B(\hat x)=\hat x$, $\{\hat x>0\}=P$, and $N_P$ has no identity cycle, which Bellman–Ford on the linear edges decides. Then $\hat x=x^*$. Indeed $\hat x\ge x^*$ makes $x^*$ finite, and Proposition R with $\varepsilon=0$ makes positive finite fixed points unique. This always applies under (K) when $x^*$ is finite. The output of Algorithm A can therefore be checked exactly by substitution, whatever produced it.
-
-**Not strongly polynomial.** By E2, any method built on Proposition R needs precision $\Theta(L)$. The device of Section 9.3 of the preprint does not transfer verbatim. It splits the transition rows linearly ($B_a\le P_a$) and uses strict contraction. Here the logarithmic operator is only nonexpansive, and gain products of at least one forbid a contracting gauge. Strong polynomiality is now claimed, conditionally on a polynomial-time algorithm for integer mean-payoff games (which Theorem 11 of the preprint would supply), by the [strong polynomiality note](minmax-strong-polynomiality.md): a written proof by Codex, verified computationally there, not formalized, with three steps argued too briefly. It uses no residuals. It applies the clipped update of Section 9.3 to an infinitesimally regularized game, which is a contraction in logarithmic coordinates, decides multiplicative cycle signs through small integer mean-payoff games, and counts width scales to bound the number of halvings. Residual-based methods, this note's included, still need precision $\Theta(L)$.
+The [strong polynomiality note](minmax-strong-polynomiality.md) investigates
+a different algorithm conditional on a polynomial integer mean-payoff solver.
+Its clipped updates do not require a residual oracle.
 
 ## Run the checks
 
-All checks compare with brute force: $x^*$ is the coordinatewise minimum, over the Min strategies $\tau$, of $\operatorname{lfp}B_\tau$, each computed by the exact solver of the [least-fixed-point note](max-coupled-networks.md). Networks therefore have at most five vertices. Theorem 8 itself is not implemented. The checks feed recovery with points certified by their residual, Kleene iterates from both ends, Halpern iterates and adversarial searches.
+The randomized checks compare with brute force. $x^*$ is the coordinatewise minimum, over the Min strategies $\tau$, of $\operatorname{lfp}B_\tau$, each computed by the exact solver of the [least-fixed-point note](max-coupled-networks.md). These randomized networks have at most five vertices. The precision lower bound also uses longer deterministic chains. The numerical pipeline tests use a fixed scale and choose the residual and log-score tolerances $\eta/4$ and $\eta/8$ from the discount alone. The exact precision tests use the stated common scale. Theorem 8 itself is not implemented. The checks feed recovery with points certified by their residual, Kleene iterates from both ends, Halpern iterates and adversarial searches.
 
 ```bash
 python3 minmax_recovery_check.py   # about six minutes
@@ -151,10 +364,11 @@ python3 minmax_recovery_check.py   # about six minutes
 | `minmax_recovery_check_a2.py` | The plain A2 weights: right on all 1,082 networks with (K), wrong on 78 of 718 without |
 | `minmax_recovery_check_residual.py` | Proposition R and recovery on 750 networks, 24,400 points |
 | `minmax_recovery_check_capping.py` | Capping instead of a finiteness oracle, 260 networks with infinite values |
-| `minmax_recovery_check_pipeline.py` | Algorithm A with $M=10^{30}$, $m=\eta=10^{-30}$, 735 networks |
+| `minmax_recovery_check_pipeline.py` | Algorithm A with $M=10^{30}$, $m=\eta=10^{-30}$, 732 networks, 2,852 recoveries |
+| `minmax_recovery_check_perturbation.py` | Exact rational bounds, nonzero residuals, 360 capped chains and 96 identity-cycle probes on strongly connected affine graphs |
 | `minmax_recovery_check_precision.py` | Precision needed against $nL$, $L\in\{4,8,16\}$, $n\le5$ |
 
-The residual check covers Möbius networks, affine networks with gains up to $3$, and networks prone to identity cycles. Proposition R held at all 22,231 points with residual at most $\varepsilon_0$. The worst ratio of distance to residual, divided by $n(1+\kappa)$, was $0.64$. All 20,285 recoveries from points within a quarter of the gap were exact. Seventy-five of the reduced networks contain a closed walk of gain at least one that is not an identity cycle, so they are not discounted games. The precision needed stayed below $0.71\,nL$ bits.
+The residual check covers Möbius networks, affine networks with gains up to $3$, and networks prone to identity cycles. Proposition R held at all 22,231 points with residual at most $\varepsilon_0$. The worst ratio of distance to residual, divided by $n(1+\kappa)$, was $0.64$. All 20,285 recoveries from points within a quarter of the gap were exact. Seventy-five of the reduced networks contain a closed walk of gain at least one that is not an identity cycle, so they are not discounted games. On this random sample the precision needed stayed below $0.71\,nL$ bits.
 
 Broken variants that must fail, and do:
 
@@ -181,19 +395,42 @@ Broken variants that must fail, and do:
 
 ## Open questions
 
-- A full proof of Lemma D, or Proposition F together with a separate treatment of identity cycles.
 - A complete proof of strong polynomiality for two-player Möbius networks, and for affine networks with gains. The [strong polynomiality note](minmax-strong-polynomiality.md) claims it given a polynomial mean-payoff algorithm, which its converse shows cannot be avoided, and three of its steps remain to be written out in full.
-- Whether the precision must be $\Theta(nL)$ or only $\Theta(L)$.
+- Can vertex-dependent scaling or preprocessing improve the worst-case precision beyond the common-scale bound?
 
 ## Formalization
 
-**Status** of [result 5](../../../RESULTS.md#result-5) of the results list. **[Lean](../../../RESULTS.md#status-tags)** for exact recovery from a strategy of Min tight at the least fixed point, infinite values included (Lemma T); the support of $x^*$ as the least fixed point of the sign iteration (Lemma 2, support half); the certificate; and the residual bound of Proposition R, through the reduction for all subhomogeneous networks that closes one simple cycle and the cycle bound for the first case of $\kappa$. The declarations are listed below. **proof** for the nonexpansiveness of Lemma 1, which is classical (Crandall–Tartar; Gunawardena–Keane; Nussbaum). **proof + check** for the other cases of $\kappa$, the choice of near-tight options (Lemma S), finiteness as a mean-payoff game (Proposition F), Algorithm A, its operation counts and the precision bound. The checks above compare with brute force on networks of up to five vertices: Proposition R and recovery on 750 networks and 24,400 points, Proposition F on 1,800 networks, capping on 260, and Algorithm A on 735; eight broken variants must fail. **sketch** for Lemma D, the capping lemma for infinite values, whose case analysis is not written out in full. **conditional** for polynomial time (Theorem A), on Theorem 8 of the 2026 preprint *Strongly polynomial linear programming*, a **lead** in [PRIOR_ART.md](../../../PRIOR_ART.md). In general Theorem A also rests on the sketch of Lemma D; when $N_P$ has no identity cycle it rests instead on Theorem 8 and a polynomial-time mean-payoff algorithm.
+**Status** of [result 5](../../../RESULTS.md#result-5).
+**[Lean](../../../RESULTS.md#status-tags)** covers the network comparisons,
+recovery under scalar estimates and separation, individual scalar inequalities,
+support, the substitution certificate and part of Proposition R.
+**Proof + check** covers the Möbius specialization of Lemma D, Theorem A′
+and the sharp precision family. The checkers exercise small instances and
+the policy step. They do not implement the nonexpansive oracle or certify
+the asymptotic complexity. **Conditional** applies to Theorem A alone among
+the two algorithm statements.
 
-The unconditional core is in [`MinMaxRecovery`](../../../Maths/Networks/MinMaxRecovery.lean).
+The original comparison and support results are in [`MinMaxRecovery`](../../../Maths/Networks/MinMaxRecovery.lean).
 
 - **Lemma T**, for monotone transports on complete lattices, infinite values included: a strategy of the minimizer that is tight at the least fixed point pins it, and the least fixed point is the least, and the meet, of the pinned least fixed points (`Maths.Transport.lfp_strategyBellmanOrderHom_eq_lfp`, `Maths.Transport.isLeast_lfp_strategyBellmanOrderHom`, `Maths.Transport.lfp_minMaxBellmanOrderHom_eq_iInf`).
 - **Lemma 2**, the support half, for edge maps positive at every positive input or vanishing there: the support of $x^*$ is the least fixed point of the sign operator (`Maths.Transport.setOf_bot_lt_lfp_minMaxBellmanOrderHom`, and for concave transports continuous at $\infty$ `Maths.Transport.IsConcaveOnFinite.setOf_pos_lfp_minMaxBellmanOrderHom`). That $x^*$ on $P$ is the least fixed point of $N_P$ is not formalized; the certificate does not need it.
 - **The certificate**, in a stronger form: a finite fixed point whose support lies in the least fixed point of the sign operator is the least fixed point, when no *simple* cycle inside its support has a real holonomy equal to the identity on an interval (`Maths.Transport.IsConcaveOnFinite.eq_lfp_of_minMaxBellman_eq_of_subset_lfp_minMaxSign`). It rests on a comparison that needs the holonomy hypothesis only on closed walks inside the set where a post-fixed point exceeds a pre-fixed point (`Maths.Transport.le_of_le_minMaxBellman_of_minMaxBellman_le_of_lt`). The earlier uniqueness theorem for families positive at every vertex, [`Maths.Transport.IsConcaveOnFinite.eq_of_minMaxBellman_eq_of_pos`](../../../Maths/Networks/MinMaxBellman.lean), excludes identity holonomies on all closed walks, which is stronger than excluding identity cycles: two linear cycles of gains $2$ and $1/2$ through one vertex compose to an identity closed walk.
-- **Proposition R, partly.** The network reduction is general: for monotone subhomogeneous edge maps on $[0,\infty]$ and finitely many vertices and edges, if $a\le\lambda B(a)$, $B(b)\le\lambda'b$, and $a\le\rho b$ holds on every simple cycle inside $\{a>\rho b\}$, then $a\le(\lambda\lambda')^n\rho\,b$. The proof traces backwards and closes one simple cycle, so constants do not compound (`Maths.Transport.le_pow_mul_of_le_mul_minMaxBellman`). The cycle bound is formalized for concave holonomies with a positive point below the identity's crossing, which covers the first row of the table, $\beta>0$, $\pi<\infty$, with $\kappa=2\pi/h(0)$ (`Maths.Transport.IsConcaveOnFinite.le_pow_mul_of_minMaxBellman_eq_of_residual`). The other rows, and the clamp $\min(M,\max(m,\cdot))$, are not formalized.
+- **Proposition R, partly.** The network reduction is general: for monotone subhomogeneous edge maps on $[0,\infty]$ and finitely many vertices and edges, if $a\le\lambda B(a)$, $B(b)\le\lambda'b$, and $a\le\rho b$ holds on every simple cycle inside $\{a>\rho b\}$, then $a\le(\lambda\lambda')^n\rho\,b$. The proof traces backwards and closes one simple cycle, so constants do not compound (`Maths.Transport.le_pow_mul_of_le_mul_minMaxBellman`). The cycle bound is formalized for concave holonomies with a positive point below the identity's crossing, which covers the first row of the table, $\beta>0$, $\pi<\infty$, with $\kappa=2\pi/h(0)$ (`Maths.Transport.IsConcaveOnFinite.le_pow_mul_of_minMaxBellman_eq_of_residual`). The full proof of Proposition R, including all rows and the clamp $\min(M,\max(m,\cdot))$, is not formalized.
+- **Lemma D and recovery.** [ClippedUpper](../../../Maths/Networks/ClippedUpper.lean)
+  proves the upper comparison with any positive pre-fixed point
+  (`Maths.Transport.le_of_clipped_minMaxBellman`).
+  [ClippedRecovery](../../../Maths/Networks/ClippedRecovery.lean)
+  proves (1) from the two tests for one player, a chosen strategy and two players
+  (`Maths.Transport.min_leastLaxMajorant_le_of_clipped`,
+  `Maths.Transport.min_lfp_strategyBellman_le_of_clipped`,
+  `Maths.Transport.min_lfp_minMaxBellman_le_of_clipped`).
+  For continuous monotone subhomogeneous maps,
+  `Maths.Transport.lfp_strategy_eq_of_clipped_residual` then proves exact
+  recovery with approximate minimizing choices under a gap hypothesis.
+  [ClippedComparison](../../../Maths/Recursion/ClippedComparison.lean)
+  includes the real tail estimates, the chord estimate, the root shift and the
+  affine growth estimates used to discharge the two tests.
 
-Not formalized: Lemma S, Lemma D, Proposition F, the algorithm, and the operation counts.
+The uniform separation calculation, assembling the Möbius estimates with
+the stated bit constants, the precision lower bound, Proposition F, the
+oracle reduction and the operation counts remain written proofs.
