@@ -18,9 +18,12 @@ public import Maths.Graph.SymmetricWalk
 public import Maths.Graph.Hypergraph
 public import Maths.Graph.Hypergraph.JoinTree
 public import Maths.Graph.SimplePaths
+public import Maths.Graph.CyclePacking
 public import Maths.Graph.WalkLabel
 public import Maths.Graph.Condensation
 public import Maths.Graph.ForcedActivation
+public import Maths.Graph.SafeActivation
+public import Maths.Graph.TimeExpansion
 public import Maths.Graph.PathCategory
 public import Maths.Graph.FlatPathFunctor
 public import Maths.Graph.FixedPointRotation
@@ -97,6 +100,12 @@ public import Maths.Multitubes.Closure
 public import Maths.Multitubes.FiniteBellman
 public import Maths.Multitubes.BoundedHolonomy
 public import Maths.Multitubes.HolonomyGeneration
+public import Maths.Multitubes.RaisedMajorants
+public import Maths.Multitubes.FixedPointDistributivity
+public import Maths.Multitubes.GeneratorAttainment
+public import Maths.Multitubes.ObservationBounds
+public import Maths.Multitubes.ObservationHelly
+public import Maths.Multitubes.ObservationExamples
 public import Maths.Multitubes.PrescribedCycles
 public import Maths.Multitubes.JointSupport
 public import Maths.Multitubes.SimpleCycleSeeds
@@ -128,6 +137,8 @@ public import Maths.Multitubes.Symmetric
 public import Maths.Multitubes.Frustration
 public import Maths.Multitubes.ElementsGraph
 public import Maths.Multitubes.ThresholdGraph
+public import Maths.Multitubes.ThresholdObservations
+public import Maths.Multitubes.PeriodicBellman
 public import Maths.Multitubes.BoundaryStability
 
 -- Hypergraph constraints and multi-input transport
@@ -225,6 +236,8 @@ public import Maths.Networks.MinMaxStrategyGerm
 public import Maths.Networks.MinMaxGermExamples
 public import Maths.Networks.MobiusTightCycle
 public import Maths.Networks.MinMaxRecovery
+public import Maths.Networks.EquilibriumCount
+public import Maths.Networks.EquilibriumExamples
 public import Maths.Networks.MinMaxClippedCorrection
 
 -- Networks: strategy iteration and Howard's algorithm

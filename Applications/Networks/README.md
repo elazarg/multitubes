@@ -12,6 +12,8 @@ odds.
 
 | Algorithm | Computation |
 | --- | --- |
+| [Equilibrium observations](algorithms/finite-observations.md) | Return the greatest finite-chain solution meeting partial observations or an inclusion-minimal conflict. |
+| [Periodic observations](algorithms/periodic-observations.md) | Recover the greatest trajectory repeating after a prescribed number of rounds, or exhibit conflicting readings. |
 | [Max-coupled Möbius networks](algorithms/max-coupled-networks.md) | Compute the exact least fixed point when each vertex takes the worst of its incoming Riccati or Beverton–Holt predictions, and decide whether it is the only finite fixed point. |
 | [All operating points of Möbius networks](algorithms/mobius-fixed-levels.md) | List every fixed point of a max-coupled network of increasing Möbius maps on bounded or unbounded intervals, as joins of finitely many generators, including saturated and dormant states and continua. |
 | [Min-max Möbius networks](algorithms/min-max-networks.md) | Compute the unique finite equilibrium when some vertices take the worst and others the best of their incoming Riccati or Beverton–Holt predictions, or prove none exists. |

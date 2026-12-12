@@ -95,3 +95,44 @@ difference, even for infinite graphs and fibers.
 
 *Lean* for the characterization and the two-record test. *Proof + check* for the finite
 counting lower bound. [Proofs and checks](Applications/DataMigration/algorithms/boundary-orbits.md#formalization)
+
+### <a id="result-20"></a>20. A sharp equilibrium count or a continuum
+
+In a finite min-max network on $[0,\infty]$ with nondecreasing subhomogeneous edge maps,
+let $k$ vertices meet every directed cycle. Either there are at most $3^k$ equilibria,
+or at one of those vertices the equilibrium values contain a positive interval of nonzero
+length. For equilibria finite everywhere the bound is $2^k$. Both bounds are sharp.
+When there are finitely many equilibria, the reports zero, intermediate or infinite at
+the chosen vertices determine even the order between equilibria. *Lean* for both
+alternatives, comparison and sharp examples.
+[Proof](Applications/Networks/algorithms/equilibrium-count.md)
+
+### <a id="result-21"></a>21. How many observations can rule out every equilibrium?
+
+For a finite max-network on complete chains with arbitrary nondecreasing edge maps,
+the equilibria form a distributive lattice. If no equilibrium satisfies a finite list of
+coordinate bounds, at most one lower observation and at most $\nu+1$ observations in
+total already conflict, where $\nu$ is the maximum number of vertex-disjoint directed
+cycles. This is sharp even for Boolean values. *Lean* for distributivity, the bound,
+sharpness and the finite-chain feasibility test. *Proof + check* for the solver returning
+the greatest feasible equilibrium or an inclusion-minimal conflict, and for the Set Cover
+reduction showing that finding a smallest conflict is NP-hard.
+[Proof and solver](Applications/Networks/algorithms/finite-observations.md)
+
+### <a id="result-22"></a>22. Periodic trajectories from finite-chain thresholds
+
+For each positive $p$, the states of a finite monotone max-network on finite chains
+that repeat after $p$ rounds correspond to upward-closed choices of cyclic components
+in a graph with a copy of each threshold at each phase. This includes shorter periods
+dividing $p$. *Lean* for the order correspondence. *Proof + check* for recovering a
+greatest trajectory from partial readings or returning a minimal conflict.
+[Proof and solver](Applications/Networks/algorithms/periodic-observations.md)
+
+### <a id="result-23"></a>23. Cheapest changed returns through a graph piece
+
+With nonnegative integer conversion costs, two finite pieces preserve the cheapest
+changed return for every external seed in every context exactly when their port record
+distance matrices agree. With $d$ input records and $d+1$ output records, one fixed
+family of conversions with costs in $0,\ldots,W$ requires at least
+$\lceil d^2\log_2(W+1)\rceil$ bits in any fixed-width exact summary.
+*Proof + check.* [Proof and checks](Applications/DataMigration/algorithms/weighted-boundary.md)

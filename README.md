@@ -129,6 +129,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Additive difference constraints and cycle feasibility | [`Additive.Potentials`](Maths/Multitubes/Additive/Potentials.lean) and [`Additive.Mixed`](Maths/Multitubes/Additive/Mixed.lean) |
 | Gain-graph and voltage-graph switching and balance | [`Maths.Multitubes.Switching`](Maths/Multitubes/Switching.lean) and [`Symmetric`](Maths/Multitubes/Symmetric.lean) |
 | Frustration index and balancing deletions | [`Maths.Multitubes.Frustration`](Maths/Multitubes/Frustration.lean) |
+| Cheapest changed returns under gluing | [Port distances and the two-record test](RESULTS.md#result-23) |
 | Interchangeability under external round trips | [Port reachability and the two-record test](RESULTS.md#result-19) |
 | Graphs of elements, derived graphs, path lifting, and monodromy | [`Maths.Multitubes.ElementsGraph`](Maths/Multitubes/ElementsGraph.lean) |
 | Graph morphisms and isomorphisms | [`Maths.Graph.Morphism`](Maths/Graph/Morphism.lean) |
@@ -308,6 +309,14 @@ The core library includes the following theorem families.
   point is unique. The scalar input for concave maps, together with single crossing of running
   composites and the Möbius and upper-clamped affine composition laws, is in
   `Maths.Recursion`.
+- **Equilibrium observations.** On a finite graph with complete chains the solutions form a
+  distributive lattice. The maximum number of vertex-disjoint cycles bounds the size of a
+  minimal observation conflict ([Result 21](RESULTS.md#result-21)). On finite chains the
+  same solver handles readings at specified phases of a repeating trajectory
+  ([Result 22](RESULTS.md#result-22)).
+- **Feedback and multiplicity.** On monotone subhomogeneous min-max networks, a feedback
+  vertex set of size `k` gives a sharp bound of `3^k` equilibria or an interval of values
+  at a feedback vertex ([Result 20](RESULTS.md#result-20)).
 - **Mixed modes.** Lax, exact, and oplax edges share one relation-parametric interface. When
   appropriate lower adjoints exist, reversing and relabelling the oplax edges reduces the system to
   ordinary lax transport, yielding least-majorant and bounded-sandwich criteria. Separately, a
@@ -343,6 +352,7 @@ chosen a topic from the table above.
 
 These results are built on the core and use its vocabulary.
 - [`RESULTS.md`](RESULTS.md) states each one self-contained.
+- [Research programme](RESEARCH.md) connects the results and lists the outstanding proofs.
 - [`PRIOR_ART.md`](PRIOR_ART.md) records the closest known results.
 - The algorithm notes under [`Applications/`](Applications/README.md) give the algorithms, proofs
   and checkers.

@@ -24,3 +24,9 @@ For a supplied decomposition, port-to-port record reachability determines every 
 round-trip stability test. A fresh store with two records can distinguish any difference.
 The experiment compares boundary tables with direct search and an all-seed SCC index.
 [Proof, measurements and reproduction](algorithms/boundary-orbits.md)
+
+## What is the cheapest changed return?
+
+For nonnegative integer conversion costs the matrix of port record distances preserves every
+such query. A two-record external test recovers each individual entry.
+[Proof, lower bound and checks](algorithms/weighted-boundary.md)

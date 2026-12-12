@@ -51,7 +51,7 @@ domain would read the library's constructions, with the mapping in [CONCEPTS.md]
 | [Stochastic processes](StochasticProcesses/) | Expectation pullback, finite hitting, and barrier bounds | Lean package |
 | [Resource theories](ResourceTheories/) | Monotones on networks of free conversions | perspective only |
 | [Quantum channels](QuantumChannels/) | Faithful channel sections, sequential instruments, and minimum-cost detector reports | Lean package; 1 algorithm note |
-| [Data migration](DataMigration/) | Route consistency and adjoint migration | 1 algorithm note |
+| [Data migration](DataMigration/) | Route consistency and adjoint migration | 3 algorithm notes |
 | [Formal concept analysis](FormalConceptAnalysis/) | Transport among concept lattices | perspective only |
 | [Conic finance](ConicFinance/) | Solvency orders and attainable portfolio increments | Lean package |
 | [Automata](Automata/) | Transition-closed representatives of a deterministic quotient and copies of its minimal automaton | Lean package and shortest-conflict search |
@@ -97,11 +97,15 @@ The algorithms and complexity proofs are documented in the linked application do
 | [Operating points from partial readings](AffineOperatingPoints/algorithms/counting-operating-points.md) | Represent all readings at a fixed level by a partial order and find the greatest operating point within reported measurement ranges. |
 | [Parametric tolerance curves](CellularSheaves/algorithms/tolerance-curve.md) | Find the exact breakpoints and sparse row certificates for simultaneous affine changes to rational inequality offsets. |
 | [Individual calibration replacements](CellularSheaves/algorithms/calibration-replacement.md) | Compute the best uniform fit after any one comparison changes, and find all replacement offsets that meet a given tolerance. |
+| [Port record reachability](DataMigration/algorithms/boundary-orbits.md) | Summarize which records can travel between ports and be observed in external round trips. |
+| [Port record distances](DataMigration/algorithms/weighted-boundary.md) | Compute cheapest changed returns from reusable summaries with nonnegative integer costs. |
 | [Migration round trips](DataMigration/algorithms/round-trip-audit.md) | Classify every record by round-trip stability and compute the largest domain of unambiguous registry readback. |
 | [Zero-drift schedules](DiscreteEventSystems/algorithms/periodic-buffers.md) | Realize a connected circulation in compressed form and find every restart phase safe under shared calibration uncertainty. |
 | [Howard iteration counts](DiscreteEventSystems/algorithms/howard-iterations.md) | Reproduce exponential families for Howard's policy iteration on cycle-time problems and bound its iterations by cycle creations. |
 | [Cheapest distinguishing words](CoalgebraicRefinement/algorithms/cheapest-distinguishing-word.md) | Decide whether two weighted automata over the rationals are equivalent, and find a minimum-cost word they weigh differently under arbitrary nonnegative letter costs. |
 | [Population and reservoir windows](ObstacleProblems/algorithms/concave-windows.md) | On any window of a stocked Beverton–Holt or spill-only storage log, find the peak relative to a cap profile, the first breach, and every starting level that meets all caps. |
+| [Equilibrium observations](Networks/algorithms/finite-observations.md) | Return the greatest finite-chain solution meeting partial observations or an inclusion-minimal conflict. |
+| [Periodic observations](Networks/algorithms/periodic-observations.md) | Recover the greatest trajectory repeating after a prescribed number of rounds, or exhibit conflicting readings. |
 | [Max-coupled Möbius networks](Networks/algorithms/max-coupled-networks.md) | Compute the exact least fixed point when each vertex takes the worst of its incoming Riccati or Beverton–Holt predictions, and decide whether it is the only finite fixed point. |
 | [All operating points of Möbius networks](Networks/algorithms/mobius-fixed-levels.md) | List every fixed point of a max-coupled network of increasing Möbius maps on bounded or unbounded intervals, as joins of finitely many generators, including saturated and dormant states and continua. |
 | [Min-max Möbius networks](Networks/algorithms/min-max-networks.md) | Compute the unique finite equilibrium when some vertices take the worst and others the best of their incoming Riccati or Beverton–Holt predictions, or prove none exists. |

@@ -53,6 +53,7 @@ file maps them to the canonical term and the module that develops it.
 | --- | --- | --- |
 | fiber | The type `Fiber v` carried by a vertex. *State space* may gloss it once. | fibre, carrier, value type |
 | transport | The structure `Transport G Fiber`: an edge map for every edge, read as *a transport on `G`*, like an action. As a verb, *transports a point along a walk*. | path action, operator-labelled quiver |
+| port record distance | Minimum cost of a walk within a graph piece between specified port records, or infinity when unreachable. | |
 | port | A named vertex through which a piece meets its surroundings. A port record is a point of its fiber. | |
 | boundary reachability | The relation on marked points given by the existence of a finite walk between them, including an empty walk. | |
 | stable seed | A fiber point that every return to its vertex brings back unchanged. | |
@@ -106,6 +107,10 @@ file maps them to the canonical term and the module that develops it.
 | walk implication | A walk forces the terminal Boolean literal whenever it realizes the initial literal. Mutual walk implication identifies literals in the same ordered class. | |
 | loop residue | At a vertex, the common pre-fixed points of the holonomies of its simple cycles (`loopResidue`). For a binary constraint the residue is the allowed domain intersected with the diagonal of the loop relation. | |
 | joint support | A set of edges whose incoming contributions, together with the lower bound, have the given family value as their least upper bound at every vertex (`IsJointSupport`). | |
+| cycle packing | A family of pairwise vertex-disjoint directed simple cycles. `CyclePackingBound k` says every finite such family has size at most `k`. | |
+| time expansion | The graph with one copy of each vertex per phase modulo a positive period. Each edge advances one phase (`timeExpansion`). | |
+| observation | A lower or upper bound on one coordinate of a solution of the original max-equations. A conflict is a collection of observations that no solution satisfies. | floor |
+| safe activation | Forward closure of the forced vertices and all cyclic components unable to reach forbidden vertices (`safeActivation`). | |
 | feedback vertex set | A set meeting every directed cycle. Prescribing its values lets `feedbackExtension` evaluate the other coordinates in topological order. | |
 | tight edge | An edge whose edge map carries the source value of a family exactly to its target value (`IsTightAt`). A *tight closed walk* has only tight edges; its base is a tight cycle vertex (`IsTightCycleVertex`). | critical edge, outside the critical graph of a cycle mean |
 | max-equations | The equations `x v = max (lower v) (max over the edges into v of the transported values)`. Their solutions are the families taking at every vertex the greatest of these values, equivalently the lax sections above the lower data whose values are *attained*, each being the lower data or carried there by an incoming edge (`forall_isGreatest_iff_forall_exists_isTightAt`); over complete chains with finitely many edges they are the fixed points of the Bellman operator (`bellman_eq_iff_forall_exists_isTightAt`). | max-plus equations, unless the edge maps are translations |
@@ -271,7 +276,7 @@ Domain readings in the application packages are collected in
 | Bellman-Ford criterion, difference constraints, feasible potential | potential | [`Additive/Potentials`](Maths/Multitubes/Additive/Potentials.lean) |
 | Beverton–Holt map, linear-fractional map | nonnegative Möbius map | [`Recursion/ConcaveCrossing`](Maths/Recursion/ConcaveCrossing.lean) |
 | binary differential privacy, interval promises | least lax majorant between bounds | [DifferentialPrivacy](Applications/DifferentialPrivacy/DifferentialPrivacy.lean) |
-| Birkhoff representation, join-irreducible fixed points | tight raised majorants | [`Networks/MobiusFixedLattice`](Maths/Networks/MobiusFixedLattice.lean) |
+| Birkhoff representation, join-irreducible fixed points | tight raised majorants | [`Multitubes/RaisedMajorants`](Maths/Multitubes/RaisedMajorants.lean) |
 | Blackwell expansion, Blackwell optimality | lexicographic domination, discounted value | [`StrategyIteration/HowardDiscount`](Maths/Networks/StrategyIteration/HowardDiscount.lean) |
 | capped affine map, saturating transition | upper-clamped line, cap | [`Recursion/UpperClampedLine`](Maths/Recursion/UpperClampedLine.lean) |
 | certainty, certain agent, doubt coordinate | top value, supported top value, activated fixed point | [`Networks/MobiusTopValues`](Maths/Networks/MobiusTopValues.lean), [`Networks/MobiusActivated`](Maths/Networks/MobiusActivated.lean) |
@@ -296,7 +301,7 @@ Domain readings in the application packages are collected in
 | exponential stability, rate of convergence, linearization of the Bellman operator | exponentially stable, multiplier, linear edge, Hölder edge, left derivative | [`Networks/Linearization`](Maths/Networks/Linearization.lean), [`Networks/ConcaveLinearization`](Maths/Networks/ConcaveLinearization.lean) |
 | Farkas lemma, Fourier-Motzkin, infeasibility certificate | Farkas certificate, theorem of the alternative | [`LinearProgramming/FourierMotzkin`](Maths/LinearProgramming/FourierMotzkin.lean), [`FiniteInequality/Basic`](Maths/LinearProgramming/FiniteInequality/Basic.lean) |
 | Faà di Bruno, chain rule for Taylor jets, Taylor mode | jet transport | [`Recursion/GermComposition`](Maths/Recursion/GermComposition.lean) |
-| fixed-point lattice, all solutions of a Bellman equation | raised majorant, holonomy fixed point | [`Networks/MobiusFixedLevels`](Maths/Networks/MobiusFixedLevels.lean) |
+| fixed-point lattice, all solutions of a Bellman equation | raised majorant, holonomy fixed point | [`Multitubes/RaisedMajorants`](Maths/Multitubes/RaisedMajorants.lean) |
 | frustration index | frustration | [`Multitubes/Frustration`](Maths/Multitubes/Frustration.lean) |
 | gain and bias, average reward, Howard's algorithm for max-plus spectral problems | mean–bias pair, appraisal, mean step, bias step, cycle means | [`StrategyIteration/HowardIteration`](Maths/Networks/StrategyIteration/HowardIteration.lean), [`StrategyIteration/HowardBounds`](Maths/Networks/StrategyIteration/HowardBounds.lean) |
 | gain graph, voltage graph, switching | monoid labelling, switching | [`Multitubes/Switching`](Maths/Multitubes/Switching.lean), [`Multitubes/Symmetric`](Maths/Multitubes/Symmetric.lean) |
