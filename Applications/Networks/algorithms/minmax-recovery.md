@@ -2,13 +2,14 @@
 
 A single approximate fixed point on a logarithmic box suffices to recover the
 least fixed point of a rational two-player Möbius network exactly, including
-zeros, infinite coordinates and identity cycles. The reduction uses a Boolean
+zeros, infinite coordinates, identity cycles and rational edge clamps. The reduction uses a Boolean
 support pass, one approximate call and one [one-player solve](strongly-polynomial-networks.md).
 It complements the [nested strategy iteration](min-max-networks.md) approach.
 
 Theorem A′ gives the unconditional reduction. Lemma D controls a discounted,
 clipped residual directly and permits approximate minimizing choices.
-The precision bound is sharp in order for the common scale in Algorithm A.
+Direct option ranking requires this order of precision even after
+arbitrary positive diagonal scaling.
 Proposition R and the substitution certificate are separate results for the
 case without identity cycles.
 
@@ -106,21 +107,40 @@ $c t^2+(d-a)t-b=0$ for its product matrix. The identity has threshold zero.
 Cauchy's bound applied in both directions, after removing zero roots, bounds
 positive finite thresholds between $1/(2Z)$ and $2Z$.
 
-Pinning increases the least fixed point, so every strategy is positive on $P$.
-By [T3](strongly-polynomial-networks.md), a strategy value is a simple path
-image of lower data or a simple-cycle threshold. Lower data include constants
-from the support reduction, each a ratio of integers at most $Z$, and possibly
-infinity. For a nonconstant path map, substitute its inverse
-$(d t-b)/(a-c t)$ into the seed polynomial and clear the denominator.
-The resulting nonzero polynomial has degree at most two and height at most
-$8Z^3$. Images of infinity and constant images are entry ratios when finite.
-For two finite values with polynomials $p,q$, their difference is a root of
-$\operatorname{Res}_t(p(t),q(t-X))$, a nonzero polynomial of degree at most four.
-Its coefficients are at most $24(32Z^3)^4$ in absolute value by expanding the
-Sylvester determinant and bounding each entry by its coefficient sum.
-Removing powers of $X$ and applying the reciprocal root bound gives the claims.
-This estimate counts only the original coefficients, independently of the
-number of strategies. $\square$
+For the value bound, write $A=2^{4L}$. Every finite constant after support
+reduction is an input constant, a clamp endpoint or a ratio of entries of one
+edge matrix. All have height at most $A$, where height at most $B$ means
+satisfying a nonzero integer polynomial of degree at most two and coefficients
+of magnitude at most $B$. We use height one for infinity by recording its real
+part as zero and treating infinity separately in comparisons. Pinning keeps
+the edge bounds and uses only these data or zero as lower data. Thus the
+[one-player height bound](strongly-polynomial-networks.md) gives height
+$$
+ N=(6 A^2)^{2n} A\le 2^{24nL}
+$$
+uniformly for every finite strategy value, also when the edges are clamped.
+A nonzero root of height $N$ has magnitude between $1/(2N)$ and $2N$ by
+bounding its leading term and applying the same argument to its reciprocal.
+
+For clarity, the separation estimate also works for repeated or shared roots.
+Let $x,y$ solve integer quadratics $at^2+bt+c$ and $dt^2+et+f$ of height
+$N$. Multiply linear equations by $t$ to ensure $ad\ne0$. At $z=x-y$
+the first polynomial and the second evaluated at $t-z$ have a common root.
+Writing $X=ad$, $Y=ae-bd$, $Z'=af-cd$, $T=bf-ce$ and $W=2cd-be$,
+elimination gives
+$$
+ (Z'-ae z+Xz^2)^2-(Y-2Xz)(T+Wz+bd z^2)=0.
+$$
+The coefficients of degrees one through four have magnitude at most
+$14N^4,13N^4,4N^4,N^4$, respectively, with leading term $X^2\ne0$.
+For $0<|z|\le1$, divide out all powers of $z$ at zero. The nonzero integer
+constant term has magnitude at least one, while the remaining terms together
+have magnitude at most $32 N^4|z|$. Thus the absolute gap is at least
+$1/(32N^4)$, and the ratio of two distinct positive values, larger over
+smaller, is at least $1+1/(64N^5)$. This proves Lemma S with room to spare.
+In particular truncation at $D\ge4N$ preserves a strict increase from a
+finite value even after the smaller value is multiplied by a factor below
+$1+1/(64N^5)$. $\square$
 
 ## 4. Infinite values
 
@@ -227,6 +247,37 @@ for $\eta<1/2$. The outgoing option differs from its limit by exactly $\eta$.
 This explains why $1/M$ alone cannot control bounded edges from $J$.
 The policy argument avoids identifying $J$ or reconstructing every tie.
 
+**Edge clamps.** Lemma D and Theorem A′ also hold when each original edge
+has its own rational clamp $t\mapsto\min(u,\max(l,T(t)))$, with
+$0\le l\le u\le\infty$ and endpoints counted in $L$.
+These clamps remain part of the option scores in step 4. For the sign pass,
+use the clamped value at zero and whether the map is positive on positive
+arguments. Replace edges from outside $P$ by their clamped value at zero.
+An infinite constant is an infinite datum. For the pinned one-player solve,
+replace any infinite lower datum by a floor of one and a self-loop $t+1$,
+which still forces infinity. The height estimate above already allows clamps.
+
+Here is why the two scalar tests need only the underlying Möbius maps.
+Let $f$ be the composition without clamps along a walk and $g$ the actual
+walk map. Then
+$$
+ g(t)=\min(g(\infty),\max(g(0),f(t))).
+$$
+Induct on the walk, using preservation of minima and maxima by the next
+monotone map and composing the two resulting clamps. Test 1 is preserved
+by any common clamp, since $K\ge1$ and multiplying the clamped value by
+$K$ scales both endpoints as well.
+
+For Test 2 let $t>0$, $g(t)\le r^k t$ and write $l'=g(0)$, $u'=g(\infty)$.
+We have $r^k\le K$ since $k\le n$ and $r^n\le(1-n\delta)^{-1}$.
+If $u'\le r^k t$, then $K t$ is pre-fixed for $g$. Otherwise
+$l'\le r^k t$ and $f(t)\le r^k t$. The unclamped test gives
+$\pi(f)\le K t$. By continuity and the threshold theorem,
+$f(Kt)\le Kt$, hence $g(Kt)\le Kt$ here as well. This proves
+$\pi(g)\le Kt$. The entire argument uses the original vertex count.
+The final one-player solve uses T5B with the clamped extension T8 in
+[the same note](strongly-polynomial-networks.md).
+
 **E4 (the cap must be large).** Take $v_0=\max(0,2x_0+1)$, so $x^*_0=\infty$, and $v_1=\min(14/5,\,3x_0/(x_0+1))$. With $M=10$ the capped point is $(10,30/11)$, and recovery returns $(\infty,3)$, which is wrong. With $M=10^6$ it returns $(\infty,14/5)$.
 
 **Proposition F (finiteness as a game; conditional on a mean-payoff solver).** On $N_P$, replace every bounded edge ($c>0$ or $a=0$) by the constant $T(\infty)$. This does not change $J$, because scaling $x^*$ on $F$ by a large $\lambda$ gives a finite pre-fixed point. Build a game on $P$ with two absorbing positions, *win* with a loop of weight $+1$ and *lose* with a loop of weight $-1$. A finite constant moves to *lose*, and an infinite ceiling to *win*.
@@ -240,7 +291,7 @@ With a polynomial mean-payoff solver, claimed by Theorem 11 of the preprint, or 
 ## 5. The algorithm
 
 **Theorem A′ (unconditional reduction).** Computing $x^*$ for rational nonnegative
-Möbius maps reduces in deterministic polynomial time to at most one call for a
+Möbius maps, including rational edge clamps, reduces in deterministic polynomial time to at most one call for a
 point of sup-norm residual at most $2^{-k}$ of a sup-norm nonexpansive self-map
 of $[-1,1]^P$, with $k=O(nL)$. The map is supplied by a polynomial-time
 approximate evaluation oracle. This holds for arbitrary gains, zero and infinite
@@ -270,7 +321,8 @@ and $\delta+1/M\le4\eta\le U^{-10}$. Lemma D proves the claim.
 The Boolean pass takes at most $n$ scans. For rational cube inputs, evaluate
 the logarithms of positive numerator and denominator terms separately,
 using $\log(\exp u+\exp v)=\max(u,v)+\log(1+\exp(-|u-v|))$.
-Zero terms and infinite options are handled symbolically. The logarithms
+Zero terms and infinite options are handled symbolically. For clamped
+edges take minima and maxima with the endpoint logs before ranking. The logarithms
 have magnitude $O(q+L)$ before the final division. Range reduction and
 Taylor series on bounded intervals give polynomial cost in the requested
 precision, $q$, $L$ and the query length. Normalize a positive rational to
@@ -298,8 +350,8 @@ $x^*$ in polynomial bit time. The proposed application of Theorem 8 in the
 $m=\eta=2^{-q}$, $M=2^q$, a guarantee for **every** permitted residual answer
 and approximate choice requires $k=\Omega(nL)$ in the worst case. This holds
 even with exact option comparisons, on a **strongly connected affine graph**.
-It concerns this scaling and policy rule. It places no restriction on algorithms
-using different scales at different vertices or different rounding rules.
+This first example uses one scale throughout. The next example permits
+arbitrary positive diagonal scaling.
 
 Take $A=2^l$ with $l\ge3$ and $d\ge2$. Connect a chain to the two vertices
 of E1 by the following equations.
@@ -335,6 +387,63 @@ In both cases strict preference and slack in the residual bound allow
 rational approximations of the cube points. This proves the matching order of precision, even though the constant
 in the sufficient bound is very loose.
 
+**Arbitrary diagonal scaling.** The $\Omega(nL)$ precision obstruction
+persists even if every vertex has its own positive scale $s_i$, chosen with
+full knowledge of the instance. Apply Algorithm A to the conjugated map
+$y\mapsto s^{-1}B(sy)$, with multiplication and division coordinatewise.
+In physical coordinates $w_i=s_i2^{q u_i}$, the box is
+$[s_i2^{-q},s_i2^q]$ at vertex $i$. Each option at a given target is divided
+by the same positive number, preserving its ranking. The following family
+works for every $q\ge1$ and all such scales, even $s=x^*$.
+
+Let $A=2^\ell$, $\ell\ge3$, $d\ge1$. Use the Max chain
+$z_0=\max(2,3h)$, $z_i=A z_{i-1}$ for $1\le i\le d$ and the Min vertices
+$$
+ p_0=\min(1,z_0),\qquad
+ p_i=\min((A/2)z_{i-1},z_i)\quad(1\le i\le d),
+$$
+$$
+ b=\min(z_d,A z_{d-1}+1),\qquad c=\min(A z_{d-1},z_d+1).
+$$
+Close the graph by $h=\min(1,\min_{t\in\{p_0,\ldots,p_d,b,c\}}2t)$.
+Every vertex is reachable from $z_0$ and returns to it. The graph has
+$n=2d+5$ vertices and $L=\Theta(\ell)$ bits per coefficient.
+Every edge can be uniquely optimal at its target for some positive input.
+For instance, any chosen return edge wins at $h$ if its source alone is
+below $1/2$, and $3h$ wins at $z_0$ for $h>2/3$.
+At a solution, $z_0\ge2$ forces $p_0=1$ and $p_i,b,c\ge1$. Therefore
+$h=1$ and $z_i=3A^i$. These values determine a unique solution, and at
+each Min vertex the first option is uniquely tight. Substituting these
+bounds can simplify the graph. Removing the hub and setting $z_0=3$
+also gives an acyclic example.
+
+For any physical point at which each correct option is still a minimizer,
+the comparisons force
+$$
+ w_{z_0}\ge1,\qquad w_{z_i}\ge(A/2)w_{z_{i-1}},\qquad
+ |w_{z_d}-A w_{z_{d-1}}|\le1.
+$$
+Thus the last coordinate must be both large and within a fixed absolute
+tolerance of a different coordinate. Start from any exact fixed point $w$
+of the discounted operator clipped to the physical box. If a correct option
+already loses strictly, we are done. Otherwise put $\epsilon=2^{-k}$,
+$r=\epsilon/2$ and suppose $0\le k\le(\ell-1)d-3$. Then
+$r w_{z_d}\ge r(A/2)^d\ge4$. Multiply or divide just $w_{z_d}$ by $1+r$.
+At least one direction stays in the box since its endpoint ratio is
+$2^{2q}\ge4>(1+r)^2$. In either direction the change exceeds two,
+so one of $b,c$ now strictly prefers the wrong option.
+
+Write $F$ for the physical clipped operator. If the perturbed point $v$
+is above $w$, then $w\le v\le(1+r)w$ and the same inequalities hold
+for $F(v)$ by monotonicity and subhomogeneity. The downward case uses
+$w/(1+r)\le v,F(v)\le w$. In either case the scaled cube residual is at
+most $\log_2(1+r)/q<\epsilon$. Strict slack permits a rational cube point.
+Pinning the wrong option makes the original solution fail its pinned
+equation. This proves the lower bound even for exact comparisons, regardless
+of how ties are resolved. The argument concerns direct option ranking
+from an arbitrary admissible oracle answer. It leaves open algorithms that
+use additional symbolic comparisons, graph simplification or multiple calls.
+
 **E6 (not a discounted game).** A Min vertex $v_0=\min(10,\,2x_0+1,\,x_1)$ with a loop of gain $2$, and a Max vertex $v_1=\max(1,\,x_0/2+1)$, have $x^*=(2,2)$. Min avoids the expanding loop. The network has no contractive gauge, so it is not a discounted game. Recovery from $(2.0000001,\,1.9999999)$ is exact.
 
 **The certificate (proved).** Suppose $\hat x$ is finite, $B(\hat x)=\hat x$,
@@ -351,7 +460,7 @@ Its clipped updates do not require a residual oracle.
 
 ## Run the checks
 
-The randomized checks compare with brute force. $x^*$ is the coordinatewise minimum, over the Min strategies $\tau$, of $\operatorname{lfp}B_\tau$, each computed by the exact solver of the [least-fixed-point note](max-coupled-networks.md). These randomized networks have at most five vertices. The precision lower bound also uses longer deterministic chains. The numerical pipeline tests use a fixed scale and choose the residual and log-score tolerances $\eta/4$ and $\eta/8$ from the discount alone. The exact precision tests use the stated common scale. Theorem 8 itself is not implemented. The checks feed recovery with points certified by their residual, Kleene iterates from both ends, Halpern iterates and adversarial searches.
+The randomized checks compare with brute force. $x^*$ is the coordinatewise minimum, over the Min strategies $\tau$, of $\operatorname{lfp}B_\tau$, each computed by the exact solver of the [least-fixed-point note](max-coupled-networks.md). These randomized networks have at most five vertices. The precision lower bound also uses longer deterministic chains. The numerical pipeline tests use a fixed scale and choose the residual and log-score tolerances $\eta/4$ and $\eta/8$ from the discount alone. The exact precision tests cover both uniform and vertex-dependent scales. Theorem 8 itself is not implemented. The checks feed recovery with points certified by their residual, Kleene iterates from both ends, Halpern iterates and adversarial searches.
 
 ```bash
 python3 minmax_recovery_check.py   # about six minutes
@@ -366,6 +475,8 @@ python3 minmax_recovery_check.py   # about six minutes
 | `minmax_recovery_check_capping.py` | Capping instead of a finiteness oracle, 260 networks with infinite values |
 | `minmax_recovery_check_pipeline.py` | Algorithm A with $M=10^{30}$, $m=\eta=10^{-30}$, 732 networks, 2,852 recoveries |
 | `minmax_recovery_check_perturbation.py` | Exact rational bounds, nonzero residuals, 360 capped chains and 96 identity-cycle probes on strongly connected affine graphs |
+| `minmax_recovery_check_scaling.py` | 240 exact diagonal scaling cases with 202 bad fixed points and 38 strict reversals by a one-coordinate change |
+| `minmax_recovery_check_clamps.py` | Compare pinned clamped solves with explicit Min and Max vertices on 72 networks, including 16 ties and 18 irrational least solutions |
 | `minmax_recovery_check_precision.py` | Precision needed against $nL$, $L\in\{4,8,16\}$, $n\le5$ |
 
 The residual check covers Möbius networks, affine networks with gains up to $3$, and networks prone to identity cycles. Proposition R held at all 22,231 points with residual at most $\varepsilon_0$. The worst ratio of distance to residual, divided by $n(1+\kappa)$, was $0.64$. All 20,285 recoveries from points within a quarter of the gap were exact. Seventy-five of the reduced networks contain a closed walk of gain at least one that is not an identity cycle, so they are not discounted games. On this random sample the precision needed stayed below $0.71\,nL$ bits.
@@ -396,13 +507,14 @@ Broken variants that must fail, and do:
 ## Open questions
 
 - A complete proof of strong polynomiality for two-player Möbius networks, and for affine networks with gains. The [strong polynomiality note](minmax-strong-polynomiality.md) claims it given a polynomial mean-payoff algorithm, which its converse shows cannot be avoided, and three of its steps remain to be written out in full.
-- Can vertex-dependent scaling or preprocessing improve the worst-case precision beyond the common-scale bound?
+- Can symbolic preprocessing or multiple residual calls reduce precision while keeping the total number of operations polynomial?
 
 ## Formalization
 
 **Status** of [result 5](../../../RESULTS.md#result-5).
 **[Lean](../../../RESULTS.md#status-tags)** covers the network comparisons,
-recovery under scalar estimates and separation, individual scalar inequalities,
+height and separation of policy values, recovery under two scalar estimates,
+transfer to clamped edges, individual scalar inequalities, the gain-chain obstruction,
 support, the substitution certificate and part of Proposition R.
 **Proof + check** covers the Möbius specialization of Lemma D, Theorem A′
 and the sharp precision family. The checkers exercise small instances and
@@ -431,6 +543,28 @@ The original comparison and support results are in [`MinMaxRecovery`](../../../M
   includes the real tail estimates, the chord estimate, the root shift and the
   affine growth estimates used to discharge the two tests.
 
-The uniform separation calculation, assembling the Möbius estimates with
-the stated bit constants, the precision lower bound, Proposition F, the
-oracle reduction and the operation counts remain written proofs.
+- **Lemma S.** The [height bound for both players](../../../Maths/Networks/MinMaxMobiusHeight.lean)
+  uses the integer bounds $A,B$ and height $(6A^2)^{2n} B$
+  (`Maths.Transport.isQuadRoot_toReal_lfp_strategyBellmanOrderHom_clampedMobius` and
+  `Maths.Transport.isQuadRoot_toReal_lfp_minMaxBellmanOrderHom_clampedMobius`).
+  [Quadratic bounds](../../../Maths/Recursion/QuadRootBounds.lean) and
+  [separation](../../../Maths/Recursion/QuadRootSeparation.lean) give the absolute
+  and relative gaps (`Maths.MobiusField.IsQuadRoot.separation` and
+  `Maths.MobiusField.IsQuadRoot.ratio_separation`).
+- **Clamped recovery.** [ClampedWalk](../../../Maths/Networks/ClampedWalk.lean)
+  gives the endpoint identity (`Maths.Transport.clampedMobius_walkMap_eq_inf_sup`).
+  [Möbius recovery](../../../Maths/Networks/MobiusRecovery.lean) proves
+  `Maths.Transport.mul_lt_min_lfp_strategy_clampedMobius` and
+  `Maths.Transport.lfp_strategy_eq_of_clampedMobius_residual`.
+  The latter takes the two tests on the underlying unclamped walk maps as hypotheses.
+  It derives the strategy gap and the transfer through every edge clamp.
+- **Scaling.** [ScalingPrecision](../../../Maths/Networks/ScalingPrecision.lean)
+  proves `Maths.exists_residual_of_gain_chain`. Given the box, a fixed point,
+  order and multiplicative comparison, and the three necessary inequalities
+  on good points, it produces a point with residual factor $1+r$ violating
+  the good-point predicate.
+
+Clearing denominators, assembling the scalar estimates with the stated bit
+constants, realizing the precision obstruction by the displayed graph and
+converting to cube bits, Proposition F, the oracle reduction and the operation
+counts remain written proofs.

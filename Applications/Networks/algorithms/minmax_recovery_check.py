@@ -14,7 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = ["minmax_recovery_examples", "minmax_recovery_check_finiteness",
            "minmax_recovery_check_a2", "minmax_recovery_check_residual",
            "minmax_recovery_check_capping", "minmax_recovery_check_pipeline",
-           "minmax_recovery_check_precision", "minmax_recovery_check_perturbation"]
+           "minmax_recovery_check_precision", "minmax_recovery_check_perturbation",
+           "minmax_recovery_check_scaling", "minmax_recovery_check_clamps"]
 
 
 def main() -> int:

@@ -62,6 +62,8 @@ public import Maths.Recursion.MonomialMap
 public import Maths.Recursion.LivenessRounds
 public import Maths.Recursion.UpperClampedLine
 public import Maths.Recursion.MobiusField
+public import Maths.Recursion.QuadRootBounds
+public import Maths.Recursion.QuadRootSeparation
 public import Maths.Recursion.UnitIntervalChart
 public import Maths.Recursion.QuadraticFixedPointDegree
 public import Maths.Recursion.AffineCycleSum
@@ -213,6 +215,8 @@ public import Maths.Networks.ConcaveSelection
 public import Maths.Networks.SubhomogeneousNetwork
 public import Maths.Networks.ClampedMobius
 public import Maths.Networks.ClampedMobiusHeight
+public import Maths.Networks.ClampedWalk
+public import Maths.Networks.MinMaxMobiusHeight
 public import Maths.Networks.MinSubhomogeneousNetwork
 public import Maths.Networks.ClosedWalkThreshold
 public import Maths.Networks.EdgeRetuning
@@ -240,6 +244,8 @@ public import Maths.Networks.MinMaxRecovery
 public import Maths.Networks.EquilibriumCount
 public import Maths.Networks.ClippedUpper
 public import Maths.Networks.ClippedRecovery
+public import Maths.Networks.MobiusRecovery
+public import Maths.Networks.ScalingPrecision
 public import Maths.Networks.EquilibriumExamples
 public import Maths.Networks.MinMaxClippedCorrection
 

@@ -10,7 +10,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 
 | Question | Main consequence | Where to start |
 | --- | --- | --- |
-| Can approximate choices recover an exact policy? | A clipped residual and one pinned solve suffice for rational Möbius maps | [Result 5](RESULTS.md#result-5) |
+| Can approximate choices recover an exact policy? | One pinned solve suffices even for clamped edges. Diagonal scaling cannot improve the worst-case precision of direct ranking | [Result 5](RESULTS.md#result-5) |
 | How many states can feedback sustain? | A sharp finite bound or an interval, including two players | [Result 20](RESULTS.md#result-20) |
 | How much evidence can exclude all states? | A sharp bound from disjoint cycles | [Result 21](RESULTS.md#result-21) |
 | What do readings at different times imply? | Time expansion reduces prescribed periods to equilibrium observations | [Result 22](RESULTS.md#result-22) |
@@ -47,13 +47,14 @@ matters whenever an existence theorem is used to make a complexity claim.
 ## Dependencies and open checks
 
 * The [two-player recovery note](Applications/Networks/algorithms/minmax-recovery.md)
-  reduces exact recovery to scalar inequalities on short walks, simple cycles and
-  separation of policy values. Next connect the existing integer height bounds to
-  the separation of distinct quadratic roots, then assemble the explicit Möbius
-  constants in Lean. The sharp precision family uses a single scale for the entire
-  graph. Even a strongly connected affine graph forces this bound. Test whether
-  vertex-dependent scaling reduces the precision needed. Keep the oracle assumption distinct from
-  [conditional strong polynomiality](RESULTS.md#result-6).
+  now has an explicit quadratic-root gap for every policy, including edge clamps.
+  The next proof obligation is to discharge the two scalar tests from integer walk
+  matrices and the chosen bit budget. The lower bound survives arbitrary diagonal
+  scaling. Every edge can win a local comparison, but propagating the initial
+  lower bounds determines the hub. Test whether an equally hard family survives
+  interval propagation and elimination of acyclic dependencies. Keep the residual oracle separate
+  from [conditional strong polynomiality](RESULTS.md#result-6).
+
 * For the [weighted interface](RESULTS.md#result-23), lift the existing unweighted
   gluing proof to cost-bounded reachability. Include zero-cost repeated excursions
   and unreachable pairs in the formal statement.

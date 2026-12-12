@@ -23,6 +23,9 @@ positive Möbius root, or the drift of an affine map.
   `(0, 1]` is preserved by a nondecreasing subhomogeneous map.
 * `Maths.Subhomogeneous.IsSubhomogeneous.mul_inf_le_inf_apply_of_mul_le`: the same comparison
   after clamping from above.
+* `Maths.Subhomogeneous.min_le_mul_clamp` and
+  `Maths.Subhomogeneous.threshold_clamp_le`: comparison at infinity and a threshold bound
+  pass to a map clamped between constants.
 * `Maths.ConcaveCrossing.mobius_lower_bound_of_pos_c` and
   `Maths.ConcaveCrossing.mobius_lower_bound_of_zero_c`: explicit Möbius lower bounds on the
   inputs above a prescribed threshold.
@@ -65,6 +68,39 @@ theorem mul_inf_le_inf_apply_of_mul_le (hf : IsSubhomogeneous f) (hmono : Monoto
     hr hr1 hxy
 
 end Maths.Subhomogeneous.IsSubhomogeneous
+
+namespace Maths.Subhomogeneous
+
+open scoped ENNReal
+
+/-- Clamping both outputs preserves a truncated comparison with factor at least one. -/
+theorem min_le_mul_clamp {K D x y : ℝ≥0∞} (low high : ℝ≥0∞)
+    (hk : 1 ≤ K) (h : min D x ≤ K * y) :
+    min D (min high (max low x)) ≤ K * min high (max low y) := by
+  rw [mul_min, mul_max]
+  refine le_min ((min_le_right _ _).trans
+    ((min_le_left _ _).trans (le_mul_of_one_le_left' hk))) ?_
+  refine (min_le_min le_rfl (min_le_right _ _)).trans ?_
+  rcases le_total low x with hle | hle
+  · rw [max_eq_right hle]
+    exact h.trans (le_max_right _ _)
+  · rw [max_eq_left hle]
+    exact (min_le_right _ _).trans ((le_mul_of_one_le_left' hk).trans (le_max_left _ _))
+
+/-- Suppose a bound on the input to a map implies an upper bound on its threshold.
+Clamping the map preserves the implication when the threshold bound is positive and
+dominates the bound on the output at the test point. -/
+theorem threshold_clamp_le {f : ℝ≥0∞ → ℝ≥0∞} {low high x y z : ℝ≥0∞}
+    (hs : IsSubhomogeneous f) (hc : ContinuousAt f z) (hz : 0 < z) (hy : y ≤ z)
+    (ht : f x ≤ y → threshold f ≤ z) (h : min high (max low (f x)) ≤ y) :
+    threshold (fun t => min high (max low (f t))) ≤ z := by
+  apply threshold_le hz
+  rcases min_le_iff.mp h with hu | hl
+  · exact (min_le_left _ _).trans (hu.trans hy)
+  refine (min_le_right _ _).trans (max_le ((le_max_left _ _).trans (hl.trans hy)) ?_)
+  exact (hs.apply_le_iff_threshold_le hc hz).mpr (ht ((le_max_right _ _).trans hl))
+
+end Maths.Subhomogeneous
 
 namespace Maths.ConcaveCrossing
 
