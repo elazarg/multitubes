@@ -24,8 +24,9 @@ Allow any combination of the following blocks joined at single vertices.
 
 * Blocks of order at most ten, including bridges.
 * Blocks of [cycle rank at most three](squarefree-rank3.md), of arbitrary order.
-* Arbitrarily many internally disjoint paths of common length parity
-  between two vertices, including even rings and rings sharing an edge.
+* [Up to three terminals](squarefree-bundles.md) with internally disjoint
+  paths between pairs and any number of additional common neighbours
+  of all three, including every subgraph of $K_{3,n}$.
 * Complete bipartite graphs of any order.
 
 **Theorem.** In an open neighborhood of $\rho_0$ in the trace-one

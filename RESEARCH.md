@@ -36,7 +36,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does balancing outdegrees survive at higher scales? | It works at three and can fail at four, where a private variable may split into independent parts | [Result 42](RESULTS.md#result-42) |
 | What can be learned about a larger boundary? | All subset parameters are observable. The worst-case cost is exponential | [Result 43](RESULTS.md#result-43) |
 | Does lengthening lower the threshold? | Parallel paths without a direct edge show both directions of change | [Result 44](RESULTS.md#result-44) |
-| Can a dense entanglement pattern have a short classical preparation? | Complete bipartite graphs admit linear product-state sampling up to the exact threshold. Can the proof tolerate missing edges? | [Result 45](RESULTS.md#result-45) |
+| Can a dense entanglement pattern have a short classical preparation? | Complete bipartite graphs admit linear product-state sampling up to the exact threshold. Arbitrary missing edges are now covered for three sites on one side by [Result 49](RESULTS.md#result-49). What happens at four? | [Result 45](RESULTS.md#result-45) |
 | Which patterns of dephasing pass a cut test? | A zero-free criterion makes the allowed exposures convex. Optimize the cost of reaching that boundary | [Result 46](RESULTS.md#result-46) |
 | Can a boundary be learned locally? | Positive parity factors admit small exact experiments | [Result 47](RESULTS.md#result-47) |
 | How does graph structure affect testing? | Binary cut ranks control a two-pass test. The corresponding general sufficiency question remains open | [Result 48](RESULTS.md#result-48) |
@@ -71,8 +71,9 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 When can one partial transpose decide full separability? For independent
 phase flips on bipartite graph states, the colour test suffices when
 each block has cycle rank at most three, has at most ten vertices,
-consists of internally disjoint paths between two terminals or is
-complete bipartite. A linear arithmetic algorithm tests the state and
+is complete bipartite or is built from internally disjoint paths
+between up to three terminals and additional sites adjacent to all
+three. In particular every subgraph of $K_{3,n}$ is covered. A linear arithmetic algorithm tests the state and
 samples a Pauli product preparation on acceptance.
 This proves cases of [Kay’s conjectures on thermal graph
 states](Applications/QuantumChannels/algorithms/kay-questions.md).
@@ -90,6 +91,8 @@ formula for coherent gate errors.
   and [controlled-phase perturbations](Applications/QuantumChannels/algorithms/phase-response.md)
 * [Three independent cycles and arbitrary subdivisions](Applications/QuantumChannels/algorithms/squarefree-rank3.md)
   and the [finite calculation](Applications/QuantumChannels/algorithms/squarefree_rank3.py)
+* [Three terminals and unbounded cycle rank](Applications/QuantumChannels/algorithms/squarefree-bundles.md)
+  and the [parallel product](Applications/QuantumChannels/algorithms/squarefree_bundles.py)
 * [Exhaustive integer checker](Applications/QuantumChannels/algorithms/squarefree_check.py)
   and [prescribed bases for parallel paths and bicliques](Applications/QuantumChannels/algorithms/squarefree_families_check.py)
 

@@ -7,15 +7,17 @@ We can remove the noise parameters from the certificate search altogether.
 **Theorem.** Prepare a controlled-Z graph state on a bipartite graph.
 At each vertex independently apply Z dephasing, retaining any fraction
 $t_i\in[0,1]$ of the coherence. If every block has at most **three independent
-cycles**, has at most **ten vertices**,
-is complete bipartite or consists of internally disjoint paths between
-two terminals,
-the state is fully separable exactly when the partial transpose on one
-color is positive semidefinite (PPT). The graph can be arbitrarily large.
+cycles**, has at most **ten vertices**, is complete bipartite or has
+the [three-terminal construction](squarefree-bundles.md), the state
+is fully separable exactly when the partial transpose on one color
+is positive semidefinite (PPT). The last construction allows internally
+disjoint paths between pairs of up to three terminals, plus any
+number of additional common neighbours of all three. The graph can be arbitrarily large.
 Here blocks are maximal two-connected subgraphs, bridges and isolated vertices.
 
 For example, this covers the three-by-three square lattice with open
-boundary, the cube and any number of these joined at single vertices.
+boundary, the cube, every subgraph of $K_{3,n}$ and any number of
+these joined at single vertices.
 The proof uses an exhaustive integer check on 1,159 two-connected graphs
 of orders four through ten. A [separate finite calculation](squarefree-rank3.md)
 handles paths of arbitrary lengths, including every bipartite subdivision
@@ -299,7 +301,11 @@ product bases.
 
 ## Unbounded families of squarefree certificates
 
-The same operators have integer certificates for **all bipartite systems of
+The [three-terminal proof](squarefree-bundles.md) groups paths with
+the same endpoints into a thirteen-entry table. It handles both
+arbitrary multiplicities and common neighbours of all three terminals.
+
+There are also direct analytic proofs for **all bipartite systems of
 internally disjoint paths between two terminals**, including every
 even cycle, and **every complete bipartite graph**. This strengthens the physical
 tests on [cycles](ring-dephasing.md) and [bicliques](complete-bipartite.md)
@@ -450,7 +456,12 @@ first, then links, keeping terminal membership bits and the last
 path bit. Multiply by $-t_i$ at selected sites and $-1$ on selected
 edges. Deletions force the corresponding bits to zero. This gives
 all prefixes in one pass and $B_i$ by another with neighbour signs
-reversed. Use the two colour parities on a biclique.
+reversed. On three terminals scan hubs individually with the terminal
+bits fixed. Use the two colour parities on a biclique. If more than
+three vertices have degree above two in a three-terminal block, one
+of any four of them is a hub. Try the neighbourhood of each candidate
+of degree three as the terminal set and check the remaining paths
+and hubs by a linear scan.
 
 **One basis works on all induced supports.** For the three rank-three
 cores, restore deleted sites as isolated marks. Each contributes
@@ -462,6 +473,11 @@ since presence and absence give the same flip ratio. At a marked end
 use $(1,1)$ with the remaining weight in the common scalar. Other runs
 have nonnegative full coefficients by log positivity. Thus these are
 exactly cases covered by the [generators with completion suppressed](squarefree-rank3.md).
+
+The [bundle product](squarefree-bundles.md) includes these generators.
+Deleting hubs only reduces their number. If a terminal is lost, any
+remaining hubs between two surviving terminals behave exactly like
+additional length-two paths in the column rule.
 
 On parallel paths the same broken links only require the end pairs
 $(1,1)$ and $(1,0)$. The first imposes no condition. The second forces
@@ -492,7 +508,10 @@ On parallel paths keep just the presence and parity of the number of
 complete links, the union of their mark colours and whether they are
 all wholly marked. A core with both marks and nonmarks gives one
 exactly for even positive count and a single mark colour, zero
-otherwise. All other allowed cases give one. For bicliques use
+otherwise. All other allowed cases give one. With three terminals
+keep these flags per bundle and count the marked and unmarked hubs
+in $T$ separately up to zero, odd and positive even. The column
+rule and inverse use only this information. For bicliques use
 the [colour-parity sampler](complete-bipartite.md).
 
 The scan gives a product of bounded-size matrices with two choices
@@ -504,7 +523,7 @@ On small blocks draw $T$ by (2), then a column by multiplicity.
 
 Draw uniformly in the common local axes subject to the generator
 signs. Sample outside Z bits first. On path cores each connected
-support component leaves at most three parity checks, solved in
+support component leaves at most four parity checks, solved in
 linear time. They stay independent on the component by their X masks.
 The column has constant positive eigenvalue on the allowed space.
 
@@ -530,7 +549,7 @@ operations and excluding rational bit costs.
 
 The reduction, simplex, cut, composition and sampling arguments are written proofs by
 Codex. The small-block step uses Python integers and the cycle-rank
-step uses bounded integer arrays in NumPy. The general linear-time
+and three-terminal steps use bounded integer arrays in NumPy. The general linear-time
 sampler is a written algorithm. There is no Lean verification.
 
 ## Checks
@@ -540,6 +559,8 @@ python3 -B Applications/QuantumChannels/algorithms/squarefree_check.py
 python3 -B Applications/QuantumChannels/algorithms/squarefree_families_check.py
 python3 -B Applications/QuantumChannels/algorithms/squarefree_rank3.py
 python3 -B Applications/QuantumChannels/algorithms/squarefree_rank3_check.py
+python3 -B Applications/QuantumChannels/algorithms/squarefree_bundles.py
+python3 -B Applications/QuantumChannels/algorithms/squarefree_bundles_check.py
 # Optional independent comparison with nauty on PATH
 python3 -B Applications/QuantumChannels/algorithms/squarefree_nauty_check.py
 ```

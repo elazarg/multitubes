@@ -508,19 +508,23 @@ The second pass tests every prefix of a vertex order.
 ### <a id="result-49"></a>49. Integer certificates for all local noise levels
 
 Suppose each block of a bipartite controlled-Z graph has at most
-three independent cycles, has at most ten vertices, consists of
-internally disjoint paths between two terminals or is complete
-bipartite. Independent site-dependent Z dephasing leaves a fully separable state exactly
-when the partial transpose on one color is positive. This includes the cube and the open three-by-three lattice.
+three independent cycles, has at most ten vertices, is complete
+bipartite or is built on up to three terminals. The last construction
+allows internally disjoint paths between pairs of terminals and any
+number of additional sites joined to all three. Independent site-dependent
+Z dephasing leaves a fully separable state exactly
+when the partial transpose on one color is positive. This includes the cube, the
+open three-by-three lattice and every subgraph of $K_{3,n}$.
 On any bipartite graph every passing input lies in a simplex of states
 positive under every partial transpose. On the listed graphs every
 point of this simplex is fully separable. Testing and drawing a
 product preparation take linear arithmetic time with exact biased coins.
 
-*Proof + check* with integer proofs on 1,159 two-connected graphs and
-all bipartite subdivisions of three cores. The sampler has a written proof.
+*Proof + check* with integer proofs for 1,159 graphs, arbitrary subdivisions
+at cycle rank three and the three-terminal construction. The sampler has a written proof.
 [Reduction and sampling](Applications/QuantumChannels/algorithms/squarefree.md) ·
-[Path compression](Applications/QuantumChannels/algorithms/squarefree-rank3.md)
+[Path compression](Applications/QuantumChannels/algorithms/squarefree-rank3.md) ·
+[Three terminals](Applications/QuantumChannels/algorithms/squarefree-bundles.md)
 
 ### <a id="result-50"></a>50. The precision cost of learning a boundary
 
