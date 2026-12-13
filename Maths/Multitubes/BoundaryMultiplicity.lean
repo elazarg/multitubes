@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Set.Card
+public import Maths.Multitubes.RaisedEquilibria
 
 /-!
 # Counting internal extensions at a fixed port tuple
@@ -28,6 +30,8 @@ The counts by deficit set and the response counts determine one another.
 
 * `Maths.PortMultiplicity.response_eq_sum` computes a count by summing over subsets.
 * `Maths.PortMultiplicity.response_eq_iff` characterizes equality of all response counts.
+* `Maths.Transport.ncard_raised_supply_le` bounds the number of raised solutions with
+  original supply in any lower set by the number of original solutions in that set.
 -/
 
 @[expose] public section
@@ -156,3 +160,26 @@ theorem response_eq_iff (z : ∀ p, B p) (s : Finset X) (f : X → ∀ p, B p)
     · rw [response_eq_zero _ _ hu, response_eq_zero _ _ hu]
 
 end Maths.PortMultiplicity
+
+namespace Maths.Transport
+
+variable {V E : Type*} {G : EdgeGraph V E} {F : V → Type*}
+  [∀ v, CompleteLinearOrder (F v)] {T : Transport G F}
+
+/-- The number of raised equilibria whose original supply lies in a lower set is
+bounded by the number of unforced equilibria there. One original equilibrium gives
+at most one raised equilibrium by joining with the raised least solution. -/
+theorem ncard_raised_supply_le (hm : T.IsMonotone) (b r : ∀ v, F v)
+    {D : Set (∀ v, F v)} (hd : IsLowerSet D)
+    (hf : {y | T.bellman b y = y ∧ y ∈ D}.Finite) :
+    {x | T.bellman (b ⊔ r) x = x ∧ T.bellman b x ∈ D}.ncard ≤
+      {y | T.bellman b y = y ∧ y ∈ D}.ncard := by
+  let lift := fun y => T.leastLaxMajorant (b ⊔ r) ⊔ y
+  refine le_trans (Set.ncard_le_ncard ?_ (hf.image lift)) (Set.ncard_image_le hf)
+  rintro x ⟨hx, hD⟩
+  obtain ⟨y, hy, he⟩ := (bellman_sup_eq_iff_exists_fixed hm b r x).mp hx
+  have hyx : y ≤ x := le_sup_right.trans he.ge
+  have hle : y ≤ T.bellman b x := hy.ge.trans (hm.monotone_bellman b hyx)
+  exact ⟨y, ⟨hy, hd hle hD⟩, he.symm⟩
+
+end Maths.Transport

@@ -69,9 +69,10 @@ belong there. Compile with an output directory outside the checkout.
 * [Equilibrium summaries](RESULTS.md#result-25) preserve existence. The
   [counting result](RESULTS.md#result-26) gives necessary and sufficient information
   for preserving multiplicity. Characterize which deficit histograms can be realized
-  simultaneously at all displays. Start with one Boolean port and zero floors.
-  A fixed port tuple constrains the hidden cyclic components, so their counts across
-  different requests cannot be chosen independently.
+  simultaneously at all displays for two Boolean ports. For one port there is
+  already a sharp formula for the minimum product of hidden chain sizes. Test whether
+  the lower-set inequalities and per-display inversion suffice at two ports, where
+  the same hidden tuple can support several unforced displays.
 
 * Before making a priority claim, compare the exact statements and hypotheses with
   the sources in [the ledger](PRIOR_ART.md#candidate-new-results). Proof checking

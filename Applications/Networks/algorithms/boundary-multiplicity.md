@@ -67,6 +67,71 @@ $u=f(z,w)$ and private equation $w=g(z,w)$, the number of extensions of
 the proposed pair is $N(f(z,w),z)$ if its private equation holds, and zero
 otherwise. Constant requests already recover all histograms.
 
+## How many hidden configurations does one Boolean port need?
+
+There is a constraint on histograms at different displays. For a request
+$r$ lifted to the full vertex set, write $L_r$ for its least equilibrium.
+Let $D$ be any lower set of full state vectors. Then
+$$
+ \#\{x:x=r\vee B(x),\ B(x)\in D\}
+ \ \le\ \#\{y:y=B(y),\ y\in D\}.
+$$
+Indeed, by [raising floors](boundary-equilibria.md), each $x$ on the left
+has the form $L_r\vee y$ for an unforced equilibrium $y$. Monotonicity
+gives $y=B(y)\le B(x)$, so $y\in D$. Each such $y$ supplies only one image.
+The inequality even holds if only the right-hand set is assumed finite.
+
+For **one Boolean port** there are just three potentially nonzero counts,
+$$
+       a=N(0,0),\qquad b=N(0,1),\qquad c=N(1,1).
+$$
+Put $d=c-b$. A triple of nonnegative integers is realizable exactly when
+$$
+                     c\ge1,\qquad 0\le d\le a.
+$$
+Among all realizations, let $M$ be the product of the hidden chain sizes,
+counting the empty product as one. Its minimum is
+$$
+            M_{\min}=\begin{cases}
+                 a+b & d>0,\\
+                 \max(a,b) & d=0.
+            \end{cases}
+$$
+A single hidden chain suffices in either case. This measures how many
+joint configurations the hidden vertices admit, including those never
+seen at equilibrium. The width theorem for [Result 25](../../../RESULTS.md#result-25)
+measures a different cost and preserves only existence.
+
+**Necessity.** The forced system has a least solution, so $c\ge1$.
+Every unforced extension at display one persists at request one.
+The $d$ additional extensions are exactly those whose original supply
+at the port is zero. Apply the lower-set inequality with $D$ given by
+port value zero. This gives $d\le a$.
+
+Every display has at most $M$ distinct extensions. If $d>0$, some
+extension at port value one has zero original supply. In particular,
+every self-loop on the port sends one to zero and hence vanishes
+identically. Holding the hidden tuple fixed therefore determines the
+unforced port value uniquely. The $a$ and $b$ unforced extensions use
+disjoint hidden tuples, giving $M\ge a+b$.
+
+**Attainment.** Use zero floors and one hidden vertex $h$ with levels
+$0,\ldots,M_{\min}-1$ and an identity loop. Send one to the port $p$
+exactly when $h\ge a$. The signal from $p$ to $h$ is zero at zero.
+
+* If $d>0$, send $a-d$ from $p$ at one. With $p=0$ precisely the first
+  $a$ hidden levels work. Unforced $p=1$ requires $h\ge a$ and has $b$
+  extensions. Forced $p=1$ only requires $h\ge a-d$, giving $b+d=c$.
+  The level $a-d$ lies in the chain since $d\ge1$.
+* If $d=0$, give $p$ an identity loop and send $\max(a-b,0)$ from $p$
+  at one. The first $a$ hidden levels work for $p=0$. At $p=1$ exactly
+  the last $b=c$ levels work, with or without the request.
+
+A singleton hidden chain can be removed, absorbing its constant signal
+into the port floor. The switch pair at the start has triples $(1,1,2)$
+and $(1,1,1)$. The first needs two hidden configurations, whereas the
+second can be replaced by a single visible identity loop.
+
 ## Counting at the request equal to the display
 
 An exact graph characterization applies to $N(z,z)$. Form a directed graph
@@ -165,7 +230,9 @@ display satisfying the hidden equations. The Lean declarations
 `Maths.PortMultiplicity.response_mask` proves the subset-sum identity for
 masked requests, and `Maths.PortMultiplicity.response_eq_iff` proves that
 equality of response functions and equality of histograms are equivalent.
-The threshold graph bijection and the counting reduction have written
+The transport theorem `Maths.Transport.ncard_raised_supply_le` proves
+the lower-set inequality used for one Boolean port. The remaining one-port
+arguments, threshold graph bijection and counting reduction have written
 proofs above. [BoundaryMultiplicity.lean](../../../Maths/Multitubes/BoundaryMultiplicity.lean)
 
 ## Checks
@@ -176,3 +243,8 @@ and recovers 6,051 histograms on 1,000 seeded random networks and the two
 switches. It also checks the cyclic-component bijection at those 6,051
 forced displays and recovers the antichain counts of 408 small orders.
 [Python check](boundary_multiplicity_check.py)
+It verifies the construction for every feasible triple with $0\le a\le6$
+and $1\le c\le7$ (161 triples), and checks necessity and the lower bound
+on all 4,164 Boolean graphs with floors on one through three labelled
+vertices. The latter include all possible identity edges and loops, since
+constant Boolean edge maps can be absorbed into floors.

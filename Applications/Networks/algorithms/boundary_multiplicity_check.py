@@ -6,7 +6,8 @@ Run with python3 -B boundary_multiplicity_check.py.
 
 from collections import Counter
 from collections.abc import Iterable
-from itertools import combinations
+from itertools import combinations, product
+from math import prod
 from random import Random
 
 from boundary_closure_check import random_network
@@ -148,10 +149,61 @@ def check_posets() -> int:
     return checked
 
 
+def one_port_counts(piece: Network) -> tuple[int, int, int]:
+    """Count unforced extensions at either display and forced extensions at one."""
+    unforced = equilibria(piece)
+    a = sum(x[0] == 0 for x in unforced)
+    b = len(unforced) - a
+    c = len(equilibria(piece, (1,)))
+    return a, b, c
+
+
+def check_one_port_constructions() -> int:
+    """Check the sharp one-chain construction for each small feasible count triple."""
+    checked = 0
+    for a, c in product(range(7), range(1, 8)):
+        for b in range(max(c - a, 0), c + 1):
+            d = c - b
+            m = a + b if d > 0 else max(a, b)
+            threshold = a - d if d > 0 else max(a - b, 0)
+            edges = (Edge(1, 1, tuple(range(m))),
+                     Edge(1, 0, tuple(int(h >= a) for h in range(m))),
+                     Edge(0, 1, (0, threshold)))
+            if d == 0:
+                edges += (Edge(0, 0, (0, 1)),)
+            piece = Network((2, m), (0, 0), edges)
+            assert one_port_counts(piece) == (a, b, c), (a, b, c, piece)
+            assert prod(piece.sizes[1:]) == m
+            checked += 1
+    return checked
+
+
+def check_one_port_boolean_networks() -> int:
+    """Check necessity and the product lower bound on all Boolean graphs through size three."""
+    checked = 0
+    for size in range(1, 4):
+        sizes = (2,) * size
+        pairs = tuple(product(range(size), repeat=2))
+        for arcs in subsets(range(len(pairs))):
+            # Constant Boolean signals are absorbed into the floors.
+            edges = tuple(Edge(*pairs[i], (0, 1)) for i in sorted(arcs))
+            for floors in configurations(sizes):
+                piece = Network(sizes, floors, edges)
+                a, b, c = one_port_counts(piece)
+                d = c - b
+                assert c >= 1 and 0 <= d <= a, (piece, a, b, c)
+                m = a + b if d > 0 else max(a, b)
+                assert prod(sizes[1:]) >= m, (piece, a, b, c, m)
+                checked += 1
+    return checked
+
+
 def main() -> None:
     """Check the switches, small posets and a deterministic random sample."""
     queries, inversions = check_switches()
     orders = check_posets()
+    one_port_triples = check_one_port_constructions()
+    boolean_networks = check_one_port_boolean_networks()
     rng = Random(86023)
     samples = 1_000
     for _ in range(samples):
@@ -165,6 +217,8 @@ def main() -> None:
           f"on {samples:,} random networks and the two switches.")
     print(f"Compared cyclic-component upsets with extensions at {inversions:,} forced displays.")
     print(f"Verified antichain counts for {orders} partial orders.")
+    print(f"Checked {one_port_triples} one-port constructions and the lower bound on "
+          f"{boolean_networks:,} Boolean networks.")
 
 
 if __name__ == "__main__":

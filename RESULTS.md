@@ -199,10 +199,13 @@ Dilworth's theorem, minimization and the bounded chain reduction.
 At a fixed display, count extensions by the subset of ports that need outside
 support. These counts and the numbers of extensions at all requests determine
 one another by subset sums. Even equal unforced counts and equal least responses
-can conceal different counts in feedback. Exact counting is #P-complete already
+can conceal different counts in feedback. For one Boolean port the three counts
+determine feasibility and the minimum product of hidden chain sizes. One
+hidden chain suffices whenever the counts are feasible.
+Exact counting is #P-complete already
 for one forced Boolean port. The hardness follows from known Boolean counting
 results.
 
-*Lean* for the subset formula and its converse on finite candidate sets.
-*Proof + check* for the cyclic-component description and counting reduction.
+*Lean* for the count formula, its converse and a lower-set inequality.
+*Proof + check* for one-port synthesis, the component description and counting reduction.
 [Note and checks](Applications/Networks/algorithms/boundary-multiplicity.md)
