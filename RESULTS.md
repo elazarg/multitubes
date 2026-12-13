@@ -551,3 +551,15 @@ all coefficients at once.
 
 *Proof + check* with exact coefficients and numerical threshold comparisons.
 [Proof and algorithm](Applications/QuantumChannels/algorithms/phase-response.md)
+
+### <a id="result-53"></a>53. Counting independent sets from thermal thresholds
+
+For a uniformly dephased graph state, comparing a rational coherence
+with the threshold for full separability or for positivity under
+partial transpose on one color is #P-hard under polynomial-time
+Turing reductions. This holds even for connected bipartite graphs
+of diameter at most four on which the two thresholds coincide.
+
+*Proof + check* with separate tests of the decomposition and the two recovery steps.
+[Reduction](Applications/QuantumChannels/algorithms/threshold-hardness.md)
+and [Kay's questions in the literature](Applications/QuantumChannels/algorithms/kay-questions.md)

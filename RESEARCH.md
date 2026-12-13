@@ -44,6 +44,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How much threshold precision is needed? | Bounded rational height gives exact recovery. Determine the cost when the settings themselves are uncertain | [Result 50](RESULTS.md#result-50) |
 | Does the test survive arbitrary errors in the state? | Moving the kernel gives an open neighborhood. Bound its radius using the graph and the coherences | [Result 51](RESULTS.md#result-51) |
 | What happens when a gate angle changes? | Opposite-color phase errors raise the threshold to second order. Find the first interactions between pairs at fourth order | [Result 52](RESULTS.md#result-52) |
+| How hard is the thermal threshold? | [Kay’s questions and prior work](Applications/QuantumChannels/algorithms/kay-questions.md). Can the counting reduction survive a degree bound? | [Result 53](RESULTS.md#result-53) |
 
 ## Manuscripts
 
