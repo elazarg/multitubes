@@ -18,51 +18,14 @@ from __future__ import annotations
 
 import argparse
 from collections.abc import Callable
-from dataclasses import dataclass
 from itertools import product
 from math import prod
 from operator import or_
 from random import Random
 
-State = tuple[int, ...]
-Join = Callable[[int, int], int]
+from boundary_network import Edge, Join, Network, State, closure, port_response
+
 Response = Callable[[State], State]
-
-
-@dataclass(frozen=True, slots=True)
-class Edge:
-    """A directed edge with a value table indexed by its source state."""
-
-    source: int
-    target: int
-    table: State
-
-
-@dataclass(frozen=True, slots=True)
-class Network:
-    """A finite transport with fixed floors and the ports at the start of each tuple."""
-
-    sizes: State
-    floors: State
-    edges: tuple[Edge, ...]
-
-
-def closure(floors: State, edges: tuple[Edge, ...], join: Join = max) -> State:
-    """Sweep the original edges to compute the least lax majorant of the floors."""
-    values = list(floors)
-    while True:
-        before = tuple(values)
-        for edge in edges:
-            values[edge.target] = join(values[edge.target], edge.table[values[edge.source]])
-        if tuple(values) == before:
-            return before
-
-
-def port_response(piece: Network, inputs: State, join: Join = max) -> State:
-    """Raise the port floors of the piece and read back its least port values."""
-    ports = len(inputs)
-    floors = tuple(join(a, b) for a, b in zip(piece.floors, inputs)) + piece.floors[ports:]
-    return closure(floors, piece.edges, join)[:ports]
 
 
 def single_port_summary(piece: Network, ports: int, join: Join = max) -> Response:

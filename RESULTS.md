@@ -164,3 +164,20 @@ inputs and one output, an exact summary can then require at least
 $\binom n{\lfloor n/2\rfloor}$ bits, compared with quadratic width on chains.
 *Lean* for elimination, both realization results and the binomial lower bound.
 *Proof* for quadratic width. [Note and checks](Applications/Networks/algorithms/boundary-closure.md)
+
+### <a id="result-25"></a>25. Preserving every equilibrium with the fewest hidden vertices
+
+For monotone max-equations on complete chains, the visible equilibria after raising
+port floors are the joins of the new least response with the original port equilibria.
+These two observations characterize replacement under feedback. For finite networks
+on finite chains, the minimum number of hidden vertices equals the largest number
+of incomparable join-irreducible port equilibria that no single-port request produces
+as its least response. A solver finds a minimum replacement without listing the
+equilibria. Limiting each hidden vertex to at most $k$ levels above bottom makes
+the decision problem NP-complete for every fixed $k\ge3$, even for Boolean input
+networks. Exact summaries can take exponentially many bits in the number of ports.
+
+*Lean* for the response, the realization from a chain cover, the antichain lower
+bound and the Boolean encoding bound. *Proof + check* for matching the bounds by
+Dilworth's theorem, minimization and the bounded chain reduction.
+[Proof and solver](Applications/Networks/algorithms/boundary-equilibria.md)

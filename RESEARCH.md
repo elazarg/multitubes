@@ -15,6 +15,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How much evidence can exclude all states? | A sharp bound from disjoint cycles | [Result 21](RESULTS.md#result-21) |
 | What do readings at different times imply? | Time expansion reduces prescribed periods to equilibrium observations | [Result 22](RESULTS.md#result-22) |
 | What must a replaceable component remember? | Weighted port distances can be recovered by a two-record experiment | [Result 23](RESULTS.md#result-23) |
+| How many hidden vertices preserve every visible equilibrium? | The width of the hidden generators is both necessary and sufficient on finite chains | [Result 25](RESULTS.md#result-25) |
 | When do separate port tests suffice? | Finite sets of ports on complete chains admit a graph on the ports alone. A hidden product lattice permits every closure | [Result 24](RESULTS.md#result-24) |
 
 ## Publication plan
@@ -56,12 +57,14 @@ matters whenever an existence theorem is used to make a complexity claim.
   grow with the graph. Keep the oracle assumption separate from
   [conditional strong polynomiality](RESULTS.md#result-6).
 
-* The [nonlinear interface](RESULTS.md#result-24) characterizes least
-  solutions by port requests. An identity loop and a bottom loop agree on
-  those requests but differ on other equilibria. For finite chains, identify
-  the extra port information needed to preserve the set of all surrounding
-  equilibria. Use [threshold components](RESULTS.md#result-22) to test
-  whether it can still be stored in polynomial space.
+* [Equilibrium summaries](RESULTS.md#result-25) preserve the existence of
+  internal extensions. The solver minimizes hidden vertices using chains of
+  arbitrary finite sizes. A fixed bound of three or more levels above bottom
+  already gives an NP-complete problem. Next ask what extra information
+  determines the number of internal extensions at each visible equilibrium.
+  As a first check, two independent hidden identity loops feeding the same
+  Boolean port give three extensions of the active state, while a single
+  such loop gives one.
 
 * Before making a priority claim, compare the exact statements and hypotheses with
   the sources in [the ledger](PRIOR_ART.md#candidate-new-results). Proof checking

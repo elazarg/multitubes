@@ -157,6 +157,15 @@ public import Maths.Multitubes.BoundaryResponse
 public import Maths.Multitubes.BoundaryPresentation
 public import Maths.Multitubes.BoundaryRealization
 public import Maths.Multitubes.BoundaryInformation
+public import Maths.Multitubes.RaisedEquilibria
+public import Maths.Multitubes.BoundaryEquilibria
+public import Maths.Multitubes.EquilibriumInformation
+public import Maths.Multitubes.ForcedEquilibria
+public import Maths.Multitubes.PortGenerators
+public import Maths.Multitubes.HiddenGenerators
+public import Maths.Multitubes.EquilibriumPresentation
+public import Maths.Multitubes.OptionalChains
+public import Maths.Multitubes.BoundarySynthesis
 
 -- Hypergraph constraints and multi-input transport
 public import Maths.Multitubes.HypergraphConstraints

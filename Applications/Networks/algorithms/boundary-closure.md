@@ -52,6 +52,10 @@ differ. This observation concerns least solutions. For instance an identity loop
 and a constant bottom loop have identical closures at a single port with bottom
 floor, yet different sets of Bellman fixed points on any nontrivial chain.
 
+For the corresponding problem of preserving **all** port equilibria,
+[the equilibrium summary](boundary-equilibria.md) adds the unforced port tuples
+and gives a minimum realization on finite chains.
+
 ## Single-port experiments
 
 Write $R_{pq}(a)=C(e_p a)_q$. The internal floors stay in place in each experiment.

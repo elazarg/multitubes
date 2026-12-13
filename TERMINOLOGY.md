@@ -53,6 +53,11 @@ file maps them to the canonical term and the module that develops it.
 | --- | --- | --- |
 | fiber | The type `Fiber v` carried by a vertex. *State space* may gloss it once. | fibre, carrier, value type |
 | transport | The structure `Transport G Fiber`: an edge map for every edge, read as *a transport on `G`*, like an action. As a verb, *transports a point along a walk*. | path action, operator-labelled quiver |
+| port equilibrium | A tuple of port values obtained by restricting a Bellman fixed point. Unforced port equilibria use the original lower data with no extra port requests. | |
+| equilibrium summary | The boundary closure and the set of unforced port equilibria. | |
+| port generator | A nonleast unforced port equilibrium that is join-irreducible among the unforced port equilibria. | |
+| hidden generator | A port generator that is not a single-port response. | |
+| strict presentation | The graph on the ports retaining only the contributions of single-port requests that raise the target strictly above its request. | |
 | boundary closure | The least port tuple extending to a lax section above the lower data and dominating simultaneous port requests. | |
 | single-port response | The boundary closure of a request at one port with all other requests at bottom. It includes the contribution of the internal lower data. | |
 | boundary distance | Least cost of a walk between marked vertices, including the empty walk. An unreachable pair has distance infinity. | |
