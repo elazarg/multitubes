@@ -48,18 +48,19 @@ matters whenever an existence theorem is used to make a complexity claim.
 
 ## Manuscripts
 
-The separate Overleaf checkout tracks seven standalone sources. Compile with an
-output directory outside the checkout. Generated PDFs remain untracked.
+Open `00-index.tex` in the separate Overleaf checkout for the manuscript index.
+All seven documents compile from the project root. Only `closed-walks.tex` uses
+support files, in `closed-walks/`. Keep local build output outside the checkout.
 
 | Manuscript | Source | Verification and next question |
 | --- | --- | --- |
-| [Closed-walk criteria](https://arxiv.org/abs/2612.11522) | `main.tex` | [Companion](Paper.lean). The revised text distinguishes earlier tight-path proofs from the all-solutions theorem. Check the revision against the posted preprint before replacing it. |
-| How many hidden vertices does a max-network need? | `equilibria/equilibria.tex` | [Companion](Paper/Equilibria.lean). The duplicate-column test and optimization arguments remain written proofs. See [Result 27](RESULTS.md#result-27) for minimization with multiplicities. |
-| Exact least solutions of max-networks with fractional linear edges | `mobius/mobius.tex` | [Companion](Paper/Mobius.lean). The comparison-program theorem counts queries and the numeric theorem bounds intermediate heights. Formalize the compilation of the concrete relaxation into that program and the weighted schedule. |
-| Counting equilibria under feedback | `counting/counting.tex` | [Companion](Paper/Counting.lean). The connection matrix rank, network realization, completion theorem and limits of polynomial tests use written proofs. |
-| When does one partial transpose decide full separability? | `dephasing/dephasing.tex` | Short research note on [integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52). Written proofs and integer verification. |
-| [Full separability of thermal graph states beyond trees](#full-separability-of-thermal-graph-states-beyond-trees) | `thermal/thermal.tex` | [Integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52) |
-| [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thresholds/thresholds.tex` | [Hardness, upper bound and precision](RESULTS.md#result-53) |
+| [Closed-walk criteria](https://arxiv.org/abs/2612.11522) | `closed-walks.tex` | [Companion](Paper.lean). The revised text distinguishes earlier tight-path proofs from the all-solutions theorem. Check the revision against the posted preprint before replacing it. |
+| How many hidden vertices does a max-network need? | `hidden-vertices.tex` | [Companion](Paper/Equilibria.lean). The duplicate-column test and optimization arguments remain written proofs. See [Result 27](RESULTS.md#result-27) for minimization with multiplicities. |
+| Exact least solutions of max-networks with fractional linear edges | `mobius.tex` | [Companion](Paper/Mobius.lean). The comparison-program theorem counts queries and the numeric theorem bounds intermediate heights. Formalize the compilation of the concrete relaxation into that program and the weighted schedule. |
+| Counting equilibria under feedback | `counting-equilibria.tex` | [Companion](Paper/Counting.lean). The connection matrix rank, network realization, completion theorem and limits of polynomial tests use written proofs. |
+| When does one partial transpose decide full separability? | `thermal-brief.tex` | Short research note on [integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52). Written proofs and integer verification. |
+| [Full separability of thermal graph states beyond trees](#full-separability-of-thermal-graph-states-beyond-trees) | `thermal-separability.tex` | [Integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52) |
+| [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thermal-complexity.tex` | [Hardness, upper bound and precision](RESULTS.md#result-53) |
 
 ### Full separability of thermal graph states beyond trees
 

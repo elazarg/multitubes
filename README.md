@@ -543,26 +543,26 @@ and checks style and dependency layering. The permitted axioms are `propext`,
 say so in [`RESULTS.md`](RESULTS.md); nothing in the Lean build depends on them.
 
 [`Paper.lean`](Paper.lean) restates the statements of the paper *Closed-walk criteria for
-equations and inequalities on graphs*, in its order and under its numbers, and proves each by
-citing the library. Every definition the paper makes is restated there and checked against the
-library's by `rfl`, and the file ends with a check that its declarations depend on no axioms
+equations and inequalities on graphs* (`overleaf/closed-walks.tex`) in the paper's order
+and under its numbers. Each proof cites the library. Each definition is checked against
+the library's by `rfl`, and the file ends with a check that its declarations depend on no axioms
 beyond the three above. To audit the formalization of the paper, read the statements of
 `Paper.lean` against the printed ones; the build checks the proofs. It is the Lake target `Paper`,
 built by `lake build`.
 
 The same target builds [`Paper/Equilibria.lean`](Paper/Equilibria.lean), the companion to
 *How many hidden vertices does a max-network need?* The manuscript lives in the separate
-Overleaf checkout at `overleaf/equilibria/equilibria.tex`. The companion follows the numbering
+Overleaf checkout at `overleaf/hidden-vertices.tex`. The companion follows the numbering
 of its formalized results and runs its own axiom audit. [Result 25](RESULTS.md#result-25)
 links to the written proofs and the minimization algorithm.
 
 [`Paper/Mobius.lean`](Paper/Mobius.lean) checks the numbered mathematical ingredients of
 *Exact least solutions of max-networks with fractional linear edges* in
-`overleaf/mobius/mobius.tex`. [Result 2](RESULTS.md#result-2) links to the algorithms and the
-scope of their proofs. All four manuscripts compile from source in the Overleaf checkout.
+`overleaf/mobius.tex`. [Result 2](RESULTS.md#result-2) links to the algorithms and the
+scope of their proofs. The index at `overleaf/00-index.tex` lists all seven manuscripts.
 
 [`Paper/Counting.lean`](Paper/Counting.lean) accompanies *Counting equilibria under feedback*
-in `overleaf/counting/counting.tex`. It covers the counting identities, scalar monitors,
+in `overleaf/counting-equilibria.tex`. It covers the counting identities, scalar monitors,
 local generators and several steps in the two-port realization arguments.
 [Result 29](RESULTS.md#result-29) gives the abstraction theorem and
 [Result 28](RESULTS.md#result-28) gives the divisibility obstruction.
