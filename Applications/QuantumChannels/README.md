@@ -95,3 +95,8 @@ covering all bipartite graphs through ten vertices per block.
 [Result 50](../../RESULTS.md#result-50) determines the worst-case
 [precision cost](algorithms/parity-precision.md) of learning a
 rational terminal profile under adversarial errors.
+
+At a positive threshold, [Result 51](../../RESULTS.md#result-51)
+extends the separability test to a [neighborhood](algorithms/local-separability.md)
+in the full state space. [Result 52](../../RESULTS.md#result-52)
+computes how the threshold responds to [coherent gate errors](algorithms/phase-response.md).

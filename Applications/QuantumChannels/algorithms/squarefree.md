@@ -30,6 +30,10 @@ use compatible stabilizers. Our reduction leads to one fixed operator
 per graph, with no temperature or dephasing parameters. Its separability
 for unrestricted bipartite graphs remains open.
 
+At a connected positive-coherence threshold the simplex also gives a
+[neighborhood theorem](local-separability.md) for arbitrary perturbations
+of the density matrix, with an application to [phase errors](phase-response.md).
+
 ## A change of basis
 
 Write $K_i=X_i\prod_{j\sim i}Z_j$ and use subscripts on $K,t,z$ to

@@ -42,11 +42,13 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How does graph structure affect testing? | Binary cut ranks control a two-pass test. The corresponding general sufficiency question remains open | [Result 48](RESULTS.md#result-48) |
 | Can the noise parameters be eliminated? | One integer operator per induced graph suffices. Does every bipartite squarefree operator admit a decomposition in local Pauli bases? | [Result 49](RESULTS.md#result-49) |
 | How much threshold precision is needed? | Bounded rational height gives exact recovery. Determine the cost when the settings themselves are uncertain | [Result 50](RESULTS.md#result-50) |
+| Does the test survive arbitrary errors in the state? | Moving the kernel gives an open neighborhood. Bound its radius using the graph and the coherences | [Result 51](RESULTS.md#result-51) |
+| What happens when a gate angle changes? | Opposite-color phase errors raise the threshold to second order. Find the first interactions between pairs at fourth order | [Result 52](RESULTS.md#result-52) |
 
 ## Manuscripts
 
-The separate Overleaf checkout contains four standalone sources. Only source files
-belong there. Compile with an output directory outside the checkout.
+The separate Overleaf checkout tracks five standalone sources. Compile with an
+output directory outside the checkout. Generated PDFs remain untracked.
 
 | Manuscript | Source | Verification and next question |
 | --- | --- | --- |
@@ -54,6 +56,7 @@ belong there. Compile with an output directory outside the checkout.
 | How many hidden vertices does a max-network need? | `equilibria/equilibria.tex` | [Companion](Paper/Equilibria.lean). The duplicate-column test and optimization arguments remain written proofs. See [Result 27](RESULTS.md#result-27) for minimization with multiplicities. |
 | Exact least solutions of max-networks with fractional linear edges | `mobius/mobius.tex` | [Companion](Paper/Mobius.lean). The comparison-program theorem counts queries and the numeric theorem bounds intermediate heights. Formalize the compilation of the concrete relaxation into that program and the weighted schedule. |
 | Counting equilibria under feedback | `counting/counting.tex` | [Companion](Paper/Counting.lean). The connection matrix rank, network realization, completion theorem and limits of polynomial tests use written proofs. |
+| When does one partial transpose decide full separability? | `dephasing/dephasing.tex` | Short research note on [integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52). Written proofs and integer verification. |
 
 ## Publication plan
 

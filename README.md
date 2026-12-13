@@ -193,6 +193,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Dense graph states | [Partial transpose by binary cut rank](RESULTS.md#result-48) |
 | Entanglement on small blocks | [One certificate for a continuum of noise levels](RESULTS.md#result-49) |
 | Learning from imprecise thresholds | [Matching precision bounds in the worst case](RESULTS.md#result-50) |
+| Perturbations beyond graph states | [Local equivalence of one cut test and full separability](RESULTS.md#result-51) |
+| Coherent gate errors | [The threshold response of all pairs in one reverse pass](RESULTS.md#result-52) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

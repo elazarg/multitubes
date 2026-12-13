@@ -68,6 +68,8 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Partial transpose on dense graphs | Two passes over a rank decomposition | [Result 48](../RESULTS.md#result-48) |
 | Graph-state separability | Squarefree operators and exhaustive certificates through ten vertices per block | [Result 49](../RESULTS.md#result-49) |
 | Imprecise boundary experiments | Rational reconstruction and indistinguishable terminal profiles | [Result 50](../RESULTS.md#result-50) |
+| Full separability near a threshold | Moving the kernel of a partial transpose and finding the closest separable state | [Result 51](../RESULTS.md#result-51) |
+| Phase errors in graph states | Positive quadratic threshold shifts and reverse differentiation | [Result 52](../RESULTS.md#result-52) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

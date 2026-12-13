@@ -527,3 +527,27 @@ $\Omega(k\log(kH))$ bits in at least one answer.
 
 *Proof + check* for exact reconstruction and the worst-case obstruction.
 [Proof and tests](Applications/QuantumChannels/algorithms/parity-precision.md)
+
+### <a id="result-51"></a>51. One partial transpose decides separability in a neighborhood
+
+At a positive-coherence threshold on a connected bipartite graph of
+at least two sites covered by [Result 49](#result-49), the color test
+decides full separability even for arbitrary small perturbations of
+the density matrix. The same holds for blocks of parallel paths and
+complete bipartite blocks of any size. The negative eigenvalue, when
+present, gives the exact local Hilbert–Schmidt distance to separability.
+
+*Proof* using the dimension theorem for induced faces. No numerical radius.
+[Proof and nearest state](Applications/QuantumChannels/algorithms/local-separability.md)
+
+### <a id="result-52"></a>52. A weak closing gate can raise the separability threshold
+
+At the thresholds in [Result 51](#result-51), the critical common
+coherence scale has a positive diagonal Hessian in the controlled
+phase angles across the cut, including on missing edges. On a four-site
+path a weak closing gate can have a larger quadratic effect than changing
+any one existing gate. A reverse pass through variable elimination gives
+all coefficients at once.
+
+*Proof + check* with exact coefficients and numerical threshold comparisons.
+[Proof and algorithm](Applications/QuantumChannels/algorithms/phase-response.md)
