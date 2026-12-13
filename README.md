@@ -200,6 +200,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Perturbations beyond graph states | [Local equivalence of one cut test and full separability](RESULTS.md#result-51) |
 | Coherent gate errors | [The threshold response of all pairs in one reverse pass](RESULTS.md#result-52) |
 | Thermal graph states | [Counting independent sets from separability thresholds](RESULTS.md#result-53) |
+| Fixed accuracy | [Local positivity tests](RESULTS.md#result-54) and [tree neighbourhoods](RESULTS.md#result-55) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

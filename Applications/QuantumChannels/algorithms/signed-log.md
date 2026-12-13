@@ -89,6 +89,10 @@ Finally $Z$ is multiaffine. Strictly shrinking all radii averages
 the corner values with strictly positive weights, and their uniform
 average is one. This proves the statement at the boundary. $\square$
 
+The [local threshold test](local-threshold.md) certifies a zero-free
+polydisc from finitely many log coefficients per vertex at bounded degree
+and fixed slack.
+
 ## Consequences
 
 * **Noise interpolation.** Hölder's inequality applied to the

@@ -571,3 +571,24 @@ PP-complete under these reductions. At diameter two both tests are linear.
 *Proof + check* with tests of both constructions and their decoders.
 [Reduction](Applications/QuantumChannels/algorithms/threshold-hardness.md)
 and [Kay's questions in the literature](Applications/QuantumChannels/algorithms/kay-questions.md)
+
+### <a id="result-54"></a>54. Local tests for a global thermal threshold
+
+At fixed additive accuracy the uniform colour-PPT threshold on any
+bipartite graph takes linearly many arithmetic operations. A bounded
+number of logarithmic coefficients per site also tests membership in
+Shearer's region at bounded degree and fixed fractional slack.
+
+*Proof + check* with exact signed sums and independent series.
+[Certificate and algorithm](Applications/QuantumChannels/algorithms/local-threshold.md)
+
+### <a id="result-55"></a>55. A common interval from tree neighbourhoods
+
+If every radius-$h$ ball in a bipartite graph is a tree, the smallest
+of their colour-PPT thresholds bounds the global threshold from above.
+The global full-separability threshold lies at most $36/h^2$ below
+that bound. A weighted average of tree recursions gives a
+computable product decomposition.
+
+*Proof + check* with exact product expansions and ring intervals.
+[Proof and algorithm](Applications/QuantumChannels/algorithms/local-threshold.md#a-common-interval-for-full-separability-and-ppt)

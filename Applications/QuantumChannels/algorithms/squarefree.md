@@ -231,6 +231,37 @@ the residual. Subtract it and record it in the answer. Each subtraction
 strictly reduces the total negative mass. Either the search succeeds
 or it stops inconclusively. The proof uses only successful certificates.
 
+### A limitation at arbitrarily large girth
+
+Consider the rule using products on components, $I+K_T$ on every
+connected support of negative sign and one even cut on positive
+connected supports, with no joins at articulation sites. Every
+choice of cuts can fail on the same graph.
+
+Double two sides of a triangle and replace the five edges with
+internally disjoint paths of length $2r$ for odd $r$. The graph
+is two-connected of girth $4r$. Let $S$ be the colour containing
+the original vertices. Every $K_{S\cup D}$ with $D$ in the other
+colour has coefficient one in $Q_G$, by independence of the
+remaining sites.
+
+In the inverse expansion into columns, $P_S$ requires even degree
+from each site of $S$ into $D$. Indeed ordinary components can
+only be retained or dropped, and recursing on one side of an even
+cut preserves this parity. The interior sites force the opposite
+colour on each path to be taken wholly or omitted. The three
+terminals require even incidence. The empty choice gives one.
+Either doubled side and each of four triangles yield a single
+cycle with isolated vertices of $S$. Its only nontrivial even cut
+alternates, giving $(-1)^{|D|}$. Thus the doubled sides contribute
+two and the triangles minus four. Taking both doubled sides gives
+a connected component of cycle rank two, which the rule cannot
+split. Its contribution is zero. The sum is $1+2-4=-1$.
+
+The [order-eight check](squarefree_obstruction_check.py) also
+verifies an alternative integer decomposition on the very same
+graph. The general squarefree conjecture remains open.
+
 ## Exhaustion and scope
 
 Enumerate the smaller color size $p=2,\ldots,\lfloor n/2\rfloor$.

@@ -44,7 +44,9 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How much threshold precision is needed? | Bounded rational height gives exact recovery. Determine the cost when the settings themselves are uncertain | [Result 50](RESULTS.md#result-50) |
 | Does the test survive arbitrary errors in the state? | A product parametrization gives an explicit radius. Can one avoid the worst-case root multiplicity? | [Result 51](RESULTS.md#result-51) |
 | What happens when a gate angle changes? | Opposite-color phase errors raise the threshold to second order. Find the first interactions between pairs at fourth order | [Result 52](RESULTS.md#result-52) |
-| How hard is the thermal threshold? | [Kay’s questions and prior work](Applications/QuantumChannels/algorithms/kay-questions.md). Hardness holds at maximum degree three. What about constant additive error? | [Result 53](RESULTS.md#result-53) |
+| How hard is the thermal threshold? | [Kay’s questions and prior work](Applications/QuantumChannels/algorithms/kay-questions.md). Hardness holds at maximum degree three. Does hardness persist on square grids? | [Result 53](RESULTS.md#result-53) |
+| How much can local information decide? | Fixed additive accuracy suffices for a local colour-PPT algorithm. Can the dependence on inverse accuracy be improved? | [Result 54](RESULTS.md#result-54) |
+| Can we bracket full separability too? | Tree neighbourhoods give a common interval for all three thresholds. What if short cycles occur throughout the graph? | [Result 55](RESULTS.md#result-55) |
 
 ## Manuscripts
 
@@ -60,7 +62,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | Counting equilibria under feedback | `counting-equilibria.tex` | [Companion](Paper/Counting.lean). The connection matrix rank, network realization, completion theorem and limits of polynomial tests use written proofs. |
 | When does one partial transpose decide full separability? | `thermal-brief.tex` | Short research note on [integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52). Written proofs and integer verification. |
 | [Full separability of thermal graph states beyond trees](#full-separability-of-thermal-graph-states-beyond-trees) | `thermal-separability.tex` | [Integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52) |
-| [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thermal-complexity.tex` | [Hardness, upper bound and precision](RESULTS.md#result-53) |
+| [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thermal-complexity.tex` | [Hardness](RESULTS.md#result-53), [fixed accuracy](RESULTS.md#result-54) and [tree bounds](RESULTS.md#result-55) |
 
 ### Full separability of thermal graph states beyond trees
 
@@ -103,6 +105,12 @@ partition function into samples from which one can count independent
 sets. A direct decomposition establishes equality of the two thresholds
 on every queried graph, independently of the general conjectures.
 
+For fixed additive error a local log test approximates the colour-PPT
+threshold on every bipartite graph. If the shortest cycle has length
+$g$, a product decomposition gives a common interval of width $O(g^{-2})$
+for the colour-PPT and full-separability thresholds.
+
+* [Local log certificate and product decomposition](Applications/QuantumChannels/algorithms/local-threshold.md)
 * [Decision upper bound, reduction and precision proof](Applications/QuantumChannels/algorithms/threshold-hardness.md)
   and [the diameter-two case](Applications/QuantumChannels/algorithms/complete-bipartite.md)
 * [Exact checks for the diameter-three reduction](Applications/QuantumChannels/algorithms/threshold_hardness_check.py)

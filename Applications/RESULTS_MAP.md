@@ -71,6 +71,8 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Full separability near a threshold | Moving the kernel of a partial transpose and finding the closest separable state | [Result 51](../RESULTS.md#result-51) |
 | Phase errors in graph states | Positive quadratic threshold shifts and reverse differentiation | [Result 52](../RESULTS.md#result-52) |
 | Thermal graph states | Counting independent sets from uniform separability and color PPT thresholds | [Result 53](../RESULTS.md#result-53) |
+| Local tests of signed partition functions | Fixed-slack membership and additive approximation of the colour threshold | [Result 54](../RESULTS.md#result-54) |
+| Long cycles | Simultaneous bounds on three entanglement thresholds from tree neighbourhoods | [Result 55](../RESULTS.md#result-55) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

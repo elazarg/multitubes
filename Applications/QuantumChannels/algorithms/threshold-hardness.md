@@ -27,8 +27,9 @@ This addresses the computational part of [Kay's questions](kay-questions.md).
 The parameter is retained coherence, monotone in inverse temperature.
 A [second reduction](#maximum-degree-three) gives the same hardness
 at maximum degree three with unrestricted diameter. Both reductions
-use high precision. The square lattice and coarse approximation
-remain open. We do not assume either separability conjecture.
+use high precision. At fixed additive error the [local test](local-threshold.md)
+approximates the colour-PPT threshold on every bipartite graph.
+The unrestricted full-separability approximation problem remains open. We do not assume either separability conjecture.
 
 ## Matching decision upper bound
 
