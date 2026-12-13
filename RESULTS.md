@@ -502,35 +502,50 @@ crossing edges, two passes decide positivity under partial transpose
 using $O(n4^r)$ arithmetic operations and $O(n2^r)$ table entries.
 The second pass tests every prefix of a vertex order.
 
-*Proof + check* against exact bucket elimination and dense examples.
-[Proof and solver](Applications/QuantumChannels/algorithms/rank-ppt.md)
+For a single crossing matrix of binary rank $k$, merging equal
+neighbourhoods reduces both PPT and cut separability to at most
+$2^k-1$ qubits per party. PPT costs $O(n+4^k)$ rational operations
+after graph processing and binary elimination. At $k\le3$ it decides
+separability across the cut even when both parties are arbitrarily large.
+At each rank bound the thermal cut conjecture reduces to one explicit
+graph with independent noise. For both of Kay’s separability questions
+over all graphs, common temperature and independent noise give
+equivalent conjectures.
+
+*Proof + check* with two additional integer certificates and 1,131
+comparisons to full spectra.
+[Rank decomposition](Applications/QuantumChannels/algorithms/rank-ppt.md) ·
+[Single cut and solver](Applications/QuantumChannels/algorithms/cut-ppt.md)
 
 ### <a id="result-49"></a>49. Integer certificates for all local noise levels
 
 Suppose each block of a bipartite controlled-Z graph has at most
-three independent cycles, has at most ten vertices, is complete
+three independent cycles, has at most twelve vertices, is complete
 bipartite or is built on up to three terminals. The last construction
 allows internally disjoint paths between pairs of terminals and any
 number of additional sites joined to all three. Also allow any block with
-at most four vertices in one colour. Independent site-dependent
+at most four vertices in one colour, or five with every opposite site
+of degree two. Independent site-dependent
 Z dephasing leaves a fully separable state exactly
 when the partial transpose on one color is positive. This includes the cube, the
 open three-by-three lattice and every subgraph of $K_{4,n}$.
 On an arbitrary graph, positivity of the partial transpose decides
-separability across any cut with at most four sites on one side.
+separability across any cut with at most four sites on one side,
+and across every cut on up to twelve qubits.
 On any bipartite graph every passing input lies in a simplex of states
 positive under every partial transpose. On the listed graphs every
 point of this simplex is fully separable. Testing and drawing a
 product preparation take linear arithmetic time with exact biased coins.
 
-*Proof + check* with integer proofs for 1,159 graphs, arbitrary subdivisions
-at cycle rank three and the three- and four-terminal constructions.
+*Proof + check* with integer proofs for 73,723 graphs, arbitrary subdivisions
+at cycle rank three and the constructions on three to five terminals.
 Two eleven-site examples require going beyond columns with positive
 leading sign. The sampler has a written proof.
 [Reduction and sampling](Applications/QuantumChannels/algorithms/squarefree.md) ·
 [Path compression](Applications/QuantumChannels/algorithms/squarefree-rank3.md) ·
 [Three terminals](Applications/QuantumChannels/algorithms/squarefree-bundles.md) ·
-[Four terminals](Applications/QuantumChannels/algorithms/squarefree-four.md)
+[Four terminals](Applications/QuantumChannels/algorithms/squarefree-four.md) ·
+[Five terminals with arbitrary pairs](Applications/QuantumChannels/algorithms/squarefree-pairs.md)
 
 ### <a id="result-50"></a>50. The precision cost of learning a boundary
 

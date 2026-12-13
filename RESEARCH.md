@@ -39,7 +39,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can a dense entanglement pattern have a short classical preparation? | Complete bipartite graphs admit linear product-state sampling up to the exact threshold. Arbitrary missing edges are now covered for four sites on one side by [Result 49](RESULTS.md#result-49). What happens at five? | [Result 45](RESULTS.md#result-45) |
 | Which patterns of dephasing pass a cut test? | A zero-free criterion makes the allowed exposures convex. Optimize the cost of reaching that boundary | [Result 46](RESULTS.md#result-46) |
 | Can a boundary be learned locally? | Positive parity factors admit small exact experiments | [Result 47](RESULTS.md#result-47) |
-| How does graph structure affect testing? | Binary cut ranks control a two-pass test. The corresponding general sufficiency question remains open | [Result 48](RESULTS.md#result-48) |
+| How does graph structure affect testing? | Binary rank three suffices for a fixed cut. What happens at rank four? | [Result 48](RESULTS.md#result-48) |
 | Can the noise parameters be eliminated? | One integer operator per induced graph suffices. Does every bipartite squarefree operator admit a decomposition in local Pauli bases? | [Result 49](RESULTS.md#result-49) |
 | How much threshold precision is needed? | Bounded rational height gives exact recovery. Determine the cost when the settings themselves are uncertain | [Result 50](RESULTS.md#result-50) |
 | Does the test survive arbitrary errors in the state? | A product parametrization gives an explicit radius. Can one avoid the worst-case root multiplicity? | [Result 51](RESULTS.md#result-51) |
@@ -70,18 +70,24 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 
 When can one partial transpose decide full separability? For independent
 phase flips on bipartite graph states, the colour test suffices when
-each block has cycle rank at most three, has at most ten vertices,
+each block has cycle rank at most three, has at most twelve vertices,
 is complete bipartite or is built from internally disjoint paths
 between up to three terminals and additional sites adjacent to all
-three. We also cover every subgraph of $K_{4,n}$ for arbitrary $n$.
+three. We also cover every subgraph of $K_{4,n}$ for arbitrary $n$ and
+the incidence graph of every loopless multigraph on five vertices.
 Consequently, even on a nonbipartite graph, PPT decides separability
-across any cut with at most four qubits on one side.
+across any cut with at most four qubits on one side and every cut
+on up to twelve qubits. At binary cut rank at most three this also
+holds for unbounded sizes on both sides, by an exact
+[reduction to one qubit per neighbourhood](Applications/QuantumChannels/algorithms/cut-ppt.md).
 Two eleven-site graphs separate the cone of locally commuting Pauli
 certificates from the subcone requiring a positive coefficient on the
 union of each column’s supports. A linear
 arithmetic algorithm tests the state and
 samples a Pauli product preparation on acceptance.
-This proves cases of [Kay’s conjectures on thermal graph
+Duplicating vertices also shows that both separability conjectures
+over all graphs are equivalent to their independent-noise versions.
+The positive results prove cases of [Kay’s conjectures on thermal graph
 states](Applications/QuantumChannels/algorithms/kay-questions.md).
 The proof constructs a simplex of graph-diagonal states with positive
 partial transpose (PPT) across every cut. Its vertices have integer
@@ -101,6 +107,8 @@ formula for coherent gate errors.
   and the [parallel product](Applications/QuantumChannels/algorithms/squarefree_bundles.py)
 * [Four terminals and a finite test for repeated neighbourhoods](Applications/QuantumChannels/algorithms/squarefree-four.md)
   and the [certificate verifier](Applications/QuantumChannels/algorithms/squarefree_four.cpp)
+* [Five terminals with arbitrary pairs](Applications/QuantumChannels/algorithms/squarefree-pairs.md)
+  and the [cycle calculation](Applications/QuantumChannels/algorithms/squarefree_pairs.cpp)
 * [Exhaustive integer checker](Applications/QuantumChannels/algorithms/squarefree_check.py)
   and [prescribed bases for parallel paths and bicliques](Applications/QuantumChannels/algorithms/squarefree_families_check.py)
 

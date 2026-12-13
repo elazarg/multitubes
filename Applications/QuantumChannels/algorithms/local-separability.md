@@ -22,12 +22,13 @@ with independent Z dephasing and every $t_i>0$. Assume
 $A=\rho_0^\Gamma$ is positive semidefinite and singular.
 Allow any combination of the following blocks joined at single vertices.
 
-* Blocks of order at most ten, including bridges.
+* Blocks of order at most twelve, including bridges.
 * Blocks of [cycle rank at most three](squarefree-rank3.md), of arbitrary order.
 * [Up to three terminals](squarefree-bundles.md) with internally disjoint
   paths between pairs and any number of additional common neighbours
   of all three, including every subgraph of $K_{3,n}$.
 * [All subgraphs of $K_{4,n}$](squarefree-four.md), with arbitrary $n$.
+* [Five terminals](squarefree-pairs.md) with every opposite site of degree two.
 * Complete bipartite graphs of any order.
 
 **Theorem.** In an open neighborhood of $\rho_0$ in the trace-one

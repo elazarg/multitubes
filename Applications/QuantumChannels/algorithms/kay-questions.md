@@ -77,16 +77,30 @@ graph would settle question 2 for every cut.
 
 ## What this project adds
 
+**The common temperature restriction can be removed for both
+separability conjectures across all graphs.** Replace a vertex by
+many copies in its own colour and join adjacent groups completely.
+At inverse temperature $s$ a group of $m$ copies has effective
+coherence $\tanh(ms)$ in its most coherent conditional state.
+Approximating each desired coherence from below gives
+[the equivalences and the single-graph reduction at each cut rank](cut-ppt.md#one-graph-per-rank-even-for-the-thermal-conjecture).
+The graph size and degree can grow in this argument.
+
 The [ring proof](ring-dephasing.md) handles arbitrary even lengths.
 [Parallel paths](theta-dephasing.md), [complete bipartite graphs](complete-bipartite.md),
 [blocks of cycle rank at most three](squarefree-rank3.md),
 [three terminals including all subgraphs of $K_{3,n}$](squarefree-bundles.md),
-[all subgraphs of $K_{4,n}$](squarefree-four.md)
-and [all bipartite blocks through ten vertices](squarefree.md) give
+[all subgraphs of $K_{4,n}$](squarefree-four.md),
+[arbitrary pairs on five terminals](squarefree-pairs.md)
+and [all bipartite blocks through twelve vertices](squarefree.md) give
 further cases, including nonuniform noise. For question 2 these size
 and structure tests apply **after** the deletion. In particular, PPT
 decides separability across any cut with at most four qubits on one side,
-even in a nonbipartite graph. Gates restored within a side can entangle
+even in a nonbipartite graph. It also decides every cut on at most
+twelve qubits. The [parity reduction](cut-ppt.md) settles question 2
+at binary cut rank at most three, with both sides unbounded. At any
+rank a smallest counterexample has distinct nonempty crossing
+neighbourhoods within each side. Gates restored within a side can entangle
 qubits on that side. The
 [local theorem](local-separability.md) extends the equivalence near
 certain boundary states to perturbations outside the thermal family.

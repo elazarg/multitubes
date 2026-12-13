@@ -7,11 +7,12 @@ We can remove the noise parameters from the certificate search altogether.
 **Theorem.** Prepare a controlled-Z graph state on a bipartite graph.
 At each vertex independently apply Z dephasing, retaining any fraction
 $t_i\in[0,1]$ of the coherence. If every block has at most **three independent
-cycles**, has at most **ten vertices**, is complete bipartite, has
-the [three-terminal construction](squarefree-bundles.md) or has
-[at most four sites in one colour](squarefree-four.md), the state
-is fully separable exactly when the partial transpose on one color
-is positive semidefinite (PPT). The three-terminal construction allows internally
+cycles**, has at most **twelve vertices**, is complete bipartite, has
+the [three-terminal construction](squarefree-bundles.md), has
+[at most four sites in one colour](squarefree-four.md), or has
+[five sites in one colour with every opposite site of degree two](squarefree-pairs.md),
+the state is fully separable exactly when the partial transpose on one
+color is positive semidefinite (PPT). The three-terminal construction allows internally
 disjoint paths between pairs of up to three terminals, plus any
 number of additional common neighbours of all three. The graph can be arbitrarily large.
 Here blocks are maximal two-connected subgraphs, bridges and isolated vertices.
@@ -19,8 +20,8 @@ Here blocks are maximal two-connected subgraphs, bridges and isolated vertices.
 For example, this covers the three-by-three square lattice with open
 boundary, the cube, every subgraph of $K_{4,n}$ and any number of
 these joined at single vertices.
-The proof uses an exhaustive integer check on 1,159 two-connected graphs
-of orders four through ten. A [separate finite calculation](squarefree-rank3.md)
+The proof uses an exhaustive integer check on 73,723 two-connected graphs
+of orders four through twelve. A [separate finite calculation](squarefree-rank3.md)
 handles paths of arbitrary lengths, including every bipartite subdivision
 of $K_4$. Each certificate is a sum of operators diagonal
 in one-qubit product bases.
@@ -29,7 +30,10 @@ in one-qubit product bases.
 If the graph of crossing edges has only the listed blocks, PPT on
 that cut is equivalent to separability across that cut. Indeed, removing
 all noncrossing gates is a local unitary on each side and commutes with
-the noise. Restoring the gates can entangle qubits within a side.
+the noise. Restoring the gates can entangle qubits within a side. For this
+question we can also [merge repeated neighbourhoods](cut-ppt.md)
+within each party. Two additional certificates after merging settle
+all cuts of binary rank at most three.
 
 [Kay's questions](https://www.ma.rhul.ac.uk/akay/technicalities/multipartite.php)
 concern thermal graph states, a special case with uniform coherence.
@@ -281,17 +285,35 @@ permutations on the other side. A connected bipartite graph has a unique
 coloring up to interchange. Keep exactly the graphs connected after
 every single deletion. This exhausts two-connected bipartite graphs.
 
-| Order | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Certificates verified | 1 | 1 | 5 | 8 | 42 | 146 | 956 |
+| Order | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Certificates verified | 1 | 1 | 5 | 8 | 42 | 146 | 956 | 6,643 | 65,921 |
 
 An [independent enumeration check](squarefree_nauty_check.py) compared
 the full sets of isomorphism classes with [nauty 2.9.3](https://pallini.di.uniroma1.it/).
 For each order, generate the two-connected bipartite graphs with
 `geng -bC`, canonically label both lists with `labelg` without a
 prescribed coloring, reject duplicates and compare the resulting
-graph6 strings as sets. All 1,159 classes agree. This checks coverage
-separately from the integer certificate verification.
+graph6 strings as sets. All 1,159 classes through order ten agree.
+
+For the two larger orders the [driver](squarefree_blocks.py) compares
+that uncoloured enumeration with `genbg` at each colour size, filtering
+connected graphs of minimum degree two by explicit vertex deletion.
+The comparison uses canonical labels without colours, merging swapped
+colourings at equal sizes. The lists agree. Of these graphs 5,715 have
+colour sizes five and six, 27,711 have five and seven, and 36,145 have
+six and six.
+
+The [C++ verifier](squarefree_blocks.cpp) tries pairs of locally
+commuting generators before larger subgroups. It can try cyclic
+relabellings and their reversals to change the order of the search.
+It verifies each resulting signed table by all pairs of entries,
+checking closure, the character identity and the local commutators.
+It recomputes signs from edge counts and checks the reciprocal
+convolution on the sum. The verification uses signed 64-bit integers.
+Each coefficient is checked to be nonnegative and below $2^{44}$,
+so the convolution with at most $2^{12}$ terms fits. The build
+below also traps signed overflow throughout the search.
 
 The search is exponential. The theorem is uniform in the coherences,
 with no restriction on their arithmetic. For larger blocks, (1) asks
@@ -313,6 +335,11 @@ recurrence reduces every higher degree to fewer terminals. Extra signed
 columns correct negative coefficients in low degrees. Two eleven-site
 examples provably require leaving the cone of columns with positive
 leading sign.
+
+For [five terminals with arbitrary pairs](squarefree-pairs.md), the
+multigraph controls the cuts. A degree-three obstruction to retaining
+a marked component in a simple cycle reduces the number of rows.
+Only sign reversals on isolated sites are needed.
 
 There are also direct analytic proofs for **all bipartite systems of
 internally disjoint paths between two terminals**, including every
@@ -471,7 +498,8 @@ three vertices have degree above two in a three-terminal block, one
 of any four of them is a hub. Try the neighbourhood of each candidate
 of degree three as the terminal set and check the remaining paths
 and hubs by a linear scan. For four terminals choose any order on the
-colour of size four. Scan the other colour with the terminal bits fixed.
+colour of size four. The same scan works on five terminals after
+checking that the opposite sites have degree two.
 
 **One basis on the path families.** For the three rank-three
 cores, restore deleted sites as isolated marks. Each contributes
@@ -498,8 +526,9 @@ from $R$, still coefficientwise nonnegative by the logarithm argument.
 Deleting a terminal outright gives a forest. The biclique columns
 restrict directly to every induced subgraph.
 
-**Sampling columns.** For four terminals use the [separate sampling
-argument](squarefree-four.md#sampling). It permits extra signed columns
+**Sampling columns.** For four terminals and the five-terminal pair family use the
+[separate sampling argument](squarefree-four.md#sampling) with the
+[sign reversal rule](squarefree-pairs.md#sampling) in the latter case. It permits extra signed columns
 whose multiplicities depend on the induced support. In the path and
 biclique cases, by (2) the coefficients $c_S(t)$ of the
 prescribed columns are nonnegative. The columns have equal trace
@@ -561,7 +590,7 @@ operations and excluding rational bit costs.
 ## Formalization
 
 The reduction, simplex, cut, composition and sampling arguments are written proofs by
-Codex. The small-block step uses Python integers and the cycle-rank
+Codex. The small-block step uses Python integers and C++17 and the cycle-rank
 and three-terminal steps use bounded integer arrays in NumPy.
 The four-terminal calculation uses a [C++17 verifier](squarefree-four.md#formalization).
 The general linear-time
@@ -581,3 +610,14 @@ python3 -B Applications/QuantumChannels/algorithms/squarefree_nauty_check.py
 ```
 
 The run includes the empty graph, one vertex and a single edge.
+For orders eleven and twelve install nauty with `geng`, `genbg` and
+`labelg` on PATH (the prefix `nauty-` is also accepted). Then run
+
+```sh
+cd Applications/QuantumChannels/algorithms
+g++ -std=c++17 -O3 -fsanitize=signed-integer-overflow -fno-sanitize-recover=all \
+    squarefree_blocks.cpp -o /tmp/squarefree_blocks
+python3 -B squarefree_blocks.py /tmp/squarefree_blocks
+```
+
+See also the [five-terminal calculation](squarefree-pairs.md#formalization).

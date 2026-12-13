@@ -19,6 +19,11 @@ at most two, since there are at most two distinct nonzero row types.
 On that family a [direct formula](complete-bipartite.md) also gives
 a full separability test and a product-state sampler.
 
+When the matrix of the specified crossing edges itself has small
+binary rank, the [single-cut algorithm](cut-ppt.md) can be used
+instead. It uses no decomposition tree and decides separability
+across the cut through rank three.
+
 ## Why prefixes suffice
 
 Delete sites with zero coherence and work independently on each

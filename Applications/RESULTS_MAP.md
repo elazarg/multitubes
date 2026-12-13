@@ -65,8 +65,8 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Complete bipartite graphs | Full separability by four scalar products | [Result 45](../RESULTS.md#result-45) |
 | Signed partition polynomials | Connected coefficients and convexity in noise exposures | [Result 46](../RESULTS.md#result-46) |
 | Compressed terminal profiles | Binary row spaces, exact recovery from small experiments, bounded attachments | [Result 47](../RESULTS.md#result-47) |
-| Partial transpose on dense graphs | Two passes over a rank decomposition | [Result 48](../RESULTS.md#result-48) |
-| Graph-state separability | Squarefree operators and exhaustive certificates through ten vertices per block | [Result 49](../RESULTS.md#result-49) |
+| Partial transpose on dense graphs | Two passes over a rank decomposition and a test for a single cut | [Result 48](../RESULTS.md#result-48) |
+| Graph-state separability | Squarefree operators and exhaustive certificates through twelve vertices per block | [Result 49](../RESULTS.md#result-49) |
 | Imprecise boundary experiments | Rational reconstruction and indistinguishable terminal profiles | [Result 50](../RESULTS.md#result-50) |
 | Full separability near a threshold | Moving the kernel of a partial transpose and finding the closest separable state | [Result 51](../RESULTS.md#result-51) |
 | Phase errors in graph states | Positive quadratic threshold shifts and reverse differentiation | [Result 52](../RESULTS.md#result-52) |
