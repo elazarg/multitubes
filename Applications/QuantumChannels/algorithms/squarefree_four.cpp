@@ -22,7 +22,7 @@ vector<int> bits[SIZE];
 int joined[SIZE], parity[SIZE], leaves, even_degree;
 int weight(int mask) { return __builtin_popcount(mask); }
 int sign(int n) { return n % 2 ? -1 : 1; }
-int trit_power[9] = {1};
+int trit_power[11] = {1};
 
 // Descending, including the empty subset.
 #define SUBSET(i, s) for (int i = (s); i >= 0; i = i ? ((i - 1) & (s)) : -1)
@@ -42,7 +42,7 @@ void initialize() {
         joined[i] = k | joined[i & (i - 1)];
         parity[i] = k ^ parity[i & (i - 1)];
     }
-    for (int i = 1; i <= 8; i++)
+    for (int i = 1; i <= 10; i++)
         trit_power[i] = 3 * trit_power[i - 1];
     partitions[0].push_back({{}, 1});
     for (int i = 1; i < 16; i++) {
@@ -79,11 +79,17 @@ bool feasible(int a, int t, int odd, Side side) {
     return !left;
 }
 
+// In the ten-class template separate an even pair class from the entire
+// remainder when the only other pair class is disjoint and has odd size.
+bool omit_disjoint_split;
+
 // a = active terminals, t = projected classes, odd = those of odd multiplicity.
 Side choose(int a, int t, int odd) {
     int e = t & even_degree & ~odd, p = odd & even_degree;
     if (a == 15 && e && weight(p) == 1) {
         for (int x : bits[e]) {
+            if (omit_disjoint_split && weight(e) == 1 && !(x & parity[p]))
+                continue;
             int y = p;
             for (int r : bits[t & ~even_degree])
                 if (weight(r & x) % 2)
@@ -237,33 +243,32 @@ int inverse(int m, Profile h, Profile j) {
 }
 
 struct Test {
-    int left, types, n;
+    int left, types, n, bound;
     vector<Integer> table, work, total;
     Test(int l, int t) : left(l), types(t) {
-        assert(weight(types) <= 8 && !(joined[types] & ~left));
+        assert(weight(types) <= 10 && !(joined[types] & ~left));
         n = trit_power[weight(types)];
         table.resize(n);
         work.resize(n);
         total.resize(n);
-        // Each nontrivial branch keeping all four terminals loses a class.
-        // Large rules have at most three proper sides retaining any given mark.
-        bool large = any_of(rules.begin(), rules.end(),
-                            [](const auto &entry) { return entry.second.size() > 2; });
-        // 150 bounds the sum of absolute partition weights. Reserve factors
-        // two for a sign reversal and three for the doubled-class example.
-        Integer limit =
-            150 * (large ? trit_power[weight(types)] : 1) * (weight(types) <= 6 ? 3 : 2);
+        // Inversion itself has at most three branches per class on four terminals.
+        // Check a sharper bound at the input to the transforms. Reserve factors for
+        // doubling in a sign reversal or three evaluations in the doubled example.
+        bound = weight(types) > 8 ? 1 : 32;
+        Integer limit = 150 * bound * 3;
         for (int r : bits[types]) {
             int d = 1 + 2 * weight(r);
             int norm = d * (d + 1);
             assert(r && limit <= INT64_MAX / norm);
             limit *= norm;
         }
-        assert(limit <= INT64_MAX - 4096); // includes the extra signed columns
+        // At most four stars charge a coordinate, each by at most 3 * 256 * 1024.
+        assert(limit <= INT64_MAX - 2 * 4 * 3 * 256 * 1024);
     }
     void fill_table(int m, int a, Profile h, Profile j, int i = 0, int index = 0) {
         if (i == weight(types)) {
             table[index] = inverse(m, h, j);
+            assert(abs(table[index]) <= bound);
             return;
         }
         int r = bits[types][i] & a;
@@ -293,7 +298,7 @@ struct Test {
         for (int u : bits[allowed]) {
             int a = m | u;
             fill(table.begin(), table.end(), 0);
-            fill_table(m, a, h.restrict_to(a, types), {});
+            fill_table(m, a, h.restrict_to(a, h.present), {});
             if (all_of(table.begin(), table.end(), [](Integer x) { return !x; }))
                 continue;
             for (const auto &p : partitions[left ^ a]) {
@@ -329,58 +334,87 @@ struct Test {
         }
         return result;
     }
-    // Two templates use extra signed columns indexed by subsets of classes 3 and 7.
-    // Charge every positive entry of their expansion, retaining the negative entry
-    // on the marked star. Coefficients use the basis 1, y, y^2/2 on each axis.
-    bool star_template() const {
-        // Masks 3, 5, 6, 7, 9, 11 and either 12 or 15.
-        return types == 6888 || types == 35560;
+    map<Key, vector<Integer>> costs;
+
+    int step(int r) const {
+        return trit_power[weight(types & ((1 << r) - 1))];
+    }
+    int scale(int k) const {
+        int v = 1 << weight(types);
+        for (; k; k /= 3)
+            if (k % 3 == 2)
+                v /= 2;
+        return v;
+    }
+
+    // Use the largest deficit in the four degrees covered by p_a c_r, for either
+    // parity of the marked star. The multiplicity q uses only the other axes.
+    void prepare(bool audit) {
+        for (int r : bits[types]) {
+            if (weight(r) != 3)
+                continue;
+            int H = 1 << r;
+            vector<Integer> deficit(n);
+            for (int o : {0, H}) {
+                calculate(r, {H, o}, allowed(r, H));
+                check_scale();
+                for (int k = 0; k < n; k++)
+                    deficit[k] = max(deficit[k], -total[k] / scale(k));
+            }
+            if (!*max_element(deficit.begin(), deficit.end()))
+                continue;
+            int a = r ^ (1 << bits[r].back()); // pair of lowest bits
+            assert(types >> a & 1);
+            int A = 1 << a, b = a & -a, c = a ^ b, d = r ^ a;
+            int sa = step(a), sr = step(r);
+            int singleton = (n - 1) / 2 - sa - sr;
+            for (int k = 0; k < n; k++) {
+                int i = k / sa % 3, j = k / sr % 3;
+                int base = k - i * sa - j * sr;
+                Integer q = 0;
+                for (int u : {1, 2})
+                    for (int v : {0, 1})
+                        q = max(q, deficit[base + u * sa + v * sr]);
+                assert(q <= 256);
+                if (audit && k == singleton)
+                    cout << "S " << r << " " << a << " " << q << endl;
+                if (!q)
+                    continue;
+
+                // Sum the charges from all triples before testing any residual.
+                auto add = [&](int m, int h, int o, int value) {
+                    if (!value)
+                        return;
+                    auto &row = costs[{m, h, o}];
+                    if (row.empty())
+                        row.resize(n);
+                    row[k] += q * scale(k) * value;
+                };
+                for (int o : {0, H}) {
+                    add(r, H, o, -(i != 0 && j != 2));
+                    for (int h : {H, H | A})
+                        add(d, h, o, j != 2 && (!o || i));
+                }
+                for (int m : {b, c})
+                    add(m, 0, 0, j == 2);
+                add(a, A, A, i != 2 && j);
+                add(0, A, A, (j != 0) + 2 * (i != 0 && j == 2));
+            }
+        }
     }
     void charge(int m, int h, int o) {
-        if (!star_template())
+        auto it = costs.find({m, h, o});
+        if (it == costs.end())
             return;
-        constexpr int pair_bit = 1 << 3, triple_bit = 1 << 7;
-        if (h & ~(pair_bit | triple_bit))
-            return;
-        assert((bits[types] == vector<int>{3, 5, 6, 7, 9, 11, types == 6888 ? 12 : 15}));
-        for (int k = 0; k < n; k++) {
-            int code = k, scale = 1;
-            int p[7]; // odd subset counts; even subset counts have all three entries one
-            for (int i = 0; i < 7; i++) {
-                int d = code % 3;
-                p[i] = d != 0;
-                if (d != 2)
-                    scale *= 2;
-                code /= 3;
-            }
-            int q = p[1] * p[2] * (2 * p[5] + p[4] * p[6]);
-            if (!q)
-                continue;
-            int a = k % 3, b = (k / trit_power[3]) % 3;
-            int cost = 0;
-            if (m == 7 && h == triple_bit)
-                cost = -p[0] * (b != 2);
-            if ((m == 1 || m == 2) && !h)
-                cost = b == 2;
-            if (m == 3 && h == pair_bit && o == pair_bit)
-                cost = (a != 2) * p[3];
-            if (m == 0 && h == pair_bit && o == pair_bit)
-                cost = p[3] + 2 * p[0] * (b == 2);
-            if (m == 4 && (h & triple_bit) && !(o & pair_bit))
-                cost = (b != 2) * ((o & triple_bit) ? p[0] : 1);
-            total[k] -= scale * q * cost;
-        }
+        for (int k = 0; k < n; k++)
+            total[k] -= it->second[k];
+        costs.erase(it);
     }
 
     // The common scale comes from using 1,y,y^2/2 instead of monomials.
     void check_scale() const {
-        for (int k = 0; k < n; k++) {
-            int scale = 1 << weight(types);
-            for (int j = k; j; j /= 3)
-                if (j % 3 == 2)
-                    scale /= 2;
-            assert(total[k] % scale == 0);
-        }
+        for (int k = 0; k < n; k++)
+            assert(total[k] % scale(k) == 0);
     }
 
     // For fixed low degrees, a negative terminal-only coefficient can be
@@ -415,24 +449,27 @@ struct Test {
         return changes;
     }
     void check() {
+        if (left == 15)
+            prepare(false);
         Integer count = 0;
         SUBSET(m, left) SUBSET(h, types) {
             int choices = allowed(m, h);
-            if (joined[choices] != (left ^ m)) {
-                // A forced deletion reduces to a smaller terminal set. None
-                // of the extra columns charges a coordinate omitted here.
-                if (star_template() && !(h & ~((1 << 3) | (1 << 7)))) {
-                    SUBSET(o, h) {
-                        fill(total.begin(), total.end(), 0);
-                        charge(m, h, o);
-                        assert(
-                            all_of(total.begin(), total.end(), [](Integer v) { return v == 0; }));
-                    }
+            if (joined[choices] != (left ^ m))
+                continue; // forced deletion, no charges allowed here
+            if (!h && (!m || left == 15))
+                continue; // empty mark is constant, terminal-only marks checked below
+            // With all terminals marked, each marked axis contributes just
+            // 1+y. No correction reaches this row, as checked by costs.empty().
+            if (m == 15 && h) {
+                Test reduced(left, types ^ h);
+                SUBSET(o, h) {
+                    reduced.calculate(m, {h, o}, choices);
+                    reduced.check_scale();
+                    assert(*min_element(reduced.total.begin(), reduced.total.end()) >= 0);
+                    count += reduced.n;
                 }
                 continue;
             }
-            if (!h && (!m || left == 15))
-                continue; // empty mark is constant, terminal-only marks checked below
             SUBSET(o, h) {
                 calculate(m, {h, o}, choices);
                 charge(m, h, o);
@@ -446,6 +483,7 @@ struct Test {
             changes = repair();
             count += 15 * n;
         }
+        assert(costs.empty()); // no charge skipped by the deletion shortcut
         cout << left << " /";
         for (int r : bits[types])
             cout << " " << r;
@@ -470,6 +508,7 @@ void example(Test &test) {
             cout << " " << x << " " << y << " " << c;
         cout << endl;
     }
+    test.prepare(true);
     cout << "C";
     for (int s = 0; s < (16 << right.size()); s++) {
         Profile h;
@@ -481,11 +520,17 @@ void example(Test &test) {
             else
                 extra[r]++;
         }
-        test.calculate(s & 15, h, test.allowed(s & 15, h.present));
+        // Empty extra classes only contribute their constant coefficients.
+        int active = 0;
+        for (int r : bits[test.types])
+            if (extra[r])
+                active |= 1 << r;
+        Test reduced(15, active);
+        reduced.calculate(s & 15, h, reduced.allowed(s & 15, h.present));
         Integer value = 0;
-        for (int k = 0; k < test.n; k++) {
+        for (int k = 0; k < reduced.n; k++) {
             int code = k, coefficient = 1;
-            for (int r : bits[test.types]) {
+            for (int r : bits[reduced.types]) {
                 int j = code % 3;
                 code /= 3;
                 if (!extra[r] ? j != 0 : !j || j > extra[r]) {
@@ -494,8 +539,9 @@ void example(Test &test) {
                 }
                 coefficient *= j == 2 ? 2 : 1;
             }
-            value += coefficient * test.total[k];
+            value += coefficient * reduced.total[k];
         }
+        value *= 1 << weight(test.types ^ active);
         cout << " " << value;
     }
     cout << endl;
@@ -511,6 +557,8 @@ void audit_rules(int types) {
 }
 
 void run(int types, bool audit) {
+    // The ten-class template uses only splits and ordinary columns.
+    omit_disjoint_split = weight(types) == 10;
     for (int a = 1; a < 15; a++) {
         int projected = 0;
         SUBSET(r, a) {

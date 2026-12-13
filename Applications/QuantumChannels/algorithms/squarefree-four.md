@@ -13,19 +13,31 @@ masks on terminal bits 1, 2, 4, 8. Subsets of rows are allowed. Each induced
 support has a certificate. Consequently the colour partial transpose
 decides full separability and the linear arithmetic sampler applies.
 
-This covers every choice of at most **seven** distinct neighbourhoods.
-It also covers the four triples together with the four pairs of a cycle.
+This covers **any eight** distinct neighbourhoods. It also covers
+**all six pairs and all four triples together**. Thus a block with four
+vertices on one side and maximum degree three on the other always passes
+this structural test. A block outside these rows must have at least
+thirteen sites and a site adjacent to all four terminals.
+
 Two eleven-site examples [require more than columns with a positive
 leading sign](#why-the-leading-sign-matters). The construction for
 those examples works with arbitrary repetitions.
 
 | Number of types | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Covered by these rows | 11 | 55 | 165 | 330 | 462 | 462 | 330 | 3 | 0 | 0 | 0 |
+| Covered by these rows | 11 | 55 | 165 | 330 | 462 | 462 | 330 | 165 | 10 | 1 | 0 |
 | Possible | 11 | 55 | 165 | 330 | 462 | 462 | 330 | 165 | 55 | 11 | 1 |
 
 The table gives a sufficient test for [Result 49](../../../RESULTS.md#result-49).
-Other parts of that result may apply to particular multiplicities. The
+The ten-class row covers all lists omitting mask 15. Eleven more rows,
+up to relabelling, cover all eight-element lists containing 15.
+Two redundant seven-class rows allow direct testing of the obstructions
+below. At size nine there are five remaining cases up to relabelling.
+Describe the two missing neighbourhoods. Two missing pairs can intersect
+or be disjoint. A missing pair can be contained in a missing triple or
+meet it once. Two missing triples give the last case.
+
+The
 [earlier five-neighbourhood calculation](https://github.com/elazarg/multitubes/blob/104567952bd67633347ce93a77b3eb5445bd67ed/Applications/QuantumChannels/algorithms/squarefree-four.md)
 gives the stronger single-basis property on its templates.
 
@@ -120,6 +132,14 @@ The calculation therefore scales the answer by $2^{|\mathcal D|}$.
 If a class is isolated in $T$, sum its columns at once, using the first
 column with $d$ replaced by $d+w_D$.
 
+**Removing redundant degrees.** If all four terminals are marked, then
+$U$ and the partition are empty. In each class containing a mark the
+inverse vanishes whenever there is also an extra site, since the two
+twins would have to separate while retaining their common neighbours.
+The whole axis therefore contributes $1+y_D$. Its three coefficients
+are $(1,1,0)$, so we need only calculate the degree-zero slice. None
+of the corrections below touches such a coordinate.
+
 ## How the certificate specifies columns
 
 Project each right neighbourhood onto the terminals in the support.
@@ -138,6 +158,16 @@ The [verifier](squarefree_four.cpp) function `choose` gives a default
 ordinary column or a split. It favours separating a whole even-degree
 class of even multiplicity. The certificate replaces this choice for
 specified four-terminal supports in its current row.
+
+The template with all six pairs and all four triples needs **no listed
+exceptions**. There is one useful detail in its split rule. Suppose
+the even-degree classes present are exactly two disjoint pairs, one
+with odd multiplicity, the other with positive even multiplicity.
+Separate the entire even-multiplicity class from the rest. Its members
+have two crossing edges each, and each terminal has an even number of
+crossing edges. This works in the presence of any of the four triple
+classes. The same rule is used throughout this template, including on
+induced supports.
 
 * A line `t o x y` specifies a split with inverse multiplier one on
   the indicated side and $h_T$ on its complement. Two zeros for the
@@ -192,11 +222,15 @@ with the largest remaining coefficient. It charges the next construction
 first. This is also why the test only needs control of the low degrees
 on the full terminal set.
 
-**Two intersecting supports.** Two rows of the certificate are
-$\{3,5,6,7,9,11,l\}$ for $l=12,15$. Let $A$ be the terminal pair of
-mask 3. Choose a nonempty subset $H$ of class 7 and a subset $B$ of
-class 3 with $|B|\equiv |H|\pmod2$. Set $D=\{4\}\cup H$,
-$S=A\cup D$, $X=A\cup B$. Add copies of
+**Overlapping stars.** Consider the three terminals of a triple class
+and a nonempty set $H$ of sites from that class. If the coordinate of
+this star has a deficit, use the pair of its two lowest terminal bits.
+The verifier checks that the pair class is available. We give the
+construction with triple 7 and pair 3. Relabel for the other triples.
+
+Let $A$ be the pair of mask 3. For each $H$ choose every subset $B$
+of class 3 with $|B|\equiv |H|\pmod2$. Set $D=\{4\}\cup H$,
+$S=A\cup D$, $X=A\cup B$. Use copies of
 
 $$
  R_{H,B}=(I-K_S)(I-(-1)^{|B|}K_X).
@@ -205,14 +239,9 @@ $$
 The two factors commute locally. On the shared terminals the neighbour
 parities agree. At sites of $H$ and $B$ the other generator selects
 both neighbours in $A$, and the terminal of bit 4 has no neighbour
-in $B$. The number of copies per choice is
-
-$$
- q=p_5p_6(2e_9p_{11}e_l+p_9e_{11}p_l),
-$$
-
-where $p_r,e_r$ count odd and even subsets of class $r$ including the
-empty even choice. These five classes are disjoint from both supports.
+in $B$. Write $q$ for the number of copies per choice. It depends
+only on the class sizes outside classes 3 and 7. We determine it
+from the deficit below.
 
 To verify the cost of subtracting these columns, use
 $P_D=I+K_D$, $P_S=I+K_S$ and $P_{D\cup J}=P_DP_J$ for $J\subseteq B$.
@@ -233,8 +262,9 @@ Expand $K_B=\sum_{J\subseteq B}(-1)^{|B|-|J|}P_J$. The constant
 terms cancel. Charge all positive terms and retain the credit for
 $-P_S$. Dropping other credits only strengthens the test.
 
-In the following table $p_r,e_r$ now count subsets of the **unmarked**
-sites of the class at the coordinate in that row. Write $c_r=1$ for
+In the following table $p_r,e_r$ count odd and even subsets of the
+**unmarked** sites of class $r$ at the coordinate in that row. Include
+the empty even subset. Write $c_r=1$ for
 the constant function of the count and $f_r=e_r-c_r$. In the low
 basis these four functions have vectors $p=(0,1,1)$, $e=(1,1,1)$,
 $c=(1,1,0)$ and $f=(0,0,1)$. Each charge is multiplied by $q$.
@@ -249,15 +279,39 @@ $c=(1,1,0)$ and $f=(0,0,1)$. Each charge is multiplied by $q$.
 
 Indeed a fixed $J$ extends to $B$ by an odd or even subset of its
 complement. For $P_S$ the credit at even $H$ is actually $e_3 c_7$,
-and $e_3-p_3$ has nonnegative coefficients. Every charge involves all
-four terminals in the ambient graph. On a proper terminal projection
-use the original unmodified columns. The high coefficients stay
+and $e_3-p_3$ has nonnegative coefficients.
+
+**Choosing the multiplicity.** The credit $p_3c_7$ has a one precisely
+at degree pairs $(i,j)\in\{1,2\}\times\{0,1\}$. Fix the low degrees
+$\alpha$ of every other class. Let $v_{\epsilon,i,j,\alpha}$ be the
+original star coordinate in the low basis, with marked parity
+$\epsilon$ for $H$. Take
+
+$$
+ q_\alpha=\max\left(0,\max_{\epsilon,i,j}(-v_{\epsilon,i,j,\alpha})\right)
+$$
+
+over those four degree pairs and both parities. The function $q$ is the
+sum of these coefficients times the corresponding low basis products
+on the external classes. It is a nonnegative integer at every choice
+of multiplicities. This takes the maximum **before** substituting the
+class sizes. In particular $q$ remains a fixed sum of products, which
+matters for the sampler.
+
+Compute every triple's correction from the original coordinates and
+add their charges before testing the residual. For example, with one
+site in each of the ten pair and triple classes the four triples all
+give $q=13$. The triples 7 and 11 both use pair 3, so the test must
+cover their combined cost on that pair. The verifier checks every
+residual, including degrees outside the credit and every shared row.
+Every charge involves all four terminals in the ambient graph. On a
+proper terminal projection use the original unmodified columns. The high coefficients stay
 unchanged because these charges are quadratic per class.
 
 ## Why the leading sign matters
 
-The two rows above with one site per class already require leaving
-a natural cone. For a column $P(W,\chi)$ let $T$ be the union of
+The lists $3,5,6,7,9,11,l$ for $l=12,15$, with one site per class,
+already require leaving a natural cone. For a column $P(W,\chi)$ let $T$ be the union of
 all supports in $W$. Even allowing arbitrary nonnegative real weights
 and arbitrarily many columns with the same $T$, one cannot expand $Q$
 using only columns with $T\in W$ and $\chi(T)=1$.
@@ -324,20 +378,23 @@ g++ -std=c++17 -O3 -Wall -Wextra squarefree_four.cpp -o /tmp/squarefree_four
 /tmp/squarefree_four --audit | python3 -B squarefree_four_check.py
 ```
 
-The test checks 247,508,118 scaled coefficients with 8,198 terminal
+The test checks 424,494,343 scaled coefficients with 57,618 terminal
 sign reversals. Absolute partition weights sum to at most 150 over
 all $U,\pi$. A split keeps at most one proper side for a nonempty
 mark and an eight-side space at most three. The latter occurs only
 with all four terminals. Retaining all four removes at least one class.
 Thus $|g|\le3^s$ for $s$ classes, or one if only splits and ordinary
-columns occur. The verifier bounds the absolute row sum for class $D$
-by $(2|D|+1)(2|D|+2)$. It checks the product bound before using signed
-64-bit arrays, reserving a factor of two for sign reversal or three
-for a doubled-class evaluation and an additional 4,096 for the charges.
-The largest individual charge in the scaled basis is at most $9\cdot128$.
+columns occur. At the transform input the verifier checks the sharper
+bound 32 for up to eight axes and one for more. It bounds the absolute
+row sum for class $D$ by $(2|D|+1)(2|D|+2)$ and checks the product
+bound before using signed 64-bit arrays. It reserves a factor of three
+for evaluation or sign reversal. At most four triples charge a single
+coordinate, each by at most $3\cdot256\cdot1024$ after scaling, since
+the verifier checks $q_\alpha\le256$. It leaves room to double the
+combined charge as well.
 
 The [cross-check](squarefree_four_check.py) expands one graph per template,
-compares 57,344 coordinates with direct elimination and checks both dual
+compares 65,536 coordinates with direct elimination and checks both dual
 certificates. It also verifies 16,384 coordinates on two graphs doubling
 both classes 3 and 7. It checks the actual signed groups and reciprocal
 convolution and enumerates coverage under all terminal permutations.

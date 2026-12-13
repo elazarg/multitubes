@@ -14,8 +14,9 @@ is fully separable exactly when the partial transpose on one color
 is positive semidefinite (PPT). The three-terminal construction allows internally
 disjoint paths between pairs of up to three terminals, plus any
 number of additional common neighbours of all three. With four terminals
-forming one colour, the templates cover any seven distinct neighbourhoods
-in the other colour and some larger collections. The graph can be arbitrarily large.
+forming one colour, we allow up to eight distinct neighbourhoods in the
+other colour or any collection of pairs and triples. The graph can be
+arbitrarily large.
 Here blocks are maximal two-connected subgraphs, bridges and isolated vertices.
 
 For example, this covers the three-by-three square lattice with open

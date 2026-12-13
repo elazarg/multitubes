@@ -49,7 +49,7 @@ def adjacency(right):
                  for j in range(4)) + right
 
 
-def direct(right, rules, scaled):
+def direct(right, rules, stars, scaled):
     adj = adjacency(right)
     _, h, b = _tables(adj)
 
@@ -102,31 +102,30 @@ def direct(right, rules, scaled):
         assert [v << len(set(right)) for v in residual] == scaled
     # Subtract the correcting columns in the original stabilizer coordinates,
     # then eliminate a second time. This avoids the aggregated cost formulas.
-    if set(right) in STAR:
+    if stars:
         classes = {r: sum(1 << (4+j) for j, d in enumerate(right) if d == r)
                    for r in right}
-
-        def odd(r):
-            return sum(s.bit_count() % 2 for s in subsets(classes[r]))
-
-        def even(r):
-            return (1 << classes[r].bit_count()) - odd(r)
-
-        last = 12 if 12 in right else 15
-        copies = odd(5)*odd(6)*(2*even(9)*odd(11)*even(last) + odd(9)*even(11)*odd(last))
         residual = b[::-1]
-        for mark in subsets(classes[7]):
-            if not mark:
+        for triple, pair_type, copies in stars:
+            assert pair_type.bit_count() == 2 and triple.bit_count() == 3
+            assert pair_type & triple == pair_type and copies >= 0
+            # Only the two internal classes may be doubled. All external
+            # degrees are therefore one in the low basis for this correction.
+            assert all(right.count(r) == 1 for r in classes if r not in (triple, pair_type))
+            if not copies:
                 continue
-            for pair in subsets(classes[3]):
-                if (mark ^ pair).bit_count() % 2:
+            for mark in subsets(classes[triple]):
+                if not mark:
                     continue
-                x, y = 7 | mark, 3 | pair
-                sign = (-1)**pair.bit_count()
-                group = {0: 1, x: -1, y: -sign, x ^ y: sign}
-                terms.append((copies, group))
-                for u, coeff in group.items():
-                    residual[u] -= copies*coeff
+                for pair in subsets(classes[pair_type]):
+                    if (mark ^ pair).bit_count() % 2:
+                        continue
+                    x, y = triple | mark, pair_type | pair
+                    sign = (-1)**pair.bit_count()
+                    group = {0: 1, x: -1, y: -sign, x ^ y: sign}
+                    terms.append((copies, group))
+                    for u, coeff in group.items():
+                        residual[u] -= copies*coeff
         eliminate(residual)
     assert residual[0] == 0 and min(residual[16:]) >= 0
     terms.extend((value, column(t)) for t, value in enumerate(residual) if t >= 16 and value)
@@ -153,7 +152,8 @@ def coverage(templates):
         for types in templates:
             covered.update(subsets(sum(1 << images[r] for r in types)))
     counts = [sum(mask.bit_count() == d for mask in covered) for d in range(12)]
-    assert counts == [1, 11, 55, 165, 330, 462, 462, 330, 3, 0, 0, 0]
+    assert counts == [1, 11, 55, 165, 330, 462, 462, 330, 165, 10, 1, 0]
+    assert sum(1 << r for r in range(15) if r.bit_count() >= 2) in covered
     print("Covered labelled neighbourhood sets by size", counts)
 
 
@@ -171,17 +171,21 @@ def main():
         if tag == "G":
             right = values
             rules = {}
+            stars = []
+        elif tag == "S":
+            stars.append(values)
         elif tag == "R":
             assert len(values) % 3 == 0
             rules[values[:3]] = [values[i:i+3] for i in range(3, len(values), 3)]
         else:
             assert tag == "C"
-            total += direct(right, rules, list(values))
+            total += direct(right, rules, stars, list(values))
             if set(right) in STAR:
-                extra += direct(right+(3, 7), rules, None)
+                extra += direct(right+(3, 7), rules, stars, None)
             templates.append(set(right))
     print(f"Matched {total:,} coordinates on {len(templates)} graphs.")
     print(f"Verified {extra:,} additional coordinates on two graphs with repeated classes.")
+    assert total == 65536 and extra == 16384
     coverage(templates)
 
 

@@ -74,8 +74,10 @@ each block has cycle rank at most three, has at most ten vertices,
 is complete bipartite or is built from internally disjoint paths
 between up to three terminals and additional sites adjacent to all
 three. This covers every subgraph of $K_{3,n}$. We also allow four
-terminals forming one colour with at most seven distinct neighbourhoods
-opposite them, and all four triples together with the pairs of a four-cycle.
+terminals forming one colour if the other colour has at most eight distinct
+neighbourhoods or maximum degree at most three. Any missing case has a
+site adjacent to all four terminals. At nine neighbourhoods there are
+five such cases up to relabelling.
 Two eleven-site graphs separate the cone of locally commuting Pauli
 certificates from the subcone requiring a positive coefficient on the
 union of each column’s supports. A linear
