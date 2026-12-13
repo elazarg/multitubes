@@ -14,7 +14,10 @@ pinned counts**. Every admissible integer matrix is realized exactly,
 with unit weight per state. Keeping the other five counts asks a different
 question. We give a finite decision and minimization procedure for all
 nine counts, and a [direct arithmetic test](two-port-singleton.md) when
-either mixed pinned count is one.
+either mixed pinned count is one. For all nine counts, the
+[completion theorem](two-port-completion.md) gives a smaller feasibility
+search and explains why no fixed list of polynomial inequalities can
+settle the problem.
 
 ## One lattice for every display
 

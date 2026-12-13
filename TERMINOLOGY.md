@@ -58,6 +58,8 @@ file maps them to the canonical term and the module that develops it.
 | deficit set, deficit histogram | At a fixed visible tuple, the ports where original supply is strictly below the displayed value. The histogram counts extensions by this set among solutions at a request equal to the display. | |
 | pinned count | The number of extensions at a request equal to the display. | |
 | port status | For a Boolean port, the pair of display bit and original supply bit, in increasing order off (0,0), deficient (1,0), supplied (1,1). | |
+| blocked, free, supplied | Categories of an acyclic Boolean port after removing its mark. A hidden upset omits some strict successor, contains all strict successors and no strict predecessor, or contains a strict predecessor, respectively. | |
+| central order | For incomparable acyclic port marks, the induced order on the hidden points comparable with neither mark. Its upsets index the states where both ports are free. | |
 | port generator | A nonleast unforced port equilibrium that is join-irreducible among the unforced port equilibria. | |
 | hidden generator | A port generator that is not a single-port response. | |
 | strict presentation | The graph on the ports retaining only the contributions of single-port requests that raise the target strictly above its request. | |

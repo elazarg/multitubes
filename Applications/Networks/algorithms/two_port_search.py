@@ -128,6 +128,14 @@ def _normal_forms(signature: tuple[int, ...]) -> Iterator[tuple[NormalForm, tupl
                 yield NormalForm(predecessors, tuple(marks), floors, loops), upsets
 
 
+def exclusive_counts(signature: tuple[int, ...]) -> tuple[int, ...]:
+    """Count blocked, free and supplied pairs for two incomparable acyclic marks."""
+    a, x, b, y, c, z, u, v, d = signature
+    m = d - u - v + z
+    return (a - b + x - c + y + m, b - x - m, x - v + z,
+            c - y - m, m, v - z, y - u + z, u - z, z)
+
+
 def _passes_bounds(signature: tuple[int, ...]) -> bool:
     """Reject negative histogram cells, negative minors and impossible deficits."""
     a, x, b, y, c, z, u, v, d = signature
@@ -145,6 +153,16 @@ def _passes_bounds(signature: tuple[int, ...]) -> bool:
         if sum(table[1][1:]) > sum(table[0][1:]):
             return False
         if b and c and table[1][2] > table[0][2]:
+            return False
+    if b > x and c > y:
+        # Both incomparable ports can be deficient. Check the mixed counts at saturation.
+        cells = exclusive_counts(signature)
+        r, f, i, g, m, k, j, h, s = cells
+        if min(cells) < 0 or not m:
+            return False
+        if f and k and g == m * r and h == m * s and j % m:
+            return False
+        if g and h and f == m * r and k == m * s and i % m:
             return False
     return True
 

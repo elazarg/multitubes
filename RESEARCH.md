@@ -19,6 +19,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | When do separate port tests suffice? | Finite sets of ports on complete chains admit a graph on the ports alone. A hidden product lattice permits every closure | [Result 24](RESULTS.md#result-24) |
 | How many internal extensions give the same display? | Subset sums of a deficit histogram determine all counts under feedback | [Result 26](RESULTS.md#result-26) |
 | Which counts can two Boolean ports realize? | One determinant test for pinned counts and finite optimization for all requests | [Result 27](RESULTS.md#result-27) |
+| Can fixed polynomial inequalities decide all nine counts? | A variable divisibility constraint rules them out even with fixed-modulus congruences | [Result 28](RESULTS.md#result-28) |
 
 ## Manuscripts
 
@@ -67,14 +68,15 @@ belong there. Compile with an output directory outside the checkout.
   grow with the graph. Keep the oracle assumption separate from
   [conditional strong polynomiality](RESULTS.md#result-6).
 
-* [Counting extensions](RESULTS.md#result-26) leads to an inverse problem.
-  The [two-port result](RESULTS.md#result-27) rules out sufficiency of inversion
-  and the lower-set inequalities. Find a direct arithmetic test for the nine
-  counts beyond the mixed singleton case. When both mixed displays occur,
-  do the nonnegative minors and the cellwise deletion bounds suffice?
-  Compare any proposed criterion with the exact marked-order search.
-  Formalize the chain construction and multiplication of count matrices
-  to connect the arithmetic reduction to network realization.
+* [Two-port multiplicity](RESULTS.md#result-27) and the
+  [divisibility obstruction](RESULTS.md#result-28) give a possible fourth
+  manuscript. Lead with the eleven-equilibrium example. Prove the fixed
+  polynomial test obstruction before the general completion theorem.
+  The next question is whether variable divisibility tests suffice together
+  with polynomial comparisons. Start with exactly two central states and
+  characterize the possible mixed corner counts. Formalize the decomposition
+  into compatible pairs to connect the finite-family divisibility theorem
+  to the network equations.
 
 * Before making a priority claim, compare the exact statements and hypotheses with
   the sources in [the ledger](PRIOR_ART.md#candidate-new-results). Proof checking

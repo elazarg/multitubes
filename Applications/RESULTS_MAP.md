@@ -45,6 +45,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Periodic trajectories | Threshold components after time expansion, with partial readings | [Result 22](../RESULTS.md#result-22) |
 | Counting extensions | Recovering counts under requests and feedback from deficit sets | [Result 26](../RESULTS.md#result-26) |
 | Two Boolean ports | Realizing pinned counts and minimizing hidden states for all requests | [Result 27](../RESULTS.md#result-27) |
+| Full two-port counts | Divisibility obstruction, direct tests and synthesis from two partial orders | [Result 28](../RESULTS.md#result-28) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

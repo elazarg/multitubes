@@ -223,3 +223,18 @@ the number of hidden vertices and the product of their chain sizes.
 
 *Lean* for the status minors and integer matrix reduction. *Proof + check* for realization and minimization.
 [Proof and solvers](Applications/Networks/algorithms/two-port-multiplicity.md)
+
+### <a id="result-28"></a>28. Divisibility in two-port extension counts
+
+No fixed finite Boolean combination of polynomial inequalities and
+fixed-modulus congruences recognizes the nine counts of a max-network
+on finite chains with two Boolean ports. One family is realizable exactly
+when a variable count divides another. With both mixed displays present,
+the first failures of the minor and deletion tests have eleven unforced
+equilibria. A construction decides feasibility by matching two extensions
+of a common order. Its search bound depends on five transformed counts.
+
+*Lean* for divisibility of compatible-pair counts and one-chain interval bounds.
+*Proof + check* for network realization and the first failures.
+*Proof* for the impossibility of fixed polynomial tests.
+[Proof and solver](Applications/Networks/algorithms/two-port-completion.md)

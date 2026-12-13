@@ -163,6 +163,8 @@ public import Maths.Multitubes.BoundaryEquilibria
 public import Maths.Multitubes.BoundaryMultiplicity
 public import Maths.Multitubes.TwoPortCounts
 public import Maths.Multitubes.TwoPortReduction
+public import Maths.Multitubes.ComparableCounts
+public import Maths.Multitubes.TwoPortDivisibility
 public import Maths.Multitubes.EquilibriumInformation
 public import Maths.Multitubes.ForcedEquilibria
 public import Maths.Multitubes.PortGenerators
