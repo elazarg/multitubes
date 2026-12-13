@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from boundary_network import Network
+from pinned_double import _adjacency, minimum_doubled_top, realize_doubled
 from two_port_pinned import _Builder
 
 
@@ -15,27 +16,6 @@ class GraphResult:
     status: Literal["certified", "inconclusive", "infeasible"]
     lower_bound: int | None = None
     network: Network | None = None
-
-
-def _adjacency(vertices: int, edges: Iterable[tuple[int, int]]) -> list[set[int]]:
-    if vertices < 3:
-        raise ValueError("Expected at least three ports.")
-    adjacency: list[set[int]] = [set() for _ in range(vertices)]
-    for a, b in edges:
-        if not (0 <= a < vertices and 0 <= b < vertices) or a == b or b in adjacency[a]:
-            raise ValueError("Expected a simple graph on the given ports.")
-        adjacency[a].add(b)
-        adjacency[b].add(a)
-
-    reached = {0}
-    queue = [0]
-    for vertex in queue:
-        unseen = adjacency[vertex] - reached
-        queue.extend(unseen)
-        reached.update(unseen)
-    if len(reached) != vertices:
-        raise ValueError("Expected a connected graph.")
-    return adjacency
 
 
 def _bound(vertices: int, edges: int, n: int, d: int) -> int | None:
@@ -66,7 +46,13 @@ def scale_lower_bound(
     Ports are numbered from zero. Return None when the spanning tree bound fails.
     """
     adjacency = _adjacency(vertices, edges)
-    return _bound(vertices, sum(map(len, adjacency)) // 2, n, d)
+    edge_count = sum(map(len, adjacency)) // 2
+    bound = _bound(vertices, edge_count, n, d)
+    if bound == 2 and edge_count > vertices and n % 2:
+        pairs = ((i, j) for i, row in enumerate(adjacency) for j in row if i < j)
+        if 2 * d < minimum_doubled_top(vertices, pairs, n):
+            return 3
+    return bound
 
 
 def _successors(adjacency: list[set[int]]) -> list[int]:
@@ -92,7 +78,7 @@ def _successors(adjacency: list[set[int]]) -> list[int]:
 def certify_minimum(
     vertices: int, edges: Iterable[tuple[int, int]], n: int, d: int
 ) -> GraphResult:
-    """Certify the minimum for trees, unicyclic graphs, and the divisibility case.
+    """Certify the minimum for trees, one cycle, scale two and the divisor case.
 
     Other feasible cases return the lower bound with inconclusive status. The witnesses
     use explicit chain tables and prescribe only the listed types of displays.
@@ -103,6 +89,12 @@ def certify_minimum(
     if scale is None:
         return GraphResult("infeasible")
     rank = edge_count - vertices + 1
+    if rank > 1 and scale == 2 and n % 2:
+        pairs = ((i, j) for i, row in enumerate(adjacency) for j in row if i < j)
+        doubled = realize_doubled(vertices, pairs, n, d)
+        if doubled is not None:
+            return GraphResult("certified", 2, doubled)
+        scale = 3
     if rank > 1 and n % scale:
         return GraphResult("inconclusive", scale)
 

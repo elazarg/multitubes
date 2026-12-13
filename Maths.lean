@@ -165,6 +165,7 @@ public import Maths.Multitubes.CountingBasis
 public import Maths.Multitubes.CountingContexts
 public import Maths.Multitubes.CountingGluing
 public import Maths.Multitubes.CountingIndependence
+public import Maths.Multitubes.CountingRounding
 public import Maths.Multitubes.CountingScale
 public import Maths.Multitubes.TwoPortCounts
 public import Maths.Multitubes.TwoPortReduction

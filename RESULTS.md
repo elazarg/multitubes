@@ -323,3 +323,41 @@ that threshold. All its proper reduced states are fully separable.
 
 *Proof + check* using the two-qubit separability theorem. Numerical checks compare with dense partial transposes.
 [Proof and algorithm](Applications/QuantumChannels/algorithms/forest-dephasing.md)
+
+### <a id="result-35"></a>35. Dephasing on even rings and bipartite cacti
+
+For a controlled-Z graph state on a bipartite cactus, independent
+local dephasing gives a fully separable state exactly when the
+partial transpose across the two colors is positive. The proof
+gives a separable decomposition on every even ring and a linear
+arithmetic test on cacti. For general crossing graphs one pass of
+variable elimination decides positivity of the partial transpose,
+with cost exponential in the induced width of the chosen order.
+
+*Proof + check* with exact rational spectra and ring decompositions.
+[Proof and algorithms](Applications/QuantumChannels/algorithms/ring-dephasing.md)
+
+### <a id="result-36"></a>36. Exactly when doubling suffices
+
+In [Result 33](#result-33), doubling on a graph with a cycle reduces
+to balancing an orientation of the observed edges. The smallest
+possible all-on count after doubling is the minimum product of
+$\lfloor n/2\rfloor^h+\lceil n/2\rceil^h$ over the vertex
+outdegrees $h$, for $n\ge2$. On four mutually adjacent ports the
+earlier lower bound can underestimate this by an unbounded amount.
+
+*Lean* for rounding and log-convexity. *Proof + check* for the reduction and optimal witnesses.
+[Proof and solver](Applications/Networks/algorithms/pinned-doubling.md)
+
+### <a id="result-37"></a>37. The sample cost of recovering independence
+
+With a fixed number of at least two ports and at most $B$ equilibria after looping
+the ports, the worst-case sample complexity of recovering the finest
+independent partition is $\Theta(B^2)$ if the exact total is given
+and $\Theta(B^3)$ with only the bound, at success probability $2/3$.
+Independent uniform draws suffice. Adaptive feedback experiments
+cannot improve the worst-case exponents. A known prime total permits
+one sample in a tailored context.
+
+*Proof + check* for the estimators and hard pairs. *Proof* for the adaptive lower bounds.
+[Proof and estimators](Applications/Networks/algorithms/observation-sampling.md)

@@ -37,14 +37,19 @@ def check_certificates() -> None:
     _replay(6, branched, 2, 33, 2)
     _replay(6, branched, 2, 65, 1)
     _replay(4, clique, 4, 514, 2)
-    assert scale_lower_bound(4, clique, 5, 2000) == 2
+    # The product inequality gives 2 at d=92, but the minimum top after
+    # doubling is 225. The scale-three divisor construction is optimal.
+    assert scale_lower_bound(4, clique, 3, 92) == 3
+    _replay(4, clique, 3, 92, 3)
+    _replay(4, clique, 3, 113, 2)
+    assert scale_lower_bound(4, clique, 5, 2000) == 3
     inconclusive = certify_minimum(4, clique, 5, 2000)
     assert inconclusive.status == "inconclusive"
-    assert inconclusive.lower_bound == 2 and inconclusive.network is None
+    assert inconclusive.lower_bound == 3 and inconclusive.network is None
     impossible = certify_minimum(4, path, 2, 7)
     assert impossible.status == "infeasible"
     assert impossible.lower_bound is None and impossible.network is None
-    print("Replayed five graph certificates against the original equations.")
+    print("Replayed seven graph certificates against the original equations.")
 
 
 def _connected_graphs(marks: int) -> list[tuple[tuple[tuple[int, int], ...], tuple[int, ...]]]:

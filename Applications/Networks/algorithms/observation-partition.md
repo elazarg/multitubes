@@ -151,7 +151,9 @@ Couple two adaptive experiments while their histories agree. After
 $N$ samples their transcript laws have total variation distance at
 most $N/(M+1)$. To recover the partition with probability at least
 $2/3$ on both inputs requires distance at least $1/3$, hence
-$N\ge(M+1)/3$. Both networks have linear size. No hypothesis about
+$N\ge(M+1)/3$. Both networks have linear size. [Sharp bounds in terms of the
+total count](observation-sampling.md) distinguish observers given
+that total from observers given only an upper bound. No hypothesis about
 physical measurement noise is needed.
 
 ## Dependence on the observation model

@@ -19,6 +19,8 @@ file maps them to the canonical term and the module that develops it.
 | derivation tree | A leaf carrying a vertex value, or a directed hyperedge applied to one subtree per input position. | |
 | join-separable hyperedge | A directed hyperedge whose output is the join of unary contributions, one per input position. | |
 | weak coloring | A vertex coloring for which every hyperedge is nonmonochromatic, containing two vertices of distinct colors. | |
+| cactus | An undirected simple graph in which each edge belongs to at most one simple cycle. | |
+| crossing graph | For a specified bipartition, the graph on all vertices retaining exactly the edges joining opposite sides. | |
 | vertex, edge | The objects of the graph. | node, arc, transition, state |
 | source, target | The endpoints of an edge. | head, tail |
 | `start`, `finish` | Binder names for the endpoints of a walk. | `source`, `target` as vertex binders |

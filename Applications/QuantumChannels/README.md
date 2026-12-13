@@ -64,3 +64,8 @@ For a forest of pair factors across a cut, a calculation from the leaves
 decides separability. It also bounds what display probabilities alone
 allow when phases are unknown. See [Result 34](../../RESULTS.md#result-34)
 and the [derivation and dense checks](algorithms/forest-dephasing.md).
+
+For controlled-Z interactions the test extends to even rings and
+bipartite cacti. A separate algorithm tests partial-transpose positivity
+on arbitrary crossing graphs. See [Result 35](../../RESULTS.md#result-35)
+and the [ring proof](algorithms/ring-dephasing.md).

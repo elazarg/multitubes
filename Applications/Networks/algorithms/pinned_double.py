@@ -1,0 +1,120 @@
+"""Exact scale-two top counts for graph-indexed pinned observations."""
+
+from collections.abc import Iterable
+from math import prod
+
+from boundary_network import Network
+from two_port_pinned import _Builder
+
+
+def _adjacency(vertices: int, edges: Iterable[tuple[int, int]]) -> list[set[int]]:
+    if vertices < 3:
+        raise ValueError("Expected at least three ports.")
+    adjacency: list[set[int]] = [set() for _ in range(vertices)]
+    for a, b in edges:
+        if not (0 <= a < vertices and 0 <= b < vertices) or a == b or b in adjacency[a]:
+            raise ValueError("Expected a simple graph on the given ports.")
+        adjacency[a].add(b)
+        adjacency[b].add(a)
+
+    reached = {0}
+    queue = [0]
+    for vertex in queue:
+        unseen = adjacency[vertex] - reached
+        queue.extend(unseen)
+        reached.update(unseen)
+    if len(reached) != vertices:
+        raise ValueError("Expected a connected graph.")
+    return adjacency
+
+
+def _reverse_improving_path(outgoing: list[set[int]]) -> bool:
+    """Move one unit of outdegree along a path to an endpoint of smaller outdegree."""
+    for start, neighbors in enumerate(outgoing):
+        if len(neighbors) < 2:
+            continue
+        queue = [start]
+        previous = {start: start}
+        for vertex in queue:
+            if len(outgoing[vertex]) <= len(neighbors) - 2:
+                while vertex != start:
+                    source = previous[vertex]
+                    outgoing[source].remove(vertex)
+                    outgoing[vertex].add(source)
+                    vertex = source
+                return True
+            for target in sorted(outgoing[vertex]):
+                if target not in previous:
+                    previous[target] = vertex
+                    queue.append(target)
+    return False
+
+
+def _optimal_orientation(
+    vertices: int, edges: Iterable[tuple[int, int]], n: int
+) -> tuple[list[set[int]], int]:
+    adjacency = _adjacency(vertices, edges)
+    if n < 2:
+        raise ValueError("Expected an edge count of at least two before doubling.")
+    if sum(map(len, adjacency)) < 2 * vertices:
+        raise ValueError("Expected a graph with a cycle.")
+
+    outgoing = [{target for target in neighbors if source < target}
+                for source, neighbors in enumerate(adjacency)]
+    while _reverse_improving_path(outgoing):
+        # The sum of squared outdegrees strictly decreases at every step.
+        pass
+    low, high = n // 2, (n + 1) // 2
+    return outgoing, prod(low ** len(row) + high ** len(row) for row in outgoing)
+
+
+def minimum_doubled_top(vertices: int, edges: Iterable[tuple[int, int]], n: int) -> int:
+    """Return the minimum top count with empty and singles 2 and edge counts 2*n.
+
+    The graph must be connected and contain a cycle. Require n >= 2.
+    This calculation does not construct the network.
+    """
+    _, minimum = _optimal_orientation(vertices, edges, n)
+    return minimum
+
+
+def realize_doubled(
+    vertices: int, edges: Iterable[tuple[int, int]], n: int, d: int | None = None
+) -> Network | None:
+    """Construct a witness attaining the minimum top count or the requested top 2*d.
+
+    With d omitted, return the minimum witness. Return None when 2*d is too small.
+    The witness uses explicit chain tables.
+    """
+    if d is not None and d < 1:
+        raise ValueError("Expected a positive top count before doubling.")
+    outgoing, minimum = _optimal_orientation(vertices, edges, n)
+    slack = 0 if d is None else 2 * d - minimum
+    if slack < 0:
+        return None
+
+    graph = _Builder()
+    for _ in range(vertices):
+        graph.chain(2)
+    private = [graph.chain(2) for _ in range(vertices)]
+    for port, bit in enumerate(private):
+        graph.wire(bit, port)
+
+    low, high = n // 2, (n + 1) // 2
+    for source, targets in enumerate(outgoing):
+        for target in sorted(targets):
+            chain = graph.chain(high)
+            graph.wire(chain, source)
+            graph.wire(chain, target)
+            graph.wire(chain, private[source], threshold=low)
+
+    empty = graph.chain(2)
+    for port in range(vertices):
+        graph.wire(port, empty)
+
+    if slack:
+        extra = graph.chain(slack + 1)
+        for vertex in range(extra):
+            graph.wire(extra, vertex, level=graph.sizes[vertex] - 1)
+
+    return graph.network()

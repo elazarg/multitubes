@@ -174,8 +174,9 @@ These are written proofs by Codex with executable checks. They have
 not been formalized in Lean. The tree proof iterates the classical
 four-functions inequality. The extra factor at cycles uses the
 finite order model and the insertion argument above. The minimum
-for general higher cycle rank when the lower bound does not divide
-$n$ remains open, as does the general three-port minimum formula.
+at a candidate scale of two is decided by the [orientation test](pinned-doubling.md).
+The general minimum at higher cycle rank and the general three-port
+minimum formula remain open.
 
 ## Checks
 
