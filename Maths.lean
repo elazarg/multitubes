@@ -151,6 +151,12 @@ public import Maths.Multitubes.BoundaryStability
 public import Maths.Multitubes.BoundaryCostStability
 public import Maths.Multitubes.ChangedReturnCost
 public import Maths.Multitubes.BoundaryEncoding
+public import Maths.Multitubes.BoundaryClosure
+public import Maths.Multitubes.BoundaryDecomposition
+public import Maths.Multitubes.BoundaryResponse
+public import Maths.Multitubes.BoundaryPresentation
+public import Maths.Multitubes.BoundaryRealization
+public import Maths.Multitubes.BoundaryInformation
 
 -- Hypergraph constraints and multi-input transport
 public import Maths.Multitubes.HypergraphConstraints

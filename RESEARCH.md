@@ -10,11 +10,12 @@ matters whenever an existence theorem is used to make a complexity claim.
 
 | Question | Main consequence | Where to start |
 | --- | --- | --- |
-| Can approximate choices recover an exact policy? | One pinned solve suffices even for clamped edges. The precision lower bound for direct ranking survives diagonal scaling and polynomially many rounds of interval propagation | [Result 5](RESULTS.md#result-5) |
+| Can approximate choices recover an exact policy? | One pinned solve suffices even for clamped edges. The precision lower bound for direct ranking survives diagonal scaling and pruning by all one-sided inequalities | [Result 5](RESULTS.md#result-5) |
 | How many states can feedback sustain? | A sharp finite bound or an interval, including two players | [Result 20](RESULTS.md#result-20) |
 | How much evidence can exclude all states? | A sharp bound from disjoint cycles | [Result 21](RESULTS.md#result-21) |
 | What do readings at different times imply? | Time expansion reduces prescribed periods to equilibrium observations | [Result 22](RESULTS.md#result-22) |
 | What must a replaceable component remember? | Weighted port distances can be recovered by a two-record experiment | [Result 23](RESULTS.md#result-23) |
+| When do separate port tests suffice? | Finite sets of ports on complete chains admit a graph on the ports alone. A hidden product lattice permits every closure | [Result 24](RESULTS.md#result-24) |
 
 ## Publication plan
 
@@ -48,18 +49,20 @@ matters whenever an existence theorem is used to make a complexity claim.
 
 * The [two-player recovery note](Applications/Networks/algorithms/minmax-recovery.md)
   derives the residual tolerance from integer matrix bounds. Connect the support
-  restriction and the logarithmic cube conversion to this theorem. Interval
-  propagation alone can take exponentially many rounds. Test a stronger rule
-  that compares options by composing inequalities along short paths. It resolves
-  the auxiliary minima in the current example. Does direct ranking still require
-  linear precision in the product of vertex count and coefficient bit length?
-  Keep the oracle assumption separate from [conditional strong polynomiality](RESULTS.md#result-6).
+  restriction and the logarithmic cube conversion to this theorem. In the
+  doubled example even all one-sided inequalities plus one tight equation
+  leave every choice possible. Determine the minimum number of simultaneous
+  row equations needed to eliminate a choice. Test whether this number can
+  grow with the graph. Keep the oracle assumption separate from
+  [conditional strong polynomiality](RESULTS.md#result-6).
 
-* For the [weighted interface](RESULTS.md#result-23), the two-record probe
-  distinguishes all boundary distances. For nonlinear transports, first ask
-  whether the supremum of the walk maps between each pair of ports suffices
-  under arbitrary repeated excursions. Separate preservation of suprema from
-  the ability of surrounding transports to distinguish two different maps.
+* The [nonlinear interface](RESULTS.md#result-24) characterizes least
+  solutions by port requests. An identity loop and a bottom loop agree on
+  those requests but differ on other equilibria. For finite chains, identify
+  the extra port information needed to preserve the set of all surrounding
+  equilibria. Use [threshold components](RESULTS.md#result-22) to test
+  whether it can still be stored in polynomial space.
+
 * Before making a priority claim, compare the exact statements and hypotheses with
   the sources in [the ledger](PRIOR_ART.md#candidate-new-results). Proof checking
   establishes validity. Priority requires a separate literature review.

@@ -586,6 +586,128 @@ to a nearby rational while preserving both the inequalities and the wrong
 decision. This example still permits symbolic simplifications. For example,
 substituting $z_i\ge Az_{i-1}$ immediately resolves $p_i$.
 
+**Symbolic pruning by all one-sided inequalities.** The previous family
+leaves a natural objection. Each Max equation implies every incoming lower
+bound, and each Min equation implies every incoming upper bound. Even short
+chains of these implications can eliminate options that interval propagation
+misses. Consider the following stronger deletion test for an option in row $v$.
+
+1. Impose the propagated interval bounds and **all** inequalities
+   $x_u\ge f(x)$ for every option $f$ in each Max row $u$, and
+   $x_u\le f(x)$ in each Min row.
+2. Require the option under test to win at $v$ and the equation at $v$ to
+   hold with this option. Delete it if this system is infeasible.
+
+This includes all consequences of the one-sided inequalities, regardless
+of path length. Requiring a non-strict win makes deletion safe in the
+presence of ties. The examples below pass even with strict wins.
+
+**Claim.** There are strongly connected affine networks with unique
+positive finite solutions and unique winners where this test deletes
+nothing through $A^d/8$ synchronous interval rounds, even given the exact
+solution as upper bounds. Direct ranking after these tests still requires
+$\Omega(nL)$ bits under every positive diagonal scaling.
+
+*Construction.* Use two sides $X,Y$. In the equations for either side a
+bar denotes the opposite side. Take $A=2^\ell\ge8$ and $d\ge2$ as above.
+$$
+\begin{aligned}
+ z_0&=\min(4,r_1/A,4p_0+2), & p_0&=\min(1,z_0),\\
+ z_i&=\max(Az_{i-1},r_i/2), & p_i&=\min((A/2)z_{i-1},\bar z_i)
+       &&(1\le i\le d),\\
+ b&=\min(z_d,A\bar z_{d-1}+1), & c&=\min(A\bar z_{d-1},z_d+1),\\
+ r_i&=\min(r_{i+1}/A,16p_i+2) && &&(1\le i<d),\\
+ r_d&=\min(\bar z_d+1,16p_d+2,8b+2,8c+2).
+\end{aligned}
+$$
+The two chains and their crossed returns form a directed cycle through all
+$z,r$ vertices. Every other vertex is reachable from this cycle and returns
+to it. There are $n=6d+8$ vertices and $L=\Theta(\ell)$.
+
+*Uniqueness.* Let $m$ be the smaller of the two $z_0$ values at a fixed
+point, so $m\le4$. On both sides $z_i\ge A^i m$, $p_i\ge A^i m/2$
+for $i\ge1$ and $b,c\ge A^d m$. Backwards induction gives
+$r_i\ge A^i m+A^{i-d}$. On the side attaining $m$, both $r_1/A$ and
+$4\min(1,m)+2$ exceed $m$. Hence both starting values equal four.
+
+All coordinates are finite since $r_i\le16p_i+2\le8Az_{i-1}+2$
+bounds the next step successively on each side. Let $Z$ be the larger of
+the two $z_d$ values. Then $r_i\le (Z+1)A^{i-d}$ on both sides.
+Expanding the Max chain gives $Z\le\max(4A^d,(Z+1)/2)$, so $Z=4A^d$.
+This fixes every $z_i=4A^i$. Substitution gives the previous solution
+on each side, with the first option uniquely winning in every row.
+
+*Witnesses.* The level bound $tA^{i-d}$ for the lower iteration still holds,
+using $\bar z_d+1$ at the end of each return chain. Thus it suffices to
+work in a smaller box with lower bounds $A^i/8$ and the exact upper bounds.
+Divide each level-$i$ variable by $A^i$, with $b,c$ at level $d$.
+In these units the conditions at positive levels include
+$$
+ z_i\ge\max(z_{i-1},r_i/2),\quad
+ p_i\le\min(z_{i-1}/2,\bar z_i),\quad
+ r_i\le16p_i+2/A^i,\quad r_i\le r_{i+1}\ (i<d).
+$$
+The terminal inequalities are
+$$
+ b\le\min(z_d,\bar z_{d-1}+A^{-d}),\quad
+ c\le\min(\bar z_{d-1},z_d+A^{-d}),\quad
+ r_d\le\min(\bar z_d+A^{-d},8b+2/A^d,8c+2/A^d).
+$$
+At level zero replace $r_1/A$ by the normalized $r_1$.
+
+The exact solution witnesses every first option. Use two starting tuples,
+identical on the two sides. In the small tuple all $z,r$ are $1/4$ and
+all $p,b,c$ are $1/8$. In the large tuple $z_0=1$, $p_0=1/8$,
+all positive-level $z,r$ are $3$, all positive-level $p$ are $1/4$,
+and $b=c=1/2$. Both satisfy the displayed bounds and level-zero
+inequalities. In each row below make the edits on the tested side unless
+marked with a bar. Finally set the target to the last column. Entries
+like $z_{i:d}$ denote all indices from $i$ through $d$.
+
+| Target and winning option | Start | Edits | Tight target |
+| --- | --- | --- | --- |
+| $z_0$, second | small | none | $1/4$ |
+| $z_0$, third | large | none | $5/2$ |
+| $p_0$, second | small | none | $1/4$ |
+| $p_i$, second | small | $z_{i-1:d}=1$, also $r_{1:d}=\bar z_d=1$ if $i=1$ | $1/4$ |
+| $z_i$, second | small | $z_{i:d}=r_{i:d}=\bar z_d=3/4$ | $3/8$ |
+| $b$, second | small | $z_d=1$ | $1/4+A^{-d}$ |
+| $c$, second | small | $\bar z_{d-1:d}=1$ | $1/4+A^{-d}$ |
+| $r_i$, option from $p_i$ | large | $r_{1:i}=1$, $p_i=1/8$ | $2+2/A^i$ |
+| $r_d$, option from $u\in\{b,c\}$ | large | $r_{1:d}=1$, $u=1/8$ | $1+2/A^d$ |
+
+For the small tuple the raised tails preserve the order of the $z$ and
+$r$ chains. At a tested Max row $3/8>1/4$ and the next $z$ is at least
+$3/8$. The opposite terminal value pays for the raised return chain.
+At $p_1$ the change to $\bar z_d$ leaves $\bar z_1$ alone because $d\ge2$.
+At $b,c$ the new score is below one. In the large tuple the raised
+$z_0$ fits below both $z_1$ and $r_1$. At the tested return row the new
+value lies between one and three, all competing scores are at least
+three, and $z_i=3$ absorbs the change. The remaining inequalities follow
+by substitution. Each witness satisfies the full box, with a strict
+winner and equality at the tested row. No first deletion is possible.
+
+*Precision.* Correct rankings at both $p_0$ and all $p_i$ force
+$w_{z_0}\ge1$ and $w_{\bar z_i}\ge(A/2)w_{z_{i-1}}$. Alternating sides
+gives $w_{z_d}\ge(A/2)^d$ on each side. Rows $b,c$ force
+$|w_{z_d}-A w_{\bar z_{d-1}}|\le1$. The one-coordinate perturbation in
+the diagonal scaling proof therefore applies unchanged for every scaling.
+
+For the centered scaling even an answer checked against **all one-sided
+inequalities** can mislead. Use the same $\epsilon,k,q$ as in the
+preceding centered example. Divide every coordinate of $x^*$ by
+$1+\epsilon/4$ except $z_1,\ldots,z_d$ on side $Y$. Every Min inequality
+survives because its target is scaled down and the option scores decrease
+by at most the same factor. The Max inequalities on $X$ scale uniformly
+and those on $Y$ keep their original targets. All values remain in the
+box. The residual estimate is unchanged, and $c$ on side $X$ now strictly
+prefers its second option. Rounding the common logarithmic decrement
+within the strict margin preserves these comparisons.
+
+The deletion test enforces equality in one row at a time. It leaves open
+tests imposing several equations jointly, feeding tightened bounds back
+into propagation, or using a different recovery procedure.
+
 **E6 (not a discounted game).** A Min vertex $v_0=\min(10,\,2x_0+1,\,x_1)$ with a loop of gain $2$, and a Max vertex $v_1=\max(1,\,x_0/2+1)$, have $x^*=(2,2)$. Min avoids the expanding loop. The network has no contractive gauge, so it is not a discounted game. Recovery from $(2.0000001,\,1.9999999)$ is exact.
 
 **The certificate (proved).** Suppose $\hat x$ is finite, $B(\hat x)=\hat x$,
@@ -619,6 +741,7 @@ python3 minmax_recovery_check.py   # about six minutes
 | `minmax_recovery_check_perturbation.py` | Exact rational bounds, nonzero residuals, 360 capped chains and 96 identity-cycle probes on strongly connected affine graphs |
 | `minmax_recovery_check_scaling.py` | 240 exact diagonal scaling cases with 202 bad fixed points and 38 strict reversals by a one-coordinate change |
 | `minmax_recovery_check_propagation.py` | Exact solution, strict winners, strong connectivity and survival of every option through 8, 64, 512 and 512 rounds on four graphs, with 39 strict reversals inside the intervals |
+| `minmax_recovery_check_symbolic.py` | All 516 options on six doubled graphs have strict, tight witnesses satisfying every one-sided inequality. Six centered residuals reverse the choice at $c$ |
 | `minmax_recovery_check_clamps.py` | Compare pinned clamped solves with explicit Min and Max vertices on 72 networks, including 16 ties and 18 irrational least solutions |
 | `minmax_recovery_check_precision.py` | Precision needed against $nL$, $L\in\{4,8,16\}$, $n\le5$ |
 
@@ -637,6 +760,12 @@ Broken variants that must fail, and do:
 
 ## Related work
 
+Slow bound propagation also occurs for integer constraints.
+[The Complexity of Integer Bound Propagation](https://arxiv.org/abs/1401.3887)
+studies the cost of computing a common propagation fixed point. The examples
+here concern real affine equations, the first option deletion and the
+precision of subsequent ranking.
+
 - **Logarithmic nonexpansiveness** is classical; the sources are under Lemma 1. Akian, Gaubert and Nussbaum (Trans. AMS 2016) give local uniqueness of fixed points through semidifferentials, not a quantitative bound. Min-max functions go back to Gunawardena and to Olsder.
 - **Proposition R** was not found in the sources checked. The closest are separation-bound analyses of value iteration by Allamigeon, Gaubert, Katz and Skomra ([arXiv:1802.07712](https://arxiv.org/abs/1802.07712), [arXiv:2206.09044](https://arxiv.org/abs/2206.09044)), which concern escape rates, not fixed points. "Not found" is weaker than "new", and an expert may find it routine once stated.
 - **Computing fixed points of contractions.** Chen, Li and Yannakakis ([STOC 2024, arXiv:2403.19911](https://arxiv.org/abs/2403.19911)) use polynomially many queries for sup-norm contractions and leave polynomial time open. Theorem 8 of the preprint claims it.
@@ -650,7 +779,7 @@ Broken variants that must fail, and do:
 ## Open questions
 
 - A complete proof of strong polynomiality for two-player Möbius networks, and for affine networks with gains. The [strong polynomiality note](minmax-strong-polynomiality.md) claims it given a polynomial mean-payoff algorithm, which its converse shows cannot be avoided, and three of its steps remain to be written out in full.
-- Can symbolic preprocessing or multiple residual calls reduce precision while keeping the total number of operations polynomial?
+- Can preprocessing that imposes several rows jointly or multiple residual calls reduce precision while keeping the total number of operations polynomial?
 
 ## Formalization
 
@@ -660,7 +789,7 @@ height and separation of policy values, recovery with explicit precision
 on positive support including clamped edges, the gain-chain obstruction,
 support, the substitution certificate and part of Proposition R.
 **Proof + check** covers the distance estimates of Lemma D, Theorem A′,
-the sharp precision families and the delay in interval propagation. The checkers exercise small instances and
+the sharp precision families, the propagation delay and the symbolic pruning test. The checkers exercise small instances and
 the policy step. They do not implement the nonexpansive oracle or certify
 the asymptotic complexity. **Conditional** applies to Theorem A alone among
 the two algorithm statements.

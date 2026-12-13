@@ -27,14 +27,15 @@ $\Theta(nL)$ bits of residual precision in the worst case for $n$ vertices and
 $L$-bit data. The lower bound holds on strongly connected affine graphs even
 after arbitrary positive diagonal rescaling. Even with the exact upper bounds,
 interval propagation can take $2^{\Omega(nL)}$ rounds to eliminate its first
-option on such a graph. Without identity cycles on the
-positive support, a finite candidate for the unclamped problem with that
-support can also be certified by substitution.
+option on such a graph. Every option can survive even a test imposing all
+one-sided row inequalities and equality in the tested row. Without identity
+cycles on the positive support, a finite candidate for the unclamped problem
+with that support can also be certified by substitution.
 
 *Lean* for recovery with explicit precision on positive support, the certificate
 and the comparison obstruction. *Proof + check* for the full reduction, sharp
-precision and propagation delay. Polynomial bit time is *conditional* on a polynomial-time approximate
-fixed-point solver. [Note](Applications/Networks/algorithms/minmax-recovery.md)
+precision and both pruning bounds. Polynomial bit time is *conditional* on a
+polynomial-time approximate fixed-point solver. [Note](Applications/Networks/algorithms/minmax-recovery.md)
 
 ### <a id="result-6"></a>6. Strongly polynomial two-player networks, given mean-payoff games
 If integer mean-payoff games are solvable in polynomial time, least solutions of min-max networks of nonnegative Möbius maps, infinite values included and with no cycle condition, are computable in strongly polynomial time; conversely, strongly polynomial finiteness for affine networks would make mean-payoff games polynomial. The proof decides multiplicative cycle signs by an ellipsoid search with integer proxy rewards and adapts policy halving to log coordinates. *Proof + check*, the implementation steps *proof*; *conditional* on mean-payoff games, claimed polynomial by a 2026 preprint (OpenAI). [Note](Applications/Networks/algorithms/minmax-strong-polynomiality.md)
@@ -152,3 +153,14 @@ family of conversions with costs in $0,\ldots,W$ requires at least
 $\lceil d^2\log_2(W+1)\rceil$ bits in any fixed-width exact summary.
 *Lean* for interchangeability and the counting bound. *Proof + check* for the
 algorithm. [Note](Applications/DataMigration/algorithms/weighted-boundary.md)
+
+### <a id="result-24"></a>24. Which port tests determine a nonlinear network?
+
+The least response to simultaneous port requests characterizes replacement in every
+monotone surrounding system with feedback. With finitely many ports and complete
+chains throughout, single-port tests suffice and give a replacement on the ports
+alone. One hidden product lattice permits every closure operator. For $n$ Boolean
+inputs and one output, an exact summary can then require at least
+$\binom n{\lfloor n/2\rfloor}$ bits, compared with quadratic width on chains.
+*Lean* for elimination, both realization results and the binomial lower bound.
+*Proof* for quadratic width. [Note and checks](Applications/Networks/algorithms/boundary-closure.md)

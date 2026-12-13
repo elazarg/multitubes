@@ -16,7 +16,7 @@ SCRIPTS = ["minmax_recovery_examples", "minmax_recovery_check_finiteness",
            "minmax_recovery_check_capping", "minmax_recovery_check_pipeline",
            "minmax_recovery_check_precision", "minmax_recovery_check_perturbation",
            "minmax_recovery_check_scaling", "minmax_recovery_check_clamps",
-           "minmax_recovery_check_propagation"]
+           "minmax_recovery_check_propagation", "minmax_recovery_check_symbolic"]
 
 
 def main() -> int:
