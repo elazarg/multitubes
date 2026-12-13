@@ -245,17 +245,21 @@ struct Test {
         table.resize(n);
         work.resize(n);
         total.resize(n);
-        // Absolute row sums <= 90. Sum of absolute partition weights <= 150.
-        // An eight-side rule can retain marks on at most three proper sides.
-        // Each such step retaining four terminals removes at least one class.
+        // Each nontrivial branch keeping all four terminals loses a class.
+        // Large rules have at most three proper sides retaining any given mark.
         bool large = any_of(rules.begin(), rules.end(),
                             [](const auto &entry) { return entry.second.size() > 2; });
-        assert(!large || weight(types) <= 6);
-        Integer limit = 150 * (large ? trit_power[6] : 1) * (weight(types) <= 6 ? 3 : 1);
+        // 150 bounds the sum of absolute partition weights. Reserve factors
+        // two for a sign reversal and three for the doubled-class example.
+        Integer limit =
+            150 * (large ? trit_power[weight(types)] : 1) * (weight(types) <= 6 ? 3 : 2);
         for (int r : bits[types]) {
-            assert(r && limit <= INT64_MAX / 90);
-            limit *= 90;
+            int d = 1 + 2 * weight(r);
+            int norm = d * (d + 1);
+            assert(r && limit <= INT64_MAX / norm);
+            limit *= norm;
         }
+        assert(limit <= INT64_MAX - 4096); // includes the extra signed columns
     }
     void fill_table(int m, int a, Profile h, Profile j, int i = 0, int index = 0) {
         if (i == weight(types)) {
@@ -325,24 +329,127 @@ struct Test {
         }
         return result;
     }
+    // Two templates use extra signed columns indexed by subsets of classes 3 and 7.
+    // Charge every positive entry of their expansion, retaining the negative entry
+    // on the marked star. Coefficients use the basis 1, y, y^2/2 on each axis.
+    bool star_template() const {
+        // Masks 3, 5, 6, 7, 9, 11 and either 12 or 15.
+        return types == 6888 || types == 35560;
+    }
+    void charge(int m, int h, int o) {
+        if (!star_template())
+            return;
+        constexpr int pair_bit = 1 << 3, triple_bit = 1 << 7;
+        if (h & ~(pair_bit | triple_bit))
+            return;
+        assert((bits[types] == vector<int>{3, 5, 6, 7, 9, 11, types == 6888 ? 12 : 15}));
+        for (int k = 0; k < n; k++) {
+            int code = k, scale = 1;
+            int p[7]; // odd subset counts; even subset counts have all three entries one
+            for (int i = 0; i < 7; i++) {
+                int d = code % 3;
+                p[i] = d != 0;
+                if (d != 2)
+                    scale *= 2;
+                code /= 3;
+            }
+            int q = p[1] * p[2] * (2 * p[5] + p[4] * p[6]);
+            if (!q)
+                continue;
+            int a = k % 3, b = (k / trit_power[3]) % 3;
+            int cost = 0;
+            if (m == 7 && h == triple_bit)
+                cost = -p[0] * (b != 2);
+            if ((m == 1 || m == 2) && !h)
+                cost = b == 2;
+            if (m == 3 && h == pair_bit && o == pair_bit)
+                cost = (a != 2) * p[3];
+            if (m == 0 && h == pair_bit && o == pair_bit)
+                cost = p[3] + 2 * p[0] * (b == 2);
+            if (m == 4 && (h & triple_bit) && !(o & pair_bit))
+                cost = (b != 2) * ((o & triple_bit) ? p[0] : 1);
+            total[k] -= scale * q * cost;
+        }
+    }
+
+    // The common scale comes from using 1,y,y^2/2 instead of monomials.
+    void check_scale() const {
+        for (int k = 0; k < n; k++) {
+            int scale = 1 << weight(types);
+            for (int j = k; j; j /= 3)
+                if (j % 3 == 2)
+                    scale /= 2;
+            assert(total[k] % scale == 0);
+        }
+    }
+
+    // For fixed low degrees, a negative terminal-only coefficient can be
+    // replaced by a sign reversal using twice as many copies of a parent.
+    // The replacement consumes no right sites and introduces no new deficit.
+    Integer repair() {
+        vector<vector<Integer>> values(16);
+        for (int m = 1; m < 16; m++) {
+            calculate(m, {}, allowed(m, 0));
+            charge(m, 0, 0);
+            check_scale();
+            values[m] = total;
+        }
+        Integer changes = 0;
+        for (int k = 0; k < n; k++) {
+            for (int m = 15; m > 0; m--) {
+                if (values[m][k] >= 0)
+                    continue;
+                Integer cost = -2 * values[m][k];
+                int parent = 0;
+                for (int i : bits[m]) {
+                    int p = m ^ (1 << i);
+                    if (p && (!parent || values[p][k] > values[parent][k]))
+                        parent = p;
+                }
+                assert(parent && values[parent][k] >= cost);
+                values[parent][k] -= cost;
+                values[m][k] = 0;
+                changes++;
+            }
+        }
+        return changes;
+    }
     void check() {
         Integer count = 0;
         SUBSET(m, left) SUBSET(h, types) {
             int choices = allowed(m, h);
-            if (joined[choices] != (left ^ m))
-                continue; // terminal deletion lemma
-            if (!m && !h)
-                continue; // empty mark gives the constant series
+            if (joined[choices] != (left ^ m)) {
+                // A forced deletion reduces to a smaller terminal set. None
+                // of the extra columns charges a coordinate omitted here.
+                if (star_template() && !(h & ~((1 << 3) | (1 << 7)))) {
+                    SUBSET(o, h) {
+                        fill(total.begin(), total.end(), 0);
+                        charge(m, h, o);
+                        assert(
+                            all_of(total.begin(), total.end(), [](Integer v) { return v == 0; }));
+                    }
+                }
+                continue;
+            }
+            if (!h && (!m || left == 15))
+                continue; // empty mark is constant, terminal-only marks checked below
             SUBSET(o, h) {
                 calculate(m, {h, o}, choices);
+                charge(m, h, o);
+                check_scale();
                 assert(*min_element(total.begin(), total.end()) >= 0);
                 count += n;
             }
         }
+        Integer changes = 0;
+        if (left == 15) {
+            changes = repair();
+            count += 15 * n;
+        }
         cout << left << " /";
         for (int r : bits[types])
             cout << " " << r;
-        cout << " : " << count << endl;
+        cout << " : " << count << " coefficients, " << changes << " sign reversals" << endl;
     }
 };
 

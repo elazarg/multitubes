@@ -14,7 +14,7 @@ is fully separable exactly when the partial transpose on one color
 is positive semidefinite (PPT). The three-terminal construction allows internally
 disjoint paths between pairs of up to three terminals, plus any
 number of additional common neighbours of all three. With four terminals
-forming one colour, the templates cover any five distinct neighbourhoods
+forming one colour, the templates cover any seven distinct neighbourhoods
 in the other colour and some larger collections. The graph can be arbitrarily large.
 Here blocks are maximal two-connected subgraphs, bridges and isolated vertices.
 
@@ -311,7 +311,10 @@ arbitrary multiplicities and common neighbours of all three terminals.
 For [four terminals](squarefree-four.md) the exponential generating
 function for the unmarked multiplicities becomes a quotient of polynomials
 of degree at most two per variable after a change of variables. A positive
-recurrence propagates the finite checks to all higher degrees.
+recurrence reduces every higher degree to fewer terminals. Extra signed
+columns correct negative coefficients in low degrees. Two eleven-site
+examples provably require leaving the cone of columns with positive
+leading sign.
 
 There are also direct analytic proofs for **all bipartite systems of
 internally disjoint paths between two terminals**, including every
@@ -472,7 +475,7 @@ of degree three as the terminal set and check the remaining paths
 and hubs by a linear scan. For four terminals try both colours of size
 four and all 24 orders. Scan the other colour with terminal bits fixed.
 
-**One basis works on all induced supports.** For the three rank-three
+**One basis on the path families.** For the three rank-three
 cores, restore deleted sites as isolated marks. Each contributes
 $I+K_i$ on its own so the desired coefficient is unchanged when taking
 its marked term. On a broken link the complete entries vanish. The two
@@ -497,7 +500,10 @@ from $R$, still coefficientwise nonnegative by the logarithm argument.
 Deleting a terminal outright gives a forest. The biclique columns
 restrict directly to every induced subgraph.
 
-**Sampling columns.** By (2) the coefficients $c_S(t)$ of the
+**Sampling columns.** For four terminals use the [separate sampling
+argument](squarefree-four.md#sampling). It permits extra signed columns
+whose multiplicities depend on the induced support. In the path and
+biclique cases, by (2) the coefficients $c_S(t)$ of the
 prescribed columns are nonnegative. The columns have equal trace
 $2^n$, so these coefficients are probabilities. On path cores compute
 prefix masses by summing
@@ -520,10 +526,7 @@ exactly for even positive count and a single mark colour, zero
 otherwise. All other allowed cases give one. With three terminals
 keep these flags per bundle and count the marked and unmarked hubs
 in $T$ separately up to zero, odd and positive even. The column
-rule and inverse use only this information. With four terminals keep
-the two counts for each neighbourhood separately. The four-terminal
-test includes every projection onto fewer terminals and the inverse
-uses the projected counts. For bicliques use
+rule and inverse use only this information. For bicliques use
 the [colour-parity sampler](complete-bipartite.md).
 
 The scan gives a product of bounded-size matrices with two choices

@@ -512,8 +512,8 @@ three independent cycles, has at most ten vertices, is complete
 bipartite or is built on up to three terminals. The last construction
 allows internally disjoint paths between pairs of terminals and any
 number of additional sites joined to all three. Also allow four vertices
-in one colour with at most five distinct neighbourhoods in the other,
-or any of the further patterns in the four-terminal table. Independent site-dependent
+in one colour with at most seven distinct neighbourhoods in the other,
+or all four triples together with the four pairs of a cycle. Independent site-dependent
 Z dephasing leaves a fully separable state exactly
 when the partial transpose on one color is positive. This includes the cube, the
 open three-by-three lattice and every subgraph of $K_{3,n}$.
@@ -524,7 +524,8 @@ product preparation take linear arithmetic time with exact biased coins.
 
 *Proof + check* with integer proofs for 1,159 graphs, arbitrary subdivisions
 at cycle rank three and the three- and four-terminal constructions.
-The sampler has a written proof.
+Two eleven-site examples require going beyond columns with positive
+leading sign. The sampler has a written proof.
 [Reduction and sampling](Applications/QuantumChannels/algorithms/squarefree.md) ·
 [Path compression](Applications/QuantumChannels/algorithms/squarefree-rank3.md) ·
 [Three terminals](Applications/QuantumChannels/algorithms/squarefree-bundles.md) ·

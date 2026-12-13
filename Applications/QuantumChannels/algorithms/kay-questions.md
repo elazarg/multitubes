@@ -81,7 +81,7 @@ The [ring proof](ring-dephasing.md) handles arbitrary even lengths.
 [Parallel paths](theta-dephasing.md), [complete bipartite graphs](complete-bipartite.md),
 [blocks of cycle rank at most three](squarefree-rank3.md),
 [three terminals including all subgraphs of $K_{3,n}$](squarefree-bundles.md),
-[four terminals with up to five distinct neighbourhoods and further cases](squarefree-four.md)
+[four terminals with up to seven distinct neighbourhoods and a family with eight](squarefree-four.md)
 and [all bipartite blocks through ten vertices](squarefree.md) give
 further cases, including nonuniform noise. For question 2 these size
 and structure tests apply **after** the deletion. The

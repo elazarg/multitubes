@@ -74,8 +74,11 @@ each block has cycle rank at most three, has at most ten vertices,
 is complete bipartite or is built from internally disjoint paths
 between up to three terminals and additional sites adjacent to all
 three. This covers every subgraph of $K_{3,n}$. We also allow four
-terminals forming one colour with at most five distinct neighbourhoods
-opposite them, and further patterns with up to eight. A linear
+terminals forming one colour with at most seven distinct neighbourhoods
+opposite them, and all four triples together with the pairs of a four-cycle.
+Two eleven-site graphs separate the cone of locally commuting Pauli
+certificates from the subcone requiring a positive coefficient on the
+union of each column’s supports. A linear
 arithmetic algorithm tests the state and
 samples a Pauli product preparation on acceptance.
 This proves cases of [Kay’s conjectures on thermal graph

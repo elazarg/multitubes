@@ -9,24 +9,25 @@ neighbourhood can have different noise levels.
 expansion in locally commuting Pauli columns whenever these neighbourhoods
 fit in a row of the [certificate](squarefree_four.txt) after relabelling the
 terminals. Each line beginning with `T` gives a row. The numbers are subset
-masks on terminal bits 1, 2, 4, 8. Subsets of rows are allowed. One basis
-works on every induced support. Consequently the colour partial transpose
+masks on terminal bits 1, 2, 4, 8. Subsets of rows are allowed. Each induced
+support has a certificate. Consequently the colour partial transpose
 decides full separability and the linear arithmetic sampler applies.
 
-This covers every choice of at most **five** distinct neighbourhoods.
-There are also large families with more. All six pairs can occur together.
-All four triples can coexist with the four pairs of a cycle or the three
-pairs of a star. All triples and the full set can coexist with any one pair.
-Here is the complete count for nonempty sets of labelled neighbourhoods.
+This covers every choice of at most **seven** distinct neighbourhoods.
+It also covers the four triples together with the four pairs of a cycle.
+Two eleven-site examples [require more than columns with a positive
+leading sign](#why-the-leading-sign-matters). The construction for
+those examples works with arbitrary repetitions.
 
 | Number of types | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Covered by these rows | 11 | 55 | 165 | 330 | 462 | 324 | 28 | 3 | 0 | 0 | 0 |
+| Covered by these rows | 11 | 55 | 165 | 330 | 462 | 462 | 330 | 3 | 0 | 0 | 0 |
 | Possible | 11 | 55 | 165 | 330 | 462 | 462 | 330 | 165 | 55 | 11 | 1 |
 
-This is a sufficient test. For example the six masks 3, 5, 7, 9, 10, 12
-remain outside the table. Other parts of [Result 49](../../../RESULTS.md#result-49)
-can still apply to particular multiplicities.
+The table gives a sufficient test for [Result 49](../../../RESULTS.md#result-49).
+Other parts of that result may apply to particular multiplicities. The
+[earlier five-neighbourhood calculation](https://github.com/elazarg/multitubes/blob/104567952bd67633347ce93a77b3eb5445bd67ed/Applications/QuantumChannels/algorithms/squarefree-four.md)
+gives the stronger single-basis property on its templates.
 
 ## The reduction for any number of terminals
 
@@ -158,6 +159,160 @@ only presence and parity. These same counts suffice to sample by the
 rule respects increasing relabelling, and all nonempty neighbourhoods,
 including singletons, are tested together.
 
+## Correcting low coefficients
+
+The recurrence gives more than a finite positivity test. The factor $R$
+has zero constant term in the terminal variables. Thus if all proper
+terminal projections have nonnegative coefficients, **every coefficient
+with any degree above two is already nonnegative**, regardless of what
+happens at lower degrees on the full terminal set. Only the low degrees
+need repairs. We check all neighbourhoods on up to three terminals by
+the original test, then use the following two corrections on four.
+
+Use the basis $1,y,y^2/2$ for the low degrees. Transforming back to
+multiplicity $n$ gives respectively the indicator of zero, the indicator
+of positive $n$, and the number of nonempty even subsets of $n$ sites.
+In particular a nonnegative integral combination in this basis stays
+nonnegative and integral. The three coefficients are integral themselves,
+since they are the value at zero, the value at one and the difference
+of the values at two and one. The verifier checks the corresponding
+divisibility along all axes together.
+
+**Terminal signs.** A column on a terminal set $M$ is
+$P_M=\prod_{i\in M}(I+K_i)$. For a deficit $d$ at $M$ use $2d$ copies
+at a parent $M\setminus\{i\}$ to make
+
+$$
+ d(2P_{M\setminus\{i\}}-P_M)=d(I-K_i)P_{M\setminus\{i\}}.
+$$
+
+These are signed locally commuting columns. The verifier does this
+separately at each low degree, in decreasing mask order, using a parent
+with the largest remaining coefficient. It charges the next construction
+first. This is also why the test only needs control of the low degrees
+on the full terminal set.
+
+**Two intersecting supports.** Two rows of the certificate are
+$\{3,5,6,7,9,11,l\}$ for $l=12,15$. Let $A$ be the terminal pair of
+mask 3. Choose a nonempty subset $H$ of class 7 and a subset $B$ of
+class 3 with $|B|\equiv |H|\pmod2$. Set $D=\{4\}\cup H$,
+$S=A\cup D$, $X=A\cup B$. Add copies of
+
+$$
+ R_{H,B}=(I-K_S)(I-(-1)^{|B|}K_X).
+$$
+
+The two factors commute locally. On the shared terminals the neighbour
+parities agree. At sites of $H$ and $B$ the other generator selects
+both neighbours in $A$, and the terminal of bit 4 has no neighbour
+in $B$. The number of copies per choice is
+
+$$
+ q=p_5p_6(2e_9p_{11}e_l+p_9e_{11}p_l),
+$$
+
+where $p_r,e_r$ count odd and even subsets of class $r$ including the
+empty even choice. These five classes are disjoint from both supports.
+
+To verify the cost of subtracting these columns, use
+$P_D=I+K_D$, $P_S=I+K_S$ and $P_{D\cup J}=P_DP_J$ for $J\subseteq B$.
+For odd $B$ we have $P_X=I+K_X$, and for nonempty even $B$ we have
+$P_X=(I-K_A)(I-K_B)$. Thus for odd $B$ the new column equals
+
+$$
+ P_X-P_S+I+(I-P_D)K_B.
+$$
+
+For even $B$ it equals
+
+$$
+ 2I-\mathbf1_{B\ne\varnothing}P_X-P_A+P_{\{1\}}+P_{\{2\}}-P_S+(P_D-2I)K_B.
+$$
+
+Expand $K_B=\sum_{J\subseteq B}(-1)^{|B|-|J|}P_J$. The constant
+terms cancel. Charge all positive terms and retain the credit for
+$-P_S$. Dropping other credits only strengthens the test.
+
+In the following table $p_r,e_r$ now count subsets of the **unmarked**
+sites of the class at the coordinate in that row. Write $c_r=1$ for
+the constant function of the count and $f_r=e_r-c_r$. In the low
+basis these four functions have vectors $p=(0,1,1)$, $e=(1,1,1)$,
+$c=(1,1,0)$ and $f=(0,0,1)$. Each charge is multiplied by $q$.
+
+| Coordinate | Charge |
+|---|---|
+| $P_S$ | $-p_3c_7$ |
+| $P_{\{1\}}, P_{\{2\}}$ separately | $e_3 f_7$ |
+| $P_X$ for odd $B$ | $c_3p_7$ |
+| $P_J$ for odd $J$ in class 3 | $e_3p_7+2p_3 f_7$ |
+| $P_{D\cup J}$ for even $J$, including empty | $p_3c_7$ for odd $H$, $e_3c_7$ for even $H$ |
+
+Indeed a fixed $J$ extends to $B$ by an odd or even subset of its
+complement. For $P_S$ the credit at even $H$ is actually $e_3 c_7$,
+and $e_3-p_3$ has nonnegative coefficients. Every charge involves all
+four terminals in the ambient graph. On a proper terminal projection
+use the original unmodified columns. The high coefficients stay
+unchanged because these charges are quadratic per class.
+
+## Why the leading sign matters
+
+The two rows above with one site per class already require leaving
+a natural cone. For a column $P(W,\chi)$ let $T$ be the union of
+all supports in $W$. Even allowing arbitrary nonnegative real weights
+and arbitrarily many columns with the same $T$, one cannot expand $Q$
+using only columns with $T\in W$ and $\chi(T)=1$.
+
+Here is a dual certificate. Order the four terminals first, then the
+seven right sites by increasing mask. Number bits from zero. Write
+$p_U$ for the coefficient of $K_U$ in an operator. To
+$\sum_U h_U p_U$ add the coefficients on the plus list and subtract
+those on the minus list.
+
+| List | Shared indices | Additional for 12 | Additional for 15 |
+|---|---|---|---|
+| Plus | 135, 255, 663, 671 | 1455 | 1487 |
+| Minus | 143, 247, 743, 751 | 1503, 1983 | 1471, 2015 |
+
+The resulting functional has value $-1$ on $Q$. The first sum
+vanishes by reciprocal convolution. On every locally commuting
+column the first sum is nonnegative, being the all-minus eigenvalue
+after colour transposition. For columns with the prescribed leading
+sign, local commutation with $K_T$ places $W$ inside the even-cut
+space of $T$. Its entire space commutes locally. Average over all
+extensions of the character to this space. All extensions retain
+the prescribed leading sign. Thus one need only check full spaces
+meeting the two lists. The direct checker tests the 29 characters
+for each graph by enumerating masks of even weight on $T$. The
+functional is nonnegative on all of them.
+
+This separates two certificate classes for fully separable operators.
+The new columns $R_{H,B}$ can omit the union from the group when
+$B$ is nonempty. A failed search limited to positive leading signs
+cannot establish entanglement.
+
+## Sampling
+
+Use the [simplex expansion](squarefree.md) to choose an induced
+support $U$ with weight $t_U Z_{G-U}(t)b(U)$. With the four terminal
+bits fixed, $Z_{G-U}$ factors over right sites. The partition sum for
+$b(U)$ is a fixed sum of products of powers $d^{n_D}$, by taking
+the numerator one before extraction. These permit prefix sampling by
+a bounded matrix product.
+
+Conditional on $U$ draw a column by its multiplicity divided by $b(U)$.
+The original signed coordinates are fixed sums of products of powers
+by the three parity sums per class. The extra multiplicities and
+terminal sign changes are also finite sums of products of powers.
+To subtract the exact expansion of $R_{H,B}$, sum over $H,B,J$
+with $J\subseteq B$, using the two displayed identities. The parity,
+emptiness and subset conditions require only finitely many bits.
+For a fixed requested coordinate one checks equality to its support
+site by site. All these sums therefore admit the same prefix scan,
+with the new column choices included separately. Only final prefix
+masses need be nonnegative. There are boundedly many choices of
+terminal bits. Sampling a product preparation still takes linear
+arithmetic time with exact biased coins.
+
 ## Formalization
 
 Written proof and finite integer calculation. No Lean formalization.
@@ -169,19 +324,22 @@ g++ -std=c++17 -O3 -Wall -Wextra squarefree_four.cpp -o /tmp/squarefree_four
 /tmp/squarefree_four --audit | python3 -B squarefree_four_check.py
 ```
 
-The test checks 84,264,120 scaled coefficients. Each matrix row has
-absolute sum at most 90. Absolute partition weights sum to at most 150
-over all $U,\pi$. A split keeps at most one side for a nonempty mark and
-an eight-side space at most three proper sides. The latter occurs only
-with four active terminals on templates of size at most six. Retaining
-all four removes at least one class. Thus $|g|\le3^6$ on these templates
-and $|g|\le1$ on larger ones. Both $150\cdot90^8$ and
-$3\cdot150\cdot90^6\cdot3^6$ fit in signed 64 bits. The extra factor
-three covers evaluating an example with one doubled class.
+The test checks 247,508,118 scaled coefficients with 8,198 terminal
+sign reversals. Absolute partition weights sum to at most 150 over
+all $U,\pi$. A split keeps at most one proper side for a nonempty
+mark and an eight-side space at most three. The latter occurs only
+with all four terminals. Retaining all four removes at least one class.
+Thus $|g|\le3^s$ for $s$ classes, or one if only splits and ordinary
+columns occur. The verifier bounds the absolute row sum for class $D$
+by $(2|D|+1)(2|D|+2)$. It checks the product bound before using signed
+64-bit arrays, reserving a factor of two for sign reversal or three
+for a doubled-class evaluation and an additional 4,096 for the charges.
+The largest individual charge in the scaled basis is at most $9\cdot128$.
 
 The [cross-check](squarefree_four_check.py) expands one graph per template,
-doubling the first class on templates of size at most six. It compares
-44,032 coordinates with direct elimination, checks the signed stabilizer
-groups and reciprocal convolution and enumerates coverage under all
-terminal permutations. The search for the cuts used trial choices and
-backtracking. Only the final cuts enter the proof.
+compares 57,344 coordinates with direct elimination and checks both dual
+certificates. It also verifies 16,384 coordinates on two graphs doubling
+both classes 3 and 7. It checks the actual signed groups and reciprocal
+convolution and enumerates coverage under all terminal permutations.
+Only the final cuts enter the proof. Finding them used a constraint
+solver guided by negative coefficients.
