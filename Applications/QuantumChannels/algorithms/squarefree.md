@@ -244,6 +244,14 @@ every single deletion. This exhausts two-connected bipartite graphs.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Certificates verified | 1 | 1 | 5 | 8 | 42 | 146 | 956 |
 
+An [independent enumeration check](squarefree_nauty_check.py) compared
+the full sets of isomorphism classes with [nauty 2.9.3](https://pallini.di.uniroma1.it/).
+For each order, generate the two-connected bipartite graphs with
+`geng -bC`, canonically label both lists with `labelg` without a
+prescribed coloring, reject duplicates and compare the resulting
+graph6 strings as sets. All 1,159 classes agree. This checks coverage
+separately from the integer certificate verification.
+
 The search is exponential. The theorem is uniform in the coherences,
 with no restriction on their arithmetic. For larger blocks, (1) asks
 a concrete question independent of any noise model parameters. Does
@@ -346,6 +354,9 @@ Python integers. There is no Lean verification.
 
 ```sh
 python3 -B Applications/QuantumChannels/algorithms/squarefree_check.py
+python3 -B Applications/QuantumChannels/algorithms/squarefree_families_check.py
+# Optional independent comparison with nauty on PATH
+python3 -B Applications/QuantumChannels/algorithms/squarefree_nauty_check.py
 ```
 
 The run includes the empty graph, one vertex and a single edge.

@@ -93,6 +93,34 @@ def separable(coherences: Sequence[Fraction | int]) -> bool:
     return True
 
 
+def edge_allocation(coherences: Sequence[Fraction | int]) -> tuple[Fraction, ...] | None:
+    """Split positive coherences into separable edge states on an even ring.
+
+    Return outgoing shares x[i]. The incoming share at i is t[i]/x[i].
+    None means that some cyclic repetition fails the color PPT test, even
+    if a single period passes. The construction uses rational arithmetic.
+    """
+    levels = _levels(coherences)
+    if not all(levels):
+        raise ValueError("Edge allocation requires positive coherences.")
+    if not separable(levels):
+        return None
+    matrix = _IDENTITY
+    for t in levels:
+        matrix = _multiply(matrix, _transfer(t))
+    a, b, c, d = matrix
+    if (a + d)**2 < 4 * (a * d - b * c):
+        return None
+    # The midpoint of the two fixed points is rational even if neither root is.
+    last = (a - d) / (2 * c)
+    x = last
+    shares = []
+    for t in levels[:-1]:
+        x = t * (1 + x) / (1 - x)
+        shares.append(x)
+    return (*shares, last)
+
+
 def _path_capacity(levels: Iterable[Fraction]) -> Fraction:
     """Return the capacity at an attached vertex, reading leaves first."""
     capacity = Fraction(1)

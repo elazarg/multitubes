@@ -7,7 +7,7 @@ from random import Random
 
 from domino_dephasing import EDGES as DOMINO_EDGES
 from graph_ppt import ppt
-from ring_dephasing import _domino_capacity, separable, separable_cactus
+from ring_dephasing import _domino_capacity, edge_allocation, separable, separable_cactus
 
 
 def active_edges(mask, n):
@@ -238,6 +238,44 @@ def check_domino_forest():
         raise AssertionError(("Accepted invalid blocks", blocks, dominoes))
 
 
+def check_repetitions():
+    """Check a product certificate or exhibit a failing cover for each test input."""
+    def check(t):
+        shares = edge_allocation(t)
+        if shares is None:
+            # Trace recurrence for the repeated word, seeded by a direct subset sum.
+            n = len(t)
+            terms = [prod(x for i, x in enumerate(t) if mask >> i & 1)
+                     for mask in range(1 << n)]
+            trace = partition_sum((1 << n) - 1, terms, n)
+            det = 2**n * prod(t)
+            prev, curr = 2, trace
+            for copies in range(1, 257):
+                if curr < 0:
+                    assert not separable(t * copies)
+                    return
+                prev, curr = curr, trace * curr - det * prev
+            raise AssertionError(("No failing cover in test range", t))
+        for i, x in enumerate(shares):
+            incoming = t[i] / x
+            outgoing = shares[i - 1]
+            assert 0 < x < 1 and outgoing + incoming + outgoing * incoming <= 1
+        assert all(separable(t * k) for k in (1, 2, 3))
+
+    for levels in product((Fraction(1, 10), Fraction(1, 6), Fraction(1, 5),
+                           Fraction(1, 4)), repeat=4):
+        check(levels)
+    # Build a nonuniform double root from two complementary pairs of shares.
+    shares = (Fraction(1, 3), Fraction(1, 2), Fraction(1, 4), Fraction(3, 5))
+    t = tuple(x * (1 - shares[i - 1]) / (1 + shares[i - 1]) for i, x in enumerate(shares))
+    assert edge_allocation(t) == shares
+    assert edge_allocation((t[0] + Fraction(1, 10**30), *t[1:])) is None
+    assert edge_allocation((t[0] - Fraction(1, 10**30), *t[1:])) is not None
+    # A nonnegative trace and discriminant alone do not certify the base ring.
+    assert edge_allocation((1,) * 8) is None
+    assert separable((Fraction(1, 5),) * 4) and not separable((Fraction(1, 5),) * 8)
+
+
 def main():
     """Exercise exact thresholds, singular cases, and heterogeneous rings."""
     for n in (4, 6, 8):
@@ -275,6 +313,8 @@ def main():
             for _ in range(15):
                 check_case(tuple(Fraction(rng.randrange(11), scale) for _ in range(n)))
     print("Verified all partial transpose signs and passing expansions on 331 even rings.")
+    check_repetitions()
+    print("Verified edge allocations or failing covers on 256 squares and a double root.")
     check_cactus()
     print("Verified all partial transpose signs on 90 bipartite cacti.")
     check_domino_forest()

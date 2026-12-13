@@ -198,6 +198,69 @@ requires $uv\le3-2\sqrt2$ per edge. Multiplying over the ring
 forces $t\le3-2\sqrt2$. Thus the single-cycle correction really
 extends the reach of that construction.
 
+## Which rings stay separable under repetition?
+
+Repeat a positive coherence pattern $t_1,\ldots,t_n$ around a single
+cycle of length $kn$, with $n$ even and at least four. Suppose the
+original ring passes colour PPT. Put $M=T_1\cdots T_n$ using the
+transfer matrices above, $Z=\operatorname{tr}M$ and $D=\det M=2^nt_V$.
+The following three statements are equivalent.
+
+1. Every repetition is fully separable.
+2. $Z\ge 2\sqrt D$.
+3. One can assign two shares to each site, one per incident edge,
+   whose product is its coherence, with each edge state separately
+   separable.
+
+Indeed the signed sum on the repeated ring is $\operatorname{tr}(M^k)$.
+If $0\le Z<2\sqrt D$, the eigenvalues are $\sqrt D e^{\pm i\theta}$
+with $0<\theta\le\pi/2$. The first $k$ with $k\theta>\pi/2$ gives
+negative trace, proving 1 implies 2. An allocation as in 3 repeats on
+every larger ring. Fuse the copies locally by the equality map from
+the next section. This gives 1.
+
+For 2 implies 3, write $x_i$ for the outgoing share at $i$ and $t_i/x_i$
+for the incoming share. The edge with shares $u,v$ is separable exactly
+when $u+v+uv\le1$. Thus the constraints read
+$$
+ x_i\ge f_i(x_{i-1}),\qquad f_i(x)=t_i(1+x)/(1-x),\qquad x_0=x_n.
+$$
+All shares must lie strictly between zero and one. By monotonicity
+we need a starting value $x$ with $f_n\circ\cdots\circ f_1(x)\le x$,
+with all intermediate values in range. This is the closed-walk
+inequality of [Gershuni, Observation 2.7(b)](https://arxiv.org/pdf/2612.11522#page=6)
+on the feasible domain. Conversely propagate equality up to the last
+edge and leave any slack there.
+
+The same matrix implements the update since
+$(1,-x)T_i=(1-x)(1,-f_i(x))$.
+Write $(a_j,c_j)^T$ for the first column of $M_j=T_1\cdots T_j$
+and $M=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$.
+The entries $a_j,c_j$ are the path sums on the first $j-1$ sites,
+the second with the initial sign flipped, both one for $j=1$.
+They are positive by strict deletion. As
+$a_jc_{j+1}-a_{j+1}c_j=\det M_j>0$, their ratios decrease from one
+to $a/c$. Also $Z<a$ by deleting the last site and using strict
+positivity of the neighbour-flipped path sum. Choose
+$$
+ x=(a-d)/(2c)=(a-Z/2)/c\in(0,a/c).
+$$
+All $a_j-c_jx$ are positive, so each step has a positive denominator
+and all its input shares are below one. The last output $F(x)$ satisfies
+$$
+ F(x)-x=\frac{cx^2-(a+d)x-b}{a-cx}
+       =\frac{4D-Z^2}{4c(a-cx)}\le0 .
+$$
+This proves 3 with rational shares for rational data, even at equality.
+The [algorithm](ring_dephasing.py) first checks the original ring,
+then tests the discriminant and constructs the shares in linear
+arithmetic time. The original test matters. For $n=8$ and all $t_i=1$
+the trace is $2\sqrt D$ but even a single edge fails PPT.
+
+For the uniform pattern $t_i=1/5$ the square is separable while the
+eight-cycle has negative signed sum. Here repetition lengthens a single
+ring. Taking tensor powers of a separable state would preserve separability.
+
 ## Gluing at one qubit
 
 A bipartite cactus consists of edges and even rings attached through
@@ -286,7 +349,7 @@ PPT suffices for full separability are
 
 ## Formalization
 
-The coefficient proof, gluing argument and elimination criterion are
+The coefficient proof, repetition criterion, gluing argument and elimination test are
 written proofs by Codex. They are not checked in Lean. The stabilizer
 spectrum and compatible-product approach follow Kay. The results here
 concern the controlled-Z model and the stated classes of graphs,
@@ -304,6 +367,9 @@ python3 -B Applications/QuantumChannels/algorithms/graph_ppt_check.py
 
 The checks use exact rational arithmetic. For small rings they
 compare every coefficient of the separable expansion and all
-partial-transpose signs. For cacti and general crossing graphs
+partial-transpose signs. On 256 squares they check the returned edge
+shares or exhibit a repetition with negative trace. A nonuniform case
+tests equality of the two eigenvalues and both sides of the boundary.
+For cacti and general crossing graphs
 they compare against explicit spectra, including singular and
 zero-coherence cases.

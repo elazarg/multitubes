@@ -330,7 +330,9 @@ For a controlled-Z graph state on a bipartite cactus, independent
 local dephasing gives a fully separable state exactly when the
 partial transpose across the two colors is positive. The proof
 gives a separable decomposition on every even ring and a linear
-arithmetic test on cacti. For general crossing graphs one pass of
+arithmetic test on cacti. A positive pattern on an even ring can be
+built from separately separable edges exactly when every cyclic
+repetition remains fully separable. For general crossing graphs one pass of
 variable elimination decides positivity of the partial transpose,
 with cost exponential in the induced width of the chosen order.
 
