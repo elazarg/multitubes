@@ -241,16 +241,20 @@ the second with the initial sign flipped, both one for $j=1$.
 They are positive by strict deletion. As
 $a_jc_{j+1}-a_{j+1}c_j=\det M_j>0$, their ratios decrease from one
 to $a/c$. Also $Z<a$ by deleting the last site and using strict
-positivity of the neighbour-flipped path sum. Choose
+positivity of the neighbour-flipped path sum. Since $0<2\sqrt D\le Z<a$,
+we may take
 $$
  x=(a-d)/(2c)=(a-Z/2)/c\in(0,a/c).
 $$
 All $a_j-c_jx$ are positive, so each step has a positive denominator
-and all its input shares are below one. The last output $F(x)$ satisfies
+and all its input shares are below one. The row $(1,-x)M=(a-cx,b-dx)$
+gives $F(x)=(dx-b)/(a-cx)$. Hence
 $$
- F(x)-x=\frac{cx^2-(a+d)x-b}{a-cx}
+ F(x)-x=\frac{cx^2-(a-d)x-b}{a-cx}
        =\frac{4D-Z^2}{4c(a-cx)}\le0 .
 $$
+Since $x_i\ge f_i(x_{i-1})>t_i$, the incoming shares $t_i/x_i$ also lie
+in $(0,1)$.
 This proves 3 with rational shares for rational data, even at equality.
 The [algorithm](ring_dephasing.py) first checks the original ring,
 then tests the discriminant and constructs the shares in linear
