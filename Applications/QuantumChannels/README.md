@@ -88,3 +88,10 @@ The [signed logarithm](../../RESULTS.md#result-46) explains why
 [small terminal experiments](../../RESULTS.md#result-47) can suffice.
 For dense crossing graphs, [Result 48](../../RESULTS.md#result-48)
 uses a supplied rank decomposition.
+
+[Result 49](../../RESULTS.md#result-49) gives one noise-independent
+[integer certificate](algorithms/squarefree.md) per induced graph,
+covering all bipartite graphs through ten vertices per block.
+[Result 50](../../RESULTS.md#result-50) determines the worst-case
+[precision cost](algorithms/parity-precision.md) of learning a
+rational terminal profile under adversarial errors.

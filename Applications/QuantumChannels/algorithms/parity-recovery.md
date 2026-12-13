@@ -18,9 +18,10 @@ coherence. The method covers forced zeros. Rational inputs require
 only rational thresholds.
 
 These are mathematical queries about a positivity boundary. The
-count does not include the cost of locating an exact threshold
-from noisy measurements. Recovery identifies the profile seen at
-the boundary, not the original graph.
+count assumes exact thresholds. [Finite-precision recovery](parity-precision.md)
+gives the accuracy needed when the profile has bounded rational height.
+Recovery identifies the profile seen at the boundary. Different
+graphs can produce the same profile.
 
 ## Split one terminal at a time
 

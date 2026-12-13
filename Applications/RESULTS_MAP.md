@@ -66,6 +66,8 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Signed partition polynomials | Connected coefficients and convexity in noise exposures | [Result 46](../RESULTS.md#result-46) |
 | Compressed terminal profiles | Binary row spaces, exact recovery from small experiments, bounded attachments | [Result 47](../RESULTS.md#result-47) |
 | Partial transpose on dense graphs | Two passes over a rank decomposition | [Result 48](../RESULTS.md#result-48) |
+| Graph-state separability | Squarefree operators and exhaustive certificates through ten vertices per block | [Result 49](../RESULTS.md#result-49) |
+| Imprecise boundary experiments | Rational reconstruction and indistinguishable terminal profiles | [Result 50](../RESULTS.md#result-50) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

@@ -1,4 +1,4 @@
-"""Learn a sparse PPT boundary from exact one-terminal coherence limits."""
+"""Learn a sparse PPT boundary from one-terminal coherence limits."""
 
 from collections.abc import Callable, Iterable
 from fractions import Fraction
@@ -14,6 +14,7 @@ else:
 
 
 Capacity = Callable[[int, tuple[Fraction, ...]], Fraction]
+ApproximateCapacity = Callable[[int, tuple[Fraction, ...], int], Fraction]
 
 
 def _subsets(mask: int) -> Iterable[int]:
@@ -87,6 +88,36 @@ def recover(
     terminals, and all other terminals are off. Assumes exact answers and
     a known simple bipartite graph on the terminals.
     """
+    return _recover(terminal_count, terminal_edges, capacity=capacity)
+
+
+def recover_approx(
+    terminal_count: int,
+    terminal_edges: Iterable[tuple[int, int]],
+    height: int,
+    capacity: ApproximateCapacity,
+) -> ParityProfile:
+    """Recover the exact profile from bounded-error capacity answers.
+
+    Every finite reduced ratio must have numerator and denominator at most
+    `height`. The oracle `capacity(i, levels, bits)` gives a rational within
+    absolute error 2^(-bits) of the exact limit in `recover`. For a query with
+    d active old terminals, the requested precision is
+    ceil(log2(256 * height^4 * (4 * max(1, d) * height)^d)).
+    """
+    if type(height) is not int or height < 1:
+        raise ValueError("The rational height must be a positive integer.")
+    return _recover(terminal_count, terminal_edges, height=height, approximate_capacity=capacity)
+
+
+def _recover(
+    terminal_count: int,
+    terminal_edges: Iterable[tuple[int, int]],
+    *,
+    capacity: Capacity | None = None,
+    height: int | None = None,
+    approximate_capacity: ApproximateCapacity | None = None,
+) -> ParityProfile:
     _levels(terminal_count, ())
     edges = tuple(terminal_edges)
     ppt((0,) * terminal_count, edges)
@@ -107,12 +138,26 @@ def recover(
         old = {d: partial.ratio(d) for d in rows}
         new = {}
         for d in rows:
-            epsilon = _ONE / (2 * sum(old[a] for a in _subsets(d)))
+            degree = d.bit_count()
+            if height is None:
+                epsilon = _ONE / (2 * sum(old[a] for a in _subsets(d)))
+            else:
+                denominator = 4 * max(1, degree) * height
+                epsilon = Fraction(1, denominator)
             levels = [Fraction(0)] * terminal_count
             for j in _bits(d):
                 levels[j] = epsilon
-            bound = Fraction(capacity(i, tuple(levels)))
-            if not d and not bound:
+            if height is None:
+                assert capacity is not None
+                bound = Fraction(capacity(i, tuple(levels)))
+                is_forced = bound == 0
+            else:
+                assert approximate_capacity is not None
+                bits = (256 * height**4 * denominator**degree - 1).bit_length()
+                answer = Fraction(approximate_capacity(i, tuple(levels), bits))
+                bound = min(_ONE, max(Fraction(0), answer))
+                is_forced = bound < Fraction(1, 2 * height)
+            if not d and is_forced:
                 forced |= bit
                 break
             if not 0 < bound <= 1:
@@ -122,7 +167,8 @@ def recover(
             known = sum(epsilon ** a.bit_count() * (
                 sign(a) * old[a] + (bound * sign(a | bit) * new[a] if a != d else 0)
             ) for a in _subsets(d))
-            new[d] = -known * sign(d | bit) / (bound * epsilon ** d.bit_count())
+            ratio = -known * sign(d | bit) / (bound * epsilon**degree)
+            new[d] = ratio if height is None else ratio.limit_denominator(height)
         else:
             needed = 1 << max(d.bit_count() for d in rows)
             if needed > power:

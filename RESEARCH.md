@@ -38,8 +38,10 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does lengthening lower the threshold? | Parallel paths without a direct edge show both directions of change | [Result 44](RESULTS.md#result-44) |
 | Can a dense entanglement pattern have a short classical preparation? | Complete bipartite graphs admit linear product-state sampling up to the exact threshold. Can the proof tolerate missing edges? | [Result 45](RESULTS.md#result-45) |
 | Which patterns of dephasing pass a cut test? | A zero-free criterion makes the allowed exposures convex. Optimize the cost of reaching that boundary | [Result 46](RESULTS.md#result-46) |
-| Can a boundary be learned locally? | Positive parity factors admit small exact experiments. Determine stability under imprecise thresholds | [Result 47](RESULTS.md#result-47) |
+| Can a boundary be learned locally? | Positive parity factors admit small exact experiments | [Result 47](RESULTS.md#result-47) |
 | How does graph structure affect testing? | Binary cut ranks control a two-pass test. The corresponding general sufficiency question remains open | [Result 48](RESULTS.md#result-48) |
+| Can the noise parameters be eliminated? | One integer operator per induced graph suffices. Does every bipartite squarefree operator admit a decomposition in local Pauli bases? | [Result 49](RESULTS.md#result-49) |
+| How much threshold precision is needed? | Bounded rational height gives exact recovery. Determine the cost when the settings themselves are uncertain | [Result 50](RESULTS.md#result-50) |
 
 ## Manuscripts
 

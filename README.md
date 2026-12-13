@@ -191,6 +191,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Noise allocation | [A convex region from a zero-free polydisc](RESULTS.md#result-46) |
 | Learning a hidden graph's response | [Small experiments and exact parity compression](RESULTS.md#result-47) |
 | Dense graph states | [Partial transpose by binary cut rank](RESULTS.md#result-48) |
+| Entanglement on small blocks | [One certificate for a continuum of noise levels](RESULTS.md#result-49) |
+| Learning from imprecise thresholds | [Matching precision bounds in the worst case](RESULTS.md#result-50) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

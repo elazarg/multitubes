@@ -502,3 +502,28 @@ The second pass tests every prefix of a vertex order.
 
 *Proof + check* against exact bucket elimination and dense examples.
 [Proof and solver](Applications/QuantumChannels/algorithms/rank-ppt.md)
+
+### <a id="result-49"></a>49. Integer certificates for all local noise levels
+
+For a bipartite controlled-Z graph with at most ten vertices per
+block, independent site-dependent Z dephasing leaves a fully
+separable state exactly when the partial transpose on one color is
+positive. This includes the cube and the open three-by-three lattice.
+At any size, every passing input lies in an explicit simplex of
+states positive under every partial transpose. One integer operator
+per induced graph suffices to test the vertices for separability.
+
+*Proof + check* with an exhaustive integer proof on 1,159 two-connected graphs.
+[Reduction, certificates and sampling](Applications/QuantumChannels/algorithms/squarefree.md)
+
+### <a id="result-50"></a>50. The precision cost of learning a boundary
+
+If all observable ratios have reduced numerator and denominator at
+most $H$, the recovery in [Result 47](#result-47) tolerates adversarial
+errors. A query using $w$ active terminals needs at most
+$O(w\log(2wH))$ bits of absolute accuracy. For some families on
+$k$ terminals even unlimited adaptive queries require
+$\Omega(k\log(kH))$ bits in at least one answer.
+
+*Proof + check* for exact reconstruction and the worst-case obstruction.
+[Proof and tests](Applications/QuantumChannels/algorithms/parity-precision.md)
