@@ -251,6 +251,51 @@ every bipartite $Q_G$ admit a positive sum of locally commuting signed
 subgroups? Even a failure of this stronger property would allow other
 product bases.
 
+## Two unbounded families of squarefree certificates
+
+The same operators have integer certificates for **every even cycle**
+and **every complete bipartite graph**. This strengthens the physical
+tests on [cycles](ring-dephasing.md) and [bicliques](complete-bipartite.md)
+to the whole simplex. Use those proofs' triangular columns. To compute
+any coordinate in $Q_G$, take the corresponding polynomial coordinate in
+$2^n\rho(z)$, divide by $Z_G(z)$ and extract $[z_V]$. The change of
+basis is independent of $z$. The identity coordinate is zero since
+the original identity coordinate is $Z_G$. For a nonempty $S$ first
+factor $z_S$, then set its variables to zero and extract on $V\setminus S$.
+
+**Even cycle.** Use the products over components on proper subsets and
+the alternating split on the full cycle. The full coefficient is one.
+For a nonempty proper $S$ put $H=G-S$ and $R=H-N(S)$. The baseline is
+$[z_{V(H)}] Z_R/Z_H$, with correction $(-1)^{|S|}$ only if $S$ lies in
+one color. The logarithm of this ratio keeps precisely the monomials of
+$-\log Z_H$ meeting $N(S)$. All are nonnegative. For each component
+of $H$ its full squarefree monomial has positive coefficient by
+[connected support](signed-log.md) and meets $N(S)$. Multiplying these
+terms in the exponential proves the baseline is positive. It is an
+integer, so it absorbs the possible correction of minus one.
+
+**Complete bipartite graph.** Use the mixed-support split and notation
+$E_C,O_C,F_C$ from the [second proof](complete-bipartite.md#a-second-proof-by-splitting-supports).
+On mixed supports the only numerator is $z_S$. On nonempty single-color
+supports $S\subseteq L$ the only difficult case is odd size. Put
+$U=L\setminus S$. After factoring and deleting $S$, the quotient is
+$$
+ \frac{F_U-(E_R-1)O_U}{F_U F_R-2O_UO_R}
+ =\frac{1}{F_R}\left(1+\frac{Y-X}{1-Y}\right),\quad
+ X=(E_R-1)O_U/F_U,\quad Y=2O_UO_R/(F_UF_R).
+$$
+Here $0\le X\le Y$ coefficientwise, since $O_R/F_R$ contains each
+nonconstant squarefree even monomial of $E_R-1$ with coefficient at
+least one (choose a singleton in $O_R$). The reciprocal of each
+$F_C=\prod_{i\in C}(1-z_i)$ has nonnegative coefficients. This proves
+the claim on both colors. Consequently these families can be freely
+mixed with small blocks in the simplex theorem and the
+[neighborhood theorem](local-separability.md).
+
+[Direct checks](squarefree_families_check.py) eliminate in these prescribed
+bases on the five even cycles and 36 bicliques through order twelve.
+The unbounded conclusions use the proofs above.
+
 ## Sampling on a tree of blocks
 
 For a fixed bound of ten the independent-noise theorem also gives a

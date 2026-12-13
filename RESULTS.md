@@ -505,13 +505,13 @@ The second pass tests every prefix of a vertex order.
 
 ### <a id="result-49"></a>49. Integer certificates for all local noise levels
 
-For a bipartite controlled-Z graph with at most ten vertices per
-block, independent site-dependent Z dephasing leaves a fully
-separable state exactly when the partial transpose on one color is
-positive. This includes the cube and the open three-by-three lattice.
-At any size, every passing input lies in an explicit simplex of
-states positive under every partial transpose. One integer operator
-per induced graph suffices to test the vertices for separability.
+Suppose each block of a bipartite controlled-Z graph has at most ten
+vertices, is an even cycle, or is complete bipartite. Independent
+site-dependent Z dephasing leaves a fully separable state exactly
+when the partial transpose on one color is positive. This includes the cube and the open three-by-three lattice.
+On any bipartite graph every passing input lies in a simplex of states
+positive under every partial transpose. On the listed graphs every
+point of this simplex is fully separable.
 
 *Proof + check* with an exhaustive integer proof on 1,159 two-connected graphs.
 [Reduction, certificates and sampling](Applications/QuantumChannels/algorithms/squarefree.md)
@@ -558,7 +558,9 @@ For a uniformly dephased graph state, comparing a rational coherence
 with the threshold for full separability or for positivity under
 partial transpose on one color is #P-hard under polynomial-time
 Turing reductions. This holds even for connected bipartite graphs
-of diameter at most four on which the two thresholds coincide.
+of diameter three with degrees at most three on one color, on which
+the two thresholds coincide. The partial-transpose decision is
+PP-complete under these reductions. At diameter two both tests are linear.
 
 *Proof + check* with separate tests of the decomposition and the two recovery steps.
 [Reduction](Applications/QuantumChannels/algorithms/threshold-hardness.md)

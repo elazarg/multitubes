@@ -10,14 +10,15 @@ dephasing. No individual qubit needs a tunable noise level.
 
 **Theorem.** On input a connected simple bipartite graph $G$ and a
 binary rational $0<t<1$, each of the following decisions is #P-hard
-under polynomial-time Turing reductions, even at diameter at most four.
+under polynomial-time Turing reductions, even at diameter three
+with all degrees on one colour at most three.
 
 * Is $2^{-|V|}\prod_i(I+tK_i)$ positive under partial transpose (PPT)
   on one colour, where $K_i=X_i\prod_{j\sim i}Z_j$?
 * Is it fully separable?
 
 The same hardness holds for returning the largest passing $t$ to
-absolute error $2^{-p}$ with $p$ given in unary. On all queried graphs
+absolute error $2^{-p}$ as a multiple of $2^{-p}$, with $p$ given in unary. On all queried graphs
 the thresholds coincide, so the statement also holds for separability
 across the colour cut. Smaller $t$ is obtained by local dephasing,
 so comparison with the threshold is precisely the decision problem.
@@ -27,6 +28,36 @@ The parameter is retained coherence, monotone in inverse temperature.
 The reduction uses unbounded degrees and polynomially many bits of
 precision. It leaves open bounded degree, the square lattice, and
 coarse approximation. We do not assume either separability conjecture.
+
+## Matching decision upper bound
+
+The colour test is PP-complete under polynomial-time Turing reductions.
+For membership, take any connected order of the vertices (each prefix
+connected) and check the signed sum on each prefix. Require strict
+positivity before the last step and nonnegativity at the last.
+Necessity follows by [strict deletion](ring-dephasing.md#the-signed-partition-sum).
+Conversely, start each extension with zero coherence at the new vertex.
+The spectrum starts strictly positive. At the first zero the all-minus
+sum must vanish as well, by minimality while PPT holds. It is affine
+in that one coherence and hence strictly negative beyond the zero.
+This proves the prefix criterion by induction.
+
+Clear denominators. Each integer sum is a difference of two #P counts,
+by guessing a subset and counting integers below its absolute weight
+on the appropriate side. Strict positivity is in PP, as is nonnegativity
+by adding one. Use [closure under polynomial truth-table
+reductions](https://doi.org/10.1006/inco.1996.0001) to combine the tests.
+The same proof handles rational site-dependent coherences by deleting
+zero sites and working componentwise. The hardness below implies PP
+hardness since a #P oracle can simulate any PP test.
+
+On the recognisable subclass with the extra vertex and at least $J$
+leaves as below, full separability and colour PPT coincide at **all**
+uniform coherences. Thus full separability restricted to this subclass
+is PP-complete in the same sense. No PP upper bound for unrestricted
+full separability follows. At diameter at most two a connected bipartite
+graph with an edge is complete bipartite and has a
+[linear test](complete-bipartite.md).
 
 ## A vertex with adjustable coherence
 
@@ -135,7 +166,11 @@ $$
 $$
 They are strictly decreasing since $F_{j+1}(s_j)<0$.
 The graphs are connected and every vertex lies within distance
-two of $v$. The number of leaves is polynomial.
+two of $v$. The number of leaves is polynomial. The same argument
+works for all $j\ge J$. To recognize the subclass try each $v$ adjacent
+to the whole opposite colour and each possible leaf count $j$,
+removing $v$ and those leaves to test the conditions on $H$.
+Leaves of $v$ are interchangeable.
 
 ## Why approximate samples suffice
 
@@ -154,7 +189,7 @@ by at least $D^{-2}$.
 
 Choose $\delta$ to be the largest power of two at most
 $D^{-8n-20}C^{-2}$. Take lower approximants $s_j-\delta\le z_j\le s_j$
-by bisection or by subtracting $\delta/2$ from a threshold estimate
+by dyadic bisection on $[0,1]$ or by subtracting $\delta/2$ from a threshold estimate
 accurate to $\delta/2$. Round $u_j(z_j)$ down to a multiple $y_j$ of $\delta$.
 Then $|A(z_j)-y_j B(z_j)|\le D\delta$. Fit two polynomials $U,V$
 of degree at most $n$ with constant terms one by minimizing
@@ -168,7 +203,8 @@ pair $A,B$, each of coefficient one-norm at most $2^n$, bounds
 both fitted norms by $2^{n+2}$ and every residual by $2^{n+2}D\delta$.
 Thus $W=UB-VA$ has degree at most $2n$ and
 $|W(z_j)|\le2^{n+4}D\delta$ by subtracting the two residuals after
-cross multiplication. Lagrange interpolation, with node gaps at least
+cross multiplication, using $|V(z_j)|\le 2^{n+2}/\sqrt{1-\tau^2}$.
+Lagrange interpolation, with node gaps at least
 $1/(2D^2)$ and all arguments in $[0,1]$, gives
 $$
  |W(q)|\le (2n+1)(2D^2)^{2n}2^{n+4}D\delta < 1/(16 C^2).
@@ -187,23 +223,26 @@ polynomial time by the determinant bounds for cleared systems.
 
 ## Reading the count
 
-Start with a simple graph $F$ on $m$ vertices with $e\ge1$ edges.
-Here $m$ counts vertices after removing isolates, restoring a factor
-two per removal in the final answer. Edgeless inputs are immediate.
+Start with a simple graph $F$ on $m\ge2$ vertices.
 Counting independent sets is #P-hard even on bipartite inputs by
 complementing the vertex covers of
 [Provan and Ball](https://doi.org/10.1137/0212053).
 
 Use the vertices of $F$ as $L$. On the right put one vertex adjacent
-to the two ends of each edge, and $(e+1)\deg_F i$ private neighbours
-of each $i$. For $S\subseteq L$ the number of right vertices with an
+to each unordered pair in $L$, a second such vertex for each edge
+of $F$, and $m-1-\deg_F(i)$ private neighbours of each $i$.
+Thus the last two groups together give every left vertex degree $m-1$.
+For $S\subseteq L$ of size $k$ the number of right vertices with an
 odd number of neighbours in $S$ is
 $$
- g(S)=(e+1)\sum_{i\in S}\deg_F i+|\partial_F S|.
+ g(S)=G_k-2e_F(S),\qquad G_k=k(m-k)+k(m-1).
 $$
-The quotient and remainder upon division by $e+1$ are equal exactly
-when $S$ is independent, since the degree sum exceeds the cut size
-by twice the number of internal edges.
+Indeed the first group gives $k(m-k)$, and every internal edge
+uses two incidences without changing parity. Independence is exactly
+attainment of the upper bound $G_k$. After adding $v$ and its leaves
+every two vertices of a colour have a common neighbour, so the
+diameter is three (a leaf is distance three from any old left vertex).
+Every right degree is at most three.
 
 Make $H_a$ by adding $a$ more private right neighbours to **each**
 left vertex, for $a=0,\ldots,2m$. Use $N=|V(H_{2m})|$ above.
@@ -228,17 +267,16 @@ equations with $T$ monic of degree $m$. Cross multiplying two candidate
 pairs gives a polynomial of degree at most $2m$ with $2m+1$ zeros,
 and coprimality and normalization give uniqueness.
 
-Finally write $r=p/d=(Q+1)/(Q-1)$ in lowest terms, with $p>2^m$.
+Finally write $r=p/d=(Q+1)/(Q-1)$ in lowest terms, with $d>2^m$.
 For each $k$ compute the integer
 $$
- d^N [X^k]P/(-q)^k=\sum_{\ell=0}^N c_{k\ell} p^\ell d^{N-\ell},
- \qquad c_{k\ell}=\#\{S: |S|=k,\ g(S)=\ell\}.
+ d^{G_k} [X^k]P/(-q)^k
+    =\sum_{|S|=k} p^{g(S)} d^{2e_F(S)}.
 $$
-Reduction modulo $p$ and division by the unit $d^N$ modulo $p$
-recover $c_{k0}$ without ambiguity. Subtract the recovered term,
-divide by $p$ and repeat with exponent $N-1$. All integers have
-polynomial bit length. Sum the counts whose index $\ell$ has equal
-quotient and remainder. This completes the reduction.
+Reduce modulo $d$ and multiply by the inverse of $p^{G_k}$ modulo $d$.
+Only independent sets survive and the residue is their exact count
+at size $k$. All integers have polynomial bit length. Summing over $k$
+completes the reduction.
 
 ## Formalization
 
@@ -247,7 +285,7 @@ Written proof by Codex, without Lean formalization or a claim of priority.
 They expand the separable decomposition at $t=\tau$ on 441 labelled
 cores, recover $A(q)/B(q)$ for one edge from five bisected thresholds,
 and decode independent-set counts from exact ratios for every labelled
-graph without isolates on two through four vertices (46 graphs). They do not run
+graph on two through four vertices (74 graphs). They do not run
 the full nested reduction on large inputs.
 
 `python3 -B Applications/QuantumChannels/algorithms/threshold_hardness_check.py`

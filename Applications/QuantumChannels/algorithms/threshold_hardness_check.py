@@ -133,9 +133,12 @@ def check_samples():
 def check_counts(m, edges):
     """Generate exact A/B data by summing out right vertices one at a time."""
     pairs = [(1 << i) | (1 << j) for i, j in edges]
-    e = len(edges)
-    private = [1 << i for edge in pairs for i in range(m) if edge >> i & 1]
-    base = pairs + private * (e + 1)
+    private = [1 << i for i in range(m)
+               for _ in range(m - 1 - sum(mask >> i & 1 for mask in pairs))]
+    # Include fresh witnesses even for adjacent pairs. Their k(m-k) cut is known.
+    witnesses = [(1 << i) | (1 << j) for i, j in combinations(range(m), 2)]
+    base = pairs + witnesses + private
+    assert max(mask.bit_count() + 1 for mask in base) <= 3
     n = m + len(base) + 2 * m**2
     q = Rat(1, 2**(n + 6))
     r = (1 + q) / (1 - q)
@@ -158,19 +161,19 @@ def check_counts(m, edges):
     p, d = r.numerator, r.denominator
     count = 0
     for k in range(m + 1):
-        value = coeff[k] / (-q)**k * d**n
+        top = k * (m - k) + k * (m - 1)
+        value = coeff[k] / (-q)**k * d**top
         assert value.denominator == 1
-        value = int(value)
-        for l in range(n + 1):
-            c = value * pow(d, l - n, p) % p
-            if l // (e + 1) == l % (e + 1):
-                count += c
-            value = (value - c * d**(n - l)) // p
-        assert value == 0
+        recovered = int(value) * pow(p, -top, d) % d
+        assert recovered == sum(all(s & edge != edge for edge in pairs)
+                                for s in range(1 << m) if s.bit_count() == k)
+        count += recovered
     assert count == sum(all(s & edge != edge for edge in pairs) for s in range(1 << m))
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled.")
     cores = 0
     for w in range(1, 4):
         for size in range(1, 4):
@@ -183,9 +186,8 @@ if __name__ == "__main__":
     cases = 0
     for size in range(2, 5):
         possible = list(combinations(range(size), 2))
-        for mask in range(1, 1 << len(possible)):
+        for mask in range(1 << len(possible)):
             edges = [e for i, e in enumerate(possible) if mask >> i & 1]
-            if len(set().union(*edges)) == size:
-                check_counts(size, edges)
-                cases += 1
+            check_counts(size, edges)
+            cases += 1
     print(f"Recovered independent-set counts on {cases} graphs")
