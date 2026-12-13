@@ -7,12 +7,15 @@ We can remove the noise parameters from the certificate search altogether.
 **Theorem.** Prepare a controlled-Z graph state on a bipartite graph.
 At each vertex independently apply Z dephasing, retaining any fraction
 $t_i\in[0,1]$ of the coherence. If every block has at most **three independent
-cycles**, has at most **ten vertices**, is complete bipartite or has
-the [three-terminal construction](squarefree-bundles.md), the state
+cycles**, has at most **ten vertices**, is complete bipartite, has
+the [three-terminal construction](squarefree-bundles.md) or fits
+a [four-terminal template](squarefree-four.md), the state
 is fully separable exactly when the partial transpose on one color
-is positive semidefinite (PPT). The last construction allows internally
+is positive semidefinite (PPT). The three-terminal construction allows internally
 disjoint paths between pairs of up to three terminals, plus any
-number of additional common neighbours of all three. The graph can be arbitrarily large.
+number of additional common neighbours of all three. With four terminals
+forming one colour, the templates cover any five distinct neighbourhoods
+in the other colour and some larger collections. The graph can be arbitrarily large.
 Here blocks are maximal two-connected subgraphs, bridges and isolated vertices.
 
 For example, this covers the three-by-three square lattice with open
@@ -305,6 +308,11 @@ The [three-terminal proof](squarefree-bundles.md) groups paths with
 the same endpoints into a thirteen-entry table. It handles both
 arbitrary multiplicities and common neighbours of all three terminals.
 
+For [four terminals](squarefree-four.md) the exponential generating
+function for the unmarked multiplicities becomes a quotient of polynomials
+of degree at most two per variable after a change of variables. A positive
+recurrence propagates the finite checks to all higher degrees.
+
 There are also direct analytic proofs for **all bipartite systems of
 internally disjoint paths between two terminals**, including every
 even cycle, and **every complete bipartite graph**. This strengthens the physical
@@ -461,7 +469,8 @@ bits fixed. Use the two colour parities on a biclique. If more than
 three vertices have degree above two in a three-terminal block, one
 of any four of them is a hub. Try the neighbourhood of each candidate
 of degree three as the terminal set and check the remaining paths
-and hubs by a linear scan.
+and hubs by a linear scan. For four terminals try both colours of size
+four and all 24 orders. Scan the other colour with terminal bits fixed.
 
 **One basis works on all induced supports.** For the three rank-three
 cores, restore deleted sites as isolated marks. Each contributes
@@ -511,7 +520,10 @@ exactly for even positive count and a single mark colour, zero
 otherwise. All other allowed cases give one. With three terminals
 keep these flags per bundle and count the marked and unmarked hubs
 in $T$ separately up to zero, odd and positive even. The column
-rule and inverse use only this information. For bicliques use
+rule and inverse use only this information. With four terminals keep
+the two counts for each neighbourhood separately. The four-terminal
+test includes every projection onto fewer terminals and the inverse
+uses the projected counts. For bicliques use
 the [colour-parity sampler](complete-bipartite.md).
 
 The scan gives a product of bounded-size matrices with two choices
@@ -549,7 +561,9 @@ operations and excluding rational bit costs.
 
 The reduction, simplex, cut, composition and sampling arguments are written proofs by
 Codex. The small-block step uses Python integers and the cycle-rank
-and three-terminal steps use bounded integer arrays in NumPy. The general linear-time
+and three-terminal steps use bounded integer arrays in NumPy.
+The four-terminal calculation uses a [C++17 verifier](squarefree-four.md#formalization).
+The general linear-time
 sampler is a written algorithm. There is no Lean verification.
 
 ## Checks

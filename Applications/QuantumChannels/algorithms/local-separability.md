@@ -27,6 +27,8 @@ Allow any combination of the following blocks joined at single vertices.
 * [Up to three terminals](squarefree-bundles.md) with internally disjoint
   paths between pairs and any number of additional common neighbours
   of all three, including every subgraph of $K_{3,n}$.
+* [Four terminals](squarefree-four.md) forming one colour with at most five
+  distinct neighbourhoods opposite them or any further pattern in the table.
 * Complete bipartite graphs of any order.
 
 **Theorem.** In an open neighborhood of $\rho_0$ in the trace-one

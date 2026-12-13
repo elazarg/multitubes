@@ -73,7 +73,10 @@ phase flips on bipartite graph states, the colour test suffices when
 each block has cycle rank at most three, has at most ten vertices,
 is complete bipartite or is built from internally disjoint paths
 between up to three terminals and additional sites adjacent to all
-three. In particular every subgraph of $K_{3,n}$ is covered. A linear arithmetic algorithm tests the state and
+three. This covers every subgraph of $K_{3,n}$. We also allow four
+terminals forming one colour with at most five distinct neighbourhoods
+opposite them, and further patterns with up to eight. A linear
+arithmetic algorithm tests the state and
 samples a Pauli product preparation on acceptance.
 This proves cases of [Kay’s conjectures on thermal graph
 states](Applications/QuantumChannels/algorithms/kay-questions.md).
@@ -93,6 +96,8 @@ formula for coherent gate errors.
   and the [finite calculation](Applications/QuantumChannels/algorithms/squarefree_rank3.py)
 * [Three terminals and unbounded cycle rank](Applications/QuantumChannels/algorithms/squarefree-bundles.md)
   and the [parallel product](Applications/QuantumChannels/algorithms/squarefree_bundles.py)
+* [Four terminals and a finite test for repeated neighbourhoods](Applications/QuantumChannels/algorithms/squarefree-four.md)
+  and the [certificate verifier](Applications/QuantumChannels/algorithms/squarefree_four.cpp)
 * [Exhaustive integer checker](Applications/QuantumChannels/algorithms/squarefree_check.py)
   and [prescribed bases for parallel paths and bicliques](Applications/QuantumChannels/algorithms/squarefree_families_check.py)
 
