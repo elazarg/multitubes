@@ -18,6 +18,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How many hidden vertices preserve every visible equilibrium? | The width of the hidden generators is both necessary and sufficient on finite chains | [Result 25](RESULTS.md#result-25) |
 | When do separate port tests suffice? | Finite sets of ports on complete chains admit a graph on the ports alone. A hidden product lattice permits every closure | [Result 24](RESULTS.md#result-24) |
 | How many internal extensions give the same display? | Subset sums of a deficit histogram determine all counts under feedback | [Result 26](RESULTS.md#result-26) |
+| Which counts can two Boolean ports realize? | One determinant test for pinned counts and finite optimization for all requests | [Result 27](RESULTS.md#result-27) |
 
 ## Manuscripts
 
@@ -27,7 +28,7 @@ belong there. Compile with an output directory outside the checkout.
 | Manuscript | Source | Verification and next question |
 | --- | --- | --- |
 | [Closed-walk criteria](https://arxiv.org/abs/2612.11522) | `main.tex` | [Companion](Paper.lean). The revised text distinguishes earlier tight-path proofs from the all-solutions theorem. Check the revision against the posted preprint before replacing it. |
-| How many hidden vertices does a max-network need? | `equilibria/equilibria.tex` | [Companion](Paper/Equilibria.lean). The duplicate-column test and optimization arguments remain written proofs. What happens to the minimum when multiplicities must be preserved? |
+| How many hidden vertices does a max-network need? | `equilibria/equilibria.tex` | [Companion](Paper/Equilibria.lean). The duplicate-column test and optimization arguments remain written proofs. See [Result 27](RESULTS.md#result-27) for minimization with multiplicities. |
 | Exact least solutions of max-networks with fractional linear edges | `mobius/mobius.tex` | [Companion](Paper/Mobius.lean). The comparison-program theorem counts queries and the numeric theorem bounds intermediate heights. Formalize the compilation of the concrete relaxation into that program and the weighted schedule. |
 
 ## Publication plan
@@ -66,13 +67,14 @@ belong there. Compile with an output directory outside the checkout.
   grow with the graph. Keep the oracle assumption separate from
   [conditional strong polynomiality](RESULTS.md#result-6).
 
-* [Equilibrium summaries](RESULTS.md#result-25) preserve existence. The
-  [counting result](RESULTS.md#result-26) gives necessary and sufficient information
-  for preserving multiplicity. Characterize which deficit histograms can be realized
-  simultaneously at all displays for two Boolean ports. For one port there is
-  already a sharp formula for the minimum product of hidden chain sizes. Test whether
-  the lower-set inequalities and per-display inversion suffice at two ports, where
-  the same hidden tuple can support several unforced displays.
+* [Counting extensions](RESULTS.md#result-26) leads to an inverse problem.
+  The [two-port result](RESULTS.md#result-27) rules out sufficiency of inversion
+  and the lower-set inequalities. Find a direct arithmetic test for the nine
+  counts beyond the mixed singleton case. When both mixed displays occur,
+  do the nonnegative minors and the cellwise deletion bounds suffice?
+  Compare any proposed criterion with the exact marked-order search.
+  Formalize the chain construction and multiplication of count matrices
+  to connect the arithmetic reduction to network realization.
 
 * Before making a priority claim, compare the exact statements and hypotheses with
   the sources in [the ledger](PRIOR_ART.md#candidate-new-results). Proof checking

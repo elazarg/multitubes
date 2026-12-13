@@ -209,3 +209,17 @@ results.
 *Lean* for the count formula, its converse and a lower-set inequality.
 *Proof + check* for one-port synthesis, the component description and counting reduction.
 [Note and checks](Applications/Networks/algorithms/boundary-multiplicity.md)
+
+### <a id="result-27"></a>27. Which counts can two Boolean ports realize?
+
+In a finite max-network on finite chains, let $a,b,c,d$ count extensions at
+displays $00,01,10,11$ when the request equals the display. A nonnegative
+integer table is realizable exactly when $d>0$ and $ad\ge bc$. For positive
+counts, one hidden chain suffices exactly when $\min(b,c)\le\min(a,d)$ and
+$b+c\le a+d$. Then the minimum number of hidden configurations is
+$a+d-\min(b,c)$. For all nine request and display counts there is a direct
+test if $b=1$ or $c=1$, and a finite search in general that minimizes both
+the number of hidden vertices and the product of their chain sizes.
+
+*Lean* for the status minors and integer matrix reduction. *Proof + check* for realization and minimization.
+[Proof and solvers](Applications/Networks/algorithms/two-port-multiplicity.md)

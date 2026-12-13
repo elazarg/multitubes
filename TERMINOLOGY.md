@@ -56,6 +56,8 @@ file maps them to the canonical term and the module that develops it.
 | port equilibrium | A tuple of port values obtained by restricting a Bellman fixed point. Unforced port equilibria use the original lower data with no extra port requests. | |
 | equilibrium summary | The boundary closure and the set of unforced port equilibria. | |
 | deficit set, deficit histogram | At a fixed visible tuple, the ports where original supply is strictly below the displayed value. The histogram counts extensions by this set among solutions at a request equal to the display. | |
+| pinned count | The number of extensions at a request equal to the display. | |
+| port status | For a Boolean port, the pair of display bit and original supply bit, in increasing order off (0,0), deficient (1,0), supplied (1,1). | |
 | port generator | A nonleast unforced port equilibrium that is join-irreducible among the unforced port equilibria. | |
 | hidden generator | A port generator that is not a single-port response. | |
 | strict presentation | The graph on the ports retaining only the contributions of single-port requests that raise the target strictly above its request. | |

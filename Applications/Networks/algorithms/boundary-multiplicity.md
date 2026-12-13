@@ -132,6 +132,9 @@ into the port floor. The switch pair at the start has triples $(1,1,2)$
 and $(1,1,1)$. The first needs two hidden configurations, whereas the
 second can be replaced by a single visible identity loop.
 
+For two Boolean ports, [realizing extension counts](two-port-multiplicity.md)
+gives a determinant test for pinned counts and a finite search for all requests.
+
 ## Counting at the request equal to the display
 
 An exact graph characterization applies to $N(z,z)$. Form a directed graph

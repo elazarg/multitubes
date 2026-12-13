@@ -130,6 +130,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Gain-graph and voltage-graph switching and balance | [`Maths.Multitubes.Switching`](Maths/Multitubes/Switching.lean) and [`Symmetric`](Maths/Multitubes/Symmetric.lean) |
 | Frustration index and balancing deletions | [`Maths.Multitubes.Frustration`](Maths/Multitubes/Frustration.lean) |
 | Counting internal extensions | [Deficit histograms and exact counting](RESULTS.md#result-26) |
+| Realizing counts on two Boolean ports | [Pinned counts, full response and minimum hidden size](RESULTS.md#result-27) |
 | Preserving every visible equilibrium | [Minimum hidden vertices and an optimality certificate](RESULTS.md#result-25) |
 | Replacing nonlinear network pieces under feedback | [Boundary closure and single-port tests](RESULTS.md#result-24) |
 | Cheapest changed returns under gluing | [Port distances, the two-record test and summary size](RESULTS.md#result-23) |
