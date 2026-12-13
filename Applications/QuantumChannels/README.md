@@ -69,3 +69,7 @@ For controlled-Z interactions the test extends to even rings and
 bipartite cacti. A separate algorithm tests partial-transpose positivity
 on arbitrary crossing graphs. See [Result 35](../../RESULTS.md#result-35)
 and the [ring proof](algorithms/ring-dephasing.md).
+
+Two squares can also share an edge. The [domino proof](algorithms/domino-dephasing.md)
+establishes [Result 38](../../RESULTS.md#result-38). Joining these blocks to
+complex pair interactions uses [Result 40](../../RESULTS.md#result-40).

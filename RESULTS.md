@@ -356,8 +356,46 @@ the ports, the worst-case sample complexity of recovering the finest
 independent partition is $\Theta(B^2)$ if the exact total is given
 and $\Theta(B^3)$ with only the bound, at success probability $2/3$.
 Independent uniform draws suffice. Adaptive feedback experiments
-cannot improve the worst-case exponents. A known prime total permits
-one sample in a tailored context.
+cannot improve the worst-case exponents. At every known
+composite total $M$ the cost is $\Theta(M^2)$. At prime totals it
+is $\Theta(M)$ for passive draws and one draw in a tailored context.
 
 *Proof + check* for the estimators and hard pairs. *Proof* for the adaptive lower bounds.
 [Proof and estimators](Applications/Networks/algorithms/observation-sampling.md)
+
+### <a id="result-38"></a>38. When two squares share an edge
+
+On the six-qubit controlled-Z graph of two squares sharing an edge,
+independent dephasing at arbitrary site strengths leaves a fully
+separable state exactly when its partial transpose on one color is
+positive. The equivalence extends to trees of such pieces, even
+rings and edges attached at single vertices.
+
+*Proof + check* with exact coefficient identities and boundary tests.
+[Proof and decomposition](Applications/QuantumChannels/algorithms/domino-dephasing.md)
+
+### <a id="result-39"></a>39. Equality in the pinned count bound at every scale
+
+On a connected observation graph containing a cycle, prescribe $t$
+at the empty display and singletons and $tn_e$ at each edge, with
+$n_e\ge t\ge1$. The full count can attain $t^{|V|}\prod_e(n_e/t)$
+exactly when for every vertex set $W$ the product of $t/\gcd(t,n_e)$
+over edges internal to $W$ divides $t^{|W|}$. A polynomial-time
+algorithm returns a factor allocation or a violating set, without
+prime factorization.
+
+*Proof + check* for the equality criterion and network witnesses.
+[Proof and solver](Applications/Networks/algorithms/pinned-equality.md)
+
+### <a id="result-40"></a>40. Composing through one shared vertex
+
+For independently dephased states with nonzero amplitudes multiplied
+at a common qubit, the largest allowed coherence for a positive
+partial transpose multiplies across pieces whenever zero is feasible.
+This preserves sufficiency for separability and allows complex pair
+interactions to join controlled-Z rings and pairs of squares.
+The same tree algorithm handles local factor allocations in
+[Result 39](#result-39) by adding integer costs.
+
+*Proof* for general composition. *Proof + check* for the block algorithms, with numerical tests for complex interactions.
+[Proof and algorithms](Applications/Networks/algorithms/separator-budget.md)

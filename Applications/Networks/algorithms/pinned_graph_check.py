@@ -4,7 +4,7 @@ from itertools import combinations, product
 from math import prod
 
 from boundary_network import equilibria
-from pinned_graph import certify_minimum, scale_lower_bound
+from pinned_graph import GraphResult, certify_minimum, scale_lower_bound
 
 
 def _replay(vertices: int, edges: tuple[tuple[int, int], ...], n: int, d: int,
@@ -46,6 +46,13 @@ def check_certificates() -> None:
     inconclusive = certify_minimum(4, clique, 5, 2000)
     assert inconclusive.status == "inconclusive"
     assert inconclusive.lower_bound == 3 and inconclusive.network is None
+    split = certify_minimum(4, clique, 6, 729)
+    assert split.status == "certified" and split.lower_bound == 4 and split.network is not None
+    dense = tuple(combinations(range(6), 2)) + tuple((0, i) for i in range(6, 11))
+    # At scale four the product bound is tight, but the six-vertex clique
+    # demands fifteen factors of two and has room for only twelve.
+    assert scale_lower_bound(11, dense, 6, 9 ** 10) == 5
+    assert certify_minimum(11, dense, 6, 9 ** 10) == GraphResult("inconclusive", 5)
     impossible = certify_minimum(4, path, 2, 7)
     assert impossible.status == "infeasible"
     assert impossible.lower_bound is None and impossible.network is None

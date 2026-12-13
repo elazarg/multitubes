@@ -36,7 +36,7 @@ PPT means that transposing just the sites of one side of the chosen cut
 gives a positive semidefinite matrix. Full separability implies PPT
 on every cut.
 
-[Kay, *Arboreal Bound Entanglement*, `III and Appendix C](https://arxiv.org/pdf/1008.2316#page=12)
+[Kay, *Arboreal Bound Entanglement*, Section III and Appendix C](https://arxiv.org/pdf/1008.2316#page=12)
 proves the tree result for thermal graph states and reports checking
 the remaining coefficient signs on even rings through 120 vertices.
 The paper proposes splitting compatible stabilizer products across an
@@ -238,6 +238,11 @@ $A/B$ gives the capacity by the first-zero test, and a singular
 path gives capacity zero. A completely dephased child instead
 opens the ring into paths. These rules cost linearly many arithmetic
 operations in total.
+
+For [two squares sharing an edge](domino-dephasing.md), a different
+expansion makes the entire domino an admissible block. The
+[general product rule](../../Networks/algorithms/separator-budget.md)
+also allows nonzero complex pair blocks in the same tree.
 
 ## One pass for an arbitrary crossing graph
 

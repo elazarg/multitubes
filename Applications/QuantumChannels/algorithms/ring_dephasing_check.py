@@ -5,7 +5,9 @@ from itertools import product
 from math import cos, pi, prod, sqrt
 from random import Random
 
-from ring_dephasing import separable, separable_cactus
+from domino_dephasing import EDGES as DOMINO_EDGES
+from graph_ppt import ppt
+from ring_dephasing import _domino_capacity, separable, separable_cactus
 
 
 def active_edges(mask, n):
@@ -184,6 +186,58 @@ def check_cactus():
         raise AssertionError(("Accepted invalid blocks", blocks))
 
 
+def check_domino_forest():
+    """Compare individual capacities and mixed block forests with bucket PPT."""
+    rng = Random(912683)
+    for parent in range(6):
+        neighbor = next(v if u == parent else u for u, v in DOMINO_EDGES if parent in (u, v))
+        just_neighbor = [Fraction(0)] * 6
+        just_neighbor[neighbor] = Fraction(1)
+        assert _domino_capacity(just_neighbor, parent) == 0
+        for scale in (10, 40):
+            for _ in range(10):
+                levels = [Fraction(rng.randrange(11), scale) for _ in range(6)]
+                levels[parent] = Fraction(0)
+                capacity = _domino_capacity(levels, parent)
+                assert (capacity is not None) == ppt(levels, DOMINO_EDGES)
+                if capacity is not None:
+                    levels[parent] = capacity
+                    assert ppt(levels, DOMINO_EDGES), (levels, parent, capacity)
+                    if capacity < 1:
+                        levels[parent] += min((1 - capacity) / 2, Fraction(1, 10**30))
+                        assert not ppt(levels, DOMINO_EDGES), (levels, parent, capacity)
+
+    for blocks, dominoes in (
+        (((0, 6),), ((0, 1, 2, 3, 4, 5),)),
+        (((4, 6, 7, 8), (8, 9)), ((0, 1, 2, 3, 4, 5),)),
+        ((), ((0, 1, 2, 3, 4, 5), (5, 6, 7, 8, 9, 10))),
+    ):
+        n = 1 + max(v for block in blocks + dominoes for v in block)
+        edges = [(block[u], block[v]) for block in dominoes for u, v in DOMINO_EDGES]
+        for block in blocks:
+            edges.extend((block,) if len(block) == 2 else zip(block, block[1:] + block[:1]))
+        for scale in (10, 30, 50):
+            for _ in range(16):
+                order = rng.sample(range(n), n)
+                relabeled = [tuple(order[v] for v in block) for block in blocks]
+                relabeled_dominoes = [tuple(order[v] for v in block) for block in dominoes]
+                levels = [Fraction(rng.randrange(11), scale) for _ in range(n)]
+                assert separable_cactus(levels, relabeled, relabeled_dominoes) == ppt(
+                    levels, [(order[u], order[v]) for u, v in edges]
+                ), (levels, relabeled, relabeled_dominoes)
+
+    for blocks, dominoes in (
+        ((), ((0, 1, 2, 3, 4),)),
+        ((), ((0, 1, 2, 3, 4, 4),)),
+        (((0, 1),), ((0, 1, 2, 3, 4, 5),)),
+    ):
+        try:
+            separable_cactus((0,) * 6, blocks, dominoes)
+        except ValueError:
+            continue
+        raise AssertionError(("Accepted invalid blocks", blocks, dominoes))
+
+
 def main():
     """Exercise exact thresholds, singular cases, and heterogeneous rings."""
     for n in (4, 6, 8):
@@ -223,6 +277,8 @@ def main():
     print("Verified all partial transpose signs and passing expansions on 331 even rings.")
     check_cactus()
     print("Verified all partial transpose signs on 90 bipartite cacti.")
+    check_domino_forest()
+    print("Verified 126 domino capacities and 144 mixed block forests against bucket PPT.")
 
 
 if __name__ == "__main__":

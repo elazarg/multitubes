@@ -142,3 +142,41 @@ def prime_partition(top: tuple[bool, ...]) -> tuple[tuple[int, ...], ...]:
     optional = tuple(i for i, at_top in enumerate(top) if not at_top)
     return tuple((i,) if at_top else optional for i, at_top in enumerate(top)
                  if at_top or i == optional[0])
+
+
+def composite_hard_pair(a: int, b: int) -> tuple[PairCounts, PairCounts]:
+    """Return independent and dependent count tables with the same composite total a*b."""
+    if min(a, b) < 2:
+        raise ValueError("Expected two factors of at least two.")
+    u, v = a // 2, (a + 1) // 2
+    x, y = b // 2, (b + 1) // 2
+    q = (u * x, u * y, v * x, v * y)
+    return q, (q[0] + 1, q[1] - 1, q[2] - 1, q[3] + 1)
+
+
+def prime_passive_budget(total: int, failure_probability: float) -> int:
+    """Give a sufficient passive IID sample count under a known prime-total promise."""
+    if total < 2 or not 0 < failure_probability < 1:
+        raise ValueError("Expected a prime total and a probability in (0, 1).")
+    # The least looped equilibrium occurs with probability at least 1/total.
+    return total * ceil(-log(failure_probability))
+
+
+def prime_passive_partition(
+    samples: Iterable[tuple[int, ...]], ports: int
+) -> tuple[tuple[int, ...], ...]:
+    """Group the ports ever observed below top, under a prime-total promise.
+
+    Samples are Boolean top indicators from the unmodified looped network. The
+    remaining ports are returned as singleton blocks.
+    """
+    if ports < 0:
+        raise ValueError("Expected a nonnegative number of ports.")
+    always_top = [True] * ports
+    for sample in samples:
+        if len(sample) != ports or any(bit not in (0, 1) for bit in sample):
+            raise ValueError("Expected one Boolean top indicator per port.")
+        for port, at_top in enumerate(sample):
+            if not at_top:
+                always_top[port] = False
+    return prime_partition(tuple(always_top))

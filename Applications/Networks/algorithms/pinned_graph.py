@@ -6,6 +6,7 @@ from typing import Literal
 
 from boundary_network import Network
 from pinned_double import _adjacency, minimum_doubled_top, realize_doubled
+from pinned_equality import EqualityObstruction, find_allocations, realize_equality
 from two_port_pinned import _Builder
 
 
@@ -52,6 +53,11 @@ def scale_lower_bound(
         pairs = ((i, j) for i, row in enumerate(adjacency) for j in row if i < j)
         if 2 * d < minimum_doubled_top(vertices, pairs, n):
             return 3
+    if (bound is not None and bound >= 3 and n % bound
+            and bound ** (edge_count - vertices + 1) * d == n ** edge_count):
+        pairs = ((i, j) for i, row in enumerate(adjacency) for j in row if i < j)
+        if isinstance(find_allocations(vertices, pairs, bound, n), EqualityObstruction):
+            return bound + 1
     return bound
 
 
@@ -78,7 +84,7 @@ def _successors(adjacency: list[set[int]]) -> list[int]:
 def certify_minimum(
     vertices: int, edges: Iterable[tuple[int, int]], n: int, d: int
 ) -> GraphResult:
-    """Certify the minimum for trees, one cycle, scale two and the divisor case.
+    """Certify the minimum for trees, one cycle, scale two and attainable product bounds.
 
     Other feasible cases return the lower bound with inconclusive status. The witnesses
     use explicit chain tables and prescribe only the listed types of displays.
@@ -96,7 +102,14 @@ def certify_minimum(
             return GraphResult("certified", 2, doubled)
         scale = 3
     if rank > 1 and n % scale:
-        return GraphResult("inconclusive", scale)
+        edges_by_port = tuple((i, j) for i, row in enumerate(adjacency) for j in row if i < j)
+        while n % scale:
+            witness = realize_equality(vertices, edges_by_port, scale, n, scale * d)
+            if witness is not None:
+                return GraphResult("certified", scale, witness)
+            if scale ** rank * d > n ** edge_count:
+                return GraphResult("inconclusive", scale)
+            scale += 1
 
     graph = _Builder()
     for _ in adjacency:

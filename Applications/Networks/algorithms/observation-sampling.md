@@ -115,10 +115,36 @@ of size $1/((a-1)(a+1)^2)=O(B^{-3/2})$. This proves the cubic lower
 bound. Forced additional ports extend either example to any fixed
 $k\ge2$.
 
-## A different outcome at prime totals
+## Classification at each known total
 
-The quadratic known-total theorem takes a worst case over totals.
-Some individual totals are much easier. If the supplied $M$ is prime,
+The arithmetic of the exact total matters even with just two ports.
+For fixed $k\ge2$ and success probability $2/3$, the worst cases at
+each supplied $M$ have the following costs.
+
+| Total | Passive draws | Arbitrary adaptive contexts |
+| --- | ---: | ---: |
+| $1$ | $0$ | $0$ |
+| Prime | $\Theta(M)$ | $1$ |
+| Composite | $\Theta(M^2)$ | $\Theta(M^2)$ |
+
+At one there is only a constant display. At composite totals write
+$M=ab$ with $a,b\ge2$. Split each factor as evenly as possible into
+two positive integers. Form their outer product $Q$ and take
+
+$$
+              P=Q+\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+$$
+
+Every entry of $Q$ is at least $M/9$. The perturbation preserves the
+margins and changes the determinant from zero to $M$. Both tables
+are realizable by [two-port synthesis](two-port-multiplicity.md).
+For $M\ge18$ the relative argument above applies with $\eta=9/M$.
+This gives a uniform quadratic lower bound even when one factor is
+just two. Rounding gives the matching passive upper bound. The
+finitely many smaller composite totals also need at least one draw
+because these two tables have different partitions.
+
+If the supplied $M$ is prime,
 at most one block can contain nonconstant ports, since two independent
 nonconstant top indicators would have marginal denominators greater
 than one whose product divides $M$. Every remaining port is forced
@@ -134,6 +160,22 @@ identifies the entire set of nonconstant ports with probability at
 least $1-(M-1)/L$. Taking $L=3M$ suffices. Make that set one block
 if nonempty and the other ports singletons. The conclusion uses a
 large tailored context and the promise of a prime total.
+
+With passive draws, group all ports ever seen below top. The chance
+of missing the least equilibrium in $N$ draws is at most
+$(1-1/M)^N$, giving the linear upper bound. For necessity compare
+the two tables in display order $00,01,10,11$,
+
+$$
+           (0,0,0,M)\qquad\text{and}\qquad (1,0,0,M-1).
+$$
+
+These are realizable and have different partitions. The first always
+shows both ports on. The second reveals a difference precisely when
+the rare joint off display occurs. The total variation of the passive
+transcripts is exactly $1-(1-1/M)^N$, at most $N/M$. Reaching $1/3$
+requires linearly many draws. This pair also rules out zero samples
+with contexts. Extra forced ports preserve all the lower bounds.
 
 ## Formalization
 
@@ -153,6 +195,9 @@ deterministic tests cover exact frequencies, perturbations close to
 the prescribed radii, hard pairs with different totals and a
 multiblock example. `prime_context` and `prime_partition` implement
 the one-draw experiment under a supplied prime-total promise.
+`prime_passive_partition` and `prime_passive_budget` cover passive draws.
+The checks replay the passive hard pair and test `composite_hard_pair`
+on all ordered pairs of factors from 2 through 15.
 
 ```sh
 python3 -B Applications/Networks/algorithms/observation_sampling_check.py

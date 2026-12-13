@@ -26,9 +26,12 @@ matters whenever an existence theorem is used to make a complexity claim.
 | What can the observer learn about a decomposition? | A unique finest partition is recoverable from scalar counts, while sampling can be exponentially costly | [Result 32](RESULTS.md#result-32) |
 | Can one additional pair count make a difference? | The first cycle gives an exact scale threshold. Several cycles can make this bound unattainable | [Result 33](RESULTS.md#result-33) |
 | Which quantum correlations survive dephasing? | Leaf elimination gives an exact test on crossing forests. The complex-interaction case on a ring remains open | [Result 34](RESULTS.md#result-34) |
-| What changes on closing a chain of controlled-Z interactions? | A correction using both colors proves full separability up to the partial-transpose threshold for even rings. Next test two rings sharing an edge | [Result 35](RESULTS.md#result-35) |
+| What changes on closing a chain of controlled-Z interactions? | A correction using both colors proves full separability up to the partial-transpose threshold for even rings. | [Result 35](RESULTS.md#result-35) |
 | When is the cycle bound attainable at scale two? | Rounding to one endpoint gives an exact orientation problem. At three the private order has more choices | [Result 36](RESULTS.md#result-36) |
-| How much is the total equilibrium count worth? | Knowledge of this integer changes the worst-case sampling exponent. Classify costs at fixed composite totals | [Result 37](RESULTS.md#result-37) |
+| How much is the total equilibrium count worth? | Knowledge of this integer changes the worst-case sampling exponent. Every composite total has quadratic cost, while a prime admits a one-draw context | [Result 37](RESULTS.md#result-37) |
+| Can cycles share an edge? | Two squares admit an exact decomposition. For longer rings, deleting a neighborhood can leave a cycle | [Result 38](RESULTS.md#result-38) |
+| Which multipliers attain the count bound? | A local divisibility obstruction is complete for equality. With surplus the general minimum is open | [Result 39](RESULTS.md#result-39) |
+| When is a single number enough at a join? | A shared vertex carries a capacity for dephasing or a budget for pinned counts. Two shared vertices may need a tradeoff curve | [Result 40](RESULTS.md#result-40) |
 
 ## Manuscripts
 

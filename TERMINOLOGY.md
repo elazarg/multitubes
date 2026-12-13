@@ -15,6 +15,9 @@ file maps them to the canonical term and the module that develops it.
 | incidence graph of a hypergraph | The directed multigraph with one edge from each hyperedge to each vertex it contains. | |
 | hyperedge constraint | A set of allowed tuples of values on the incident vertices. A solution restricts to an allowed tuple on each hyperedge. | |
 | join tree | A tree on the hyperedges in which the hyperedges containing any particular vertex form a connected subtree whenever nonempty (the running intersection condition). | |
+| block incidence forest | The undirected forest joining each block to its constituent vertices. | |
+| domino graph | Two squares sharing exactly one edge, with six vertices and seven edges. | |
+| coherence capacity | The largest retained coherence at one qubit consistent with a positive partial transpose at a specified cut, with the other coherences fixed. Undefined if even zero fails. | |
 | directed hyperedge | A map from a tuple of input values to one target value. Each input position specifies its source vertex. | |
 | derivation tree | A leaf carrying a vertex value, or a directed hyperedge applied to one subtree per input position. | |
 | join-separable hyperedge | A directed hyperedge whose output is the join of unary contributions, one per input position. | |
@@ -64,6 +67,7 @@ file maps them to the canonical term and the module that develops it.
 | connection matrix | The matrix of total equilibrium counts for pairs of components glued and closed along their common ports. | |
 | pinned count | The number of extensions at a request equal to the display. | |
 | pinned table | The pinned count at every display. A multiplier is a positive integer by which all entries are scaled together. | |
+| edge deficit in the product bound | The reduced denominator of the edge gain $n_e/t$ at multiplier $t$. | |
 | complementary counts | The pinned counts at a Boolean display and at its bitwise complement. | |
 | independent partition | A partition of ports across which the normalized tensor of observations factors into the product of its block marginals. | |
 | conditional association | Within a conditioning event, the joint count times the conditioning count is at least the product of the two individual counts. Strict positive association uses strict inequality. | |

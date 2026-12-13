@@ -175,6 +175,8 @@ not been formalized in Lean. The tree proof iterates the classical
 four-functions inequality. The extra factor at cycles uses the
 finite order model and the insertion argument above. The minimum
 at a candidate scale of two is decided by the [orientation test](pinned-doubling.md).
+At every scale the [equality test](pinned-equality.md) decides
+whether the product bound is attained, even with unequal edge counts.
 The general minimum at higher cycle rank and the general three-port
 minimum formula remain open.
 

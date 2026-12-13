@@ -54,7 +54,10 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Quantum dephasing | Linear-time separability tests for forests of complex pair interactions across a cut | [Result 34](../RESULTS.md#result-34) |
 | Dephasing with cycles | Full separability on even rings and cacti, partial-transpose test by elimination | [Result 35](../RESULTS.md#result-35) |
 | Doubled pinned counts | Optimal threshold by graph orientation | [Result 36](../RESULTS.md#result-36) |
-| Sampled port observations | Quadratic or cubic sample costs depending on knowledge of the total | [Result 37](../RESULTS.md#result-37) |
+| Sampled port observations | Sharp sample costs with and without the total, including the prime case | [Result 37](../RESULTS.md#result-37) |
+| Overlapping cycles | Full separability for two controlled-Z squares sharing an edge | [Result 38](../RESULTS.md#result-38) |
+| Exact pinned counts | Matching decides attainment of the product bound at any scale | [Result 39](../RESULTS.md#result-39) |
+| Composition at one vertex | Shared tree algorithm for integer factors and dephasing with mixed blocks | [Result 40](../RESULTS.md#result-40) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

@@ -1,8 +1,23 @@
-"""Exact full separability for independently dephased bipartite cactus graph states."""
+"""Exact separability for dephased forests of edge, ring and domino blocks."""
 
+import sys
 from collections.abc import Iterable, Sequence
 from fractions import Fraction
-from math import prod
+from math import isfinite, prod
+from pathlib import Path
+
+if __package__:
+    from .domino_dephasing import EDGES as DOMINO_EDGES
+    from .forest_dephasing import Edge, capacity
+else:
+    from domino_dephasing import EDGES as DOMINO_EDGES
+    from forest_dephasing import Edge, capacity
+
+_NETWORKS = Path(__file__).resolve().parents[2] / "Networks" / "algorithms"
+if str(_NETWORKS) not in sys.path:
+    sys.path.insert(0, str(_NETWORKS))
+
+from separator_budget import fold
 
 
 _Matrix = tuple[Fraction, Fraction, Fraction, Fraction]
@@ -33,7 +48,7 @@ def _path_passes(levels: Sequence[Fraction]) -> bool:
     return True
 
 
-def _levels(coherences: Sequence[Fraction | int]) -> tuple[Fraction, ...]:
+def _levels(coherences: Sequence[Fraction | int | float]) -> tuple[Fraction, ...]:
     levels = tuple(map(Fraction, coherences))
     if any(not 0 <= level <= 1 for level in levels):
         raise ValueError("Coherences must lie in [0, 1].")
@@ -107,69 +122,92 @@ def _ring_capacity(levels: tuple[Fraction, ...]) -> Fraction | None:
     return min(Fraction(1), (a + b) / (c - d))
 
 
+def _domino_capacity(levels: Sequence[Fraction], parent: int) -> Fraction | None:
+    """Minimize the deletion-spectrum ratios at the missing domino vertex."""
+    edges = tuple((1 << u) | (1 << v) for u, v in DOMINO_EDGES)
+    spectrum = []
+    for support in range(64):
+        parity = (support.bit_count() + sum(support & edge == edge for edge in edges)) % 2
+        t = prod((level for v, level in enumerate(levels) if support & (1 << v)),
+                 start=Fraction(1))
+        spectrum.append(-t if parity else t)
+    # The parent's coherence is zero here. Transforming the signed support
+    # coefficients gives every deletion eigenvalue, repeated for its two signs.
+    for bit in range(6):
+        half = 1 << bit
+        for start in range(0, 64, 2 * half):
+            for i in range(start, start + half):
+                a, b = spectrum[i], spectrum[i + half]
+                spectrum[i], spectrum[i + half] = a + b, a - b
+    if min(spectrum) < 0:
+        return None
+
+    neighbors = sum(edge ^ (1 << parent) for edge in edges if edge & (1 << parent))
+    ratios = (a / spectrum[sign ^ neighbors] for sign, a in enumerate(spectrum)
+              if spectrum[sign ^ neighbors] > 0)
+    return min(Fraction(1), min(ratios, default=Fraction(1)))
+
+
 def separable_cactus(
-    coherences: Sequence[Fraction | int], blocks: Iterable[Sequence[int]]
+    coherences: Sequence[Fraction | int],
+    blocks: Iterable[Sequence[int]],
+    dominoes: Iterable[Sequence[int]] = (),
 ) -> bool:
-    """Decide full separability for a bipartite cactus with edge interaction -1.
+    """Decide full separability for a forest of CZ blocks glued at single vertices.
 
     Supply each edge as a pair of vertices and each even cycle as its vertices
-    in cyclic order. Blocks may arrive in any order. Vertex indices refer to
-    the coherence sequence, which may also include isolated vertices. The
-    block-vertex incidence graph must be a forest. The test takes a linear
-    number of operations in the exact rational arithmetic model.
+    in cyclic order. Supply each domino as u, v, a, b, c, d, with squares
+    u-a-b-v-u and u-c-d-v-u sharing u-v. Vertex indices refer to the coherence
+    sequence, which may also include isolated vertices. The block-vertex
+    incidence graph must be a forest. The test uses a linear number of exact
+    rational arithmetic operations.
+    """
+    return separable_mixed(coherences, blocks, dominoes)
+
+
+def separable_mixed(
+    coherences: Sequence[Fraction | int | float],
+    blocks: Iterable[Sequence[int]],
+    dominoes: Iterable[Sequence[int]] = (),
+    interactions: Iterable[Edge] = (),
+) -> bool:
+    """Allow additional complex pair blocks (i, j, q) in a CZ block forest.
+
+    The pair contributes q to the amplitude if both bits are on. Capacities
+    of these additional edges use floating point, so answers near a threshold
+    require separate verification. Supply CZ edges in blocks for exact arithmetic.
     """
     levels = _levels(coherences)
-    n = len(levels)
+    pairs = tuple(interactions)
+    if any(not q or not isfinite(abs(q)) for _, _, q in pairs):
+        raise ValueError("Interactions must be finite and nonzero.")
     block_vertices = tuple(tuple(block) for block in blocks)
-    incidence: list[list[int]] = [[] for _ in range(n + len(block_vertices))]
-    for node, vertices in enumerate(block_vertices, start=n):
-        if len(vertices) < 2 or len(vertices) % 2:
-            raise ValueError("Expected edge blocks or even cycle blocks.")
-        if any(type(vertex) is not int or not 0 <= vertex < n for vertex in vertices):
-            raise ValueError("Block vertices must be valid vertex indices.")
-        if len(set(vertices)) != len(vertices):
-            raise ValueError("A vertex may occur only once within a block.")
-        for vertex in vertices:
-            incidence[node].append(vertex)
-            incidence[vertex].append(node)
+    domino_vertices = tuple(tuple(block) for block in dominoes)
+    if any(len(vertices) < 2 or len(vertices) % 2 for vertices in block_vertices):
+        raise ValueError("Expected edge blocks or even cycle blocks.")
+    if any(len(vertices) != 6 for vertices in domino_vertices):
+        raise ValueError("Each domino block must list six vertices.")
+    cz = block_vertices + domino_vertices
+    all_blocks = cz + tuple((i, j) for i, j, _ in pairs)
 
-    parent = [-2] * len(incidence)
-    order = []
-    for root in range(n):
-        if parent[root] != -2:
-            continue
-        parent[root] = -1
-        pending = [root]
-        for node in pending:
-            order.append(node)
-            for neighbor in incidence[node]:
-                if neighbor == parent[node]:
-                    continue
-                if parent[neighbor] != -2:
-                    raise ValueError("The block-vertex incidence graph must be a forest.")
-                parent[neighbor] = node
-                pending.append(neighbor)
+    def remaining(budget: Fraction, costs: Iterable[Fraction]) -> Fraction | None:
+        if not budget:
+            return budget
+        available = prod(costs, start=Fraction(1))
+        return budget / available if budget <= available else None
 
-    residuals = list(levels)
-    capacities = [Fraction(1)] * len(block_vertices)
-    for node in reversed(order):
-        if node < n:
-            if levels[node]:
-                available = prod(capacities[child - n] for child in incidence[node]
-                                 if child != parent[node])
-                if levels[node] > available:
-                    return False
-                residuals[node] /= available
-            continue
-
-        vertices = block_vertices[node - n]
-        split = vertices.index(parent[node])
+    def cost(index: int, parent: int, residuals: dict[int, Fraction]) -> Fraction | None:
+        vertices = all_blocks[index]
+        split = vertices.index(parent)
+        if index >= len(cz):
+            child, = residuals.values()
+            return Fraction(capacity(float(child), pairs[index - len(cz)][2]))
+        if index >= len(block_vertices):
+            local = tuple(residuals.get(v, Fraction(0)) for v in vertices)
+            return _domino_capacity(local, split)
         children = tuple(residuals[v] for v in vertices[split + 1:] + vertices[:split])
         if len(children) == 1:
-            capacity = _path_capacity(children)
-        else:
-            capacity = _ring_capacity(children)
-            if capacity is None:
-                return False
-        capacities[node - n] = capacity
-    return True
+            return _path_capacity(children)
+        return _ring_capacity(children)
+
+    return fold(levels, all_blocks, remaining, cost)
