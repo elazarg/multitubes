@@ -10,7 +10,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 
 | Question | Main consequence | Where to start |
 | --- | --- | --- |
-| Can approximate choices recover an exact policy? | One pinned solve suffices even for clamped edges. Diagonal scaling cannot improve the worst-case precision of direct ranking | [Result 5](RESULTS.md#result-5) |
+| Can approximate choices recover an exact policy? | One pinned solve suffices even for clamped edges. The precision lower bound for direct ranking survives diagonal scaling and polynomially many rounds of interval propagation | [Result 5](RESULTS.md#result-5) |
 | How many states can feedback sustain? | A sharp finite bound or an interval, including two players | [Result 20](RESULTS.md#result-20) |
 | How much evidence can exclude all states? | A sharp bound from disjoint cycles | [Result 21](RESULTS.md#result-21) |
 | What do readings at different times imply? | Time expansion reduces prescribed periods to equilibrium observations | [Result 22](RESULTS.md#result-22) |
@@ -47,17 +47,19 @@ matters whenever an existence theorem is used to make a complexity claim.
 ## Dependencies and open checks
 
 * The [two-player recovery note](Applications/Networks/algorithms/minmax-recovery.md)
-  now has an explicit quadratic-root gap for every policy, including edge clamps.
-  The next proof obligation is to discharge the two scalar tests from integer walk
-  matrices and the chosen bit budget. The lower bound survives arbitrary diagonal
-  scaling. Every edge can win a local comparison, but propagating the initial
-  lower bounds determines the hub. Test whether an equally hard family survives
-  interval propagation and elimination of acyclic dependencies. Keep the residual oracle separate
-  from [conditional strong polynomiality](RESULTS.md#result-6).
+  derives the residual tolerance from integer matrix bounds. Connect the support
+  restriction and the logarithmic cube conversion to this theorem. Interval
+  propagation alone can take exponentially many rounds. Test a stronger rule
+  that compares options by composing inequalities along short paths. It resolves
+  the auxiliary minima in the current example. Does direct ranking still require
+  linear precision in the product of vertex count and coefficient bit length?
+  Keep the oracle assumption separate from [conditional strong polynomiality](RESULTS.md#result-6).
 
-* For the [weighted interface](RESULTS.md#result-23), lift the existing unweighted
-  gluing proof to cost-bounded reachability. Include zero-cost repeated excursions
-  and unreachable pairs in the formal statement.
+* For the [weighted interface](RESULTS.md#result-23), the two-record probe
+  distinguishes all boundary distances. For nonlinear transports, first ask
+  whether the supremum of the walk maps between each pair of ports suffices
+  under arbitrary repeated excursions. Separate preservation of suprema from
+  the ability of surrounding transports to distinguish two different maps.
 * Before making a priority claim, compare the exact statements and hypotheses with
   the sources in [the ledger](PRIOR_ART.md#candidate-new-results). Proof checking
   establishes validity. Priority requires a separate literature review.

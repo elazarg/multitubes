@@ -14,6 +14,8 @@ public import Maths.Algebra.JoinSemidirect
 -- Graph and walk combinatorics
 public import Maths.Graph.EdgeGraph
 public import Maths.Graph.BoundaryReachability
+public import Maths.Graph.BoundaryCost
+public import Maths.Graph.BoundaryDistance
 public import Maths.Graph.SymmetricWalk
 public import Maths.Graph.Hypergraph
 public import Maths.Graph.Hypergraph.JoinTree
@@ -57,6 +59,9 @@ public import Maths.Recursion.ConcaveWindow
 public import Maths.Recursion.NonexpansiveCrossing
 public import Maths.Recursion.Subhomogeneous
 public import Maths.Recursion.ClippedComparison
+public import Maths.Recursion.MobiusCycleComparison
+public import Maths.Recursion.RecoveryPowers
+public import Maths.Recursion.RecoveryBudget
 public import Maths.Recursion.ConcavePiecewiseLinear
 public import Maths.Recursion.MonomialMap
 public import Maths.Recursion.LivenessRounds
@@ -143,6 +148,9 @@ public import Maths.Multitubes.ThresholdGraph
 public import Maths.Multitubes.ThresholdObservations
 public import Maths.Multitubes.PeriodicBellman
 public import Maths.Multitubes.BoundaryStability
+public import Maths.Multitubes.BoundaryCostStability
+public import Maths.Multitubes.ChangedReturnCost
+public import Maths.Multitubes.BoundaryEncoding
 
 -- Hypergraph constraints and multi-input transport
 public import Maths.Multitubes.HypergraphConstraints
@@ -245,6 +253,8 @@ public import Maths.Networks.EquilibriumCount
 public import Maths.Networks.ClippedUpper
 public import Maths.Networks.ClippedRecovery
 public import Maths.Networks.MobiusRecovery
+public import Maths.Networks.MobiusTailComparison
+public import Maths.Networks.MobiusPrecision
 public import Maths.Networks.ScalingPrecision
 public import Maths.Networks.EquilibriumExamples
 public import Maths.Networks.MinMaxClippedCorrection

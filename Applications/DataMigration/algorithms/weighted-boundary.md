@@ -81,9 +81,39 @@ The checker independently computes all-pairs distances by Floyd–Warshall on th
 record graph. It compares complete port matrices and answers for all context seeds on 500
 seeded random assemblies. Targeted checks cover zero costs, unreachable entries, costs of
 $10^{400}$, repeated excursions, and port identifications. The checker also enumerates all 81
-cost assignments for $d=W=2$ and performs 324 two-record tests. The results above have written
-proofs and executable checks. The weighted statements and Python implementation have no Lean
-verification. [Differential checker](weighted_boundary_check.py)
+cost assignments for $d=W=2$ and performs 324 two-record tests.
+[Differential checker](weighted_boundary_check.py)
+
+## Formalization
+
+[Result 23](../../../RESULTS.md#result-23) has Lean proofs of the characterization
+and the counting bound. The proofs allow arbitrary vertex and edge sets. The costs
+are natural numbers, and the minimum of an empty set of feasible budgets is infinity.
+
+* [Cost-bounded reachability](../../../Maths/Graph/BoundaryCost.lean) lifts a vertex
+  to a pair consisting of the vertex and the accumulated cost. Free switches preserve
+  that cost. Waiting steps let a walk use up any remaining budget.
+  `Maths.EdgeGraph.glue_budget_reaches_iff` and
+  `Maths.EdgeGraph.glue_budget_reaches_congr` handle repeated excursions and allow
+  noninjective attachments on either side.
+* [Boundary distances](../../../Maths/Graph/BoundaryDistance.lean) gives
+  `Maths.EdgeGraph.boundaryDistance_le_iff`. The corresponding budget query in a
+  graph of elements is realized by a typed walk with the same cost, by
+  [`Maths.Transport.boundaryBudgetReach_elementsGraph_iff`](../../../Maths/Multitubes/BoundaryCostStability.lean).
+* [Changed returns](../../../Maths/Multitubes/ChangedReturnCost.lean) proves
+  `Maths.Transport.changedReturnCost_boundaryProbe` and
+  `Maths.Transport.boundaryDistance_eq_iff_changedReturnCost`. The surrounding
+  transport has the named ports and an arbitrary collection of external stores.
+  The probe recovers one distance, including zero or infinity.
+* [The two-store family](../../../Maths/Multitubes/BoundaryEncoding.lean) uses
+  total conversions. `Maths.BoundaryEncoding.boundaryBudgetReach_slotTransport_iff`
+  reads a single slot. By the characterization, equal summaries preserving all
+  observations give equal budget queries. Under this hypothesis
+  `Maths.BoundaryEncoding.card_slotCosts_le_pow_of_encoding` proves
+  $(W+1)^{d^2}\le 2^b$ for a $b$-bit summary.
+
+Taking logarithms gives the rounded bound above. The executable algorithms and the
+implementation of port identifications are covered by the differential checks.
 
 ## Related work
 

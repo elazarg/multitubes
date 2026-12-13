@@ -9,7 +9,8 @@ It complements the [nested strategy iteration](min-max-networks.md) approach.
 Theorem A′ gives the unconditional reduction. Lemma D controls a discounted,
 clipped residual directly and permits approximate minimizing choices.
 Direct option ranking requires this order of precision even after
-arbitrary positive diagonal scaling.
+arbitrary positive diagonal scaling. On some strongly connected graphs,
+interval propagation takes exponentially many rounds to eliminate one option.
 Proposition R and the substitution certificate are separate results for the
 case without identity cycles.
 
@@ -297,11 +298,61 @@ of $[-1,1]^P$, with $k=O(nL)$. The map is supplied by a polynomial-time
 approximate evaluation oracle. This holds for arbitrary gains, zero and infinite
 values, and identity cycles.
 
+**Explicit precision on the positive support.** We give a direct bound for
+policy recovery. It does not require the distance estimates of Lemma D.
+Take $n=|P|$ after reduction, bound the cleared integer edge entries by
+$A\ge1$ and the heights of the data and clamp endpoints by $B_0\ge A$. Put
+$$
+ N=(6A^2)^{2n}B_0,\qquad S=1024N^5,\qquad
+ 0<\eta\le\frac{1}{128(n+1)S^4},\qquad \lambda=1+\eta/4.
+$$
+Let $F(w)=\min(1/\eta,\max(\eta,(1-\eta)B(w)))$. For **any** positive
+finite $w$, the three coordinatewise inequalities
+$$
+ w\le\lambda F(w),\qquad F(w)\le\lambda w,\qquad
+ B_\tau(w)\le\lambda B(w)
+$$
+imply $\operatorname{lfp}B_\tau=x^*$. The original solution may have
+infinite coordinates. Only the first two comparisons use the discount
+and the artificial clamps.
+
+*Proof.* Set $K=1+1/S$, $H=S^2$, $D=4N$, $r=1+4\eta$ and $R=r^{2n}$.
+Bernoulli's inequality gives
+$R\le(1-8n\eta)^{-1}\le1+1/(8S^4)\le K$.
+We have $\lambda(1-\eta)<1$, $\lambda^2\le(1-\eta)r$,
+$\lambda H\le1/\eta$ and $\lambda\eta\le1/(2N)\le x_i^*$.
+Thus the upper comparison in Lemma D gives $w\le x^*$ and the pinned
+inequality below $H$ holds with this $r$.
+
+Products along at most $2n$ edges have integer entries bounded by
+$(2A)^{2n}\le N$. For Test 1, write the unclamped product map as
+$f(t)=(at+b)/(ct+d)$. If $c>0$, then
+$f(\infty)\le(1+d/(cH))f(H)\le Kf(H)$ since $N\le(K-1)H$.
+If $c=0$ and $a>0$, then $f(H)\ge H/N\ge D$. Constant maps are immediate.
+
+For Test 2 assume $0<t<H$ and $f(t)\le Rt$. If $f(Kt)>Kt$, divide the
+two inequalities by $t$ and $Kt$ respectively and subtract to get
+$$
+ (K-1)(ct+b/(Kt))<(R-1)(ct+d).
+$$
+For $b>0$ we have $b/(Kt)\ge1/(2H)$. For $b=0$, the strict inequality
+$f(Kt)>Kt$ forces $a-d\ge1$ by integrality. Thus
+$Rct\ge1-(R-1)d\ge1/2$ and $ct\ge1/4$. In both cases
+$ct+d\le(1+4HN)(ct+b/(Kt))$, contradicting
+$(R-1)(1+4HN)\le K-1$. Hence $Kt$ is pre-fixed.
+
+Both tests pass through the edge clamps as above. Applying (1) gives
+$\min(D,y_i^\tau)\le KR x_i^*$. If $x_i^*$ is finite, the right side is
+strictly below $D$ since $x_i^*\le2N$ and $KR<1+1/(64N^5)$.
+The relative gap of Lemma S excludes a strict increase. At infinity,
+$y_i^\tau\ge x_i^*$ already gives equality. $\square$
+
 **Algorithm A.**
 
 1. Compute $P$ and form $N_P$. If $P$ is empty return zero.
-2. With $U$ from Lemma S choose $q=12\log_2 U$, $M=2^q$, $m=\eta=2^{-q}$
-   and $k=2q$. These conservative constants make the reduction explicit.
+2. Use $A=B_0=2^{4L}$ and $S$ from the explicit precision bound above.
+   Take $q=\lceil\log_2(128(n+1)S^4)\rceil$, $M=2^q$, $m=\eta=2^{-q}$
+   and $k=2q$. Lemma S gives $q=O(nL)$.
 3. Request a point $u$ of residual at most $2^{-k}$ for
    $f(u)=q^{-1}\log_2\widetilde B(2^{qu})$. Write $w=2^{qu}$.
 4. At each Min vertex in $P$ minimize the **original** option scores at $w$,
@@ -311,14 +362,15 @@ values, and identity cycles.
 5. Solve the pinned network on $P$ once by [T5B](strongly-polynomial-networks.md)
    and return zero on the other vertices.
 
-*Proof.* Lemma 1 gives the nonexpansive self-map. The residual factor is
-$\lambda=2^{q2^{-k}}\le1+\eta/2$. Comparing two scores incurs log error at
-most $\eta/8$, so $\beta=\exp(\eta/8)\le1+\eta/4$ suffices. Every finite Min
-option on the positive box is positive by Lemma 2. If all are infinite any
-choice works. These parameters give $\lambda(1-\eta)<1$, $\lambda m\le1/U$
-and $\delta+1/M\le4\eta\le U^{-10}$. Lemma D proves the claim.
+*Proof.* Lemma 1 gives the nonexpansive self-map. Since $q\ge4$ we have
+$q2^{-q}\le1/4$. Convexity gives $2^t\le1+t$ on
+$[0,1]$, so the residual factor $2^{q2^{-k}}$ is at most $1+\eta/4$.
+Comparing two scores incurs log error at most $\eta/8$, so the strategy
+factor is at most $\exp(\eta/8)\le1+\eta/4$. Every finite Min option
+on the positive box is positive by Lemma 2. If all are infinite any
+choice works. The explicit precision bound proves exact recovery.
 
-The Boolean pass takes at most $n$ scans. For rational cube inputs, evaluate
+The Boolean pass takes at most one scan per original vertex. For rational cube inputs, evaluate
 the logarithms of positive numerator and denominator terms separately,
 using $\log(\exp u+\exp v)=\max(u,v)+\log(1+\exp(-|u-v|))$.
 Zero terms and infinite options are handled symbolically. For clamped
@@ -444,6 +496,96 @@ of how ties are resolved. The argument concerns direct option ranking
 from an arbitrary admissible oracle answer. It leaves open algorithms that
 use additional symbolic comparisons, graph simplification or multiple calls.
 
+**Slow interval propagation.** Consider preprocessing by iterating the
+original Bellman map synchronously from zero and from infinity. After each
+round, delete any option that cannot win anywhere in the product of the
+current coordinate intervals. Ignore the implicit neutral data $0$ at Max
+and $\infty$ at Min. On a finite continuous network with a unique fixed
+point the two sequences converge to that point by monotonicity and
+continuity. Every strictly inferior option is therefore eventually excluded.
+How long can the first deletion take?
+
+There are strongly connected affine networks with a unique positive finite
+solution and a strict winner in every row where **every listed option can
+still win strictly after $2^{\Omega(nL)}$ rounds**. This holds even if the
+upper endpoint is set to the exact solution from the outset.
+
+Let $A=2^\ell$, $\ell\ge3$, $d\ge2$. Use the following equations.
+$$
+\begin{aligned}
+ z_0&=\min(4,r_1/A,4p_0+2), & p_0&=\min(1,z_0),\\
+ z_i&=\max(Az_{i-1},r_i/8), & p_i&=\min((A/2)z_{i-1},z_i)
+        &&(1\le i\le d),\\
+ b&=\min(z_d,Az_{d-1}+1), & c&=\min(Az_{d-1},z_d+1),\\
+ r_i&=\min(r_{i+1}/A,4p_i+2) && &&(1\le i<d),\\
+ r_d&=\min(z_d+1,4p_d+2,2b+2,2c+2).
+\end{aligned}
+$$
+The $z$ chain reaches every vertex and the $r$ chain provides a path
+back to $z_0$. Every dependency lies on a cycle and every row has at least
+two options. There are $n=3d+4$ vertices and $L=\Theta(\ell)$.
+
+*Solution.* At any fixed point, even allowing infinity, $z_0\le4$,
+$z_i\ge A^i z_0$, $p_i=(A/2)z_{i-1}$ for $i\ge1$ and $b,c\ge A^d z_0$.
+Consequently $r_d\ge A^d z_0+1$ and backwards induction gives
+$r_i\ge A^i z_0+A^{i-d}$ since $4p_i+2\ge2A^i z_0+2$.
+Both $r_1/A$ and $4\min(1,z_0)+2$ exceed $z_0$, forcing $z_0=4$.
+Now $r_i\le 2Az_{i-1}+2$ forces $z_i=Az_{i-1}$ successively.
+Evaluating the remaining equations gives the unique solution
+$$
+ z_i=4A^i,\quad p_0=1,\quad p_i=2A^i,\quad
+ b=c=4A^d,\quad r_i=4A^i+A^{i-d}\quad(1\le i\le d).
+$$
+The first option in every row wins strictly.
+
+*Delay.* Give $z_i,p_i,r_i$ level $i$ and give $b,c$ level $d$.
+Starting from zero, every lower endpoint at level $i$ after $t$ rounds
+is at most $tA^{i-d}$. Induct on $t$. Both terms in the Max row obey
+the bound. Use $r_1/A$ at $z_0$, $z_i$ at $p_i$, $z_d$ at $b$,
+$Az_{d-1}$ at $c$, $r_{i+1}/A$ at $r_i$ and $z_d+1$ at $r_d$.
+Thus through round $A^d/8$ each lower endpoint is at most $A^i/8$.
+
+Each row uses distinct sources. To make a chosen option win, move its
+source to its favorable endpoint and all competitors to their opposite
+endpoints. Constants stay fixed. With the exact solution as upper endpoint,
+the following inequalities make all these comparisons strict.
+
+* At $z_i$ for $i\ge1$, both high scores are at least $A^i/2$ and both
+  low scores at most $A^i/8$.
+* At $p_i$ for $i\ge1$, the low scores are at most $A^i/8$ and the high
+  scores at least $2A^i$. At $b,c$ the bounds are $A^d/8+1$ and $4A^d$.
+* At each $r_i$ the low scores are at most $A^i/2+2$ and the high scores
+  at least $4A^i$.
+* At $z_0$ the two variable scores start below $4$ and reach
+  $4+A^{-d}$ and $6$. At $p_0$ the interval for $z_0$ extends strictly
+  to both sides of $1$.
+
+This proves the delay even with repeated deletion tests. In particular,
+polynomially many rounds leave all the comparisons at $p_0,p_i,b,c$
+intact for sufficiently large instances. Their necessary inequalities
+are exactly those in the diagonal scaling proof. Hence for every scaling
+and $q\ge1$, a residual answer with $k\le(\ell-1)d-3$ can still make
+direct ranking fail after this preprocessing. This conclusion for arbitrary scales
+requires the answer to lie in the scaled oracle box.
+
+**A wrong decision inside the intervals.** For the centered scaling $s=x^*$,
+the answer can even pass a separate check against the propagated intervals
+with exact upper endpoints. Take $0\le k\le\ell d-1$, $\epsilon=2^{-k}$
+and $q\ge k+3$, so $\eta\le\epsilon/8$. Set $v=x^*$ except for
+$v_{z_d}=4A^d/(1+\epsilon/4)$. This lies in both boxes through round
+$A^d/8$. The decrease is $4A^d\epsilon/(4+\epsilon)\ge8/5$, so the
+second option at $c$ now wins strictly.
+
+Monotonicity and subhomogeneity put $v$ and $B(v)$ between
+$x^*/(1+\epsilon/4)$ and $x^*$. Discounting and clipping in the centered
+box gives a residual factor at most
+$(1+\epsilon/4)/(1-\epsilon/8)<1+\epsilon/2$.
+Thus the cube residual is strictly below $\epsilon$. The unchanged log
+coordinates are zero, so the remaining log coordinate can be rounded
+to a nearby rational while preserving both the inequalities and the wrong
+decision. This example still permits symbolic simplifications. For example,
+substituting $z_i\ge Az_{i-1}$ immediately resolves $p_i$.
+
 **E6 (not a discounted game).** A Min vertex $v_0=\min(10,\,2x_0+1,\,x_1)$ with a loop of gain $2$, and a Max vertex $v_1=\max(1,\,x_0/2+1)$, have $x^*=(2,2)$. Min avoids the expanding loop. The network has no contractive gauge, so it is not a discounted game. Recovery from $(2.0000001,\,1.9999999)$ is exact.
 
 **The certificate (proved).** Suppose $\hat x$ is finite, $B(\hat x)=\hat x$,
@@ -476,6 +618,7 @@ python3 minmax_recovery_check.py   # about six minutes
 | `minmax_recovery_check_pipeline.py` | Algorithm A with $M=10^{30}$, $m=\eta=10^{-30}$, 732 networks, 2,852 recoveries |
 | `minmax_recovery_check_perturbation.py` | Exact rational bounds, nonzero residuals, 360 capped chains and 96 identity-cycle probes on strongly connected affine graphs |
 | `minmax_recovery_check_scaling.py` | 240 exact diagonal scaling cases with 202 bad fixed points and 38 strict reversals by a one-coordinate change |
+| `minmax_recovery_check_propagation.py` | Exact solution, strict winners, strong connectivity and survival of every option through 8, 64, 512 and 512 rounds on four graphs, with 39 strict reversals inside the intervals |
 | `minmax_recovery_check_clamps.py` | Compare pinned clamped solves with explicit Min and Max vertices on 72 networks, including 16 ties and 18 irrational least solutions |
 | `minmax_recovery_check_precision.py` | Precision needed against $nL$, $L\in\{4,8,16\}$, $n\le5$ |
 
@@ -513,11 +656,11 @@ Broken variants that must fail, and do:
 
 **Status** of [result 5](../../../RESULTS.md#result-5).
 **[Lean](../../../RESULTS.md#status-tags)** covers the network comparisons,
-height and separation of policy values, recovery under two scalar estimates,
-transfer to clamped edges, individual scalar inequalities, the gain-chain obstruction,
+height and separation of policy values, recovery with explicit precision
+on positive support including clamped edges, the gain-chain obstruction,
 support, the substitution certificate and part of Proposition R.
-**Proof + check** covers the Möbius specialization of Lemma D, Theorem A′
-and the sharp precision family. The checkers exercise small instances and
+**Proof + check** covers the distance estimates of Lemma D, Theorem A′,
+the sharp precision families and the delay in interval propagation. The checkers exercise small instances and
 the policy step. They do not implement the nonexpansive oracle or certify
 the asymptotic complexity. **Conditional** applies to Theorem A alone among
 the two algorithm statements.
@@ -558,13 +701,22 @@ The original comparison and support results are in [`MinMaxRecovery`](../../../M
   `Maths.Transport.lfp_strategy_eq_of_clampedMobius_residual`.
   The latter takes the two tests on the underlying unclamped walk maps as hypotheses.
   It derives the strategy gap and the transfer through every edge clamp.
+- **Explicit precision.** [Tail comparison](../../../Maths/Networks/MobiusTailComparison.lean)
+  proves `Maths.Transport.min_top_walkMap_le_mul_ofMobius`.
+  [Cycle comparison](../../../Maths/Recursion/MobiusCycleComparison.lean) proves
+  `Maths.ConcaveCrossing.mobius_mul_le_of_div_le_mul`.
+  [Powers](../../../Maths/Recursion/RecoveryPowers.lean) and
+  [the precision bound](../../../Maths/Recursion/RecoveryBudget.lean) give
+  `Maths.RecoveryPowers.budget`. [Recovery](../../../Maths/Networks/MobiusPrecision.lean)
+  proves `Maths.Transport.threshold_le_mul_ofMobius` and
+  `Maths.Transport.lfp_strategy_eq_of_clampedMobius_precision`.
+  The latter derives both tests and the gap from the integer matrix and data bounds.
 - **Scaling.** [ScalingPrecision](../../../Maths/Networks/ScalingPrecision.lean)
   proves `Maths.exists_residual_of_gain_chain`. Given the box, a fixed point,
   order and multiplicative comparison, and the three necessary inequalities
   on good points, it produces a point with residual factor $1+r$ violating
   the good-point predicate.
 
-Clearing denominators, assembling the scalar estimates with the stated bit
-constants, realizing the precision obstruction by the displayed graph and
-converting to cube bits, Proposition F, the oracle reduction and the operation
-counts remain written proofs.
+Clearing denominators, restricting to the positive support, converting to
+cube bits, the graph constructions and their propagation bounds, Proposition F,
+the oracle reduction and the operation counts remain written proofs.

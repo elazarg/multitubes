@@ -25,13 +25,15 @@ recover the exact least solution. Identity cycles, zero and infinite values are
 allowed. Ranking the original options directly from any admissible answer takes
 $\Theta(nL)$ bits of residual precision in the worst case for $n$ vertices and
 $L$-bit data. The lower bound holds on strongly connected affine graphs even
-after arbitrary positive diagonal rescaling. Without identity cycles on the
+after arbitrary positive diagonal rescaling. Even with the exact upper bounds,
+interval propagation can take $2^{\Omega(nL)}$ rounds to eliminate its first
+option on such a graph. Without identity cycles on the
 positive support, a finite candidate for the unclamped problem with that
 support can also be certified by substitution.
 
-*Lean* for height, separation, recovery under two scalar estimates, the certificate
-and the comparison obstruction. *Proof + check* for the full reduction and sharp
-precision. Polynomial bit time is *conditional* on a polynomial-time approximate
+*Lean* for recovery with explicit precision on positive support, the certificate
+and the comparison obstruction. *Proof + check* for the full reduction, sharp
+precision and propagation delay. Polynomial bit time is *conditional* on a polynomial-time approximate
 fixed-point solver. [Note](Applications/Networks/algorithms/minmax-recovery.md)
 
 ### <a id="result-6"></a>6. Strongly polynomial two-player networks, given mean-payoff games
@@ -148,4 +150,5 @@ changed return for every external seed in every context exactly when their port 
 distance matrices agree. With $d$ input records and $d+1$ output records, one fixed
 family of conversions with costs in $0,\ldots,W$ requires at least
 $\lceil d^2\log_2(W+1)\rceil$ bits in any fixed-width exact summary.
-*Proof + check.* [Proof and checks](Applications/DataMigration/algorithms/weighted-boundary.md)
+*Lean* for interchangeability and the counting bound. *Proof + check* for the
+algorithm. [Note](Applications/DataMigration/algorithms/weighted-boundary.md)

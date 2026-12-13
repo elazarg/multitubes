@@ -53,6 +53,8 @@ file maps them to the canonical term and the module that develops it.
 | --- | --- | --- |
 | fiber | The type `Fiber v` carried by a vertex. *State space* may gloss it once. | fibre, carrier, value type |
 | transport | The structure `Transport G Fiber`: an edge map for every edge, read as *a transport on `G`*, like an action. As a verb, *transports a point along a walk*. | path action, operator-labelled quiver |
+| boundary distance | Least cost of a walk between marked vertices, including the empty walk. An unreachable pair has distance infinity. | |
+| changed return cost | Least cost of returning to the seed's fiber at a different point, or infinity if impossible. | |
 | port record distance | Minimum cost of a walk within a graph piece between specified port records, or infinity when unreachable. | |
 | port | A named vertex through which a piece meets its surroundings. A port record is a point of its fiber. | |
 | boundary reachability | The relation on marked points given by the existence of a finite walk between them, including an empty walk. | |
@@ -170,6 +172,7 @@ file maps them to the canonical term and the module that develops it.
 | signed sum, dyadic bin | A sum of fixed reals with coefficients in `{-1, 0, 1}` (`LinearProgramming.signedSums`); the *dyadic bin* of a nonzero real `x` is the integer `k` with `2^k ≤ |x| < 2^(k+1)` (`LinearProgramming.signedSumBins`). The nonzero signed sums of `M` reals occupy at most `8 M (⌈log₂ M⌉ + 2)` dyadic bins. | |
 | scale separated, dependence bound, scale cover | Values whose absolute values pairwise differ by at least a factor `M` are *scale separated* (`LinearProgramming.IsScaleSeparated`); a set of vectors has *dependence bound* `M` when every dependent finite subset has a nontrivial integer dependence with coefficient sum at most `M` (`LinearProgramming.HasDependenceBound`); a *scale cover* is a set of centers whose windows `[t / M, M t]` contain every nonzero magnitude (`LinearProgramming.exists_scale_cover`). | |
 | strictly nonexpansive | A real map with `F a − F b < a − b` whenever `b < a` (used in `Transport.le_of_le_realMinMax_of_realMinMax_le`). | contraction (reserved for a uniform factor below one) |
+| interval propagation | Iterating the monotone Bellman map on lower and upper endpoints to enclose fixed points in a product of intervals. | |
 | diagonal scaling | A change of variables `xᵢ = sᵢ yᵢ` with `sᵢ > 0`. The Bellman operator becomes `y ↦ s⁻¹ B(s y)` with coordinatewise products. | |
 | clipped Bellman residual | The residual for the Bellman operator scaled by a discount and clamped to a positive finite interval. The minimizing choices are compared before scaling and clamping (`Transport.lfp_strategy_eq_of_clipped_residual`). | |
 | translation transport, clipped translation operator | For a center `y`, the transport whose edge maps are `s ↦ (F e (y source) − y target) + s` (`Transport.translationTransport`), and its min-max operator clipped to `[−H, H]` (`Transport.clippedTranslation`). | offset (use shift) |
