@@ -11,7 +11,7 @@ cycles**, has at most **twelve vertices**, is complete bipartite, has
 the [three-terminal construction](squarefree-bundles.md), has
 [at most four sites in one colour](squarefree-four.md), or has
 [five sites in one colour with every opposite site of degree two](squarefree-pairs.md)
-or [one of the mixed pair and triple families](squarefree-twins.md#five-terminals),
+or [one of the other five-terminal families](squarefree-twins.md#five-terminals),
 the state is fully separable exactly when the partial transpose on one
 color is positive semidefinite (PPT). The three-terminal construction allows internally
 disjoint paths between pairs of up to three terminals, plus any
@@ -346,7 +346,8 @@ Only sign reversals on isolated sites are needed.
 A [different reduction](squarefree-twins.md) uses arbitrary Pauli
 eigenprojectors. For any repeated neighbourhood of size at most
 three, two representatives suffice to certify every multiplicity.
-In particular we can mix any five pairs and triples on five terminals
+With five terminals the reduction applies to every right
+neighbourhood. In particular we can mix any five neighbourhoods
 with arbitrary multiplicities. The proof accounts separately for
 diagonal words and strings of Y and Z operators on the copies.
 

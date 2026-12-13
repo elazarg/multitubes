@@ -1,4 +1,4 @@
-"""Check three five-terminal families of pairs and triples."""
+"""Check five-terminal families with bounded numbers of neighbourhoods."""
 
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations, permutations
@@ -22,22 +22,27 @@ def incidence(classes):
 def families(k, mode):
     """List multisets of cardinality k with multiplicities at most two."""
     types = [m for m in range(32) if m.bit_count() in (2, 3)]
+    if mode == "all":
+        types = [m for m in range(32) if m.bit_count() >= 2]
     if mode == "distinct":
         yield from combinations(types, k)
         return
     if mode == "triples":
         types = [m for m in types if m.bit_count() == 3]
     for size in range((k + 1) // 2, k):
-        if (size <= 5) != (mode == "mixed"):
+        if (size <= 5) != (mode in ("mixed", "all")):
             continue
         for chosen in combinations(types, size):
             for twice in combinations(chosen, k - size):
-                yield tuple(sorted(chosen + twice))
+                if mode != "all" or any(m.bit_count() > 3 for m in chosen):
+                    yield tuple(sorted(chosen + twice))
 
 
 def representatives(k, mode):
     """Partition the labelled families into orbits under all terminal permutations."""
     types = [m for m in range(32) if m.bit_count() in (2, 3)]
+    if mode == "all":
+        types = [m for m in range(32) if m.bit_count() >= 2]
     images = [{m: sum(1 << p[i] for i in range(5) if m >> i & 1)
                for m in types} for p in permutations(range(5))]
     seen = set()
@@ -49,6 +54,9 @@ def representatives(k, mode):
             continue
         yield incidence(family)
     sizes = {"distinct": [k], "mixed": range((k + 1) // 2, 6), "triples": range(6, k)}
+    if mode == "all":
+        assert len(seen) == sum((comb(26, s)-comb(20, s))*comb(s, k-s) for s in sizes["mixed"])
+        return
     n = 10 if mode == "triples" else 20
     assert len(seen) == sum(comb(n, s)*comb(s, k-s) for s in sizes[mode])
 
@@ -65,7 +73,7 @@ if __name__ == "__main__":
     if not __debug__ or len(sys.argv) not in (2, 3):
         raise SystemExit("Run with assertions and the path to the C++ verifier.")
     with ProcessPoolExecutor(max_workers=4) as pool:
-        modes = sys.argv[2:] or ["distinct", "mixed", "triples"]
+        modes = sys.argv[2:] or ["distinct", "mixed", "triples", "all"]
         for mode, k in ((m, k) for m in modes for k in (8, 9, 10)):
             reps = list(representatives(k, mode))
             batches = [reps[i:i+20] for i in range(0, len(reps), 20)]

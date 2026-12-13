@@ -525,13 +525,14 @@ bipartite or is built on up to three terminals. The last construction
 allows internally disjoint paths between pairs of terminals and any
 number of additional sites joined to all three. Also allow any block with
 at most four vertices in one colour, or five with every opposite site
-of degree two. On five terminals one can also mix any five pairs
-and triples with arbitrary multiplicities, take up to ten distinct
+of degree two. On five terminals one can also mix any five
+neighbourhoods with arbitrary multiplicities, take up to ten distinct
 pairs and triples once each, or take triples whose multiplicities
-sum to at most ten after capping each at two. In general two
-representatives of any repeated neighbourhood of size at most three
-suffice to certify all multiplicities by Pauli product decompositions
-on induced subgraphs. Independent site-dependent
+sum to at most ten after capping each at two. Two representatives
+per neighbourhood suffice for Pauli product certificates on all
+induced subgraphs when one colour has at most five sites, or for
+any repeated neighbourhood of size at most three. Thus the full
+five-terminal certificate problem reduces to one 57-site graph. Independent site-dependent
 Z dephasing leaves a fully separable state exactly
 when the partial transpose on one color is positive. This includes the cube, the
 open three-by-three lattice and every subgraph of $K_{4,n}$.
@@ -544,7 +545,8 @@ point of this simplex is fully separable. Testing and drawing a
 product preparation take linear arithmetic time with exact biased coins.
 
 *Proof + check* with integer proofs for 73,723 graphs, arbitrary subdivisions
-at cycle rank three and the constructions on three to five terminals.
+at cycle rank three and the constructions on three to five terminals,
+including 14,749 five-terminal representatives.
 Two eleven-site examples require going beyond columns with positive
 leading sign. The sampler has a written proof.
 [Reduction and sampling](Applications/QuantumChannels/algorithms/squarefree.md) ·

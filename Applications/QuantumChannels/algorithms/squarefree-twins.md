@@ -1,4 +1,4 @@
-# Repeating a neighbourhood of size at most three
+# Two representatives for every neighbourhood on five terminals
 
 For a fixed cut we can [merge equal neighbourhoods](cut-ppt.md) by
 changing basis inside one party. That change of basis can entangle its
@@ -8,11 +8,14 @@ a product preparation over **individual qubits**.
 **Theorem.** Call a graph certified if the
 [squarefree operator](squarefree.md) of every induced subgraph is a
 nonnegative sum of products of one-qubit Pauli eigenprojectors.
-For a class of vertices with identical neighbourhood of size at most
-three, certification is equivalent to certification after keeping
-only **two** representatives (one if there is only one). This works
-for any number of such classes on one side, and in either colour
-whenever the degree bound holds at the time of reduction.
+Suppose several sites have the same neighbourhood, and either
+
+* their common degree is at most three, or
+* the colour containing their neighbours has at most five sites.
+
+Certification is equivalent to certification after keeping only
+**two** representatives (one if there is only one). Apply this
+repeatedly whenever either condition holds at the time of reduction.
 
 It suffices to prove a single step. Replace one vertex of a certified
 graph by an odd number of identical copies. We prove that the new
@@ -23,11 +26,14 @@ graph, leaving one copy alone and replacing the other by an odd
 number. To handle multiple classes, restore one class at a time.
 The converse follows by deletion.
 
-This gives a finite target for five terminals with opposite degrees
-at most three. It suffices to certify the single graph with two sites
-for each pair and each triple, including all its induced subgraphs.
-There are 45 sites. Opposite leaves and isolates can be handled by
-the block rule. The target graph itself remains open.
+This reduces certification of all subgraphs of $K_{5,n}$ to
+**one graph on 57 sites**. Include two right sites for every
+neighbourhood of size at least two. The 26 types are ten pairs,
+ten triples, five four-sets and the full set. Opposite leaves
+and isolates are covered by the block rule. Certification includes
+all induced subgraphs of the target graph. That finite question
+remains open. It suffices for the desired PPT implication. Failure
+of the certificate alone would not imply entanglement.
 
 All dephasing rates can be different. The theorem preserves the entire
 simplex certificate, so it also preserves the local result at a
@@ -35,18 +41,19 @@ simplex certificate, so it also preserves the local result at a
 
 ## Five terminals
 
-Choose pairs and triples of five terminals. For each chosen subset
-add one or more sites adjacent to precisely those terminals. The
-colour PPT test decides full separability in each of these cases.
+Choose subsets of five terminals. For each chosen subset add one
+or more sites adjacent to precisely those terminals. The colour PPT
+test decides full separability in each of these cases, ignoring
+leaves and isolates.
 
-* At most five types occur, with arbitrary multiplicities.
-* Up to ten distinct types occur, each once.
+* At most five types occur, with arbitrary multiplicities and sizes.
+* Up to ten distinct pairs and triples occur, each once.
 * Only triples occur and the sum of the multiplicities capped
   individually at two is at most ten.
 
-For instance, take the five consecutive triples around a pentagon
-with any number of copies of each. The second case includes the
-five edges and their five complements. The
+For instance, one may take every four-element neighbourhood,
+each as many times as desired. The second case includes the
+five edges of a pentagon and their five complements. The
 [ten-pair theorem](squarefree-pairs.md) already handles arbitrary
 multiplicities when all types are pairs.
 
@@ -108,7 +115,124 @@ $$
 For two sites $i,j$ the available scalar exceeds $b_{ij}$ by
 $2r_{ij}$, since $b_{ij}=2r_i r_j-r_{ij}$. For three sites each
 pair costs $b_{ij}b_k$ in (2), supplied exactly by the singleton
-term $r_k b_{ij}$. Smaller sets need no payment. This proves (1).
+term $r_k b_{ij}$. Smaller sets need no payment. This proves (1) through three sites.
+
+## Four or five neighbours on five terminals
+
+It remains to prove (1) at $z_S$ for $|S|=4,5$. Take the five
+terminals on the left and the repeated sites on the right. Now $B$
+consists of independent right sites and at most one terminal $w$.
+This is the key restriction. Dropping $N$ leaves at most a star
+and isolates. We exploit the product structure to replace the bound
+$b_U$ on the cost of a term $K_U F_0$.
+
+### The operator estimate
+
+Write $p_U=\prod_{i\in U}r_i$, and let $c_U$ be $p_U$ with its
+terms containing $z_w$ multiplied by $5/4$, if $w$ exists.
+For every nonempty $U\subseteq N$ we claim
+$$
+                         (c_U I-K_U)F_0\succeq_P0.          \tag{4}
+$$
+
+For any subset $D$ of the original left sites let $a_D$ be the
+product of $1+2z_j$ over right sites $j$ meeting $D$ oddly.
+Write $a_i=a_{\{i\}}$. Without $w$ we have $r_i=a_i$.
+With $w$ we have
+$$
+ r_i=\frac{a_i-z_w a_{\{i,w\}}}{1-z_w a_w}
+      =a_i+z_w(a_i a_w-a_{\{i,w\}}).
+$$
+For $P=\prod_j(I+z_j(I+K_j))$ on the right sites, $F_0=P$ without
+$w$, and $F_0=(1+z_w(a_w+K_w))P$ with it.
+
+Fix a coefficient on a set $V$ of right sites. First suppose each
+meets $U$. Put $m=2^{|V|}$. Then $[z_V]\prod_{i\in U}a_i\ge m$,
+since each right site may choose a neighbour in $U$. Without a
+$z_w$ factor this supplies $mI$ from $c_U F_0$. Pair one identity
+with each of the $m$ strings $-K_U K_J$, $J\subseteq V$, in
+$-K_U F_0$. Every $I-K_U K_J$ is diagonal and positive in one
+product basis. Every unused term in $c_U F_0$ is already in the cone.
+
+Now extract $z_w z_V$. Write $W$ for the sites of $V$ adjacent to
+$w$ and $t=|W|$. The terms to subtract sum to
+$$
+               \sum_{J\subseteq V}K_U K_J(3^{|W\setminus J|}+K_w).
+$$
+The part of $c_U$ omitting $w$ supplies at least $m(I+K_w)$
+by taking all of $V$ in that factor. If $t=0$, pair the two terms
+for each $J$ using $(I-K_U K_J)(I+K_w)$. These generators commute
+locally because $J$ misses $W$ and $w$ has no neighbour in $U$.
+
+For $t>0$ we also have $[z_w z_V]p_U\ge m2^t$. To see this,
+choose once and for all one neighbour $i(j)\in U$ for each $j$.
+In the summand
+$(a_i a_w-a_{\{i,w\}})\prod_{k\in U\setminus\{i\}}a_k$
+the subtraction cancels just the assignments to $i,w$ using no
+common neighbour of the two. Send any nonempty subset of $W$ to $w$
+and all remaining sites to their chosen neighbours. Take $i$ to be
+the chosen neighbour of a site sent to $w$. For the empty subset
+take $i$ to be the chosen neighbour of any site in $W$. Every one of
+these $2^t$ assignments survives and contributes $m$.
+
+Paying for each string separately requires
+$m(2^t+1)$ identities by summing the powers of three.
+For $t\ge2$ the available $(5/4)m2^t$ identities suffice.
+For $t=1$ use $(I-K_U K_J)(I+K_w)$ once for each of the $m/2$
+subsets missing $W$, using the earlier $I+K_w$ terms. This saves
+$m$ identities, leaving only $2m$ to pay.
+
+Finally restore any site $j$ of $V$ not meeting $U$. It acts only
+by Z or identity on $N\setminus U$, so condition on those bits.
+With $w$ absent or $j$ not adjacent to it the factor is $I+K_j$.
+Otherwise the coefficient with $w$ is obtained by gluing the
+edge certificate at $w$. Indeed in both $F_0$ and $c_U F_0$ terms
+without a flip at $w$ acquire $3I+K_j$ and terms flipping $w$
+acquire $I+K_j$ with the additional $Z_j$ in $K_w$. This follows
+from the formulas for $a_w$ and $r_i$ since $j$ misses $U$.
+These are exactly the two parts of $3I+K_j+K_w+K_jK_w$ on the edge.
+The [joining map](squarefree.md#what-holds-at-every-size) sends
+Pauli products to Pauli products up to scale or to zero. This
+finishes (4).
+
+### Paying all the terms together
+
+Put $g_D=[z_D]\log(Z_B/Z)$ for nonempty $D\subseteq N$. These
+are nonnegative series on $B$. In particular $g_i=r_i$ and
+$g_{ij}=r_i r_j-r_{ij}\le r_i r_j$. Exponentiating gives
+$$
+              b_E=\sum_{\pi\text{ partition of }E}\prod_{D\in\pi}g_D .
+$$
+First charge $p_U$ for each nonempty even $U$ in (1). Keep only
+the singleton and pair terms of the available scalar. What remains
+is bounded below by
+$$
+ L_S=\sum_{i\in S}r_i b_{S-i}
+    -\sum_{\{i,j\}\subseteq S}g_{ij} b_{S-\{i,j\}}
+    -\sum_{U\subseteq S,\ |U|=4}p_U b_{S-U}.
+$$
+In the partition expansion the first two sums count singletons
+minus pairs. The last sum charges only the partition into singletons.
+
+* For four sites the singleton partition has coefficient three.
+  Each partition into two pairs has coefficient $-2$. Cover it
+  with the two partitions obtained by splitting either pair into
+  singletons, each with coefficient one. No such partition is
+  used twice. Thus $L_S\ge3p_S$.
+* For five sites the singleton partition has coefficient zero.
+  The only deficits have block sizes $3+2$ or $2+2+1$, each of
+  coefficient $-1$. Split the pair in the first case, or average
+  the two possible pair splittings in the second. Each partition
+  of shape $3+1+1$ pays once and each of shape $2+1+1+1$ pays
+  three halves. Both have coefficient two. Hence $L_S\ge0$.
+
+An extra charge occurs only with four sites and a remaining
+terminal $w$. For the four-site term the increase is a quarter of
+the $z_w$ part of $p_S$. For a pair $U$, use
+$b_{S-U}\le2p_{S-U}$. Each choice of the factor supplying $z_w$
+belongs to three pairs. The total extra charge is therefore at
+most $(1+2\cdot3)/4=7/4$ times the $z_w$ part of $p_S$.
+The margin of three covers it. This proves (1) in all cases.
 
 ## Separating the copies
 
@@ -187,7 +311,7 @@ the proof.
 
 ## Limits and computation
 
-At degree four (2) would charge $b_N$ for the four-site term
+To see why (4) matters, at degree four (2) alone would charge $b_N$ for the four-site term
 in addition to the six pair charges. Take $H=K_{4,2}$ with variables
 $x,y$ on the two sites outside $N$. Then $r_S$ equals one on even
 sets and $a=(1+2x)(1+2y)$ on odd sets. Every pair has
@@ -225,7 +349,13 @@ conjugating by Z and extending by outside computational bits need
 only finitely many terminal signs and parities. This gives bounded
 matrices for prefix sums over the complete preparation, with
 nonnegative final weights despite signed intermediate tables.
-Thus drawing one preparation takes linear arithmetic time.
+For (4) one also needs the set of active sites and a count of
+their neighbours at $w$ capped at two. The assignments in $p_U$
+use a bounded alphabet. The total costs are fixed combinations
+of powers of two, and the strings indexed by $J$ use one factor
+of three for each omitted neighbour of $w$. The partition
+estimates use only bounded terminal sets. Thus the same linear
+arithmetic bound applies.
 
 ## Formalization
 
@@ -237,20 +367,22 @@ g++ -std=c++17 -O3 -Wall -Wextra -fsanitize=signed-integer-overflow \
   -fno-sanitize-recover=all squarefree_blocks.cpp -o /tmp/squarefree_blocks
 python3 -B squarefree_triples.py /tmp/squarefree_blocks
 python3 -B squarefree_twins_check.py
+python3 -B squarefree_five_check.py
 ```
 
 
 | Capped family after removing earlier rows | 8 right sites | 9 | 10 |
 |---|---:|---:|---:|
 | Distinct pairs and triples | 1,185 | 1,613 | 1,796 |
-| At most five types, some repeated | 1,070 | 615 | 174 |
+| Pairs and triples, at most five types, some repeated | 1,070 | 615 | 174 |
 | Triples only, more than five types, some repeated | 49 | 83 | 103 |
+| At most five types, at least one of size four or five | 4,837 | 2,592 | 632 |
 
 The entries count terminal permutation orbits sent to the verifier,
 after skipping low terminal degrees. The enumerator checks the
 number of labelled multisets before skipping. With $n$ available
 types, $s$ distinct and $k$ total, this number is
-$\binom ns\binom{s}{k-s}$. The verifier checks the resulting 6,688
+$\binom ns\binom{s}{k-s}$. The verifier checks the resulting 14,749
 certificates directly, including the local commutators and the
 reciprocal convolution. Caching each inverse column avoids
 revisiting every ordered partition of independent supports during
@@ -260,3 +392,7 @@ The [second test](squarefree_twins_check.py) uses direct reciprocal
 convolution to check the scalar payments in (1), the two transverse
 multipliers and 64,512 diagonal word coefficients. It covers one,
 three and five copies with or without another retained representative.
+The [five-terminal test](squarefree_five_check.py) independently
+checks 16,376 coefficients in the four- and five-neighbour estimates
+by direct squarefree division on graphs with up to two other right
+sites. The proof of (4) and its application are analytic.

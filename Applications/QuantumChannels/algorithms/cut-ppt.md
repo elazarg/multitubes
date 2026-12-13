@@ -96,7 +96,8 @@ fixed-cut assertion would have distinct nonzero neighbourhoods on each side, bin
 at least four and at least thirteen sites. With five on one side,
 [26 opposite sites suffice](#fixing-the-size-of-one-party-instead).
 For **full** separability the basis change above does not suffice.
-For neighbourhoods of size at most three, a
+For neighbourhoods of size at most three, or arbitrary right
+neighbourhoods on at most five left sites, a
 [separate argument](squarefree-twins.md) reduces the Pauli
 certificate problem to two representatives per class.
 
