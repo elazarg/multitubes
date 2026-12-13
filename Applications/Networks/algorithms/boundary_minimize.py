@@ -32,7 +32,7 @@ from math import prod
 from pathlib import Path
 
 from boundary_network import (
-    Edge, Network, State, bellman, canonical_piece, closure, configurations, equilibria, join,
+    Edge, Network, State, bellman, canonical_piece, closure, configurations, join,
 )
 
 
@@ -115,6 +115,25 @@ def _irreducibles(seeds: set[State], bottom: State) -> set[State]:
     return seeds - reducible
 
 
+def _strict_generators(sizes: State, table: Mapping[State, State]) -> set[State]:
+    """Generate the strict equilibria from the baseline and repeated responses.
+
+    Above the baseline, two thresholds with the same response belong to the same
+    strongly connected component. Every cyclic component of the strict presentation
+    above the baseline contains at least two such thresholds.
+    """
+    baseline = table[(0,) * len(sizes)]
+    seen = set()
+    generators = {baseline}
+    for p, size in enumerate(sizes):
+        for level in range(baseline[p] + 1, size):
+            response = table[_single_port(len(sizes), p, level)]
+            if response in seen:
+                generators.add(response)
+            seen.add(response)
+    return generators
+
+
 def _alternating_paths(successors: list[list[int]], left: list[int], right: list[int],
                        roots: Iterable[int]) -> tuple[list[int], set[int], int]:
     """Search from exposed left vertices, stopping if an exposed right vertex is reached."""
@@ -190,14 +209,13 @@ def minimize_boundary(port_sizes: Sequence[int], closure: Mapping[State, Sequenc
         raise ValueError("the equilibria must be a collection of port tuples") from error
     if any(table[s] != s for s in seeds):
         raise ValueError("each equilibrium must be fixed by the closure")
-    core = canonical_piece(sizes, table)
-    missing = equilibria(core) - seeds
+    missing = _strict_generators(sizes, table) - seeds
     if missing:
         raise ValueError(f"the equilibria omit a strict canonical equilibrium: {min(missing)}")
     baseline = table[zero]
     irreducibles = _irreducibles(seeds, baseline)
 
-    return _present(core, table, irreducibles)
+    return _present(canonical_piece(sizes, table), table, irreducibles)
 
 
 def _present(core: Network, table: dict[State, State],

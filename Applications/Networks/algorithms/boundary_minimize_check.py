@@ -17,7 +17,9 @@ from random import Random
 from boundary_closure_check import random_network
 from boundary_network import Edge, Network, State, canonical_piece, configurations, equilibria
 from boundary_equilibria_check import piece_in_context
-from boundary_minimize import MinimumPresentation, minimize_boundary, minimize_network
+from boundary_minimize import (
+    MinimumPresentation, _strict_generators, minimize_boundary, minimize_network,
+)
 
 
 def below(x: State, y: State) -> bool:
@@ -65,6 +67,12 @@ def brute_width(generators: set[State]) -> int:
 def check_presentation(sizes: State, table: dict[State, State], seeds: set[State],
                        counts: Counter[str]) -> MinimumPresentation:
     """Check closure, unforced and raised equilibria, chain cover and lower certificate."""
+    strict = {table[(0,) * len(sizes)]}
+    for generator in _strict_generators(sizes, table):
+        strict |= {maximum(z, generator) for z in strict}
+    assert strict == equilibria(canonical_piece(sizes, table)), (sizes, table, strict)
+    counts["strict summaries"] += 1
+
     result = minimize_boundary(sizes, table, seeds)
     network, chains, antichain = result.network, result.chains, result.antichain
     assert minimize_network(network, len(sizes)) == result
@@ -122,6 +130,7 @@ def check_invalid() -> int:
     binary = {(0,): (0,), (1,): (1,)}
     boolean_pair = {x: x for x in configurations((2, 2))}
     coupled = {x: (max(x), max(x)) for x in boolean_pair}
+    single_jump = {(0,): (0,), (1,): (2,), (2,): (2,)}
     merge = {(x, y, z): (x, y, max(z, min(x, y)))
              for x, y, z in configurations((2, 2, 2))}
     invalid = (
@@ -134,8 +143,10 @@ def check_invalid() -> int:
         ((3,), {(0,): (2,), (1,): (1,), (2,): (2,)}, {(1,), (2,)}, "monotone"),
         ((2, 2, 2), merge, {(0, 0, 0)}, "decompose"),
         ((2,), binary, {(2,)}, "invalid equilibrium"),
+        ((2,), binary, set(), "strict canonical equilibrium"),
         ((2, 2), coupled, {(0, 0), (1, 0), (1, 1)}, "fixed"),
         ((2, 2), coupled, {(0, 0)}, "strict canonical equilibrium"),
+        ((3,), single_jump, {(0,)}, "strict canonical equilibrium"),
         ((2, 2), boolean_pair, {(0, 0), (0, 1), (1, 0)}, "join-closed"),
     )
     for sizes, closure, seeds, explanation in invalid:
@@ -272,6 +283,7 @@ def main() -> None:
           f"contexts, {invalid} invalid summaries, and the targeted cases.")
     print(f"Checked {counts['port inputs']:,} port inputs and {counts['brute widths']:,} "
           f"brute-force widths. Reduced the hidden vertex count on {reduced:,} random pieces.")
+    print(f"Compared {counts['strict summaries']:,} strict generating sets with enumeration.")
 
 
 if __name__ == "__main__":

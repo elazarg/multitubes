@@ -43,6 +43,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Feedback and multiplicity | Sharp bounds for subhomogeneous min-max networks, including infinite values | [Result 20](../RESULTS.md#result-20) |
 | Distributivity and diagnosis | A minimal conflict has at most one lower observation and at most one more observation than the cycle packing number | [Result 21](../RESULTS.md#result-21) |
 | Periodic trajectories | Threshold components after time expansion, with partial readings | [Result 22](../RESULTS.md#result-22) |
+| Counting extensions | Recovering counts under requests and feedback from deficit sets | [Result 26](../RESULTS.md#result-26) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

@@ -22,6 +22,7 @@ import Maths.Multitubes.Examples
 import Maths.Multitubes.MaxAffine.Farkas
 import Paper.Audit
 import Paper.Equilibria
+import Paper.Mobius
 
 /-!
 # Closed-walk criteria for equations and inequalities on graphs: the statements

@@ -10,7 +10,19 @@ Results built on this library that may interest readers outside it, each stated 
 For the concave increasing maps $f(y)=y(y+5)/(2y+1)$ and $g(y)=(y^2+4y+2)/(5(y+1))$, the composite $g\circ f^{\circ(k-1)}$ has a unique positive fixed point, of algebraic degree exactly $2^k$ (reduce modulo 5). Composites of $k$ maps $ay+b-c/(y+d)$ with generic coefficients behave the same. Classical results (Odoni, Morton) concern iterates of one map. So exact least solutions of networks of degree-2 concave maps can need exponential size. *Lean.* [Note](Applications/Networks/algorithms/piecewise-linear-networks.md)
 
 ### <a id="result-2"></a>2. Strongly polynomial least solutions for nonlinear single-input constraints
-The least solution of a max-network of nonnegative Möbius maps, possibly clamped, takes $O(n^3(n+m)^2)$ exact operations on numbers $p+q\sqrt r$ of $O(nL)$ bits, although the optima are irrational and the feasible sets not convex. The method, an exact threshold oracle by backward relaxation inside Megiddo's parametric search, works for all continuous subhomogeneous maps ($f(\lambda y)\ge\lambda f(y)$ for $\lambda\le1$). For affine maps this is the monotone TVPI case (Megiddo; Cohen–Megiddo; Hochbaum–Naor). Searching forwards instead, for the largest threshold of a closed walk at each vertex, with comparisons resolved in batches, takes $O(n^3(n+m)\log(n+m))$ operations and returns at each positive vertex a floor or a simple cycle and a simple path that attain the value; even the plain rule that jumps to the threshold of the best returning walk needs only polynomially many jumps in $n$ and $m$, clamps included. *Lean* for the oracle, for the seeds and the jump rule of the forward search and for the form $p+q\sqrt r$ of every finite value, with $O(nL)$ bits; *proof + check* for the operation count, the bit sizes inside the search and the batched comparisons. [Note](Applications/Networks/algorithms/strongly-polynomial-networks.md), [forward search](Applications/Networks/algorithms/lasso-selection.md)
+For a max-network of nonnegative Möbius maps with rational data and optional clamps,
+the least solution takes $O(n^3(n+m)\log(2+n+m))$ exact operations by batched
+backward relaxation. Each finite answer is a quadratic surd with $O(nL)$-bit data.
+The decision oracle works for continuous monotone subhomogeneous maps. Exact
+parametric search also requires access to the critical values of comparisons.
+A forward search with the same asymptotic bound additionally returns attaining
+paths and cycles. Even the rule that jumps to the threshold of a best returning
+walk takes polynomially many jumps, including on clamped networks.
+
+*Lean* for the decision theorem, numeric residual heights, the abstract parametric
+simulation and the forward search seeds and jump rule. *Proof + check* for the
+concrete algorithms, their operation counts and intermediate storage bounds.
+[Note](Applications/Networks/algorithms/strongly-polynomial-networks.md), [forward search](Applications/Networks/algorithms/lasso-selection.md)
 
 ### <a id="result-3"></a>3. Where exact strong polynomiality stops
 It extends to concave piecewise-linear maps, minima of Möbius maps, and minimizing vertices whose inputs within their component come from one source. A second source makes finiteness as hard as mean-payoff games: a one-player least solution preserves maxima of the floors, a two-input minimum does not. Outside the bit model, monomials $cy^p$ give values like $2^{2^L}$, and $\log(1+ky)$ or $1-e^{-ky}$ give transcendental fixed points (Hermite–Lindemann). *Lean* for the dividing fact and the reductions; *proof + check* for the complexity bounds; *proof* for transcendence. [Note](Applications/Networks/algorithms/piecewise-linear-networks.md)
@@ -181,3 +193,16 @@ networks. Exact summaries can take exponentially many bits in the number of port
 bound and the Boolean encoding bound. *Proof + check* for matching the bounds by
 Dilworth's theorem, minimization and the bounded chain reduction.
 [Proof and solver](Applications/Networks/algorithms/boundary-equilibria.md)
+
+### <a id="result-26"></a>26. Counting hidden extensions of an equilibrium
+
+At a fixed display, count extensions by the subset of ports that need outside
+support. These counts and the numbers of extensions at all requests determine
+one another by subset sums. Even equal unforced counts and equal least responses
+can conceal different counts in feedback. Exact counting is #P-complete already
+for one forced Boolean port. The hardness follows from known Boolean counting
+results.
+
+*Lean* for the subset formula and its converse on finite candidate sets.
+*Proof + check* for the cyclic-component description and counting reduction.
+[Note and checks](Applications/Networks/algorithms/boundary-multiplicity.md)

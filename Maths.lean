@@ -55,6 +55,7 @@ public import Maths.Recursion.MobiusConjugation
 public import Maths.Recursion.OneSidedGerm
 public import Maths.Recursion.GermComposition
 public import Maths.Recursion.StrategyIteration
+public import Maths.Recursion.ParametricSearch
 public import Maths.Recursion.ConcaveWindow
 public import Maths.Recursion.NonexpansiveCrossing
 public import Maths.Recursion.Subhomogeneous
@@ -159,6 +160,7 @@ public import Maths.Multitubes.BoundaryRealization
 public import Maths.Multitubes.BoundaryInformation
 public import Maths.Multitubes.RaisedEquilibria
 public import Maths.Multitubes.BoundaryEquilibria
+public import Maths.Multitubes.BoundaryMultiplicity
 public import Maths.Multitubes.EquilibriumInformation
 public import Maths.Multitubes.ForcedEquilibria
 public import Maths.Multitubes.PortGenerators
@@ -238,6 +240,7 @@ public import Maths.Networks.ConcaveSelection
 public import Maths.Networks.SubhomogeneousNetwork
 public import Maths.Networks.ClampedMobius
 public import Maths.Networks.ClampedMobiusHeight
+public import Maths.Networks.ClampedMobiusResidual
 public import Maths.Networks.ClampedWalk
 public import Maths.Networks.MinMaxMobiusHeight
 public import Maths.Networks.MinSubhomogeneousNetwork

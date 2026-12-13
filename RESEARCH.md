@@ -17,6 +17,18 @@ matters whenever an existence theorem is used to make a complexity claim.
 | What must a replaceable component remember? | Weighted port distances can be recovered by a two-record experiment | [Result 23](RESULTS.md#result-23) |
 | How many hidden vertices preserve every visible equilibrium? | The width of the hidden generators is both necessary and sufficient on finite chains | [Result 25](RESULTS.md#result-25) |
 | When do separate port tests suffice? | Finite sets of ports on complete chains admit a graph on the ports alone. A hidden product lattice permits every closure | [Result 24](RESULTS.md#result-24) |
+| How many internal extensions give the same display? | Subset sums of a deficit histogram determine all counts under feedback | [Result 26](RESULTS.md#result-26) |
+
+## Manuscripts
+
+The separate Overleaf checkout contains three standalone sources. Only source files
+belong there. Compile with an output directory outside the checkout.
+
+| Manuscript | Source | Verification and next question |
+| --- | --- | --- |
+| [Closed-walk criteria](https://arxiv.org/abs/2612.11522) | `main.tex` | [Companion](Paper.lean). The revised text distinguishes earlier tight-path proofs from the all-solutions theorem. Check the revision against the posted preprint before replacing it. |
+| How many hidden vertices does a max-network need? | `equilibria/equilibria.tex` | [Companion](Paper/Equilibria.lean). The duplicate-column test and optimization arguments remain written proofs. What happens to the minimum when multiplicities must be preserved? |
+| Exact least solutions of max-networks with fractional linear edges | `mobius/mobius.tex` | [Companion](Paper/Mobius.lean). The comparison-program theorem counts queries and the numeric theorem bounds intermediate heights. Formalize the compilation of the concrete relaxation into that program and the weighted schedule. |
 
 ## Publication plan
 
@@ -27,14 +39,11 @@ matters whenever an existence theorem is used to make a complexity claim.
    be indispensable. The [threshold solver](Applications/Networks/algorithms/finite-observations.md)
    supplies a constructive finite-chain case. For the dynamics extension, separate
    periods dividing a given integer from exact least periods and orbits up to rotation.
-2. **Exact nonlinear optimization.** The highest priority for verification is the
-   [one-player search](Applications/Networks/algorithms/strongly-polynomial-networks.md).
-   First specify the symbolic comparisons and prove that every branch agrees with the
-   decision oracle on its surviving parameter interval. Then count oracle calls, and
-   bound the heights of intermediate Möbius coefficients independently of the final
-   value bound. The [forward search](Applications/Networks/algorithms/lasso-selection.md)
-   needs its own comparison count. Use [exact interval analysis](RESULTS.md#result-8)
-   as the end-to-end test. Keep the oracle model and the rational bit model separate.
+2. **Exact nonlinear optimization.** Compare the
+   [backward schedules](Applications/Networks/algorithms/strongly-polynomial-networks.md)
+   and [forward certificate search](Applications/Networks/algorithms/lasso-selection.md)
+   on shared benchmarks. Use [exact interval analysis](RESULTS.md#result-8) as the
+   end-to-end test. Keep the oracle model and the rational bit model separate.
 3. **Policy iteration.** The [Howard lower bound](RESULTS.md#result-7) stands on its own.
    Report the update rule and initialization with each run length. For the nested
    two-player extension, the next formal target is a correspondence between outer
@@ -57,14 +66,12 @@ matters whenever an existence theorem is used to make a complexity claim.
   grow with the graph. Keep the oracle assumption separate from
   [conditional strong polynomiality](RESULTS.md#result-6).
 
-* [Equilibrium summaries](RESULTS.md#result-25) preserve the existence of
-  internal extensions. The solver minimizes hidden vertices using chains of
-  arbitrary finite sizes. A fixed bound of three or more levels above bottom
-  already gives an NP-complete problem. Next ask what extra information
-  determines the number of internal extensions at each visible equilibrium.
-  As a first check, two independent hidden identity loops feeding the same
-  Boolean port give three extensions of the active state, while a single
-  such loop gives one.
+* [Equilibrium summaries](RESULTS.md#result-25) preserve existence. The
+  [counting result](RESULTS.md#result-26) gives necessary and sufficient information
+  for preserving multiplicity. Characterize which deficit histograms can be realized
+  simultaneously at all displays. Start with one Boolean port and zero floors.
+  A fixed port tuple constrains the hidden cyclic components, so their counts across
+  different requests cannot be chosen independently.
 
 * Before making a priority claim, compare the exact statements and hypotheses with
   the sources in [the ledger](PRIOR_ART.md#candidate-new-results). Proof checking
