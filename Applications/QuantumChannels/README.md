@@ -73,3 +73,10 @@ and the [ring proof](algorithms/ring-dephasing.md).
 Two squares can also share an edge. The [domino proof](algorithms/domino-dephasing.md)
 establishes [Result 38](../../RESULTS.md#result-38). Joining these blocks to
 complex pair interactions uses [Result 40](../../RESULTS.md#result-40).
+
+[Result 41](../../RESULTS.md#result-41) covers any number of even rings
+sharing a common edge. The [proof](algorithms/fused-rings.md) gives both
+a product decomposition and a linear decision procedure.
+[Result 43](../../RESULTS.md#result-43) gives an exact
+[partial-transpose profile](algorithms/ppt-boundary.md) for an arbitrary
+set of terminals and constructs distinguishing experiments.

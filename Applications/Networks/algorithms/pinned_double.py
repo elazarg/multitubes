@@ -50,12 +50,12 @@ def _reverse_improving_path(outgoing: list[set[int]]) -> bool:
     return False
 
 
-def _optimal_orientation(
-    vertices: int, edges: Iterable[tuple[int, int]], n: int
+def _balanced_orientation(
+    vertices: int, edges: Iterable[tuple[int, int]], n: int, scale: int
 ) -> tuple[list[set[int]], int]:
     adjacency = _adjacency(vertices, edges)
-    if n < 2:
-        raise ValueError("Expected an edge count of at least two before doubling.")
+    if n < scale:
+        raise ValueError("Expected an edge count at least as large as the scale.")
     if sum(map(len, adjacency)) < 2 * vertices:
         raise ValueError("Expected a graph with a cycle.")
 
@@ -64,8 +64,11 @@ def _optimal_orientation(
     while _reverse_improving_path(outgoing):
         # The sum of squared outdegrees strictly decreases at every step.
         pass
-    low, high = n // 2, (n + 1) // 2
-    return outgoing, prod(low ** len(row) + high ** len(row) for row in outgoing)
+    low, remainder = divmod(n, scale)
+    return outgoing, prod(
+        (scale - remainder) * low ** len(row) + remainder * (low + 1) ** len(row)
+        for row in outgoing
+    )
 
 
 def minimum_doubled_top(vertices: int, edges: Iterable[tuple[int, int]], n: int) -> int:
@@ -74,7 +77,7 @@ def minimum_doubled_top(vertices: int, edges: Iterable[tuple[int, int]], n: int)
     The graph must be connected and contain a cycle. Require n >= 2.
     This calculation does not construct the network.
     """
-    _, minimum = _optimal_orientation(vertices, edges, n)
+    _, minimum = _balanced_orientation(vertices, edges, n, 2)
     return minimum
 
 
@@ -86,31 +89,39 @@ def realize_doubled(
     With d omitted, return the minimum witness. Return None when 2*d is too small.
     The witness uses explicit chain tables.
     """
+    return _realize_balanced(vertices, edges, n, 2, d)
+
+
+def _realize_balanced(
+    vertices: int, edges: Iterable[tuple[int, int]], n: int, scale: int, d: int | None
+) -> Network | None:
     if d is not None and d < 1:
-        raise ValueError("Expected a positive top count before doubling.")
-    outgoing, minimum = _optimal_orientation(vertices, edges, n)
-    slack = 0 if d is None else 2 * d - minimum
+        raise ValueError("Expected a positive top count before scaling.")
+    outgoing, minimum = _balanced_orientation(vertices, edges, n, scale)
+    slack = 0 if d is None else scale * d - minimum
     if slack < 0:
         return None
 
     graph = _Builder()
     for _ in range(vertices):
         graph.chain(2)
-    private = [graph.chain(2) for _ in range(vertices)]
+    private = [graph.chain(scale) for _ in range(vertices)]
     for port, bit in enumerate(private):
         graph.wire(bit, port)
 
-    low, high = n // 2, (n + 1) // 2
+    low, remainder = divmod(n, scale)
+    high = low + bool(remainder)
     for source, targets in enumerate(outgoing):
         for target in sorted(targets):
             chain = graph.chain(high)
             graph.wire(chain, source)
             graph.wire(chain, target)
-            graph.wire(chain, private[source], threshold=low)
+            if remainder:
+                graph.wire(chain, private[source], threshold=low, level=scale - remainder)
 
-    empty = graph.chain(2)
+    empty = graph.chain(scale)
     for port in range(vertices):
-        graph.wire(port, empty)
+        graph.wire(port, empty, level=scale - 1)
 
     if slack:
         extra = graph.chain(slack + 1)

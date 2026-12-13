@@ -138,6 +138,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Which ports belong together? | [Independent factors from graph structure or scalar experiments](RESULTS.md#result-32) |
 | Pinned counts at selected pairs | [Sharp change at the first cycle](RESULTS.md#result-33) |
 | Realizing doubled counts | [Optimal orientations on the observation graph](RESULTS.md#result-36) |
+| Tripled counts | [Three-state rounding and the obstruction at four](RESULTS.md#result-42) |
 | Exactness at arbitrary scale | [Divisibility and endpoint allocations](RESULTS.md#result-39) |
 | Inferring independence from samples | [Sharp cost of knowing the total](RESULTS.md#result-37) |
 | Preserving every visible equilibrium | [Minimum hidden vertices and an optimality certificate](RESULTS.md#result-25) |
@@ -183,6 +184,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Dephasing with cycles | [Even rings, cacti and a partial-transpose test on crossing graphs](RESULTS.md#result-35) |
 | Overlapping cycles | [Two squares sharing an edge](RESULTS.md#result-38) |
 | Composition at a shared vertex | [Multiplying coherence capacities and adding integer costs](RESULTS.md#result-40) |
+| Cycles through one edge | [An exact separability criterion for any number of even rings](RESULTS.md#result-41) |
+| Larger boundaries | [Recoverable subset profiles for dephasing and integer demands](RESULTS.md#result-43) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

@@ -58,6 +58,9 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Overlapping cycles | Full separability for two controlled-Z squares sharing an edge | [Result 38](../RESULTS.md#result-38) |
 | Exact pinned counts | Matching decides attainment of the product bound at any scale | [Result 39](../RESULTS.md#result-39) |
 | Composition at one vertex | Shared tree algorithm for integer factors and dephasing with mixed blocks | [Result 40](../RESULTS.md#result-40) |
+| Rings sharing an edge | Full separability by a linear scan of the page interiors | [Result 41](../RESULTS.md#result-41) |
+| Tripled pinned counts | Three-state rounding and optimal orientations | [Result 42](../RESULTS.md#result-42) |
+| Terminal subsets | Recoverable summaries for partial transpose and integer allocations | [Result 43](../RESULTS.md#result-43) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

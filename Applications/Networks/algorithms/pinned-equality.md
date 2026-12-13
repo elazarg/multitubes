@@ -163,7 +163,8 @@ a directly checkable violation. `equality_by_blocks` gives an alternative
 [local test at articulation vertices](separator-budget.md).
 
 For common $n$, [the scale solver](pinned_graph.py) first uses
-[Result 33](pinned-cycles.md) and the [exact doubling test](pinned-doubling.md).
+[Result 33](pinned-cycles.md) and the exact tests for
+[doubling](pinned-doubling.md) and [tripling](pinned-tripling.md).
 At a candidate $t$ with desired top $td\ge L$, a successful allocation
 certifies feasibility including surplus. Failure rules out $t$ if
 $td=L$. With slack, failure alone does not decide feasibility. In

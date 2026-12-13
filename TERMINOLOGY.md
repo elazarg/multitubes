@@ -17,6 +17,8 @@ file maps them to the canonical term and the module that develops it.
 | join tree | A tree on the hyperedges in which the hyperedges containing any particular vertex form a connected subtree whenever nonempty (the running intersection condition). | |
 | block incidence forest | The undirected forest joining each block to its constituent vertices. | |
 | domino graph | Two squares sharing exactly one edge, with six vertices and seven edges. | |
+| page | An even cycle formed by the shared edge and one path with its own internal vertices. | |
+| terminal profile | For a fixed terminal graph, the ratios of signed interior sums and forced zeros for partial transpose, or the least joint payments in an edge assignment, indexed by terminal subsets. | |
 | coherence capacity | The largest retained coherence at one qubit consistent with a positive partial transpose at a specified cut, with the other coherences fixed. Undefined if even zero fails. | |
 | directed hyperedge | A map from a tuple of input values to one target value. Each input position specifies its source vertex. | |
 | derivation tree | A leaf carrying a vertex value, or a directed hyperedge applied to one subtree per input position. | |

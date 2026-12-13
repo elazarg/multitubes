@@ -137,6 +137,10 @@ of those edges can fail even though the square itself is fully
 separable, as at [uniform coherence one fifth](../../QuantumChannels/algorithms/ring-dephasing.md).
 The correct quantum block there is the whole square.
 
+For more than one shared vertex the [token allocation profile](token-boundary.md)
+and [partial-transpose profile](../../QuantumChannels/algorithms/ppt-boundary.md)
+use all nonempty subsets. Both can be recovered from boundary behavior.
+
 ## Formalization
 
 These arguments are written proofs by Codex without Lean verification.

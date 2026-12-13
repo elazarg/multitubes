@@ -399,3 +399,44 @@ The same tree algorithm handles local factor allocations in
 
 *Proof* for general composition. *Proof + check* for the block algorithms, with numerical tests for complex interactions.
 [Proof and algorithms](Applications/Networks/algorithms/separator-budget.md)
+
+### <a id="result-41"></a>41. Full separability on rings sharing one edge
+
+Take any number of even cycles of arbitrary lengths sharing one
+edge and otherwise disjoint. For the controlled-Z graph state with
+independent site-dependent Z dephasing, positivity under partial
+transpose on one color is equivalent to full separability.
+Three products of path ratios decide the question in linear
+arithmetic time, with separate rules at singularities. Lengthening
+any page lowers the uniform coherence threshold for full separability.
+With $r$ pages the threshold is asymptotic to $\log(r)/(2r)$,
+uniformly in their lengths.
+
+*Proof + check* for the decomposition and exact decision rule.
+[Proof and algorithms](Applications/QuantumChannels/algorithms/fused-rings.md)
+
+### <a id="result-42"></a>42. Exactly when tripling suffices
+
+In [Result 33](#result-33) on a graph containing a cycle, tripling
+has an exact orientation formula. Split $n\ge3$ into three positive
+integers as evenly as possible. A vertex of outdegree $h$ costs the
+sum of their $h$th powers. The smallest tripled full count is the
+minimum product of the vertex costs. This extends the doubling rule.
+The analogous prescription at scale four can be strictly suboptimal.
+
+*Proof + check* for the rounding theorem, minimum and construction.
+[Proof and solver](Applications/Networks/algorithms/pinned-tripling.md)
+
+### <a id="result-43"></a>43. What a boundary must remember
+
+For $k$ shared vertices, both edge demand allocation and the
+partial-transpose test on bipartite controlled-Z graphs have exact
+summaries indexed by nonempty terminal subsets. They add for demands
+and multiply for dephasing, with separate failure and forced-zero
+cases. Boundary experiments determine the summaries. In both models
+one fixed graph can realize $M^{2^k-1}$ distinct response regions
+using $M$ choices per internal parameter.
+
+*Proof + check* for composition, recovery and algorithms. *Proof* for worst-case size.
+[Quantum profiles](Applications/QuantumChannels/algorithms/ppt-boundary.md) ·
+[Integer budgets](Applications/Networks/algorithms/token-boundary.md)

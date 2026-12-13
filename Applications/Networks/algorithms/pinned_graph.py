@@ -7,6 +7,7 @@ from typing import Literal
 from boundary_network import Network
 from pinned_double import _adjacency, minimum_doubled_top, realize_doubled
 from pinned_equality import EqualityObstruction, find_allocations, realize_equality
+from pinned_triple import minimum_tripled_top, realize_tripled
 from two_port_pinned import _Builder
 
 
@@ -49,13 +50,15 @@ def scale_lower_bound(
     adjacency = _adjacency(vertices, edges)
     edge_count = sum(map(len, adjacency)) // 2
     bound = _bound(vertices, edge_count, n, d)
+    pairs = tuple((i, j) for i, row in enumerate(adjacency) for j in row if i < j)
     if bound == 2 and edge_count > vertices and n % 2:
-        pairs = ((i, j) for i, row in enumerate(adjacency) for j in row if i < j)
         if 2 * d < minimum_doubled_top(vertices, pairs, n):
-            return 3
+            bound = 3
+    if bound == 3 and edge_count > vertices and n % 3:
+        if 3 * d < minimum_tripled_top(vertices, pairs, n):
+            bound = 4
     if (bound is not None and bound >= 3 and n % bound
             and bound ** (edge_count - vertices + 1) * d == n ** edge_count):
-        pairs = ((i, j) for i, row in enumerate(adjacency) for j in row if i < j)
         if isinstance(find_allocations(vertices, pairs, bound, n), EqualityObstruction):
             return bound + 1
     return bound
@@ -84,7 +87,7 @@ def _successors(adjacency: list[set[int]]) -> list[int]:
 def certify_minimum(
     vertices: int, edges: Iterable[tuple[int, int]], n: int, d: int
 ) -> GraphResult:
-    """Certify the minimum for trees, one cycle, scale two and attainable product bounds.
+    """Certify the minimum for trees, one cycle, scales two and three, and product bounds.
 
     Other feasible cases return the lower bound with inconclusive status. The witnesses
     use explicit chain tables and prescribe only the listed types of displays.
@@ -95,16 +98,20 @@ def certify_minimum(
     if scale is None:
         return GraphResult("infeasible")
     rank = edge_count - vertices + 1
+    pairs = tuple((i, j) for i, row in enumerate(adjacency) for j in row if i < j)
     if rank > 1 and scale == 2 and n % 2:
-        pairs = ((i, j) for i, row in enumerate(adjacency) for j in row if i < j)
         doubled = realize_doubled(vertices, pairs, n, d)
         if doubled is not None:
             return GraphResult("certified", 2, doubled)
         scale = 3
+    if rank > 1 and scale == 3 and n % 3:
+        tripled = realize_tripled(vertices, pairs, n, d)
+        if tripled is not None:
+            return GraphResult("certified", 3, tripled)
+        scale = 4
     if rank > 1 and n % scale:
-        edges_by_port = tuple((i, j) for i, row in enumerate(adjacency) for j in row if i < j)
         while n % scale:
-            witness = realize_equality(vertices, edges_by_port, scale, n, scale * d)
+            witness = realize_equality(vertices, pairs, scale, n, scale * d)
             if witness is not None:
                 return GraphResult("certified", scale, witness)
             if scale ** rank * d > n ** edge_count:

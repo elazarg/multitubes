@@ -42,10 +42,16 @@ def check_certificates() -> None:
     assert scale_lower_bound(4, clique, 3, 92) == 3
     _replay(4, clique, 3, 92, 3)
     _replay(4, clique, 3, 113, 2)
+    # At n=5 doubling fails and the genuine scale-three rounding gives a witness.
     assert scale_lower_bound(4, clique, 5, 2000) == 3
-    inconclusive = certify_minimum(4, clique, 5, 2000)
-    assert inconclusive.status == "inconclusive"
-    assert inconclusive.lower_bound == 3 and inconclusive.network is None
+    rounded = certify_minimum(4, clique, 5, 2000)
+    assert rounded.status == "certified" and rounded.lower_bound == 3
+    assert rounded.network is not None
+    # At n=4 the minimum tripled top is 576, which rules out d=191.
+    _replay(4, clique, 4, 192, 3)
+    assert scale_lower_bound(4, clique, 4, 191) == 4
+    after_triple = certify_minimum(4, clique, 4, 191)
+    assert after_triple.status == "certified" and after_triple.lower_bound == 4
     split = certify_minimum(4, clique, 6, 729)
     assert split.status == "certified" and split.lower_bound == 4 and split.network is not None
     dense = tuple(combinations(range(6), 2)) + tuple((0, i) for i in range(6, 11))
@@ -56,7 +62,7 @@ def check_certificates() -> None:
     impossible = certify_minimum(4, path, 2, 7)
     assert impossible.status == "infeasible"
     assert impossible.lower_bound is None and impossible.network is None
-    print("Replayed seven graph certificates against the original equations.")
+    print("Replayed eight graph certificates against the original equations.")
 
 
 def _connected_graphs(marks: int) -> list[tuple[tuple[tuple[int, int], ...], tuple[int, ...]]]:

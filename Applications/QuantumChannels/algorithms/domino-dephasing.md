@@ -139,10 +139,10 @@ states. The [even-ring argument](ring-dephasing.md) addresses the
 finite checks in [Appendix C](https://arxiv.org/pdf/1008.2316#page=12).
 The domino tests an overlap of cycles, including nonuniform noise.
 Neither argument treats arbitrary bipartite graphs or arbitrary
-correlated graph-basis probabilities. A useful next case is two
-even cycles of unrestricted lengths sharing an edge. Then a square
-need no longer touch every vertex and the forest argument for $R_S$
-breaks down.
+correlated graph-basis probabilities. For [arbitrarily many even rings sharing
+one edge](fused-rings.md), a cycle need no longer touch every vertex.
+A different argument bounds the corrections simultaneously using
+endpoint ratios on the intervening paths.
 
 ## Formalization
 
