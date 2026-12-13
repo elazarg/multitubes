@@ -511,12 +511,13 @@ Suppose each block of a bipartite controlled-Z graph has at most
 three independent cycles, has at most ten vertices, is complete
 bipartite or is built on up to three terminals. The last construction
 allows internally disjoint paths between pairs of terminals and any
-number of additional sites joined to all three. Also allow four vertices
-in one colour if the other colour has at most eight distinct neighbourhoods
-or every site in it has degree at most three. Independent site-dependent
+number of additional sites joined to all three. Also allow any block with
+at most four vertices in one colour. Independent site-dependent
 Z dephasing leaves a fully separable state exactly
 when the partial transpose on one color is positive. This includes the cube, the
-open three-by-three lattice and every subgraph of $K_{3,n}$.
+open three-by-three lattice and every subgraph of $K_{4,n}$.
+On an arbitrary graph, positivity of the partial transpose decides
+separability across any cut with at most four sites on one side.
 On any bipartite graph every passing input lies in a simplex of states
 positive under every partial transpose. On the listed graphs every
 point of this simplex is fully separable. Testing and drawing a
@@ -552,6 +553,9 @@ the density matrix. An explicit Hilbert–Schmidt radius applies throughout
 this class. On the uniform open three-by-three grid the bound is
 $10^{-260}$, too small for experimental use. The negative eigenvalue, when
 present, gives the exact local Hilbert–Schmidt distance to separability.
+The same test and distance apply to separability across a cut in an
+arbitrary graph if its crossing edges form such a connected graph on
+all sites.
 
 *Proof + check* with a product parametrization and rational grid bounds.
 [Proof and nearest state](Applications/QuantumChannels/algorithms/local-separability.md)

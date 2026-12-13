@@ -1,45 +1,36 @@
-# Four terminals and a finite test for repeated neighbourhoods
+# All subgraphs of $K_{4,n}$
 
-Take four vertices as one colour of a bipartite block. Record the **distinct**
-neighbourhoods in the other colour. Each is a subset of the four terminals of
-size at least two. Its multiplicity is arbitrary and the sites sharing a
-neighbourhood can have different noise levels.
+Take four qubits on the left. On the right put any number of qubits
+and connect each to any subset of the four. Allow independent phase
+flips with a different probability at every site.
 
-**Theorem.** The [squarefree operator](squarefree.md) has a nonnegative integer
-expansion in locally commuting Pauli columns whenever these neighbourhoods
-fit in a row of the [certificate](squarefree_four.txt) after relabelling the
-terminals. Each line beginning with `T` gives a row. The numbers are subset
-masks on terminal bits 1, 2, 4, 8. Subsets of rows are allowed. Each induced
-support has a certificate. Consequently the colour partial transpose
-decides full separability and the linear arithmetic sampler applies.
+**Theorem.** For this family, a positive partial transpose (PPT) on
+the left is equivalent to full separability. The [squarefree operator](squarefree.md)
+of every induced subgraph has a nonnegative integer expansion in locally
+commuting Pauli columns. This proves the colour test, gives a linear
+arithmetic sampler and extends to graphs assembled at cut vertices
+as in [Result 49](../../../RESULTS.md#result-49).
 
-This covers **any eight** distinct neighbourhoods. It also covers
-**all six pairs and all four triples together**. Thus a block with four
-vertices on one side and maximum degree three on the other always passes
-this structural test. A block outside these rows must have at least
-thirteen sites and a site adjacent to all four terminals.
+**Cut consequence.** In an arbitrary graph state with the same noise,
+PPT on any cut with at most four sites on one side is equivalent to
+separability across that cut. Remove the controlled-Z gates within
+each side. They commute with the noise and are local unitaries for
+the cut. The remaining graph is a subgraph of $K_{4,n}$, so the
+theorem gives a fully separable preparation. Restoring the gates
+preserves separability across the cut.
 
-Two eleven-site examples [require more than columns with a positive
-leading sign](#why-the-leading-sign-matters). The construction for
-those examples works with arbitrary repetitions.
+There are eleven possible neighbourhoods in a two-connected block,
+six pairs, four triples and the full set. A single rule handles all
+eleven simultaneously. The verifier takes no template data. Its finite
+calculation covers arbitrary multiplicities, including zero.
 
-| Number of types | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Covered by these rows | 11 | 55 | 165 | 330 | 462 | 462 | 330 | 165 | 10 | 1 | 0 |
-| Possible | 11 | 55 | 165 | 330 | 462 | 462 | 330 | 165 | 55 | 11 | 1 |
-
-The table gives a sufficient test for [Result 49](../../../RESULTS.md#result-49).
-The ten-class row covers all lists omitting mask 15. Eleven more rows,
-up to relabelling, cover all eight-element lists containing 15.
-Two redundant seven-class rows allow direct testing of the obstructions
-below. At size nine there are five remaining cases up to relabelling.
-Describe the two missing neighbourhoods. Two missing pairs can intersect
-or be disjoint. A missing pair can be contained in a missing triple or
-meet it once. Two missing triples give the last case.
-
-The
-[earlier five-neighbourhood calculation](https://github.com/elazarg/multitubes/blob/104567952bd67633347ce93a77b3eb5445bd67ed/Applications/QuantumChannels/algorithms/squarefree-four.md)
-gives the stronger single-basis property on its templates.
+Two facts make the proof work. A recurrence confines all possible
+negative coefficients to low degrees. A site adjacent to all four
+terminals looks like a site adjacent to a particular pair when only
+that pair is retained. We use this observation to [exchange two
+neighbourhoods](#exchanging-two-neighbourhoods) in a signed column.
+The extra freedom is essential. Two eleven-site examples [rule out
+every decomposition with positive leading signs](#why-the-leading-sign-matters).
 
 ## The reduction for any number of terminals
 
@@ -144,8 +135,9 @@ of the corrections below touches such a coordinate.
 
 Project each right neighbourhood onto the terminals in the support.
 Multiply over components. Isolates use ordinary columns. Right leaves
-follow their parent on every side. An inverse entry is zero if they
-disagree with their parent on marking, and otherwise they may be removed.
+follow their parent on every side. For the inverse, each leaf
+in the larger support must agree with its parent on marking. Once
+this is checked it may be removed.
 After removing leaves, two nontrivial components can only be two disjoint
 pairs of terminals with their respective common neighbours.
 
@@ -154,27 +146,23 @@ projected classes present and $o$ those of odd multiplicity. A set of
 classes is encoded by the sum of $2^D$ over its masks $D$. Each cut side
 $(x,y)$ selects terminals $x$ and entire classes $y$. The sign $h_T$ is
 $(-1)^{|a|+p}$ where $p$ counts even-degree classes in $o$.
-The [verifier](squarefree_four.cpp) function `choose` gives a default
-ordinary column or a split. It favours separating a whole even-degree
-class of even multiplicity. The certificate replaces this choice for
-specified four-terminal supports in its current row.
+The function `choose` in the [verifier](squarefree_four.cpp)
+returns either the ordinary column or one proper split. The inverse
+multipliers on the chosen side and its complement are $1$ and $h_T$.
+Encode terminals by bits 1, 2, 4, 8. Use the same rule on every induced
+support. There are no graph-specific exceptions.
 
-The template with all six pairs and all four triples needs **no listed
-exceptions**. There is one useful detail in its split rule. Suppose
-the even-degree classes present are exactly two disjoint pairs, one
-with odd multiplicity, the other with positive even multiplicity.
-Separate the entire even-multiplicity class from the rest. Its members
-have two crossing edges each, and each terminal has an even number of
-crossing edges. This works in the presence of any of the four triple
-classes. The same rule is used throughout this template, including on
-induced supports.
-
-* A line `t o x y` specifies a split with inverse multiplier one on
-  the indicated side and $h_T$ on its complement. Two zeros for the
-  side specify an ordinary column.
-* A line `t o x y c u v f` gives two generators besides the full support,
-  with inverse multipliers $c,f$. Their sum has multiplier $-h_Tcf$.
-  Complementing multiplies each by $h_T$.
+For example, on four active terminals let $E$ be the even-degree
+classes of positive even size and $P$ the even-degree classes of odd
+size. If $E$ is nonempty the usual choice is to separate the first
+class of $E$ from the rest. The rule first tries two alternatives.
+If $P$ consists of a single pair, try a terminal mask in $E$ meeting
+that pair, taking the pair class and the triples meeting the mask
+oddly on its side. Accept only a cut with even crossing degrees.
+If there are just three classes, two in $P$ and their symmetric
+difference in $E$ of size two, use that difference as the terminal
+mask and take all right sites. In particular the first alternative
+never treats the full neighbourhood as the odd pair.
 
 The verifier checks the character $\xi$ obtained by multiplying each proper
 nonempty multiplier by $-h_T$, with $\xi(0)=1$ and $\xi(T)=h_T$.
@@ -197,7 +185,7 @@ terminal projections have nonnegative coefficients, **every coefficient
 with any degree above two is already nonnegative**, regardless of what
 happens at lower degrees on the full terminal set. Only the low degrees
 need repairs. We check all neighbourhoods on up to three terminals by
-the original test, then use the following two corrections on four.
+the original test, then use three corrections on four.
 
 Use the basis $1,y,y^2/2$ for the low degrees. Transforming back to
 multiplicity $n$ gives respectively the indicator of zero, the indicator
@@ -218,8 +206,7 @@ $$
 
 These are signed locally commuting columns. The verifier does this
 separately at each low degree, in decreasing mask order, using a parent
-with the largest remaining coefficient. It charges the next construction
-first. This is also why the test only needs control of the low degrees
+with the largest remaining coefficient. It charges the stars and exchanges below first. This is also why the test only needs control of the low degrees
 on the full terminal set.
 
 **Overlapping stars.** Consider the three terminals of a triple class
@@ -298,15 +285,90 @@ of multiplicities. This takes the maximum **before** substituting the
 class sizes. In particular $q$ remains a fixed sum of products, which
 matters for the sampler.
 
-Compute every triple's correction from the original coordinates and
-add their charges before testing the residual. For example, with one
-site in each of the ten pair and triple classes the four triples all
-give $q=13$. The triples 7 and 11 both use pair 3, so the test must
-cover their combined cost on that pair. The verifier checks every
-residual, including degrees outside the credit and every shared row.
-Every charge involves all four terminals in the ambient graph. On a
-proper terminal projection use the original unmodified columns. The high coefficients stay
-unchanged because these charges are quadratic per class.
+With one site in each of the eleven classes the four triples all
+give $q=21$. Triples 7 and 11 both use pair 3, so the test must cover
+their combined cost on that pair.
+
+## Exchanging two neighbourhoods
+
+The remaining difficulty comes from sites adjacent to all four terminals.
+Keep just a pair of terminals $A$ of mask $a$. A universal site and a
+site of class $a$ now look identical. In the ambient graph their
+stabilizers differ, but the two common neighbours make the following
+exchange possible.
+
+Write $u=15$, and let $c=15-a$ be the complementary pair. Choose
+
+* an odd subset $H$ of the universal class and an odd subset $B$ of class $a$,
+* any subset $L$ of sites in the two triple classes meeting $A$ once,
+* an even subset $J$ of class $c$, possibly empty.
+
+Put $S=A\cup L\cup H$ and $X=A\cup L\cup B$. Use the signed column
+
+$$
+ W_{H,B,L,J}=P_J(I-K_S)(I+K_X).
+$$
+
+Here $P_J=\prod_{i\in J}(I+K_i)$. No site of $J$ touches $A$.
+The two other generators commute locally. On $A$ their neighbour
+parities coincide because both exchanged sets are odd. At sites of $L$
+they select the same terminal. At sites of $H$ or $B$ the other
+generator selects both neighbours in $A$. Their product is $K_{H\cup B}$.
+
+In either support the two terminals have an odd number of common
+neighbours and the sites of $L$ are leaves. The rule uses
+$P_S=I+K_S$ and $P_X=I+K_X$. The sites of $J$ are isolated on either
+support. Since all right sites alone form an independent set,
+
+$$
+ W_{H,B,L,J}=P_{X\cup J}-P_{S\cup J}
+  +\sum_{\varnothing\ne T\subseteq H\cup B}(-1)^{|T|+1}P_{T\cup J}.
+$$
+
+Indeed $I-K_{H\cup B}$ has zero constant term in the $P$
+basis because $|H\cup B|$ is even. The exchange repairs the coordinate
+at $S\cup J$ at a cost of one copy at $X\cup J$ and one at each odd
+$T$ with $J$ attached. Discard the credits for even $T$.
+
+**Aggregating the exchanges.** Fix the classes $\mathcal L$ represented
+in $L$ and the parity of the selected count in each. Fix also whether
+$J$ is empty or positive even. Use the same multiplicity per choice for
+all selections with these data and the same external counts. External
+classes are those outside $\{a,u\}\cup\mathcal L$. In class $c$ count
+only the sites outside $J$, which stays marked in every term.
+
+Use the vectors $p,e,c_r,f$ from the star calculation, with $c_r$
+denoting the constant one function on axis $r$. Put
+
+$$
+ C_L=\prod_{r\in\mathcal L}c_r,\qquad
+ D_L=\prod_{r\in\mathcal L}
+ \begin{cases}p_r&\text{odd selection},\\f_r&\text{positive even selection} .\end{cases}
+$$
+
+Per unit multiplicity the signed charges at a fixed coordinate are
+
+| Coordinate | Charge |
+|---|---|
+| $P_{S\cup J}$ | $-p_a c_u C_L$ |
+| $P_{X\cup J}$ | $p_u c_a C_L$ |
+| $P_{T\cup J}$, odd intersection with $H$ and even with $B$ | $e_u p_a D_L$ |
+| $P_{T\cup J}$, even intersection with $H$ and odd with $B$ | $p_u e_a D_L$ |
+
+For the first row only $B$ is free, and for the second only $H$ is
+free. In the third row the fixed part of $T$ in the universal class
+extends to $H$ by an even subset of the unmarked sites. Its part in
+class $a$ extends to $B$ by an odd subset. The fourth row reverses
+those parities. In both rows $L$ has disappeared, so all its choices
+must be counted, giving $D_L$.
+
+For each external low multi-index take the maximum of zero and the
+deficit at $P_{S\cup J}$ over all internal degrees. This defines the
+multiplicity in the low basis, exactly as for the stars. Any deficit
+outside the credit would fail the residual check. There are at most
+$6\cdot3^2\cdot2=108$ profiles of this kind. All charges are still
+quadratic per class. The verifier sums them with the star charges,
+then applies the terminal sign reversals and checks every residual.
 
 ## Why the leading sign matters
 
@@ -358,7 +420,9 @@ The original signed coordinates are fixed sums of products of powers
 by the three parity sums per class. The extra multiplicities and
 terminal sign changes are also finite sums of products of powers.
 To subtract the exact expansion of $R_{H,B}$, sum over $H,B,J$
-with $J\subseteq B$, using the two displayed identities. The parity,
+with $J\subseteq B$, using the two displayed identities. For the
+exchanges sum over $H,B,L,J$ and $T\subseteq H\cup B$ with the sign
+in the exchange identity, including the credits for even $T$. The parity,
 emptiness and subset conditions require only finitely many bits.
 For a fixed requested coordinate one checks equality to its support
 site by site. All these sums therefore admit the same prefix scan,
@@ -366,6 +430,116 @@ with the new column choices included separately. Only final prefix
 masses need be nonnegative. There are boundedly many choices of
 terminal bits. Sampling a product preparation still takes linear
 arithmetic time with exact biased coins.
+
+## Carrying repairs to more terminals
+
+The next case raises a difficulty even before the size of the table
+becomes an issue. For five terminals the recurrence can refer to
+a four-terminal coordinate **before** its repair. That coordinate
+can be negative. Here is a way to propagate the repairs that preserves
+the quadratic numerator. It works for any number of terminals.
+
+**Lemma.** Use consistent triangular columns on all terminal subsets,
+with the count dependence in the reduction above. On a terminal set
+$A$ suppose we have a sum of extra locally commuting columns with
+nonnegative integer multiplicities for every labelled set of right
+sites. For each fixed mark $S$ with $M\subseteq A$, let $D_{A,S}(y)$
+be their aggregate charge in the triangular basis, or a coefficientwise
+upper bound on it. The series counts unmarked right sites as in $C$.
+Suppose it has degree at most two in each variable. These columns can
+be extended to all terminal supersets so that subtracting the charges
+preserves the quadratic numerator property. Consequently it suffices
+to check the low residuals on every terminal set after all extensions.
+
+**Proof.** Write $P_B$ for the denominator restricted to terminal
+variables in $B$ in this paragraph. On a larger terminal set choose
+any subset of right sites for the original construction on $A$.
+Use its stabilizers in the ambient graph. On omitted sites they act
+only by $I,Z$, so local commutation persists. Weight each choice by
+the coefficient for the remaining terminals and right sites in
+
+$$
+ H_B(z,y)=\frac{P_B(z,0)}{P_B(z,y)}
+ =\frac{\prod_{i\in B}(1-z_i)}{P_B(z,y)},\qquad B=F\setminus A .
+$$
+
+More precisely, take the squarefree monomial of the added terminals
+and the exponential coefficient of the omitted right sites after
+$y=e^x-1$. The logarithm of $H_B$ keeps exactly the terms of
+$-\log P_B$ involving a right variable. Thus $H_B$ is nonnegative
+coefficientwise. Its exponential coefficients are integers by the
+geometric expansion of the reciprocal and labelled convolution.
+
+Only choices retaining every mark can charge $S$. Consistency of the
+basis and labelled convolution therefore give the charge bound
+$z_{A\setminus M}D_{A,S}H_B$, or zero when $M\not\subseteq A$.
+Multiplying by $P_F$ kills every term of $P_F$ involving a terminal
+of $A\setminus M$ by squarefreeness. Hence
+
+$$
+ P_F z_{A\setminus M}D_{A,S}H_B
+ =z_{A\setminus M}D_{A,S}\prod_{i\in B}(1-z_i).
+$$
+
+This is still quadratic in each right variable. Sum over the
+original constructions on all $A$. The same recurrence now applies
+to the residual lower bound, including all repairs on its proper
+projections. This proves the lemma.
+
+For one added terminal $i$ the multiplier simplifies to
+
+$$
+ [z_i]H_{\{i\}}=\prod_{D\ni i}(1+y_D)^2-1 .
+$$
+
+Thus an omitted nonempty set of $r$ right sites gives $2^r$ copies
+if all of them touch $i$, and zero otherwise. Omitting no sites
+gives zero. In particular an isolated added terminal costs nothing.
+
+**Application to five terminals.** Start with neighbourhoods of size
+at least two. A consistent triangular rule exists. On at most four
+active terminals use the verified rule, preserving terminal order.
+On a larger connected remainder use an ordinary column if $h_T=-1$.
+Otherwise split off any even-degree class of positive even size if
+available. Failing that, reduce every class to one or two sites
+according to parity. This preserves connectivity and $h_T$. The
+[cycle-space argument](squarefree.md) gives a nontrivial even cut.
+The only doubled classes have odd degree, so their twins must be on
+the same side. Restore the deleted pairs on that side, preserving
+even crossing degrees. Fix all choices on the reduced data.
+
+Dropping one terminal can merge classes and create leaves.
+Merging uses the substitution above, preserving degree at most two
+in each original variable. The four-terminal repairs, including
+terminal signs, have quadratic charges. We explain why leaves preserve
+that property.
+
+Consider a class of leaves at terminal $i$, with $t=1+y$ for its
+unmarked sites. If a leaf is marked and $i$ is not, deletion of $i$
+is forced, so three terminals suffice. Otherwise the original
+coordinate is the leaf-free coordinate times $t$ if $i$ is marked
+and $t^2$ if it is unmarked. Indeed, in the first case no extra
+leaf can occur in the inverse. In the second, unmarked leaves can be
+stripped. Their three $L_j$ sum to $t^2$ when $i\in U$ and to one
+otherwise. Thus $z_i$ becomes $t^2z_i$ in both $N$ and $P$, giving
+the asserted factor.
+
+For each correcting column choose every subset $L$ of the leaves
+and adjoin $L$ to a stabilizer index just when it contains $i$.
+This is linear over the binary field. At $i$ it adds $|L|$ times
+the local flip bit to the phase bit, preserving local commutation.
+On the leaves there is only one local axis per site. The map sends
+each basis column to its prescribed extension since leaves follow
+their parent. For a marked parent exactly one choice gives the
+prescribed marked leaves. For an unmarked parent all choices give
+the same coordinate with no marked leaves. This reproduces the
+factors $t,t^2$ and never charges a forced deletion. Repeat for
+each leaf class.
+
+Thus the four-terminal construction supplies the required projection
+repairs for a five-terminal test. The five-terminal low residuals
+are **open**. There are $26$ possible classes of size at least two,
+giving $3^{26}$ low degrees even before the marks are chosen.
 
 ## Formalization
 
@@ -378,25 +552,34 @@ g++ -std=c++17 -O3 -Wall -Wextra squarefree_four.cpp -o /tmp/squarefree_four
 /tmp/squarefree_four --audit | python3 -B squarefree_four_check.py
 ```
 
-The test checks 424,494,343 scaled coefficients with 57,618 terminal
-sign reversals. Absolute partition weights sum to at most 150 over
-all $U,\pi$. A split keeps at most one proper side for a nonempty
-mark and an eight-side space at most three. The latter occurs only
-with all four terminals. Retaining all four removes at least one class.
-Thus $|g|\le3^s$ for $s$ classes, or one if only splits and ordinary
-columns occur. At the transform input the verifier checks the sharper
-bound 32 for up to eight axes and one for more. It bounds the absolute
-row sum for class $D$ by $(2|D|+1)(2|D|+2)$ and checks the product
-bound before using signed 64-bit arrays. It reserves a factor of three
-for evaluation or sign reversal. At most four triples charge a single
-coordinate, each by at most $3\cdot256\cdot1024$ after scaling, since
-the verifier checks $q_\alpha\le256$. It leaves room to double the
-combined charge as well.
+The four-terminal run checks 1,296,651,593 scaled coefficients and
+makes 131,584 terminal sign reversals. The three projection runs
+check another 5,199,453 coefficients without corrections.
 
-The [cross-check](squarefree_four_check.py) expands one graph per template,
-compares 65,536 coordinates with direct elimination and checks both dual
-certificates. It also verifies 16,384 coordinates on two graphs doubling
-both classes 3 and 7. It checks the actual signed groups and reciprocal
-convolution and enumerates coverage under all terminal permutations.
-Only the final cuts enter the proof. Finding them used a constraint
-solver guided by negative coefficients.
+The full calculation uses one ordinary column or one split on each
+connected support. At most one proper side retains a nonempty mark,
+so $|g|\le1$. For a class $D$ meeting the active terminals,
+$d\le 2|D|-1$ in the transform. For a class missing them, the
+adjusted $d$ is at most $2|D|$ and only the first column contributes.
+Thus all absolute row sums are at most $\max(4,2|D|(2|D|-1))$,
+where the linear row can reach four for a singleton. Absolute
+partition weights sum to at most 150 over all $U,\pi$. The verifier
+checks their product bound before using signed 64-bit arrays. It
+reserves a factor $3^5$ for the direct audit or doubling in a sign
+reversal. Each of the four stars and 108 exchange profiles charges
+a fixed coordinate by at most $3\cdot256\cdot2048$ in absolute value
+after scaling. The bound $q_\alpha\le256$ is checked directly.
+
+The [cross-check](squarefree_four_check.py) expands the actual signed
+groups and checks reciprocal convolution on eight graphs. It compares
+102,400 coordinates of the uncorrected table with direct elimination
+on seven of them. The eighth graph has a class of size three, allowing
+a marked even subset and an extra site in that class. It checks
+the resulting 8,192 coordinates directly, including exchanges with
+marked isolates. A separate test attaches two leaves to the eleven-site example
+containing class 15. It checks the predicted factors on all 8,192
+additional coordinates and verifies the resulting signed groups.
+The checker also verifies both separating functionals and recounts
+the low coefficients using binary row spans. A terminal is forced
+out exactly when its coordinate vector belongs to the span of the
+marked neighbourhoods restricted to the free terminals.

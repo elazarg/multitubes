@@ -8,19 +8,16 @@ We can remove the noise parameters from the certificate search altogether.
 At each vertex independently apply Z dephasing, retaining any fraction
 $t_i\in[0,1]$ of the coherence. If every block has at most **three independent
 cycles**, has at most **ten vertices**, is complete bipartite, has
-the [three-terminal construction](squarefree-bundles.md) or fits
-a [four-terminal template](squarefree-four.md), the state
+the [three-terminal construction](squarefree-bundles.md) or has
+[at most four sites in one colour](squarefree-four.md), the state
 is fully separable exactly when the partial transpose on one color
 is positive semidefinite (PPT). The three-terminal construction allows internally
 disjoint paths between pairs of up to three terminals, plus any
-number of additional common neighbours of all three. With four terminals
-forming one colour, we allow up to eight distinct neighbourhoods in the
-other colour or any collection of pairs and triples. The graph can be
-arbitrarily large.
+number of additional common neighbours of all three. The graph can be arbitrarily large.
 Here blocks are maximal two-connected subgraphs, bridges and isolated vertices.
 
 For example, this covers the three-by-three square lattice with open
-boundary, the cube, every subgraph of $K_{3,n}$ and any number of
+boundary, the cube, every subgraph of $K_{4,n}$ and any number of
 these joined at single vertices.
 The proof uses an exhaustive integer check on 1,159 two-connected graphs
 of orders four through ten. A [separate finite calculation](squarefree-rank3.md)
@@ -473,8 +470,8 @@ bits fixed. Use the two colour parities on a biclique. If more than
 three vertices have degree above two in a three-terminal block, one
 of any four of them is a hub. Try the neighbourhood of each candidate
 of degree three as the terminal set and check the remaining paths
-and hubs by a linear scan. For four terminals try both colours of size
-four and all 24 orders. Scan the other colour with terminal bits fixed.
+and hubs by a linear scan. For four terminals choose any order on the
+colour of size four. Scan the other colour with the terminal bits fixed.
 
 **One basis on the path families.** For the three rank-three
 cores, restore deleted sites as isolated marks. Each contributes

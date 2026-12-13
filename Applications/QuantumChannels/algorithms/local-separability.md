@@ -27,8 +27,7 @@ Allow any combination of the following blocks joined at single vertices.
 * [Up to three terminals](squarefree-bundles.md) with internally disjoint
   paths between pairs and any number of additional common neighbours
   of all three, including every subgraph of $K_{3,n}$.
-* [Four terminals](squarefree-four.md) forming one colour with at most seven
-  distinct neighbourhoods opposite them or any further pattern in the table.
+* [All subgraphs of $K_{4,n}$](squarefree-four.md), with arbitrary $n$.
 * Complete bipartite graphs of any order.
 
 **Theorem.** In an open neighborhood of $\rho_0$ in the trace-one
@@ -48,6 +47,19 @@ $$
                                                                \tag{1}
 $$
 The distance is to normalized states.
+
+**A cut in an arbitrary graph.** Suppose the graph of crossing edges
+is connected on all sites and satisfies the block hypothesis above.
+This includes any such cut with at most four sites on one side.
+At a positive-coherence singular PPT threshold for that cut, the same
+neighborhood test and (1) apply to **separability across the cut**.
+Indeed, remove the gates within each side by conjugating the entire
+perturbed state. This is an isometry for Hilbert–Schmidt distance
+and preserves the partial-transpose spectrum by unitary similarity.
+For the crossing graph the nearest PPT state is fully separable
+by the projection argument below. Restoring the gates makes it
+separable across the cut, attaining the PPT lower bound on the
+distance. Within a side the restored gates can create entanglement.
 
 This conclusion is local at a positive-coherence threshold. In
 particular, it makes no general equivalence claim for graph-diagonal

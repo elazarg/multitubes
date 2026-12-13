@@ -81,10 +81,13 @@ The [ring proof](ring-dephasing.md) handles arbitrary even lengths.
 [Parallel paths](theta-dephasing.md), [complete bipartite graphs](complete-bipartite.md),
 [blocks of cycle rank at most three](squarefree-rank3.md),
 [three terminals including all subgraphs of $K_{3,n}$](squarefree-bundles.md),
-[four terminals with any eight neighbourhoods or all pairs and triples](squarefree-four.md)
+[all subgraphs of $K_{4,n}$](squarefree-four.md)
 and [all bipartite blocks through ten vertices](squarefree.md) give
 further cases, including nonuniform noise. For question 2 these size
-and structure tests apply **after** the deletion. The
+and structure tests apply **after** the deletion. In particular, PPT
+decides separability across any cut with at most four qubits on one side,
+even in a nonbipartite graph. Gates restored within a side can entangle
+qubits on that side. The
 [local theorem](local-separability.md) extends the equivalence near
 certain boundary states to perturbations outside the thermal family.
 It gives no global test for an arbitrary bipartite graph.

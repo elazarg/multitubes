@@ -7,10 +7,8 @@
 #include <cassert>
 #include <cstdint>
 #include <cstdlib>
-#include <fstream>
 #include <iostream>
 #include <map>
-#include <sstream>
 #include <tuple>
 #include <vector>
 using namespace std;
@@ -22,7 +20,8 @@ vector<int> bits[SIZE];
 int joined[SIZE], parity[SIZE], leaves, even_degree;
 int weight(int mask) { return __builtin_popcount(mask); }
 int sign(int n) { return n % 2 ? -1 : 1; }
-int trit_power[11] = {1};
+constexpr int ALL = 65256; // bits at the six pairs, four triples and full neighbourhood
+int trit_power[12] = {1}, ternary[SIZE];
 
 // Descending, including the empty subset.
 #define SUBSET(i, s) for (int i = (s); i >= 0; i = i ? ((i - 1) & (s)) : -1)
@@ -42,8 +41,11 @@ void initialize() {
         joined[i] = k | joined[i & (i - 1)];
         parity[i] = k ^ parity[i & (i - 1)];
     }
-    for (int i = 1; i <= 10; i++)
+    for (int i = 1; i <= 11; i++)
         trit_power[i] = 3 * trit_power[i - 1];
+    for (int i = 0; i < SIZE; i++)
+        for (int r : bits[i & ALL])
+            ternary[i] += trit_power[weight(ALL & ((1 << r) - 1))];
     partitions[0].push_back({{}, 1});
     for (int i = 1; i < 16; i++) {
         if (weight(i) % 2 == 0)
@@ -79,16 +81,12 @@ bool feasible(int a, int t, int odd, Side side) {
     return !left;
 }
 
-// In the ten-class template separate an even pair class from the entire
-// remainder when the only other pair class is disjoint and has odd size.
-bool omit_disjoint_split;
-
 // a = active terminals, t = projected classes, odd = those of odd multiplicity.
 Side choose(int a, int t, int odd) {
     int e = t & even_degree & ~odd, p = odd & even_degree;
     if (a == 15 && e && weight(p) == 1) {
         for (int x : bits[e]) {
-            if (omit_disjoint_split && weight(e) == 1 && !(x & parity[p]))
+            if (parity[p] == 15 || !(x & parity[p]))
                 continue;
             int y = p;
             for (int r : bits[t & ~even_degree])
@@ -102,7 +100,7 @@ Side choose(int a, int t, int odd) {
         return {parity[p], t};
     if (e)
         return {a, t ^ (e & -e)};
-    if (a == 15 && weight(p) >= 4 && weight(p) <= 6) {
+    if (a == 15 && weight(p) >= 4) {
         int best = 0;
         SUBSET(b, p) {
             if (!parity[b] && weight(b) >= 3 && weight(b) <= 4 && weight(b) >= weight(best))
@@ -162,34 +160,22 @@ Rule split(int a, int t, int odd, Side s) {
 }
 
 const Rule &rule(int a, int t, int odd) {
+    // Each trit is absent, positive even or odd. Map entries have stable addresses.
+    static const Rule *cached[177147];
+    int index = ternary[t] + ternary[odd];
+    if (a == 15) {
+        assert(!(t & ~ALL) && !(odd & ~t));
+        if (cached[index])
+            return *cached[index];
+    }
     auto [it, added] = rules.try_emplace({a, t, odd});
+    if (a == 15)
+        cached[index] = &it->second;
     if (added) {
         it->second = split(a, t, odd, choose(a, t, odd));
         validate(a, t, odd, it->second);
     }
     return it->second;
-}
-
-void load_change(int types, const vector<int> &data) {
-    assert(data.size() == 4 || data.size() == 8);
-    int t = data[0], odd = data[1];
-    assert(!(t & ~types) && !(odd & ~t) && joined[t] == 15);
-    Rule sides;
-    if (data.size() == 4)
-        sides = split(15, t, odd, {data[2], data[3]});
-    else {
-        int h = sign(weight(odd & even_degree));
-        int x = data[2], y = data[3], f = data[4], u = data[5], v = data[6], g = data[7];
-        auto add = [&](int l, int r, int c) {
-            sides.push_back({l, r, c});
-            sides.push_back({15 ^ l, t ^ r, h * c});
-        };
-        add(x, y, f);
-        add(u, v, g);
-        add(x ^ u, y ^ v, -h * f * g);
-    }
-    validate(15, t, odd, sides);
-    assert(rules.emplace(Key{15, t, odd}, sides).second);
 }
 
 struct Profile {
@@ -243,32 +229,32 @@ int inverse(int m, Profile h, Profile j) {
 }
 
 struct Test {
-    int left, types, n, bound;
+    int left, types, n;
     vector<Integer> table, work, total;
     Test(int l, int t) : left(l), types(t) {
-        assert(weight(types) <= 10 && !(joined[types] & ~left));
+        assert(weight(types) <= 11 && !(joined[types] & ~left));
         n = trit_power[weight(types)];
         table.resize(n);
         work.resize(n);
         total.resize(n);
-        // Inversion itself has at most three branches per class on four terminals.
-        // Check a sharper bound at the input to the transforms. Reserve factors for
-        // doubling in a sign reversal or three evaluations in the doubled example.
-        bound = weight(types) > 8 ? 1 : 32;
-        Integer limit = 150 * bound * 3;
+        // Absolute partition weight <= 150. A touched class has d <= 2|r|-1,
+        // an isolate d <= 2|r| and only the first column. Allow up to five
+        // doubled classes in the audit, contributing at most 3^5 in total.
+        Integer limit = 150 * 243;
         for (int r : bits[types]) {
-            int d = 1 + 2 * weight(r);
-            int norm = d * (d + 1);
+            int d = 2 * weight(r);
+            int norm = max(4, d * (d - 1)); // the linear row can reach 4 for a singleton
             assert(r && limit <= INT64_MAX / norm);
             limit *= norm;
         }
-        // At most four stars charge a coordinate, each by at most 3 * 256 * 1024.
-        assert(limit <= INT64_MAX - 2 * 4 * 3 * 256 * 1024);
+        // Four stars and at most 108 exchanges, each charging a fixed coordinate
+        // by at most 3 * 256 * 2048. Include doubling in a terminal sign reversal.
+        assert(limit <= INT64_MAX - 2 * 112 * 3 * 256 * 2048);
     }
     void fill_table(int m, int a, Profile h, Profile j, int i = 0, int index = 0) {
         if (i == weight(types)) {
             table[index] = inverse(m, h, j);
-            assert(abs(table[index]) <= bound);
+            assert(abs(table[index]) <= 1);
             return;
         }
         int r = bits[types][i] & a;
@@ -312,6 +298,7 @@ struct Test {
                         d += w;
                         w = 0;
                     }
+                    assert(d <= 2 * weight(r) - (w != 0));
                     transform(i++, d, w);
                 }
                 int factor = p.factor * sign(weight(u));
@@ -347,9 +334,114 @@ struct Test {
         return v;
     }
 
+    // Evaluate the correction at the example counts. Omit internal axes and
+    // remove the marked isolates (two when present, since the count is <= 3).
+    int example_counts[16] = {};
+    int evaluate(int k, int internal, int isolates = 0) const {
+        int value = 1;
+        for (int r : bits[types]) {
+            int copies = example_counts[r];
+            if (isolates >> r & 1)
+                copies -= 2;
+            if (internal >> r & 1)
+                copies = 0;
+            if (copies < 0 || (k % 3 == 0) != (copies == 0) || k % 3 > copies)
+                return 0;
+            if (k % 3 == 2 && copies == 3)
+                value *= 3; // three nonempty even subsets
+            k /= 3;
+        }
+        return value;
+    }
+
+    void add(int m, int h, int o, int k, Integer units) {
+        if (!units)
+            return;
+        auto &row = costs[{m, h, o}];
+        if (row.empty())
+            row.resize(n);
+        row[k] += units * scale(k);
+    }
+
+    // Swap an odd set from the universal class for an odd set from pair a.
+    // L lists marked triple classes projecting to leaves, O those with odd marks.
+    // J is empty or names a class of marked isolates of positive even size.
+    void exchange(int a, int L, int O, int J, bool audit) {
+        constexpr int H = 1 << 15;
+        int A = 1 << a, h = H | L | J, o = H | O;
+        calculate(a, {h, o}, allowed(a, h));
+        if (*min_element(total.begin(), total.end()) >= 0)
+            return;
+        check_scale();
+        vector<Integer> q(n);
+        int sa = step(a), sh = step(15);
+        auto external = [&](int k) {
+            int index = k - k / sa % 3 * sa - k / sh % 3 * sh;
+            for (int r : bits[L])
+                index -= k / step(r) % 3 * step(r);
+            return index;
+        };
+        for (int k = 0; k < n; k++) {
+            if (total[k] >= 0)
+                continue;
+            int index = external(k);
+            q[index] = max(q[index], -total[k] / scale(k));
+        }
+        Integer copies = 0;
+        for (int k = 0; k < n; k++) {
+            int index = external(k);
+            Integer v = q[index];
+            if (!v)
+                continue;
+            assert(v <= 256);
+            if (audit && k == index)
+                copies += v * evaluate(k, H | A | L, J);
+            int i = k / sa % 3, j = k / sh % 3;
+            bool retain = true, sum = true;
+            for (int r : bits[L]) {
+                int d = k / step(r) % 3;
+                retain &= d != 2;
+                sum &= (O >> r & 1) ? d != 0 : d == 2;
+            }
+            if (retain) {
+                if (i && j != 2)
+                    add(a, h, o, k, -v);
+                if (j && i != 2)
+                    add(a, J | L | A, O | A, k, v);
+            }
+            // An odd subset of the two exchanged sets meets just one oddly.
+            if (sum) {
+                if (i)
+                    for (int extra : {0, A})
+                        add(0, J | H | extra, H, k, v);
+                if (j)
+                    for (int extra : {0, H})
+                        add(0, J | A | extra, A, k, v);
+            }
+        }
+        if (copies)
+            cout << "E " << a << " " << L << " " << O << " " << J << " " << copies << endl;
+    }
+
+    void exchanges(bool audit) {
+        if (!(types >> 15))
+            return;
+        for (int a : bits[types]) {
+            if (weight(a) != 2)
+                continue;
+            int leaves = 0;
+            for (int r : bits[types])
+                if (weight(r) == 3 && (r | a) == 15)
+                    leaves |= 1 << r;
+            SUBSET(J, types & (1 << (15 ^ a))) SUBSET(L, leaves) SUBSET(O, L)
+                exchange(a, L, O, J, audit);
+        }
+    }
+
     // Use the largest deficit in the four degrees covered by p_a c_r, for either
     // parity of the marked star. The multiplicity q uses only the other axes.
     void prepare(bool audit) {
+        exchanges(audit);
         for (int r : bits[types]) {
             if (weight(r) != 3)
                 continue;
@@ -367,7 +459,7 @@ struct Test {
             assert(types >> a & 1);
             int A = 1 << a, b = a & -a, c = a ^ b, d = r ^ a;
             int sa = step(a), sr = step(r);
-            int singleton = (n - 1) / 2 - sa - sr;
+            Integer copies = 0;
             for (int k = 0; k < n; k++) {
                 int i = k / sa % 3, j = k / sr % 3;
                 int base = k - i * sa - j * sr;
@@ -376,30 +468,27 @@ struct Test {
                     for (int v : {0, 1})
                         q = max(q, deficit[base + u * sa + v * sr]);
                 assert(q <= 256);
-                if (audit && k == singleton)
-                    cout << "S " << r << " " << a << " " << q << endl;
+                if (audit && k == base)
+                    copies += q * evaluate(k, A | H);
                 if (!q)
                     continue;
 
                 // Sum the charges from all triples before testing any residual.
-                auto add = [&](int m, int h, int o, int value) {
-                    if (!value)
-                        return;
-                    auto &row = costs[{m, h, o}];
-                    if (row.empty())
-                        row.resize(n);
-                    row[k] += q * scale(k) * value;
+                auto charge_star = [&](int m, int h, int o, int value) {
+                    add(m, h, o, k, q * value);
                 };
                 for (int o : {0, H}) {
-                    add(r, H, o, -(i != 0 && j != 2));
+                    charge_star(r, H, o, -(i != 0 && j != 2));
                     for (int h : {H, H | A})
-                        add(d, h, o, j != 2 && (!o || i));
+                        charge_star(d, h, o, j != 2 && (!o || i));
                 }
                 for (int m : {b, c})
-                    add(m, 0, 0, j == 2);
-                add(a, A, A, i != 2 && j);
-                add(0, A, A, (j != 0) + 2 * (i != 0 && j == 2));
+                    charge_star(m, 0, 0, j == 2);
+                charge_star(a, A, A, i != 2 && j);
+                charge_star(0, A, A, (j != 0) + 2 * (i != 0 && j == 2));
             }
+            if (copies)
+                cout << "S " << r << " " << a << " " << copies << endl;
         }
     }
     void charge(int m, int h, int o) {
@@ -492,23 +581,38 @@ struct Test {
 };
 
 // For the direct check, print all columns as projected cut rules, then the
-// scaled Newton sums evaluated on a concrete graph (one or two sites per class).
-void example(Test &test) {
-    vector<int> right = bits[test.types];
-    if (right.size() <= 6)
-        right.push_back(right.front());
+// scaled Newton sums evaluated on a concrete graph (at most two sites per class for the sums).
+void example(const vector<int> &right) {
+    int types = 0;
+    for (int r : right)
+        types |= 1 << r;
+    Test test(15, types);
+    assert(right.size() <= 11 && right.size() - weight(types) <= 5);
+    for (int r : right) {
+        test.example_counts[r]++;
+        assert(test.example_counts[r] <= 3);
+    }
     cout << "G";
     for (int r : right)
         cout << " " << r;
     cout << endl;
     for (auto &[key, sides] : rules) {
         auto [a, t, o] = key;
+        if (a == 15 && (t & ~types))
+            continue;
         cout << "R " << a << " " << t << " " << o;
         for (auto [x, y, c] : sides)
             cout << " " << x << " " << y << " " << c;
         cout << endl;
     }
     test.prepare(true);
+    // With three copies the uncorrected series has higher terms. Let the
+    // independent checker recover those coordinates by elimination instead.
+    for (int r : right)
+        if (test.example_counts[r] == 3) {
+            cout << "D" << endl;
+            return;
+        }
     cout << "C";
     for (int s = 0; s < (16 << right.size()); s++) {
         Profile h;
@@ -556,10 +660,11 @@ void audit_rules(int types) {
     }
 }
 
-void run(int types, bool audit) {
-    // The ten-class template uses only splits and ordinary columns.
-    omit_disjoint_split = weight(types) == 10;
-    for (int a = 1; a < 15; a++) {
+int main(int argc, char **argv) {
+    initialize();
+    bool audit = argc == 2 && string(argv[1]) == "--audit";
+    assert(argc == 1 || audit);
+    for (int a = 1; a <= 15; a++) {
         int projected = 0;
         SUBSET(r, a) {
             if (weight(r) >= 2)
@@ -567,47 +672,18 @@ void run(int types, bool audit) {
         }
         audit_rules(projected);
     }
-    audit_rules(types);
-    Test test(15, types);
-    if (audit)
-        example(test);
-    else
-        test.check();
-    rules.clear();
-}
-
-int main(int argc, char **argv) {
-    initialize();
-    bool audit = argc == 2 && string(argv[1]) == "--audit";
-    assert(argc == 1 || audit);
     if (!audit) {
         for (int l : {1, 3, 7})
             Test(l, (1 << (l + 1)) - 2).check();
-        rules.clear();
+        Test(15, ALL).check();
+        return 0;
     }
-    ifstream certificate("squarefree_four.txt");
-    assert(certificate);
-    int types = 0;
-    string line;
-    while (getline(certificate, line)) {
-        assert(!line.empty());
-        bool header = line[0] == 'T';
-        istringstream input(header ? line.substr(1) : line);
-        vector<int> data;
-        for (int i; input >> i;)
-            data.push_back(i);
-        assert(input.eof());
-        if (header) {
-            if (types)
-                run(types, audit);
-            types = 0;
-            for (int r : data) {
-                assert(r > 0 && r <= 15 && weight(r) >= 2);
-                types |= 1 << r;
-            }
-        } else
-            load_change(types, data);
+    example(bits[ALL]);
+    for (int last : {12, 15}) {
+        example({3, 5, 6, 7, 9, 11, last});
+        example({3, 3, 5, 6, 7, 7, 9, 11, last});
     }
-    assert(types);
-    run(types, audit);
+    example({5, 5, 6, 7, 7, 9, 10, 10, 13, 15, 15});
+    example({3, 5, 6, 7, 9, 10, 11, 12, 12, 15});
+    example({5, 5, 5, 7, 7, 10, 10, 15, 15});
 }
