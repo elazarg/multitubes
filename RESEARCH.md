@@ -48,7 +48,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 
 ## Manuscripts
 
-The separate Overleaf checkout tracks five standalone sources. Compile with an
+The separate Overleaf checkout tracks seven standalone sources. Compile with an
 output directory outside the checkout. Generated PDFs remain untracked.
 
 | Manuscript | Source | Verification and next question |
@@ -58,6 +58,52 @@ output directory outside the checkout. Generated PDFs remain untracked.
 | Exact least solutions of max-networks with fractional linear edges | `mobius/mobius.tex` | [Companion](Paper/Mobius.lean). The comparison-program theorem counts queries and the numeric theorem bounds intermediate heights. Formalize the compilation of the concrete relaxation into that program and the weighted schedule. |
 | Counting equilibria under feedback | `counting/counting.tex` | [Companion](Paper/Counting.lean). The connection matrix rank, network realization, completion theorem and limits of polynomial tests use written proofs. |
 | When does one partial transpose decide full separability? | `dephasing/dephasing.tex` | Short research note on [integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52). Written proofs and integer verification. |
+| [Full separability of thermal graph states beyond trees](#full-separability-of-thermal-graph-states-beyond-trees) | `thermal/thermal.tex` | [Integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52) |
+| [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thresholds/thresholds.tex` | [Hardness, upper bound and precision](RESULTS.md#result-53) |
+
+### Full separability of thermal graph states beyond trees
+
+**Elazar Gershuni · Manuscript · December 2026**
+
+When can one partial transpose decide full separability? For independent
+phase flips on bipartite graph states, the colour test suffices when
+each block is an even cycle, a complete bipartite graph, or has at most
+ten vertices. This proves cases of [Kay’s conjectures on thermal graph
+states](Applications/QuantumChannels/algorithms/kay-questions.md).
+The proof constructs a simplex of graph-diagonal states with positive
+partial transpose (PPT) across every cut. Its vertices have integer
+coefficients independent of the dephasing rates. At a connected threshold
+with positive coherences, the test remains exact under arbitrary small
+perturbations of the density matrix. This gives the nearest fully
+separable state and a quadratic response formula for coherent gate errors.
+
+* [Simplex, unbounded families and block verification](Applications/QuantumChannels/algorithms/squarefree.md)
+  and [uniform ring threshold](Applications/QuantumChannels/algorithms/ring-dephasing.md)
+* [Moving the kernel and projecting onto separable states](Applications/QuantumChannels/algorithms/local-separability.md)
+  and [controlled-phase perturbations](Applications/QuantumChannels/algorithms/phase-response.md)
+* [Exhaustive integer checker](Applications/QuantumChannels/algorithms/squarefree_check.py)
+  and [prescribed bases for cycles and bicliques](Applications/QuantumChannels/algorithms/squarefree_families_check.py)
+
+### The complexity of entanglement thresholds in thermal graph states
+
+**Elazar Gershuni · Manuscript · December 2026**
+
+For bipartite graph states under uniform dephasing, deciding colour
+PPT is PP-complete under polynomial-time Turing reductions. Deciding
+full separability and computing either threshold to high precision
+are #P-hard. The hard graphs have diameter three and degree at most
+three on one colour. At diameter two both decisions take linear
+arithmetic time. Adding leaves turns the first zero of a signed
+partition function into samples from which one can count independent
+sets. A direct decomposition establishes equality of the two thresholds
+on every queried graph, independently of the general conjectures.
+
+* [Decision upper bound, reduction and precision proof](Applications/QuantumChannels/algorithms/threshold-hardness.md)
+  and [the diameter-two case](Applications/QuantumChannels/algorithms/complete-bipartite.md)
+* [Exact checks for the three stages of the reduction](Applications/QuantumChannels/algorithms/threshold_hardness_check.py)
+
+Both manuscripts use written mathematical proofs. The small-block
+enumeration in the first is computer-assisted. Neither has a Lean companion.
 
 ## Publication plan
 

@@ -80,11 +80,12 @@ def solve(rows):
 
 def check_samples():
     """H is an edge. Use rounded powers and exact bisection of the threshold."""
-    n, q = 2, Rat(1, 256)
+    n, q = 2, Rat(1, 2**32)
     p = 100 * n**2
     j0 = p * (p.bit_length() + 2)
     d = 1024 * (j0 + 3 * n + 1)
     height = (q.denominator + 1)**n
+    grid_height = (p + 2 * n + 1)**n
     bits = (8 * n + 20) * d.bit_length() + 2 * height.bit_length()
     delta = Rat(1, 1 << bits)
 
@@ -118,8 +119,8 @@ def check_samples():
         for digit in range(1, bits + 1):
             k = 2 * k + int(passes(2 * k + 1, 1 << digit, j))
         z = k * delta
-        u = z * ((1 + z) / (1 - z))**j
-        u = (u // delta) * delta
+        scale = 1 << bits
+        u = (k * (scale + k)**j // (scale - k)**j) * delta
         equations.append([z, z**2, -u * z, -u * z**2, u - 1])
     solution = solve([[sum(row[i] * row[j] for row in equations)
                        + ((d * delta)**2 if i == j else 0) for j in range(5)]
@@ -128,6 +129,32 @@ def check_samples():
     estimate = (1 + a1 * q + a2 * q**2) / (1 + b1 * q + b2 * q**2)
     a, b = pair(q)
     assert estimate.limit_denominator(height) == a / b
+
+    # Use lower precision on a grid. Constrain V(x)=1 by one Lagrange multiplier.
+    grid_bits = (8 * n + 20) * d.bit_length() + 2 * grid_height.bit_length()
+    step = Rat(1, 1 << grid_bits)
+    assert step > delta
+    samples = []
+    for z, *_ in equations:
+        # Re-evaluate u at the coarser node, rounding down as before.
+        k = z // step
+        scale = 1 << grid_bits
+        j = j0 + len(samples)
+        z = k * step
+        u = (k * (scale + k)**j // (scale - k)**j) * step
+        samples.append([1, z, z**2, -u, -u * z, -u * z**2])
+    gram = [[sum(row[i] * row[j] for row in samples)
+             + ((d * step)**2 if i == j else 0) for j in range(6)] for i in range(6)]
+    grid = []
+    for i in range(2 * n + 1):
+        x = Rat(1, p + i)
+        constraint = [0, 0, 0, 1, x, x**2]
+        system = [row + [c, 0] for row, c in zip(gram, constraint, strict=True)]
+        fit = solve(system + [constraint + [0, 1]])
+        y = (fit[0] + x * fit[1] + x**2 * fit[2]).limit_denominator(grid_height)
+        grid.append([1, x, x**2, -y, -y * x, -y * x**2, 0])
+    fit = solve(grid + [[0, 0, 0, 1, q, q**2, 1]])
+    assert fit[0] + q * fit[1] + q**2 * fit[2] == a / b
 
 
 def check_counts(m, edges):

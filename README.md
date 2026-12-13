@@ -21,6 +21,10 @@ The repository has two layers.
   summarizes them in the library's vocabulary. [`RESULTS.md`](RESULTS.md) states them for readers
   who do not need the framework.
 
+Two [thermal graph state manuscripts](RESEARCH.md#full-separability-of-thermal-graph-states-beyond-trees)
+study when a single partial transpose certifies full separability and
+[how hard it is to compute the entanglement threshold](RESEARCH.md#the-complexity-of-entanglement-thresholds-in-thermal-graph-states).
+
 The Lean package is named `maths`, and its modules live under the `Maths` namespace.
 
 ## From weighted and gain graphs to transports and constraints

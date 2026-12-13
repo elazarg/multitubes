@@ -278,12 +278,37 @@ Only independent sets survive and the residue is their exact count
 at size $k$. All integers have polynomial bit length. Summing over $k$
 completes the reduction.
 
+## Reducing the requested accuracy
+
+On these queries $n=\Theta(m^2)$ and the graph sent to the oracle has
+$h=\Theta(n^2\log n)$ vertices. Only $O(n\log n)=O(\sqrt{h\log h})$
+bits of absolute precision per answer suffice, with no additional
+threshold samples.
+
+First recover the ratio at each of $2n+1$ arguments
+$x_i=1/(100n^2+i)$ for $0\le i\le2n$. In the approximate recovery
+above take $C=(100n^2+2n+1)^n$ and replace the two constant-term
+conditions by $V(x_i)=1$ for the solve at $x_i$. The reduced denominator
+is at most this new $C$. Compare with the feasible pair
+$(A/B(x_i),B/B(x_i))$. Since $B(x_i)>1/2$, the norm and residual
+bounds at most double. Thus $|W(x_i)|<1/(8C^2)$ by the same Lagrange
+estimate. Dividing by $B(x_i)$ suffices for exact rational reconstruction.
+
+Now fit polynomials $U_*,V_*$ of degree at most $n$ by exact linear
+equations $U_*(x_i)=(A(x_i)/B(x_i))V_*(x_i)$ and $V_*(q)=1$. Scaling
+the original pair gives a solution. Every solution satisfies
+$U_* B-V_* A=0$ identically since the degree is at most $2n$ and
+there are $2n+1$ distinct zeros. Thus $U_*(q)=A(q)/B(q)$ even in the
+presence of common factors. All solves cost polynomial time. The
+precision claim follows from $\log C=O(n\log n)$.
+
 ## Formalization
 
 Written proof by Codex, without Lean formalization or a claim of priority.
 [Exact checks](threshold_hardness_check.py) test three stages separately.
 They expand the separable decomposition at $t=\tau$ on 441 labelled
-cores, recover $A(q)/B(q)$ for one edge from five bisected thresholds,
+cores, recover $A(q)/B(q)$ for one edge at both precisions from five
+bisected thresholds,
 and decode independent-set counts from exact ratios for every labelled
 graph on two through four vertices (74 graphs). They do not run
 the full nested reduction on large inputs.
