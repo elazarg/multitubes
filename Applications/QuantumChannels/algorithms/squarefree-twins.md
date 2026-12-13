@@ -46,21 +46,24 @@ or more sites adjacent to precisely those terminals. The colour PPT
 test decides full separability in each of these cases, ignoring
 leaves and isolates.
 
+* The [total count after capping](squarefree-layers.md) is at most nine.
 * At most five types occur, with arbitrary multiplicities and sizes.
 * Up to ten distinct pairs and triples occur, each once.
 * Only triples occur and the sum of the multiplicities capped
   individually at two is at most ten.
 
 For instance, one may take every four-element neighbourhood,
-each as many times as desired. The second case includes the
+each as many times as desired. The distinct-pair-and-triple case includes the
 five edges of a pentagon and their five complements. The
 [ten-pair theorem](squarefree-pairs.md) already handles arbitrary
 multiplicities when all types are pairs.
 
 First cap the multiplicities. With at most seven remaining sites
 on the right we have at most twelve vertices. For eight through ten
-sites the [enumerator](squarefree_triples.py) takes all multisets
-in the three cases modulo the 120 permutations of the terminals.
+sites the [enumerator](squarefree_triples.py) takes the multisets
+in the last three cases modulo the 120 permutations of the terminals.
+The [layer calculation](squarefree-layers.md) adds the remaining
+cases with capped count eight and nine.
 If a terminal has degree below two, removing it leaves a four-terminal
 graph and gluing back its possible bridge suffices. The
 [integer verifier](squarefree_blocks.cpp) checks the rest. Deleting a

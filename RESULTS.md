@@ -526,7 +526,8 @@ allows internally disjoint paths between pairs of terminals and any
 number of additional sites joined to all three. Also allow any block with
 at most four vertices in one colour, or five with every opposite site
 of degree two. On five terminals one can also mix any five
-neighbourhoods with arbitrary multiplicities, take up to ten distinct
+neighbourhoods with arbitrary multiplicities, use any types with
+total count at most nine after capping each at two, take up to ten distinct
 pairs and triples once each, or take triples whose multiplicities
 sum to at most ten after capping each at two. Two representatives
 per neighbourhood suffice for Pauli product certificates on all
@@ -535,7 +536,7 @@ any repeated neighbourhood of size at most three. Thus the full
 five-terminal certificate problem reduces to one 57-site graph. Independent site-dependent
 Z dephasing leaves a fully separable state exactly
 when the partial transpose on one color is positive. This includes the cube, the
-open three-by-three lattice and every subgraph of $K_{4,n}$.
+open three-by-three lattice and every subgraph of $K_{4,n}$ or $K_{5,9}$.
 On an arbitrary graph, positivity of the partial transpose decides
 separability across any cut with at most four sites on one side,
 and across every cut on up to twelve qubits.
@@ -546,7 +547,7 @@ product preparation take linear arithmetic time with exact biased coins.
 
 *Proof + check* with integer proofs for 73,723 graphs, arbitrary subdivisions
 at cycle rank three and the constructions on three to five terminals,
-including 14,749 five-terminal representatives.
+including 395,371 distinct five-terminal representatives.
 Two eleven-site examples require going beyond columns with positive
 leading sign. The sampler has a written proof.
 [Reduction and sampling](Applications/QuantumChannels/algorithms/squarefree.md) ·
@@ -554,7 +555,8 @@ leading sign. The sampler has a written proof.
 [Three terminals](Applications/QuantumChannels/algorithms/squarefree-bundles.md) ·
 [Four terminals](Applications/QuantumChannels/algorithms/squarefree-four.md) ·
 [Five terminals with arbitrary pairs](Applications/QuantumChannels/algorithms/squarefree-pairs.md) ·
-[Repeated neighbourhoods and triples](Applications/QuantumChannels/algorithms/squarefree-twins.md)
+[Repeated neighbourhoods and triples](Applications/QuantumChannels/algorithms/squarefree-twins.md) ·
+[All types through nine capped sites](Applications/QuantumChannels/algorithms/squarefree-layers.md)
 
 ### <a id="result-50"></a>50. The precision cost of learning a boundary
 

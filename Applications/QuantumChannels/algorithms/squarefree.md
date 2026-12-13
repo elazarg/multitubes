@@ -19,7 +19,8 @@ number of additional common neighbours of all three. The graph can be arbitraril
 Here blocks are maximal two-connected subgraphs, bridges and isolated vertices.
 
 For example, this covers the three-by-three square lattice with open
-boundary, the cube, every subgraph of $K_{4,n}$ and any number of
+boundary, the cube, every subgraph of $K_{4,n}$ or
+[$K_{5,9}$](squarefree-layers.md) and any number of
 these joined at single vertices.
 The proof uses an exhaustive integer check on 73,723 two-connected graphs
 of orders four through twelve. A [separate finite calculation](squarefree-rank3.md)

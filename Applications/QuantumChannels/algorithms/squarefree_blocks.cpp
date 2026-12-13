@@ -173,24 +173,103 @@ bool repair(int target) {
     } while (extra);
     return false;
 }
+// Five left vertices. Each partition of a left subset contributes one
+// product over the right subset, by expanding the reciprocal in left sites.
+// Only the five by (n-5) case uses this path.
+bool layered = false, audit = false;
+struct Term {
+    int coefficient;
+    int factor[32];
+};
+vector<Term> terms[32];
+void make_terms(int mask, int free, vector<int> &blocks, int scale) {
+    if (!free) {
+        Term t;
+        t.coefficient = scale * sign(mask);
+        for (int r = 0; r < 32; ++r) {
+            t.factor[r] = 1;
+            for (int a : blocks)
+                t.factor[r] += 2 * __builtin_parity(a & r);
+        }
+        terms[mask].push_back(t);
+        return;
+    }
+    int first = free & -free;
+    SUB(x, free) if (x & first) {
+        blocks.push_back(x);
+        make_terms(mask, free ^ x, blocks, -scale * int(blocks.size()));
+        blocks.pop_back();
+    }
+}
+void partition_coefficients() {
+    assert(n >= 5 && n <= 15);
+    for (int i = 0; i < n; ++i)
+        assert(!(adj[i] & (i < 5 ? 31 : full ^ 31)));
+    static bool initialized = false;
+    if (!initialized) {
+        vector<int> blocks;
+        for (int a = 0; a < 32; ++a)
+            make_terms(a, a, blocks, 1);
+        initialized = true;
+    }
+    Z product[1 << (N-5)];
+    fill(b, b + full + 1, 0);
+    for (int a = 0; a < 32; ++a) {
+        for (const auto &t : terms[a]) {
+            b[a] += product[0] = t.coefficient;
+            for (int i = 5; i < n; ++i) {
+                Z k = t.factor[adj[i]];
+                int len = 1 << (i - 5);
+                for (int j = 0; j < len; ++j)
+                    b[a + 32*(len+j)] += product[len+j] = product[j] * k;
+            }
+        }
+    }
+}
+// Subset s keeps its basis, inverse column and group check if its
+// induced graph did not change. A changed edge outside s acts by at
+// most a local Z on a site where no column entry has an X component.
+bool validated[K];
+int previous[N], last_order;
+void layered_basis() {
+    partition_coefficients();
+    int changed[32] = {};
+    for (int a = 1; a < 32; ++a)
+        changed[a] = changed[a & (a-1)] | (adj[bit(a)] ^ previous[bit(a)]);
+    for (int s = 1; s <= full; ++s) {
+        int t = s & (s - 1);
+        odd[s] = odd[t] ^ adj[bit(s)];
+        h[s] = (odd[t] & s & -s) ? h[t] : -h[t];
+        if (n != last_order || (s & changed[s & 31])) {
+            basis(s);
+            inverse_column[s].clear();
+            validated[s] = false;
+        }
+    }
+    copy(adj, adj + n, previous);
+    last_order = n;
+}
 bool solve() {
     base[0] = {{0, 1}};
     h[0] = 1;
     b[0] = 1;
     added.clear();
     epoch = 0;
-    for (int s = 0; s <= full; s++)
-        inverse_column[s].clear();
     fill(begin(seen), end(seen), 0);
-    for (int s = 1; s <= full; s++) {
-        int t = s & (s - 1);
-        odd[s] = odd[t] ^ adj[bit(s)];
-        h[s] = (odd[t] & s & -s) ? h[t] : -h[t];
-        // The absolute sum is bounded by the ordered Bell number on 15 letters.
-        Z val = 0;
-        SUB(x, s) val -= h[x] * b[s ^ x];
-        b[s] = val;
-        basis(s);
+    if (layered) {
+        layered_basis();
+    } else {
+        for (int s = 1; s <= full; s++) {
+            inverse_column[s].clear();
+            int t = s & (s - 1);
+            odd[s] = odd[t] ^ adj[bit(s)];
+            h[s] = (odd[t] & s & -s) ? h[t] : -h[t];
+            // The absolute sum is bounded by the ordered Bell number on 15 letters.
+            Z val = 0;
+            SUB(x, s) val -= h[x] * b[s ^ x];
+            b[s] = val;
+            basis(s);
+        }
     }
     for (int s = 0; s <= full; s++)
         res[s] = b[full ^ s];
@@ -216,11 +295,11 @@ bool solve() {
 void check() {
     fill(sumval, sumval + full + 1, 0);
     int mark[K] = {}, tick = 0, sigma[K];
-    auto add = [&](Z q, const Column &c) {
+    auto add = [&](Z q, const Column &c, int support) {
         assert(q > 0 && q < (Z(1) << 48));
         tick++;
         for (auto [x, v] : c) {
-            assert(x >= 0 && x <= full && mark[x] != tick && abs(v) == 1);
+            assert(x >= 0 && !(x & ~support) && mark[x] != tick && abs(v) == 1);
             mark[x] = tick;
             sigma[x] = v;
             assert(abs(sumval[x]) < (Z(1) << 60));
@@ -234,10 +313,24 @@ void check() {
             }
     };
     for (int s = 0; s <= full; s++)
-        if (res[s])
-            add(res[s], base[s]);
+        if (res[s]) {
+            if (layered && !audit && validated[s]) {
+                assert(res[s] > 0 && res[s] < (Z(1) << 48));
+                for (auto [x, v] : base[s])
+                    sumval[x] += res[s] * v;
+            } else {
+                add(res[s], base[s], s);
+                validated[s] = true;
+            }
+        }
     for (auto &[q, c] : added)
-        add(q, c);
+        add(q, c, full);
+    if (layered) {
+        for (int s = 0; s <= full; ++s)
+            assert(sumval[full ^ s] == b[s]);
+        if (!audit)
+            return;
+    }
     // Regenerate the signs by induced edge counts. Check the defining
     // reciprocal convolution on the summed stabilizer coefficients.
     for (int s = 0; s <= full; s++) {
@@ -255,7 +348,10 @@ void check() {
         assert(value == int(!s));
     }
 }
-int main() {
+int main(int argc, char **argv) {
+    audit = argc == 2 && string(argv[1]) == "--audit-five";
+    assert(argc == 1 || audit || (argc == 2 && string(argv[1]) == "--five"));
+    bool fast = argc == 2;
     string row;
     int total = 0, changes = 0, needed = 0;
     while (cin >> row) {
@@ -271,7 +367,11 @@ int main() {
         // Deterministic relabellings only change the order of the heuristic search.
         for (int iter = 0; iter < 2 * n; iter++) {
             readgraph(row, order);
+            layered = fast && iter == 0;
+            if (!layered)
+                last_order = 0;
             if (solve()) {
+                assert(!audit || layered);
                 check();
                 ok = true;
                 changes += iter != 0;
