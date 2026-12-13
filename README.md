@@ -133,6 +133,7 @@ It is likely a good fit if you need to formalize one of the following.
 | What can a scalar count observe? | [Full abstraction and exact linear dimension](RESULTS.md#result-29) |
 | Realizing counts on two Boolean ports | [Pinned counts, full response and minimum hidden size](RESULTS.md#result-27) |
 | Recognizing all nine extension counts | [Divisibility and the limits of polynomial tests](RESULTS.md#result-28) |
+| Which common scales are possible? | [Ratio tests and the exact multiplier in the divisibility family](RESULTS.md#result-30) |
 | Preserving every visible equilibrium | [Minimum hidden vertices and an optimality certificate](RESULTS.md#result-25) |
 | Replacing nonlinear network pieces under feedback | [Boundary closure and single-port tests](RESULTS.md#result-24) |
 | Cheapest changed returns under gluing | [Port distances, the two-record test and summary size](RESULTS.md#result-23) |

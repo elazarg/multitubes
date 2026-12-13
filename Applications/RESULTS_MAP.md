@@ -47,6 +47,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Scalar counting contexts | An integer basis of tests using only floors and local loops | [Result 29](../RESULTS.md#result-29) |
 | Two Boolean ports | Realizing pinned counts and minimizing hidden states for all requests | [Result 27](../RESULTS.md#result-27) |
 | Full two-port counts | Divisibility obstruction, direct tests and synthesis from two partial orders | [Result 28](../RESULTS.md#result-28) |
+| Two-port counts up to scaling | Four product tests with positive simultaneous deficit and the exact multiplier in the divisibility family | [Result 30](../RESULTS.md#result-30) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

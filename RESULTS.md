@@ -251,3 +251,14 @@ This is the minimum dimension of a representation with linear readouts.
 *Lean* for gluing, scalar recovery, weighted feedback tests and local generators.
 *Proof + check* for their network interpretation and the rank theorem.
 [Proof and checks](Applications/Networks/algorithms/counting-abstraction.md)
+
+### <a id="result-30"></a>30. Common scaling of two-port counts
+
+When both ports can simultaneously need outside support, nonnegativity
+of the table after removing the marks and four product inequalities
+characterize feasibility up to common scaling. For the family of
+[Result 28](#result-28), a multiplier $t$ works exactly when $m$
+divides $jt^2$. For example $m=4,j=1$ requires only doubling the counts.
+
+*Proof + check* for the ratio test, covariance criterion and scale formula.
+[Proof and algorithms](Applications/Networks/algorithms/two-port-scaling.md)
