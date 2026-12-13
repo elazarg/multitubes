@@ -56,6 +56,10 @@ file maps them to the canonical term and the module that develops it.
 | port equilibrium | A tuple of port values obtained by restricting a Bellman fixed point. Unforced port equilibria use the original lower data with no extra port requests. | |
 | equilibrium summary | The boundary closure and the set of unforced port equilibria. | |
 | deficit set, deficit histogram | At a fixed visible tuple, the ports where original supply is strictly below the displayed value. The histogram counts extensions by this set among solutions at a request equal to the display. | |
+| response table | The number of full equilibria at each request and display. | |
+| counting context | A component glued along the ports of the component under test. The closed experiment counts all equilibria of the resulting network. | |
+| scalar monitor | A private Boolean vertex with an identity loop and threshold inputs giving two extensions precisely at displays below a specified bound. | |
+| connection matrix | The matrix of total equilibrium counts for pairs of components glued and closed along their common ports. | |
 | pinned count | The number of extensions at a request equal to the display. | |
 | port status | For a Boolean port, the pair of display bit and original supply bit, in increasing order off (0,0), deficient (1,0), supplied (1,1). | |
 | blocked, free, supplied | Categories of an acyclic Boolean port after removing its mark. A hidden upset omits some strict successor, contains all strict successors and no strict predecessor, or contains a strict predecessor, respectively. | |

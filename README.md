@@ -130,6 +130,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Gain-graph and voltage-graph switching and balance | [`Maths.Multitubes.Switching`](Maths/Multitubes/Switching.lean) and [`Symmetric`](Maths/Multitubes/Symmetric.lean) |
 | Frustration index and balancing deletions | [`Maths.Multitubes.Frustration`](Maths/Multitubes/Frustration.lean) |
 | Counting internal extensions | [Deficit histograms and exact counting](RESULTS.md#result-26) |
+| What can a scalar count observe? | [Full abstraction and exact linear dimension](RESULTS.md#result-29) |
 | Realizing counts on two Boolean ports | [Pinned counts, full response and minimum hidden size](RESULTS.md#result-27) |
 | Recognizing all nine extension counts | [Divisibility and the limits of polynomial tests](RESULTS.md#result-28) |
 | Preserving every visible equilibrium | [Minimum hidden vertices and an optimality certificate](RESULTS.md#result-25) |
@@ -530,7 +531,13 @@ links to the written proofs and the minimization algorithm.
 [`Paper/Mobius.lean`](Paper/Mobius.lean) checks the numbered mathematical ingredients of
 *Exact least solutions of max-networks with fractional linear edges* in
 `overleaf/mobius/mobius.tex`. [Result 2](RESULTS.md#result-2) links to the algorithms and the
-scope of their proofs. All three manuscripts compile from source in the Overleaf checkout.
+scope of their proofs. All four manuscripts compile from source in the Overleaf checkout.
+
+[`Paper/Counting.lean`](Paper/Counting.lean) accompanies *Counting equilibria under feedback*
+in `overleaf/counting/counting.tex`. It covers the counting identities, scalar monitors,
+local generators and several steps in the two-port realization arguments.
+[Result 29](RESULTS.md#result-29) gives the abstraction theorem and
+[Result 28](RESULTS.md#result-28) gives the divisibility obstruction.
 
 The code follows mathlib conventions, uses mathlib's style linters, and is licensed under the
 [Apache License 2.0](LICENSE).

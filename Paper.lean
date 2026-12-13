@@ -21,6 +21,7 @@ public import Mathlib.Basic.ENNReal.Basic
 import Maths.Multitubes.Examples
 import Maths.Multitubes.MaxAffine.Farkas
 import Paper.Audit
+import Paper.Counting
 import Paper.Equilibria
 import Paper.Mobius
 

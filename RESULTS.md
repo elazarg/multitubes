@@ -238,3 +238,16 @@ of a common order. Its search bound depends on five transformed counts.
 *Proof + check* for network realization and the first failures.
 *Proof* for the impossibility of fixed polynomial tests.
 [Proof and solver](Applications/Networks/algorithms/two-port-completion.md)
+
+### <a id="result-29"></a>29. Exact abstraction from scalar equilibrium counts
+
+Two max-networks on finite chains have the same number of equilibria in every
+closed context exactly when their deficit histograms agree. Even if the observer
+sees only the total, contexts made of isolated ports with floors and threshold
+loops recover the histogram by integer linear combinations. For port chain
+sizes $a_p$, the connection matrix has rank $\prod_p(2a_p-1)$ over every field.
+This is the minimum dimension of a representation with linear readouts.
+
+*Lean* for gluing, scalar recovery, weighted feedback tests and local generators.
+*Proof + check* for their network interpretation and the rank theorem.
+[Proof and checks](Applications/Networks/algorithms/counting-abstraction.md)

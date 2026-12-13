@@ -44,6 +44,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Distributivity and diagnosis | A minimal conflict has at most one lower observation and at most one more observation than the cycle packing number | [Result 21](../RESULTS.md#result-21) |
 | Periodic trajectories | Threshold components after time expansion, with partial readings | [Result 22](../RESULTS.md#result-22) |
 | Counting extensions | Recovering counts under requests and feedback from deficit sets | [Result 26](../RESULTS.md#result-26) |
+| Scalar counting contexts | An integer basis of tests using only floors and local loops | [Result 29](../RESULTS.md#result-29) |
 | Two Boolean ports | Realizing pinned counts and minimizing hidden states for all requests | [Result 27](../RESULTS.md#result-27) |
 | Full two-port counts | Divisibility obstruction, direct tests and synthesis from two partial orders | [Result 28](../RESULTS.md#result-28) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |

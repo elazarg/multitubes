@@ -20,10 +20,11 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How many internal extensions give the same display? | Subset sums of a deficit histogram determine all counts under feedback | [Result 26](RESULTS.md#result-26) |
 | Which counts can two Boolean ports realize? | One determinant test for pinned counts and finite optimization for all requests | [Result 27](RESULTS.md#result-27) |
 | Can fixed polynomial inequalities decide all nine counts? | A variable divisibility constraint rules them out even with fixed-modulus congruences | [Result 28](RESULTS.md#result-28) |
+| Is a single count per experiment enough? | A basis of contexts on the ports recovers every deficit count | [Result 29](RESULTS.md#result-29) |
 
 ## Manuscripts
 
-The separate Overleaf checkout contains three standalone sources. Only source files
+The separate Overleaf checkout contains four standalone sources. Only source files
 belong there. Compile with an output directory outside the checkout.
 
 | Manuscript | Source | Verification and next question |
@@ -31,6 +32,7 @@ belong there. Compile with an output directory outside the checkout.
 | [Closed-walk criteria](https://arxiv.org/abs/2612.11522) | `main.tex` | [Companion](Paper.lean). The revised text distinguishes earlier tight-path proofs from the all-solutions theorem. Check the revision against the posted preprint before replacing it. |
 | How many hidden vertices does a max-network need? | `equilibria/equilibria.tex` | [Companion](Paper/Equilibria.lean). The duplicate-column test and optimization arguments remain written proofs. See [Result 27](RESULTS.md#result-27) for minimization with multiplicities. |
 | Exact least solutions of max-networks with fractional linear edges | `mobius/mobius.tex` | [Companion](Paper/Mobius.lean). The comparison-program theorem counts queries and the numeric theorem bounds intermediate heights. Formalize the compilation of the concrete relaxation into that program and the weighted schedule. |
+| Counting equilibria under feedback | `counting/counting.tex` | [Companion](Paper/Counting.lean). The connection matrix rank, network realization, completion theorem and limits of polynomial tests use written proofs. |
 
 ## Publication plan
 
@@ -68,15 +70,12 @@ belong there. Compile with an output directory outside the checkout.
   grow with the graph. Keep the oracle assumption separate from
   [conditional strong polynomiality](RESULTS.md#result-6).
 
-* [Two-port multiplicity](RESULTS.md#result-27) and the
-  [divisibility obstruction](RESULTS.md#result-28) give a possible fourth
-  manuscript. Lead with the eleven-equilibrium example. Prove the fixed
-  polynomial test obstruction before the general completion theorem.
-  The next question is whether variable divisibility tests suffice together
-  with polynomial comparisons. Start with exactly two central states and
-  characterize the possible mixed corner counts. Formalize the decomposition
-  into compatible pairs to connect the finite-family divisibility theorem
-  to the network equations.
+* [Scalar observations](RESULTS.md#result-29), [two-port counts](RESULTS.md#result-27)
+  and [divisibility](RESULTS.md#result-28) form the counting manuscript.
+  Determine whether variable divisibility tests suffice together with polynomial
+  comparisons. Start with exactly two central states and characterize the possible
+  mixed corner counts. Formalize the tensor product argument for the connection
+  matrix and the decomposition of network states into compatible pairs.
 
 * Before making a priority claim, compare the exact statements and hypotheses with
   the sources in [the ledger](PRIOR_ART.md#candidate-new-results). Proof checking

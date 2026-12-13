@@ -161,6 +161,9 @@ public import Maths.Multitubes.BoundaryInformation
 public import Maths.Multitubes.RaisedEquilibria
 public import Maths.Multitubes.BoundaryEquilibria
 public import Maths.Multitubes.BoundaryMultiplicity
+public import Maths.Multitubes.CountingBasis
+public import Maths.Multitubes.CountingContexts
+public import Maths.Multitubes.CountingGluing
 public import Maths.Multitubes.TwoPortCounts
 public import Maths.Multitubes.TwoPortReduction
 public import Maths.Multitubes.ComparableCounts
