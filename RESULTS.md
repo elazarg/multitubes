@@ -525,7 +525,13 @@ bipartite or is built on up to three terminals. The last construction
 allows internally disjoint paths between pairs of terminals and any
 number of additional sites joined to all three. Also allow any block with
 at most four vertices in one colour, or five with every opposite site
-of degree two. Independent site-dependent
+of degree two. On five terminals one can also mix any five pairs
+and triples with arbitrary multiplicities, take up to ten distinct
+pairs and triples once each, or take triples whose multiplicities
+sum to at most ten after capping each at two. In general two
+representatives of any repeated neighbourhood of size at most three
+suffice to certify all multiplicities by Pauli product decompositions
+on induced subgraphs. Independent site-dependent
 Z dephasing leaves a fully separable state exactly
 when the partial transpose on one color is positive. This includes the cube, the
 open three-by-three lattice and every subgraph of $K_{4,n}$.
@@ -545,7 +551,8 @@ leading sign. The sampler has a written proof.
 [Path compression](Applications/QuantumChannels/algorithms/squarefree-rank3.md) ·
 [Three terminals](Applications/QuantumChannels/algorithms/squarefree-bundles.md) ·
 [Four terminals](Applications/QuantumChannels/algorithms/squarefree-four.md) ·
-[Five terminals with arbitrary pairs](Applications/QuantumChannels/algorithms/squarefree-pairs.md)
+[Five terminals with arbitrary pairs](Applications/QuantumChannels/algorithms/squarefree-pairs.md) ·
+[Repeated neighbourhoods and triples](Applications/QuantumChannels/algorithms/squarefree-twins.md)
 
 ### <a id="result-50"></a>50. The precision cost of learning a boundary
 

@@ -12,7 +12,7 @@
 
 using namespace std;
 using Z = int64_t;
-constexpr int N = 14, K = 1 << N;
+constexpr int N = 15, K = 1 << N;
 int n, full, adj[N], odd[K], h[K];
 Z b[K], res[K], sumval[K];
 int bit(int x) { return __builtin_ctz(x); }
@@ -81,16 +81,43 @@ void basis(int s) {
 // be covered by the available multiplicity. Only deficits can decrease.
 int cost[K], seen[K], epoch;
 vector<int> support;
-void invert(int t, int v) {
-    if (seen[t] != epoch) {
-        support.push_back(t);
-        cost[t] = 0;
-        seen[t] = epoch;
+// Cache each triangular inverse column once per graph labelling. On an
+// independent set the uncached recursion visits all ordered partitions.
+Column inverse_column[K];
+const Column &inverse(int t) {
+    auto &out = inverse_column[t];
+    if (out.empty()) {
+        for (auto [u, x] : base[t])
+            if (u != t)
+                inverse(u);
+        static int weight[K];
+        weight[t] = 1;
+        for (auto [u, x] : base[t])
+            if (u != t)
+                for (auto [a, v] : inverse_column[u])
+                    weight[a] -= x * v;
+        int a = t;
+        while (true) {
+            if (weight[a]) {
+                out.emplace_back(a, weight[a]);
+                weight[a] = 0;
+            }
+            if (!a)
+                break;
+            a = (a - 1) & t;
+        }
     }
-    cost[t] += v;
-    for (auto [u, y] : base[t])
-        if (t != u)
-            invert(u, -v * y);
+    return out;
+}
+void invert(int t, int v) {
+    for (auto [a, x] : inverse(t)) {
+        if (seen[a] != epoch) {
+            support.push_back(a);
+            cost[a] = 0;
+            seen[a] = epoch;
+        }
+        cost[a] += v * x;
+    }
 }
 bool spend(const Column &c, int target) {
     ++epoch;
@@ -152,12 +179,14 @@ bool solve() {
     b[0] = 1;
     added.clear();
     epoch = 0;
-    fill(seen, seen + full + 1, 0);
+    for (int s = 0; s <= full; s++)
+        inverse_column[s].clear();
+    fill(begin(seen), end(seen), 0);
     for (int s = 1; s <= full; s++) {
         int t = s & (s - 1);
         odd[s] = odd[t] ^ adj[bit(s)];
         h[s] = (odd[t] & s & -s) ? h[t] : -h[t];
-        // The absolute sum is bounded by the ordered Bell number on 14 letters.
+        // The absolute sum is bounded by the ordered Bell number on 15 letters.
         Z val = 0;
         SUB(x, s) val -= h[x] * b[s ^ x];
         b[s] = val;
@@ -188,12 +217,13 @@ void check() {
     fill(sumval, sumval + full + 1, 0);
     int mark[K] = {}, tick = 0, sigma[K];
     auto add = [&](Z q, const Column &c) {
-        assert(q > 0 && q < (Z(1) << 44));
+        assert(q > 0 && q < (Z(1) << 48));
         tick++;
         for (auto [x, v] : c) {
             assert(x >= 0 && x <= full && mark[x] != tick && abs(v) == 1);
             mark[x] = tick;
             sigma[x] = v;
+            assert(abs(sumval[x]) < (Z(1) << 60));
             sumval[x] += q * v;
         }
         assert(mark[0] == tick && sigma[0] == 1);
@@ -219,7 +249,7 @@ void check() {
         }
         assert(odd[s] == neighbors);
         assert(h[s] == ((__builtin_popcount(s) + deg / 2) % 2 ? -1 : 1));
-        assert(sumval[full ^ s] >= 0 && sumval[full ^ s] < (Z(1) << 44));
+        assert(sumval[full ^ s] >= 0 && sumval[full ^ s] < (Z(1) << 48));
         Z value = sumval[full ^ s];
         SUB(t, s) value += h[t] * sumval[full ^ s ^ t];
         assert(value == int(!s));

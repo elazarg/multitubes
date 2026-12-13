@@ -17,8 +17,9 @@ arithmetic time with exact biased coins.
 
 Here the middle sites are called right sites. The ten possible
 pairs are their classes. The result allows all subgraphs of the
-incidence graph above. It leaves open the case of arbitrary right
-neighbourhoods on five terminals.
+incidence graph above. A [second reduction](squarefree-twins.md) allows mixtures
+of pairs and triples. Arbitrary right neighbourhoods on five terminals
+remain open.
 
 ## Which cycles to remove
 

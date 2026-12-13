@@ -10,7 +10,8 @@ $t_i\in[0,1]$ of the coherence. If every block has at most **three independent
 cycles**, has at most **twelve vertices**, is complete bipartite, has
 the [three-terminal construction](squarefree-bundles.md), has
 [at most four sites in one colour](squarefree-four.md), or has
-[five sites in one colour with every opposite site of degree two](squarefree-pairs.md),
+[five sites in one colour with every opposite site of degree two](squarefree-pairs.md)
+or [one of the mixed pair and triple families](squarefree-twins.md#five-terminals),
 the state is fully separable exactly when the partial transpose on one
 color is positive semidefinite (PPT). The three-terminal construction allows internally
 disjoint paths between pairs of up to three terminals, plus any
@@ -311,8 +312,9 @@ It verifies each resulting signed table by all pairs of entries,
 checking closure, the character identity and the local commutators.
 It recomputes signs from edge counts and checks the reciprocal
 convolution on the sum. The verification uses signed 64-bit integers.
-Each coefficient is checked to be nonnegative and below $2^{44}$,
-so the convolution with at most $2^{12}$ terms fits. The build
+Each coefficient is checked to be nonnegative and below $2^{48}$,
+so the convolution fits even for the separate tests on fifteen sites
+with at most $2^{15}$ terms. The build
 below also traps signed overflow throughout the search.
 
 The search is exponential. The theorem is uniform in the coherences,
@@ -340,6 +342,13 @@ For [five terminals with arbitrary pairs](squarefree-pairs.md), the
 multigraph controls the cuts. A degree-three obstruction to retaining
 a marked component in a simple cycle reduces the number of rows.
 Only sign reversals on isolated sites are needed.
+
+A [different reduction](squarefree-twins.md) uses arbitrary Pauli
+eigenprojectors. For any repeated neighbourhood of size at most
+three, two representatives suffice to certify every multiplicity.
+In particular we can mix any five pairs and triples on five terminals
+with arbitrary multiplicities. The proof accounts separately for
+diagonal words and strings of Y and Z operators on the copies.
 
 There are also direct analytic proofs for **all bipartite systems of
 internally disjoint paths between two terminals**, including every

@@ -95,7 +95,10 @@ In particular a smallest independent-noise counterexample to the
 fixed-cut assertion would have distinct nonzero neighbourhoods on each side, binary rank
 at least four and at least thirteen sites. With five on one side,
 [26 opposite sites suffice](#fixing-the-size-of-one-party-instead).
-Repetitions remain a separate problem for **full** separability.
+For **full** separability the basis change above does not suffice.
+For neighbourhoods of size at most three, a
+[separate argument](squarefree-twins.md) reduces the Pauli
+certificate problem to two representatives per class.
 
 ## One graph per rank, even for the thermal conjecture
 
