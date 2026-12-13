@@ -21,6 +21,7 @@ public import Mathlib.Basic.ENNReal.Basic
 import Maths.Multitubes.Examples
 import Maths.Multitubes.MaxAffine.Farkas
 import Paper.Audit
+import Paper.Equilibria
 
 /-!
 # Closed-walk criteria for equations and inequalities on graphs: the statements

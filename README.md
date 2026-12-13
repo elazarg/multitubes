@@ -518,5 +518,11 @@ beyond the three above. To audit the formalization of the paper, read the statem
 `Paper.lean` against the printed ones; the build checks the proofs. It is the Lake target `Paper`,
 built by `lake build`.
 
+The same target builds [`Paper/Equilibria.lean`](Paper/Equilibria.lean), the companion to
+*How many hidden vertices does a max-network need?* The manuscript lives in the separate
+Overleaf checkout at `overleaf/equilibria/equilibria.tex`. The companion follows the numbering
+of its formalized results and runs its own axiom audit. [Result 25](RESULTS.md#result-25)
+links to the written proofs and the minimization algorithm.
+
 The code follows mathlib conventions, uses mathlib's style linters, and is licensed under the
 [Apache License 2.0](LICENSE).
