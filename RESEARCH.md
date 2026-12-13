@@ -21,6 +21,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Which counts can two Boolean ports realize? | One determinant test for pinned counts and finite optimization for all requests | [Result 27](RESULTS.md#result-27) |
 | Can fixed polynomial inequalities decide all nine counts? | A variable divisibility constraint rules them out even with fixed-modulus congruences | [Result 28](RESULTS.md#result-28) |
 | Is a single count per experiment enough? | A basis of contexts on the ports recovers every deficit count | [Result 29](RESULTS.md#result-29) |
+| How much common scaling suffices for two ports? | Two pinned matrices give a sharp general bound and a finite minimum search | [Result 30](RESULTS.md#result-30) |
+| Does independence in the data force independent hidden components? | Factorization off the extreme displays forces a product inside every realization. The next question is the least multiplier for three ports when every square minor is positive | [Result 31](RESULTS.md#result-31) |
 
 ## Manuscripts
 

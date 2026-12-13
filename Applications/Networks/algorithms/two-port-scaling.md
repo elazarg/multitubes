@@ -70,51 +70,81 @@ $$
 \boxed{rm\ge fg,\quad sm\ge hk,\quad mi\le fk,\quad mj\le gh.}
 $$
 
-Necessity follows from the preceding formulas and positive
-association on uniform upsets, proved below. The two mixed
-bounds use opposite monotonicities.
+Necessity can be read off before introducing the central order.
+Deletion gives nonnegative cells, and the four adjacent minors of
+$H$ are $rm-fg,fk-mi,gh-mj,sm-hk$. Their nonnegativity follows
+from the [status inequalities](two-port-multiplicity.md). Division by
+a common positive factor preserves all these tests.
 
-For sufficiency take $L=1+\max(f+k,g+h)$. We construct two
-independent central blocks with $mL^2$ states each. In the
-first put two increasing Boolean variables $X,Y$ with
-multiplicities, in order $00,01,10,11$,
-
-$$
-(fL-i,\ i,\ mL^2-(f+k)L+i,\ kL-i).
-$$
-
-The entries are nonnegative, and their two-by-two determinant
-is $L^2(fk-mi)\ge0$. When $f,k>0$ both diagonal entries
-are positive. The
+**A sufficient multiplier is $m$ itself.** Use the
 [pinned matrix construction](two-port-multiplicity.md#constructing-every-pinned-matrix)
-therefore supplies a finite central order with those gate
-counts. Its auxiliary vertices are all identity-looped.
-If $f=0$ or $k=0$ then $i=0$. Use a chain of $mL^2$ states
-with $X=0$ on the first $fL$ and $Y=1$ on the last $kL$.
-Omit unused groups entirely.
+twice. Build independent pieces with terminal readings $(X,Y)$ and
+$(U,V)$ and these respective counts, with the first bit indexing rows.
 
-Attach a chain of $L$ exclusive successors of the first
-mark, forced present when $X=1$, and $L$ exclusive predecessors
-of the second mark whose presence forces $Y=1$. A chain
-of $L$ points has $L$ nonempty changes. At a fixed central
-state this gives $F=L[ X=0 ]$, $Q=L[ Y=1 ]$ with all
-simultaneously available pairs compatible. Indeed the only
-possible intervening central obstruction would force $X=1$
-when $Y=1$, in which case no such pair is available.
-Hence their respective means and product mean are
-$f/m,k/m,i/m$.
+$$
+ A=\begin{pmatrix}f&i\\m&k\end{pmatrix},\qquad
+ B=\begin{pmatrix}g&j\\m&h\end{pmatrix}.
+$$
 
-Repeat independently with $(g,h,j)$ and the exchanged marks.
-As in the completion theorem, combining the two blocks creates
-no new mixed constraints. The two diagonal product means are
-$fg/m^2$ and $hk/m^2$. The center has $m^2L^4$ states.
-Thus for multiplier $t=mL^4$ all seven entries other than
-$r,s$ have the target values, and the diagonal deficits are the nonnegative
-integers $t(r-fg/m)$ and $t(s-hk/m)$. Add the two slack
-chains. $\square$
+If $i>0$, both diagonal entries of $A$ are positive and its
+determinant is nonnegative. The pinned construction uses zero floors
+and identity loops at every vertex. External wires can therefore
+filter the assignments by terminal value without creating any new
+ones. If $i=0$, use a single looped chain with $f+m+k$ states.
+Read $00,10,11$ on consecutive intervals of lengths $f,m,k$.
+Requiring $X=1$ imposes level at least $f$, and $Y$ is the threshold
+at $f+m$. This convention works even for $k=0$, when a separate
+terminal $Y$ could never realize its required all-on count.
+Treat $B$ in the same way.
 
-This suffices for ratios. It can greatly overestimate the
-smallest multiplier.
+Connect two fresh unlooped ports by
+$p\to X,\ Y\to q,\ q\to U,\ V\to p$. The permitted pinned
+displays now obey $V\le p\le X$ and $Y\le q\le U$. The intervals
+$[0,0],[0,1],[1,1]$ mean blocked, free and supplied. Inconsistent
+intervals contribute nothing. Each category pair fixes all four
+terminal readings. For instance blocked $p$ and supplied $q$ require
+$01$ in $A$ and $10$ in $B$. The resulting counts are
+
+$$
+ K_*=\begin{pmatrix}fg&fm&im\\gm&m^2&mk\\jm&mh&hk\end{pmatrix}.
+$$
+
+Add $mr-fg$ blocked/blocked states by a fresh looped chain on
+$0,\ldots,mr-fg$, forced to its top by any positive old vertex,
+including the ports. Its extra levels occur only at the all-zero
+state, which exists in both pieces. Dually add $ms-hk$ positive
+levels of another looped chain, each forcing every older vertex to
+its top. These supply both ports. The final table is $mK$. $\square$
+
+### Reducing the bound and finding the minimum
+
+Let $a=\gcd(f,i,m,k)$ and $b=\gcd(g,j,m,h)$. Build the pieces
+for $A/a,B/b$ and multiply their counts by a disconnected chain
+of $ab/\gcd(m,ab)$ states. The product table becomes $tK_*/m$ where
+
+$$
+ t=\frac{m}{\gcd(m,ab)}.
+$$
+
+The corrections to reach $tK$ are nonnegative integers because both
+tables are integral. This gives an exact construction whenever $m\mid ab$.
+In general the bound can exceed the minimum. For instance MN3 below
+gives minimum two when $m=4,j=1$, while the bound is four. On the other
+hand $m$ is sharp for every squarefree $m\ge2$ by MN3 with $j=1$.
+
+In [the solver](two_port_completion.py), `realize_scaled_counts` gives
+the reduced bound and a witness. `realize_minimum_scale` uses MN3 where
+applicable and otherwise tests every smaller positive integer in order
+by [exact completion](two-port-completion.md). This is finite but can be
+expensive. It assumes no divisibility relation between the minimum and
+the bound. Both take the nine counts in [response order](two-port-multiplicity.md).
+
+At $m=0$ the exact boundary tests already decide feasibility up to scaling.
+A missing mixed display uses the homogeneous comparable-port criterion.
+With both mixed displays present the minor test gives $H_{01}H_{10}=0$.
+If $H_{10}=0$, then $H_{20}>0$ and $H_{12}H_{20}\le H_{10}H_{22}=0$.
+The deficient row vanishes. The other case is its transpose. Apply
+the [binary and ternary construction](two-port-binary.md) at scale one.
 
 ## MN2 · When monotone functions have zero covariance
 
@@ -249,17 +279,21 @@ tables outside this family.
 
 [two_port_scaling.py](two_port_scaling.py) builds the chain networks and solves
 their equations directly to recover $H$ and then $K$. It
-also checks the two-block arithmetic and the covariance
+also checks the covariance
 criterion on small orders. [The integration check](two_port_scaling_check.py)
 uses the pinned synthesizer and replays the Bellman equations
 at all requests.
 
 ## Formalization
 
-These scaling and equality results are written proofs. They
-use the network interpretation in [Result 28](../../../RESULTS.md#result-28).
-The multiplier formula and its covariance argument have not
-been formalized in Lean.
+[CountingScale](../../../Maths/Multitubes/CountingScale.lean) proves
+the arithmetic of MN1. In namespace `Maths.CountingScale`,
+`interval_category`, `intervalCount_eq` and `interval_table` identify
+the three intervals and count pairs of finite assignments.
+`adjacent_tests` and `corrected_table` verify the four minor tests
+and the corrections giving $mK$ and $mH$. The network interpretation,
+gcd reduction, covariance argument and exact family formula use
+written proofs. The revised MN1 construction is due to Codex.
 
 ## Checks
 

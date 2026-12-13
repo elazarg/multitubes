@@ -256,9 +256,30 @@ This is the minimum dimension of a representation with linear readouts.
 
 When both ports can simultaneously need outside support, nonnegativity
 of the table after removing the marks and four product inequalities
-characterize feasibility up to common scaling. For the family of
+characterize feasibility up to common scaling. The simultaneous-deficit
+count $m$ itself always works and can be necessary. For the family of
 [Result 28](#result-28), a multiplier $t$ works exactly when $m$
 divides $jt^2$. For example $m=4,j=1$ requires only doubling the counts.
 
-*Proof + check* for the ratio test, covariance criterion and scale formula.
+*Lean* for the product table, minor identities and corner corrections.
+*Proof + check* for network synthesis, covariance criterion and scale formula.
 [Proof and algorithms](Applications/Networks/algorithms/two-port-scaling.md)
+
+### <a id="result-31"></a>31. What pinned counts reveal about hidden independence
+
+For three Boolean ports, a nonnegative integer table with positive all-on
+count is realizable up to scale exactly when it is log-supermodular. A
+Boolean witness takes linearly many vertices and wires in the input bit
+length. Exact counts already require variable divisibility. If the counts
+per display with zero, one, two and three active ports are $j,j,nj,n^2j$,
+the least multiplier is $n/\gcd(n,j)$ for positive integers $n,j$.
+
+More generally, a product away from one or both extreme displays can
+force the hidden order to split. This gives an exact scale algorithm
+for products of one- and two-port factors with enough blocks. The same
+connectivity test determines which Fourier coefficients of the product
+of complementary counts vanish. At four ports it excludes tables that
+pass all the Fourier sign tests.
+
+*Proof + check* for factorization, exact multipliers, Boolean synthesis and Fourier support.
+[Proofs, prior work and algorithms](Applications/Networks/algorithms/pinned-scales.md)

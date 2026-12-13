@@ -1,56 +1,58 @@
 """Replay the scaling constructions using the original max-network equations."""
-from two_port_scaling import family_network, min_scale, scaled_data
+
+from itertools import product
+from math import gcd
+
 from boundary_network import Edge, Network
-from two_port_completion import _Witness
+from two_port_completion import realize_counts, realize_minimum_scale, realize_scaled_counts
 from two_port_completion_check import exclusive_signature, replay
-from two_port_pinned import realize_pinned
+from two_port_scaling import family_network, min_scale
 
 
-def build(cells):
-    """Instantiate MN1 with the sibling's pinned synthesizer and slack chains."""
-    t, first, second, length, dr, ds = scaled_data(cells)
-    graph = _Witness()
-    for port, block in enumerate((first, second)):
-        a, b, c, d = block
-        if a and d:
-            net = realize_pinned(block)
-            assert net is not None and not any(net.floors)
-            x = len(graph.sizes)
-            y = x+1
-            graph.sizes.extend(net.sizes)
-            graph.edges.extend(Edge(e.source+x, e.target+x, e.table) for e in net.edges)
-            missing = graph.chain(length)
-            added = graph.chain(length)
-            graph.force(x, missing)
-            graph.force(port, missing)
-            graph.force(added, y)
-            graph.force(added, 1-port)
-        else:
-            assert not b
-            center = graph.chain(sum(block)-1)
-            if a:
-                missing = graph.chain(length)
-                graph.force(port, missing)
-                graph.edges.append(Edge(center, missing, (0,)*a+(length,)*c))
-            if d:
-                added = graph.chain(length)
-                graph.force(added, 1-port)
-                graph.edges.append(Edge(added, center, (0,)+(c,)*length))
-    return t, graph.finish(dr, ds)
+def check_scaled() -> None:
+    """Replay the reduced bound across positive centers and check the zero-center boundary."""
+    tested = reduced = 0
+    for f, g, h, k, m in product(range(3), range(3), range(3), range(3), range(1, 4)):
+        for i, j in product(range(f * k // m + 1), range(g * h // m + 1)):
+            for slack in (0, 1):
+                r, s = (f * g + m - 1) // m + slack, (h * k + m - 1) // m + slack
+                signature = exclusive_signature((r, f, i, g, m, k, j, h, s))
+                result = realize_scaled_counts(signature)
+                assert result is not None
+                scale, piece = result
+                assert scale == m // gcd(m, gcd(f, i, m, k) * gcd(g, j, m, h))
+                assert replay(piece) == tuple(scale * count for count in signature)
+                tested += 1
+                reduced += scale < m
 
-
-def tests():
-    examples = (
-        (1, 1, 0, 2, 2, 1, 1, 2, 1),
-        (1, 1, 1, 1, 1, 1, 0, 1, 1),
-        (1, 0, 0, 1, 2, 1, 0, 0, 1),
-        (1, 1, 0, 0, 2, 0, 0, 1, 1),
-        (0, 0, 0, 0, 2, 0, 0, 0, 0),
+    cases = (
+        ((0, 0, 0, 0, 0, 0, 0, 0, 1), 1),
+        ((1, 0, 0, 0, 0, 0, 0, 0, 0), None),
+        ((1, 1, 0, 0, 0, 0, 1, 1, 2), 1),
+        ((1, 0, 1, 1, 0, 1, 0, 0, 2), 1),
+        ((1, 2, 0, 3, 6, 2, 0, 3, 1), 1),
+        ((1, 1, 0, 4, 4, 1, 1, 4, 1), 2),
+        ((1, 4, 1, 1, 4, 4, 0, 1, 1), 2),
+        ((1, 1, 0, 2, 2, 1, 1, 2, 1), 2),
+        ((1, 1, 0, 1, 2, 1, 0, 1, 1), 1),
+        ((0, 1, 0, 1, 2, 1, 0, 1, 1), None),
     )
-    for cells in examples:
-        t, net = build(cells)
-        assert replay(net) == exclusive_signature(tuple(t*x for x in cells))
-    print("MN1: pinned synthesis and Bellman replay for", len(examples), "scaled tables")
+    for cells, expected in cases:
+        signature = exclusive_signature(cells)
+        result = realize_minimum_scale(signature)
+        if expected is None:
+            assert result is None and realize_scaled_counts(signature) is None
+        else:
+            assert result is not None and result[0] == expected, (signature, result)
+            assert replay(result[1]) == tuple(expected * count for count in signature)
+            if expected == 1:
+                exact = realize_counts(signature)
+                assert exact is not None and replay(exact) == signature
+    print(f"Replayed {tested:,} scaled tables, including {reduced:,} with a reduced bound.")
+
+
+def tests() -> None:
+    check_scaled()
     count = 0
     for m in (2, 3, 4, 6, 8, 9, 12):
         for j in range(m+1):

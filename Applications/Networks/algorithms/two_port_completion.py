@@ -3,10 +3,13 @@
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
+from math import gcd
 
 from boundary_network import Edge, Network
 from two_port_binary import realize_binary
 from two_port_comparable import realize_comparable
+from two_port_pinned import realize_pinned
+from two_port_scaling import family_network, min_scale
 from two_port_search import _orders, _passes_bounds, exclusive_counts
 from two_port_singleton import realize_singleton
 
@@ -140,6 +143,39 @@ def _staircase(graph: _Witness, port: int, missing: int, added: int, pairs: int)
     graph.edges.append(Edge(source, sink, table))
 
 
+def _block_factors(cells: Counts) -> tuple[int, int]:
+    _, f, i, g, m, k, j, h, _ = cells
+    return gcd(f, i, m, k), gcd(g, j, m, h)
+
+
+def _scaled_witness(cells: Counts, first_factor: int, second_factor: int,
+                    scale: int) -> Network:
+    """Attach the two reduced pinned blocks and fill the extreme corners."""
+    low, f, i, g, m, k, j, h, high = cells
+    graph = _Witness()
+    blocks = ((f, i, m, k), (g, j, m, h))
+    for port, (counts, factor) in enumerate(zip(blocks, (first_factor, second_factor), strict=True)):
+        off, mixed, free, supplied = (n // factor for n in counts)
+        if not mixed:
+            # The two bits are threshold readings on this single looped chain.
+            vertex = graph.chain(off + free + supplied - 1)
+            graph.edges.append(Edge(port, vertex, (0, off)))
+            graph.edges.append(Edge(vertex, 1 - port, (0,) * (off + free) + (1,) * supplied))
+        else:
+            block = realize_pinned((off, mixed, free, supplied))
+            assert block is not None and not any(block.floors)
+            start = len(graph.sizes)
+            graph.sizes.extend(block.sizes)
+            graph.edges.extend(Edge(start + edge.source, start + edge.target, edge.table)
+                               for edge in block.edges)
+            graph.force(port, start)
+            graph.force(start + 1, 1 - port)
+    copies = scale * first_factor * second_factor // m
+    if copies > 1:
+        graph.chain(copies - 1)
+    return graph.finish(scale * low - scale * f * g // m, scale * high - scale * h * k // m)
+
+
 def _acyclic(cells: Counts) -> Network | None:
     low, f, side, g, m, k, other, h, high = cells
     if m == 1:
@@ -147,6 +183,10 @@ def _acyclic(cells: Counts) -> Network | None:
         _staircase(graph, 0, f, k, side)
         _staircase(graph, 1, g, h, other)
         return graph.finish(low - f * g, high - h * k)
+    first_factor, second_factor = _block_factors(cells)
+    if first_factor * second_factor % m == 0:
+        return _scaled_witness(cells, first_factor, second_factor, 1)
+
     # At saturation the one exceptional omission and addition occur at opposite ends.
     for swapped in (False, True):
         if f == k == 1 and g == m * low and h == m * high:
@@ -189,3 +229,70 @@ def realize_counts(signature: Counts) -> Network | None:
     if b == 1 or c == 1:
         return realize_singleton(signature)
     return _acyclic(exclusive_counts(signature))
+
+
+def _minimum_family(cells: Counts) -> tuple[int, Network] | None:
+    """Use the closed-form minimum for the divisibility family or its transpose."""
+    r, f, i, g, m, k, j, h, s = cells
+    if min(r, s) == 0:
+        return None
+    for port in (0, 1):
+        if f == k == 1 and i == 0 and g == m * r and h == m * s:
+            scale = min_scale(m, j)
+            witness = family_network(m, r, s, j, scale)
+            assert witness is not None
+            tops, wires = witness
+            sizes = tuple(top + 1 for top in tops)
+            # The first two vertices have the same size and floor.
+            vertices = (port, 1 - port, *range(2, len(sizes)))
+            edges = tuple(Edge(vertices[source], vertices[target], table)
+                          for source, target, table in wires)
+            return scale, Network(sizes, (0,) * len(sizes), edges)
+        f, i, g, k, j, h = g, j, f, h, i, k
+    return None
+
+
+def _realize_multiple(signature: Counts, minimum: bool) -> tuple[int, Network] | None:
+    if len(signature) != 9 or min(signature) < 0 or not signature[-1]:
+        return None
+    cells = exclusive_counts(signature)
+    r, f, i, g, m, k, j, h, s = cells
+    if m == 0:
+        witness = realize_counts(signature)
+        return None if witness is None else (1, witness)
+    if min(cells) < 0 or r * m < f * g or s * m < h * k or m * i > f * k or m * j > g * h:
+        return None
+
+    first_factor, second_factor = _block_factors(cells)
+    bound = m // gcd(m, first_factor * second_factor)
+    if minimum and bound > 1:
+        family = _minimum_family(cells)
+        if family is not None:
+            return family
+        for scale in range(1, bound):
+            witness = realize_counts(tuple(scale * count for count in signature))
+            if witness is not None:
+                return scale, witness
+    return bound, _scaled_witness(cells, first_factor, second_factor, bound)
+
+
+def realize_scaled_counts(signature: Counts) -> tuple[int, Network] | None:
+    """Realize a positive multiple of all nine counts, in the order of `realize_counts`.
+
+    Return the sufficient multiplier and its network, or reject an infeasible ray.
+    With positive simultaneous deficit count m, the multiplier is m divided by
+    its gcd with the product of the two pinned block gcds. With zero simultaneous
+    deficit count, use the exact boundary constructions at multiplier one.
+    """
+    return _realize_multiple(signature, minimum=False)
+
+
+def realize_minimum_scale(signature: Counts) -> tuple[int, Network] | None:
+    """Return the smallest positive multiplier and a witness, or reject an infeasible ray.
+
+    Use the formula for the divisibility family. Otherwise, try all smaller
+    multipliers in increasing order up to the sufficient bound from
+    `realize_scaled_counts`. Each exact test can require a combinatorial search
+    over orders, whose size grows with the scaled counts.
+    """
+    return _realize_multiple(signature, minimum=True)

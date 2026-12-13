@@ -82,52 +82,6 @@ def replay(net):
     return tuple(x for row in tally for x in row)
 
 
-def gate_block(f, k, i, m, length):
-    """Counts of the two controlling bits in one independent center."""
-    a, b, d = f*length-i, i, k*length-i
-    c = m*length**2-a-b-d
-    assert min(a, b, c, d) >= 0 and a*d >= b*c
-    return a, b, c, d
-
-
-def scaled_data(cells):
-    """Projective feasibility for a positive free/free cell.
-
-    Return the common scale, two gate blocks, their chain length and
-    the two diagonal corrections. Zero marginals use the one-gate rule.
-    """
-    r, f, i, g, m, k, j, h, s = cells
-    if m <= 0:
-        raise ValueError("requires positive central count")
-    if min(cells) < 0 or r*m < f*g or s*m < h*k or i*m > f*k or j*m > g*h:
-        return None
-    length = 1+max(f+k, g+h)
-    t = m*length**4
-    return (t, gate_block(f, k, i, m, length), gate_block(g, h, j, m, length),
-            length, t*r-t*f*g//m, t*s-t*h*k//m)
-
-
-def check_gates():
-    cases = 0
-    for f, g, h, k, m in product(range(4), range(4), range(4), range(4), range(1, 5)):
-        for i, j in product(range(f*k//m+1), range(g*h//m+1)):
-            r, s = f*g//m+1, h*k//m+1
-            cells = (r, f, i, g, m, k, j, h, s)
-            t, first, second, length, dr, ds = scaled_data(cells)
-            total = [dr, 0, 0, 0, 0, 0, 0, 0, ds]
-            for x, y in product(range(4), repeat=2):
-                mult = first[x]*second[y]
-                a, b = divmod(x, 2)
-                c, d = divmod(y, 2)
-                for row, col in product(range(3), repeat=2):
-                    p = ((1-a)*length, 1, d*length)[row]
-                    q = ((1-c)*length, 1, b*length)[col]
-                    total[3*row+col] += mult*p*q
-            assert total == [t*value for value in cells]
-            cases += 1
-    print("MN1:", cases, "independent gate calculations")
-
-
 def check_equality():
     """All monotone events on upsets of naturally ordered four-point posets."""
     n = 4
@@ -166,7 +120,6 @@ def check_equality():
 
 
 def tests():
-    check_gates()
     check_equality()
     checked = realizations = 0
     for m, r, s in product(range(2, 11), range(1, 3), range(1, 3)):
