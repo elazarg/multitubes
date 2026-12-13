@@ -86,10 +86,10 @@ and structure tests apply **after** the deletion. The
 certain boundary states to perturbations outside the thermal family.
 It gives no global test for an arbitrary bipartite graph.
 
-The [complexity argument](threshold-hardness.md) uses graphs of
-unbounded degree and high precision. Its key step is proving the two
-thresholds agree on the graphs queried in the reduction. It assumes
-neither conjecture.
+The [complexity arguments](threshold-hardness.md) use high precision.
+One works at diameter three, the other at maximum degree three.
+Both prove the two thresholds agree on every graph queried,
+independently of the conjectures.
 
 The search followed both titles of Kay's article through citation
 indices (OpenAlex, INSPIRE and OpenCitations) and checked related work

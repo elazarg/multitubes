@@ -25,9 +25,10 @@ so comparison with the threshold is precisely the decision problem.
 
 This addresses the computational part of [Kay's questions](kay-questions.md).
 The parameter is retained coherence, monotone in inverse temperature.
-The reduction uses unbounded degrees and polynomially many bits of
-precision. It leaves open bounded degree, the square lattice, and
-coarse approximation. We do not assume either separability conjecture.
+A [second reduction](#maximum-degree-three) gives the same hardness
+at maximum degree three with unrestricted diameter. Both reductions
+use high precision. The square lattice and coarse approximation
+remain open. We do not assume either separability conjecture.
 
 ## Matching decision upper bound
 
@@ -302,9 +303,169 @@ there are $2n+1$ distinct zeros. Thus $U_*(q)=A(q)/B(q)$ even in the
 presence of common factors. All solves cost polynomial time. The
 precision claim follows from $\log C=O(n\log n)$.
 
+## Maximum degree three
+
+The same hardness results hold for connected bipartite graphs of
+maximum degree three. At degree two the paths and even cycles admit
+polynomial algorithms by the [ring test](ring-dephasing.md).
+The new construction has unrestricted diameter. It uses uniform
+coherence and all three predicates agree on every queried graph.
+
+### The separable core
+
+Start with a tree of $b\ge2$ vertices with distinguished leaf $v$.
+Connect disjoint pairs of other vertices by internally disjoint new
+paths of length $2l$, $l\ge100b$. Require bipartiteness, maximum
+degree three and no adjacent degree-three vertices. Write $n$ for
+the resulting order. Give $v$ coherence $x$, the others
+$1/32\le t\le1/10$. Write $A-xB$ for the signed sum.
+
+On any induced subgraph omitting $v$, at arbitrary signs the ratio
+of a sum to its deletion of $i$ is $1\pm m_i$, with
+$m_i=t Z_{-i}^{\rm flip}/Z_{-i}$ flipping the remaining neighbours.
+Inductively all sums are positive. Each neighbour missing the
+deleted site costs at most $r(m_j)=(1+m_j)/(1-m_j)$ for a flip.
+For sites missing an original neighbour, $m_i\le1/4$ at original
+degree three and $\le1/6$ otherwise, by $t r(1/6)^2\le1/4$ and
+$t r(1/4)\le1/6$. With every neighbour present both $t r(1/6)^3$
+and $t r(1/4)^2$ are below $3/10$. Thus each deletion costs at
+most $10/7$.
+
+For $U$ omitting $v$ let $R_U$ be the ratio of the sum flipping
+the neighbour of $v$ if present to the ordinary sum. Write $R=B/A$
+for the full deletion. By [log positivity](signed-log.md) these
+ratios have convergent nonnegative expansions, so $1\le R_U\le R
+\le5/3$. If a missing vertex distinct from $v$ has distance $k$
+from $v$, then $R-R_U\ge(2t)^k$. Restrict to the induced shortest
+path. The recursion $R_i=r(z_i R_{i+1})$, starting from one, gives
+the full squarefree coefficient $2^k$, absent in $R_U$.
+
+At $x=1/R$ use the triangular inverse $f$ above. The empty
+coordinate is zero. For $S\ne\varnothing$ divide its coordinate by
+$t_S$ with $t_v=x$. Group each enlarged support according to the
+added sites $D$ in components meeting $S$. With $W_D$ the complement
+of the closed neighbourhood of $S\cup D$, summing over all other
+sites gives
+$$
+ \sum_D f(S\cup D,S)t_D Z_{W_D}.
+$$
+Write $U=W_\varnothing\setminus\{v\}$. The baseline is $Z_U$ if
+$v$ is absent, otherwise $Z_U(1-R_U/R)$. Every vertex lies within
+$b+l$ of $v$ by taking the nearer endpoint. Hence the baseline
+is at least $\tfrac35(2t)^{b+l}Z_U$.
+
+For a nonzero correction the first inverse split on a component
+meeting both $S,D$ is an even cut retaining its selected sites on
+one side. Each cut edge lies on a cycle, and a cycle must use a
+new path. Parity at its internal sites forces the entire path to
+cross the cut edge by edge. Thus at least $l-1$ internal sites
+belong to $D$. Also any edge between $S$ and $D$ must cross some
+such cut when its endpoints separate. On a path not wholly present
+no such edge occurs, so internal sites in $D$ form at most two
+runs from its endpoints.
+
+For $a=|D\setminus\{v\}|$ at most $a+3b$ deletions take $U$ to
+$W_D\setminus\{v\}$, counting tree sites and at most two extra
+positions per path beyond the runs. Adding back $v$ only decreases
+the sum, which stays nonnegative by monotonicity of $R_U$. Set
+$p=10t/7$. Each cost is at most $(10/7)^{3b}p^a Z_U$.
+Choose the tree sites, mark one whole path paying $p^{l-1}$,
+and on each other path allow full presence (one choice) or two
+runs. The total cost divided by $Z_U$ is at most
+$$
+ b\,2^b(10/7)^{3b}(1+(1-p)^{-2})^b p^{l-1}
+ <\tfrac35(2t)^{b+l}.
+$$
+Use $p\le1/7$, $1/p<23$, $p/(2t)=5/7$, $(2t)^{-1}\le16$ and
+$l\ge100b$. Thus all nonempty coordinates are positive.
+
+### Sampling at the leaf
+
+Attach a full binary tree of depth ten by one edge to $v$ and a
+path of $j$ new sites by another edge. With uniform coherence $t$
+the leaf elimination and restoration argument above gives
+$$
+ y_0=t,\quad y_{i+1}=t r(y_i)^2,\qquad z_0=0,\quad
+ z_{i+1}=t r(z_i),\qquad u_j=t r(y_{10})r(z_j).
+$$
+For $t\le1/10$, $z_j\le1/6$. At $1/32$ the tree values are below
+$1/8$ and $u_j<3/5$. At $1/10$ they increase to $y_9<0.525$ and
+$y_{10}>1$. Before that pole the increasing $u_j$ crosses $1/R$
+exactly once. At the crossing the core is separable and all leaves
+can be restored by the edge join. Immediately above it the signed
+sum is negative. Dephasing proves this is the common threshold $s_j$.
+
+Use $0\le j\le2n$. At $s_{j+1}$,
+$u_{j+1}-u_j\ge2t^2(2t)^j$ since $r'\ge2$. Up to $s_j$ the path
+derivative is bounded by $t r'(z_i)<1/3$ in the recurrent term,
+and $r(y_{10})\le32$ bounds the fixed tree derivatives.
+Since $B\ge(7/10)^n$ and $|A'|,|B'|\le n2^n$, the mean value
+theorem on $A-u_jB$ gives spacing $2^{-O(n)}$ or greater.
+The rational fit above therefore works with $D=2^{20n+200}$,
+using $r'(y_i)\le2\cdot32^2$ for ten updates. Fractional linear
+path iteration has polynomial rational bit cost. This recovers
+$A(q)/B(q)$ at $q=2^{-N-6}$ for any $N\ge n$.
+
+### Decoding arbitrary graphs
+
+For any simple graph $H$ and vertex $w$ let $A_H,B_H$ denote sums
+with the bit fixed to zero and one respectively, omitting the factor
+$-q$ at $w$. Once these ratios are known, repeated deletion via
+$Z_H=Z_{H-w}(1-qB_H/A_H)$ recovers the entire sum.
+
+Make a chain of bits in groups indexed by vertices, starting with
+$w$. Each group begins with a representative followed by an incidence
+bit and an auxiliary bit per incident edge. The first representative
+is $v$. Join consecutive bits by two arms of common even length
+at least two meeting at a mediator. Give within-group mediators,
+between-group mediators and auxiliary bits three independent fields
+$a,c,f$ by adding pendant paths of lengths chosen per type. At $q$
+each yields the effective field $q r(z_j(q))$. Connect the two
+incidence bits of each edge by one long path. All chain bits lie
+on one colour, branching sites are separated and the core satisfies
+the hypotheses above. Handle a singleton directly.
+
+A path of length $k$ has endpoint interaction $J(DJ)^{k-1}$, with
+$J$ having rows $(1,1),(1,-1)$ and $D=\operatorname{diag}(1,-q)$.
+Normalize by the positive first entry. By Cayley–Hamilton all entries
+are affine in the normalized upper-right entry, since lengths one
+and two distinguish that parameter. Different lengths have different
+parameters since $DJ$ has two distinct positive eigenvalues.
+
+Use five variables, the three fields and the two path parameters
+for the arms and long paths. Removing common scalars gives a ratio
+of polynomials of degree in each variable at most its number of
+occurrences. Sample a Cartesian grid with twice each degree bound
+plus one distinct settings. Choose long lengths after bounding the
+tree sizes over all arm and pendant settings. The field settings
+are distinct by strict increase of the path iterates. Choose $N$
+dominating all core orders over all settings and deletions and the
+bound needed for the original decoder.
+
+Interpolate both lengths to one and $a=-1,c=0,f=1/q$. Summing out
+a mediator gives $1-a(-1)^{i+j}$ or $1-c(-1)^{i+j}$ on adjacent
+bits $i,j$. This enforces equality within groups and decouples
+groups. An incidence and auxiliary pair has selected weight
+$(-q)(-1/q)=1$. The representatives retain weight $-q$, and the
+long paths have become the original edges. The target ratio is
+therefore $A_H/B_H$.
+
+Solve the sample equations for two polynomials normalizing the
+denominator to one at the target. The true pair scales this way
+since $B_H>1/2$ by the choice of $q$. Cross multiplication vanishes
+on the entire grid, hence identically by successive univariate
+interpolation. The dimension five is fixed so this takes polynomial
+time and rational bit cost. Apply the construction to $H_a$ above
+for $0\le a\le m$. After division by $(1-q)^{b_a}$ we have $P(r^a)$
+directly. Interpolation and the modular decoder finish the reduction.
+
+
 ## Formalization
 
 Written proof by Codex, without Lean formalization or a claim of priority.
+The [degree-three checks](subcubic_threshold_check.py) verify the
+tree parameters, correction bound, path identities and the layouts
+and decoding on two and three vertices.
 [Exact checks](threshold_hardness_check.py) test three stages separately.
 They expand the separable decomposition at $t=\tau$ on 441 labelled
 cores, recover $A(q)/B(q)$ for one edge at both precisions from five

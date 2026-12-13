@@ -508,7 +508,8 @@ The second pass tests every prefix of a vertex order.
 ### <a id="result-49"></a>49. Integer certificates for all local noise levels
 
 Suppose each block of a bipartite controlled-Z graph has at most ten
-vertices, is an even cycle, or is complete bipartite. Independent
+vertices, consists of internally disjoint paths between two terminals
+or is complete bipartite. Independent
 site-dependent Z dephasing leaves a fully separable state exactly
 when the partial transpose on one color is positive. This includes the cube and the open three-by-three lattice.
 On any bipartite graph every passing input lies in a simplex of states
@@ -535,11 +536,12 @@ $\Omega(k\log(kH))$ bits in at least one answer.
 At a positive-coherence threshold on a connected bipartite graph of
 at least two sites covered by [Result 49](#result-49), the color test
 decides full separability even for arbitrary small perturbations of
-the density matrix. The same holds for blocks of parallel paths and
-complete bipartite blocks of any size. The negative eigenvalue, when
+the density matrix. An explicit Hilbert–Schmidt radius applies throughout
+this class. On the uniform open three-by-three grid the bound is
+$10^{-260}$, too small for experimental use. The negative eigenvalue, when
 present, gives the exact local Hilbert–Schmidt distance to separability.
 
-*Proof* using the dimension theorem for induced faces. No numerical radius.
+*Proof + check* with a product parametrization and rational grid bounds.
 [Proof and nearest state](Applications/QuantumChannels/algorithms/local-separability.md)
 
 ### <a id="result-52"></a>52. A weak closing gate can raise the separability threshold
@@ -561,9 +563,11 @@ with the threshold for full separability or for positivity under
 partial transpose on one color is #P-hard under polynomial-time
 Turing reductions. This holds even for connected bipartite graphs
 of diameter three with degrees at most three on one color, on which
-the two thresholds coincide. The partial-transpose decision is
+the two thresholds coincide. A separate reduction gives hardness at
+maximum degree three. Both tests are polynomial at maximum degree two.
+The partial-transpose decision is
 PP-complete under these reductions. At diameter two both tests are linear.
 
-*Proof + check* with separate tests of the decomposition and the two recovery steps.
+*Proof + check* with tests of both constructions and their decoders.
 [Reduction](Applications/QuantumChannels/algorithms/threshold-hardness.md)
 and [Kay's questions in the literature](Applications/QuantumChannels/algorithms/kay-questions.md)

@@ -32,7 +32,9 @@ Hermitian matrices, full separability is equivalent to
 $\sigma^\Gamma\succeq0$. The perturbation $\sigma-\rho_0$ can have
 off-diagonal entries in the graph basis, and need not arise from a
 known noise channel. For the neighborhood one can take a ball in
-any norm. We give no practical lower bound on its radius.
+any norm. The [explicit bound](#an-explicit-radius) certifies
+$10^{-260}$ in Hilbert–Schmidt norm on the uniform open three-by-three grid.
+The bound is too conservative for a practical tolerance.
 
 There is a unique supporting witness up to scale. For all sufficiently
 close states the Hilbert–Schmidt distance to full separability is
@@ -140,7 +142,8 @@ by triangularity. This proves the diagonal neighborhood assertion.
 
 ### Unbounded blocks
 
-The same argument applies to any unit triangular separable expansion
+The squarefree proof now covers all these blocks. An independent
+argument applies to any unit triangular separable expansion
 in the stabilizers with strictly positive coefficients on **all**
 nonempty supports at the threshold. Here are the strictness details
 for the other blocks in the theorem.
@@ -236,6 +239,92 @@ The resulting state on the transposed side stays in the neighborhood
 of the lemma. Partial transpose is a Hilbert–Schmidt isometry, and
 every separable competitor transposes to a state. This proves optimality
 and (1). The argument uses the Hilbert–Schmidt metric specifically.
+
+## An explicit radius
+
+For the graph families covered by the [squarefree theorem](squarefree.md)
+the qualitative proof admits the following quantitative version. Set
+$$
+ \gamma=\frac2d\min_i Z_{V-i}(t),\quad
+ \alpha=\min_{T\ne\varnothing}2^{|T|-n}t_T Z_{V-T}(t),\quad
+ r=\frac{4\alpha}{d^4 10^{n-1}},\quad
+ \varepsilon=\frac{\gamma}{4\sqrt d}(r/(8n))^n.
+$$
+Both the equivalence and (1) hold within Hilbert–Schmidt distance
+$\varepsilon$. The gap of $A$ is $\gamma$, since a single sign flip
+gives the next eigenvalue and averaging with zero deletes that site.
+
+**A reserve for any product.** Twirl any normalized product projector
+$P$ supported on $H$. For the partial transpose of the resulting
+diagonal state the empty simplex coordinate is zero by orthogonality
+to $\psi$. Each other coordinate $w_T$ has modulus at most
+$2^{n-|T|}$ by the Pauli expectation bound. Thus subtracting $\alpha$
+times that twirl from $A$ leaves a nonnegative combination of transposed
+simplex vertices. Keeping the identity summand of the twirl shows
+$A-(\alpha/d)P$ is separable, without normalization.
+
+**A product parametrization.** Fix site $p$. Write $s(x)=\sqrt d\,\psi(x)
+=(-1)^{|x|+e(x)}$. For the remaining sites take a product $z$ of
+unit pairs $(u_i,v_i)$. Contract $\sqrt d\,\psi$ against $z$ to obtain
+$a,b$ at $p$, using the linear functional on $z$ given by the real
+signs. Then
+$$
+  g=z\otimes(b,-a)=\sum_k c_k\prod_{i\ne p} u_i^{2-k_i}v_i^{k_i}
+$$
+lies in $H$ and has squared norm at most $d$. For $D$ consisting
+of $p$ and the positions with $k_i=1$, the coefficient $c_k$ is
+supported at $x_i=k_i/2$ off $D$. There its entry is
+$(-1)^{x_p}s(x\oplus\mathbf1_D)$ by multiplication. Multiplying
+by $s(x)$ leaves the character of $p$ plus the odd-degree sites
+of $G[D]$ modulo two, up to a constant sign on the face.
+
+For any nonempty $Y$ choose a shortest path from $p$ to $Y$ as $D$.
+This is induced and meets $Y$ only at the final site. The resulting
+character agrees with that of $Y$ up to sign on each face, including
+the case of a singleton path. Thus each graph vector $Z_Y\psi$ is
+a signed sum of at most $d/2$ of the $c_k$ divided by $\sqrt d$.
+
+**Coefficient extraction.** To recover $c_k c_j^\dagger$ from
+$gg^\dagger$ use one-site evaluations at $(1,0),(0,1)$ and at
+$(1,\rho e^{i\theta})/\sqrt{1+\rho^2}$ for $\rho=1,2$ and five
+equally spaced phases. A Fourier average extracts terms of fixed
+exponent difference. Multiplying by $(1+\rho^2)^2$ gives weights
+$\rho^{k_i+j_i}$. The diagonal costs at most $4+2$ in absolute
+coefficients by subtracting the two corners, difference two costs
+four and difference one uses the matrix with rows $(1,1),(2,8)$
+at costs four and 25. Inversion costs at most $(32+25)/6<10$.
+Tensoring costs at most $10^{n-1}$. Normalizing each product costs
+at most $d$, omitting zeros.
+
+Consequently each matrix unit in the graph basis of $H$ costs at
+most $d^2 10^{n-1}/4$. The sum of absolute entries of a Hermitian
+perturbation $E$ on $H$ is at most $d\|E\|_2$. Taking Hermitian
+parts gives real coefficients. For $\|E\|_2\le r$ the total negative
+mass is at most $\alpha/d$, absorbed by convexity using the reserve
+above. This proves the radius $r$ on the fixed trace-one support.
+
+**Motion.** In the moving-hyperplane proof let $e=\|B-A\|_2\le
+\varepsilon$. Then $m\le e$, and $\delta=\|\eta-\psi\|\le3e/\gamma$
+after aligning phases since $\|A\eta\|\le2e$. Choose a computational
+product $w$ of overlap at least $1/\sqrt d$ with $\eta$. The constant
+term of the polynomial is at most $\delta$ in modulus, so the product
+of its roots gives one of modulus at most
+$u=(\sqrt d\,\delta)^{1/n}\le r/(8n)$. Each local projector moves by
+at most $\sqrt2 u/(1-u)\le3u$ by the sine of the angle. Telescoping
+bounds product motion by $3nu$. A rotation of operator distance
+$\delta$ from identity aligning the hyperplanes costs at most
+$2\delta$ more. The total is less than $r/2$. The rotated $C$ is
+within $(1+2d)e+2\delta<r/2$ of $A$ since mixing back costs at most
+$2dm$ and $\gamma\le1/(d-1)$. The same radius works in (1) since
+projection onto states cannot increase the distance to $A$.
+
+For the uniform open $3\times3$ grid, the first zero lies between
+$147690871623/2^{40}$ and $147690871624/2^{40}$. All proper sums are
+positive there, $\gamma>2\cdot10^{-4}$ and $\alpha>10^{-8}$.
+The [exact check](separability_radius_check.py) bounds each monomial
+separately at the endpoints and verifies all 511 graph directions.
+The certified radius $10^{-260}$ is far below experimental scales.
+
 
 ## Formalization
 

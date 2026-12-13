@@ -7,6 +7,8 @@ We can remove the noise parameters from the certificate search altogether.
 **Theorem.** Prepare a controlled-Z graph state on a bipartite graph.
 At each vertex independently apply Z dephasing, retaining any fraction
 $t_i\in[0,1]$ of the coherence. If every block has at most **ten vertices**,
+is complete bipartite or consists of internally disjoint paths between
+two terminals,
 the state is fully separable exactly when the partial transpose on one
 color is positive semidefinite (PPT). The graph can be arbitrarily large.
 Here blocks are maximal two-connected subgraphs, bridges and isolated vertices.
@@ -18,7 +20,7 @@ of orders four through ten. Each certificate is a sum of operators diagonal
 in one-qubit product bases.
 
 **Cut version.** On an arbitrary controlled-Z graph, consider any bipartition.
-If the graph of crossing edges has blocks of order at most ten, PPT on
+If the graph of crossing edges has only the listed blocks, PPT on
 that cut is equivalent to separability across that cut. Indeed, removing
 all noncrossing gates is a local unitary on each side and commutes with
 the noise. Restoring the gates can entangle qubits within a side.
@@ -259,10 +261,11 @@ every bipartite $Q_G$ admit a positive sum of locally commuting signed
 subgroups? Even a failure of this stronger property would allow other
 product bases.
 
-## Two unbounded families of squarefree certificates
+## Unbounded families of squarefree certificates
 
-The same operators have integer certificates for **every even cycle**
-and **every complete bipartite graph**. This strengthens the physical
+The same operators have integer certificates for **all bipartite systems of
+internally disjoint paths between two terminals**, including every
+even cycle, and **every complete bipartite graph**. This strengthens the physical
 tests on [cycles](ring-dephasing.md) and [bicliques](complete-bipartite.md)
 to the whole simplex. Use those proofs' triangular columns. To compute
 any coordinate in $Q_G$, take the corresponding polynomial coordinate in
@@ -281,6 +284,76 @@ of $H$ its full squarefree monomial has positive coefficient by
 [connected support](signed-log.md) and meets $N(S)$. Multiplying these
 terms in the exponential proves the baseline is positive. It is an
 integer, so it absorbs the possible correction of minus one.
+
+**Parallel paths.** This includes arbitrary numbers of rings sharing
+one edge or a longer path. Take the columns and correction formula
+(2) in the [parallel path proof](theta-dephasing.md#the-decomposition),
+counting a [direct edge](fused-rings.md) as a complete path whenever
+both terminals are present. The exceptional case is a positive even
+number of complete paths. Put $H=V\setminus S$, $R=H\setminus N(S)$.
+Mark all vertices of $S$. Divide the baseline $Z_R$ and corrections
+(after cancelling $z_S$) by $Z_H$ and **extract the terminals first**.
+
+For each nondirect path with interior $X_i$ put $Y_i=X_i\cap H$,
+$Y'_i=X_i\cap R$, $D_i=Z_{Y'_i}/Z_{Y_i}$. Write $\alpha_i,\beta_i,
+\gamma_i$ for the ratios of first-flipped, last-flipped and twice-flipped
+sums to $Z_{Y_i}$, reversing only surviving original ends. Use primes
+on $Y'_i$. Set a primed ratio to zero if it flips beside an unselected
+terminal whose adjacent interior site is selected. This encodes absence
+of that terminal in $R$. Take products $D,A,B,C$ of $D_i,\alpha_i,
+\beta_i,\gamma_i$, and similarly for primes. Set $s=-1$ for a direct
+edge and $+1$ otherwise. With neither terminal marked the baseline is
+$$
+ D[xy]\frac{1-xA'-yB'+sxyC'}{1-xA-yB+sxyC}
+ =D\big((A-A')(B-B')+(AB-sC)-(A'B'-sC')\big)
+ \ge D(A-A')(B-B').
+$$
+Series comparisons are coefficientwise. All ratios are nonnegative
+by the [log expansion](signed-log.md), and restricting the variables
+only decreases flip ratios. For $s=1$ expand $AB-C$ using the defects
+$\alpha_i\beta_i-\gamma_i$. These vanish on broken interiors and
+are unchanged by priming on intact ones. For $m$ intact sites the
+[path determinant](theta-dephasing.md#estimates-on-one-path) gives
+defect $2^{m+1}z_{X_i}/Z_{X_i}^2$. For $s=-1$ use monotonicity
+directly. With just the left terminal marked the baseline is
+$D(B-B')$, setting $B'=0$ also when a direct edge removes the right
+terminal from $R$. Reflect for the other case. Two marked terminals
+give $D$. Corrections already contain all unmarked terminals.
+
+If a path has a mark, counting either terminal, each run of $Y_i$
+loses a site in $Y'_i$. Thus $[z_{Y_i}]D_i\ge1$ by the same connected
+log argument as for cycles. For a prefix $Pj$ of length $k>0$ between
+an unmarked terminal and the first mark, the last site $j$ is lost.
+The determinant identity gives
+$\alpha_i-\alpha'_i=2^k z_{Pj}/(Z_P Z_{Pj})$.
+For length zero the difference is one by convention. Thus multiplying
+$D_i$ by the increment still gives full coefficient at least one.
+The same applies at the right end, simultaneously when the path
+has an internal mark since the two runs are disjoint.
+
+Group (2) by the set of complete paths. A complete path costs one
+in absolute value by extraction from $z_{Y_i}/Z_{Y_i}$. An incomplete
+path with marks contributes $D_i$ times the primed ratios at the
+unmarked ends. Indeed the free sites are $Y'_i$ with signs reversed
+beside unmarked terminals. A mark adjacent to an unmarked terminal
+forbids this option. A wholly marked path precludes all corrections.
+On a path without marks the incomplete option must exclude the full
+monomial $-z_{X_i}$ from the doubly flipped sum. The two options
+together therefore cost at most the full coefficient of
+$\gamma_i+2z_{X_i}/Z_{X_i}\le\alpha_i\beta_i$.
+
+When neither terminal is marked, a nonempty set of internally marked
+paths must be complete. Expand both product differences using primed
+ratios plus increments. Choose increments on exactly that set in
+both expansions. The estimates above cover every cost and distinct
+sets use distinct terms. With one marked terminal expand the other
+end's difference in the same way, since some nondirect path must
+be complete. With both marked a correction requires same-color
+terminals and no direct edge. Put $d_i=[z_{Y_i}]D_i\ge1$ and
+$e_i=(-1)^{|S\cap X_i|}$ if all marks on this path have the terminal
+color, zero otherwise. Baseline plus corrections equals
+$(\prod_i(d_i+e_i)+\prod_i(d_i-e_i))/2\ge0$ by even parity.
+
 
 **Complete bipartite graph.** Use the mixed-support split and notation
 $E_C,O_C,F_C$ from the [second proof](complete-bipartite.md#a-second-proof-by-splitting-supports).
@@ -301,7 +374,8 @@ mixed with small blocks in the simplex theorem and the
 [neighborhood theorem](local-separability.md).
 
 [Direct checks](squarefree_families_check.py) eliminate in these prescribed
-bases on the five even cycles and 36 bicliques through order twelve.
+bases on the five even cycles, 36 bicliques and all 48 multisets
+of three or more parallel path lengths through order twelve.
 The unbounded conclusions use the proofs above.
 
 ## Sampling on a tree of blocks

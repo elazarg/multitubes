@@ -1,4 +1,4 @@
-"""Verify the prescribed squarefree expansions on cycles and bicliques."""
+"""Verify the prescribed squarefree expansions on cycles, parallel paths and bicliques."""
 
 from squarefree_check import verify
 
@@ -17,7 +17,7 @@ def product_column(factors):
     return result
 
 
-def check(adj, left, ring):
+def check(adj, left, ring, paths=()):
     n = len(adj)
     full = (1 << n) - 1
 
@@ -36,6 +36,24 @@ def check(adj, left, ring):
 
     def column(mask):
         a, b = mask & left, mask & ~left
+        if paths:
+            factors = []
+            for component, _ in components(mask):
+                complete = [x for x in paths if x & component == x]
+                if not complete or len(complete) % 2:
+                    factors.append((component, 1))
+                    continue
+                core = 0
+                for x in complete:
+                    core |= x
+                for side in (left, full ^ left):
+                    part = core & side
+                    # Attach only the hanging trees that meet this side.
+                    for tree, _ in components(component & ~core):
+                        if any(adj[i] & part for i in range(n) if tree >> i & 1):
+                            part |= tree
+                    factors.append((part, -h[part]))
+            return product_column(factors)
         if ring:
             if mask != full:
                 return product_column(components(mask))
@@ -68,6 +86,34 @@ def check(adj, left, ring):
     verify(adj, terms)
 
 
+def parallel(lengths):
+    adj = [0, 0]
+    left = 1 | (2 if lengths[0] % 2 == 0 else 0)
+    paths = []
+    for length in lengths:
+        path = 3
+        a = 0
+        for j in range(1, length + 1):
+            b = 1 if j == length else len(adj)
+            if b != 1:
+                adj.append(0)
+                path |= 1 << b
+                if j % 2 == 0:
+                    left |= 1 << b
+            adj[a] |= 1 << b
+            adj[b] |= 1 << a
+            a = b
+        paths.append(path)
+    check(tuple(adj), left, False, paths)
+
+
+def families(budget, start):
+    for length in range(start, budget + 2, 2):
+        yield (length,)
+        for rest in families(budget - length + 1, max(start, length, 2 + length % 2)):
+            yield (length, *rest)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
@@ -81,3 +127,10 @@ if __name__ == "__main__":
             check((((1 << n) - 1) ^ left,) * a + (left,) * (n - a), left, False)
             count += 1
     print(f"Verified prescribed columns on 5 even cycles and {count} complete bipartite graphs.")
+    count = 0
+    for first in (1, 2):
+        for lengths in families(10, first):
+            if len(lengths) >= 3:
+                parallel(lengths)
+                count += 1
+    print(f"Verified prescribed columns on {count} parallel-path families through order 12.")
