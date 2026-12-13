@@ -507,17 +507,20 @@ The second pass tests every prefix of a vertex order.
 
 ### <a id="result-49"></a>49. Integer certificates for all local noise levels
 
-Suppose each block of a bipartite controlled-Z graph has at most ten
-vertices, consists of internally disjoint paths between two terminals
-or is complete bipartite. Independent
-site-dependent Z dephasing leaves a fully separable state exactly
+Suppose each block of a bipartite controlled-Z graph has at most
+three independent cycles, has at most ten vertices, consists of
+internally disjoint paths between two terminals or is complete
+bipartite. Independent site-dependent Z dephasing leaves a fully separable state exactly
 when the partial transpose on one color is positive. This includes the cube and the open three-by-three lattice.
 On any bipartite graph every passing input lies in a simplex of states
 positive under every partial transpose. On the listed graphs every
-point of this simplex is fully separable.
+point of this simplex is fully separable. Testing and drawing a
+product preparation take linear arithmetic time with exact biased coins.
 
-*Proof + check* with an exhaustive integer proof on 1,159 two-connected graphs.
-[Reduction, certificates and sampling](Applications/QuantumChannels/algorithms/squarefree.md)
+*Proof + check* with integer proofs on 1,159 two-connected graphs and
+all bipartite subdivisions of three cores. The sampler has a written proof.
+[Reduction and sampling](Applications/QuantumChannels/algorithms/squarefree.md) ·
+[Path compression](Applications/QuantumChannels/algorithms/squarefree-rank3.md)
 
 ### <a id="result-50"></a>50. The precision cost of learning a boundary
 

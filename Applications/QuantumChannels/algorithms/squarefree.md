@@ -6,7 +6,8 @@ We can remove the noise parameters from the certificate search altogether.
 
 **Theorem.** Prepare a controlled-Z graph state on a bipartite graph.
 At each vertex independently apply Z dephasing, retaining any fraction
-$t_i\in[0,1]$ of the coherence. If every block has at most **ten vertices**,
+$t_i\in[0,1]$ of the coherence. If every block has at most **three independent
+cycles**, has at most **ten vertices**,
 is complete bipartite or consists of internally disjoint paths between
 two terminals,
 the state is fully separable exactly when the partial transpose on one
@@ -16,7 +17,9 @@ Here blocks are maximal two-connected subgraphs, bridges and isolated vertices.
 For example, this covers the three-by-three square lattice with open
 boundary, the cube and any number of these joined at single vertices.
 The proof uses an exhaustive integer check on 1,159 two-connected graphs
-of orders four through ten. Each certificate is a sum of operators diagonal
+of orders four through ten. A [separate finite calculation](squarefree-rank3.md)
+handles paths of arbitrary lengths, including every bipartite subdivision
+of $K_4$. Each certificate is a sum of operators diagonal
 in one-qubit product bases.
 
 **Cut version.** On an arbitrary controlled-Z graph, consider any bipartition.
@@ -260,7 +263,9 @@ split. Its contribution is zero. The sum is $1+2-4=-1$.
 
 The [order-eight check](squarefree_obstruction_check.py) also
 verifies an alternative integer decomposition on the very same
-graph. The general squarefree conjecture remains open.
+graph. The [rank-three construction](squarefree-rank3.md) repairs the
+whole family by using eight terms on the two cycles sharing a site.
+The general squarefree conjecture remains open.
 
 ## Exhaustion and scope
 
@@ -411,25 +416,97 @@ The unbounded conclusions use the proofs above.
 
 ## Sampling on a tree of blocks
 
-For a fixed bound of ten the independent-noise theorem also gives a
-linear arithmetic algorithm, with a large constant. Use the
-[one-vertex capacity rule](../../Networks/algorithms/separator-budget.md)
-from the leaves of the block incidence forest. At a shared vertex
-assign each child piece its maximum capacity and divide the requested
-coherence by their product for the parent block. If a capacity is
-zero, only a zero request passes and one may give the parent zero.
-Infeasibility even at zero propagates immediately. Each bounded block
-has a constant number of affine spectral tests. This yields passing
-individual blocks with the requested products at shared sites.
+**Algorithm.** Throughout the four block classes the test and, on
+acceptance, an exact draw of a product of Pauli eigenstates with
+mean projector $\rho(t)$ take linear arithmetic time and space in
+the number of vertices and edges. We count comparisons and exact
+biased coins at unit cost.
 
-For each block draw $T$ according to (2), then a signed subgroup in
-the corresponding certificate proportionally to its multiplicity.
-Draw product eigenvectors uniformly from its positive eigenspace in
-the common local bases, using the ambient generators. The subgroup
-sum has constant nonzero eigenvalue on that space. All local tables
-are bounded in size. The finite certificates can be transported by
-relabeling from the enumerated representatives, using the joining
-rule for smaller pieces.
+First remove zero-coherence vertices. Draw independent fair computational
+bits for them and apply the corresponding local Z gates to the neighbours
+of each one after sampling the remaining components. All four block
+classes pass to induced blocks.
+
+**Test and allocation.** Apply the
+[one-vertex capacity rule](../../Networks/algorithms/separator-budget.md)
+from the leaves of the block incidence forest. At a joint $v$, write
+the two signed sums as $A_i-xB_i$ in its coherence. Both deletions
+must be strictly passing by strict deletion. In that case $B_i$ is
+a positive signed deletion value. The maximum passing coherence on
+piece $i$ is $A_i/B_i$, since starting at zero the first singularity
+must occur at the all-minus value. The one-site marginal of the
+signed test precludes values above one. The joined maximum is the
+product by the polynomial identity above. Give the leaf block its
+maximum and divide the requested coherence by that share for the
+remainder. Reject a failed strict deletion on the leaf or a request
+above one. An invalid deletion on the other side will also fail
+the reduced test by strict deletion, so only the leaf needs scanning.
+
+Test strictness by positivity of successive all-minus prefixes. Each
+extension starts strictly passing with the new coherence set to zero
+and the affine all-minus value detects a first zero. Allow equality
+at the last site of the final block. On the path cores scan terminals
+first, then links, keeping terminal membership bits and the last
+path bit. Multiply by $-t_i$ at selected sites and $-1$ on selected
+edges. Deletions force the corresponding bits to zero. This gives
+all prefixes in one pass and $B_i$ by another with neighbour signs
+reversed. Use the two colour parities on a biclique.
+
+**One basis works on all induced supports.** For the three rank-three
+cores, restore deleted sites as isolated marks. Each contributes
+$I+K_i$ on its own so the desired coefficient is unchanged when taking
+its marked term. On a broken link the complete entries vanish. The two
+ends lie in separate segments. An unmarked end with a mark in its
+segment has the usual pair $(p,q)$. With no mark it has $p=q\ge0$
+since presence and absence give the same flip ratio. At a marked end
+use $(1,1)$ with the remaining weight in the common scalar. Other runs
+have nonnegative full coefficients by log positivity. Thus these are
+exactly cases covered by the [generators with completion suppressed](squarefree-rank3.md).
+
+On parallel paths the same broken links only require the end pairs
+$(1,1)$ and $(1,0)$. The first imposes no condition. The second forces
+an unmarked terminal absent in the numerator. Without such a condition
+use the proof for the surviving paths. With one, no complete path can
+occur. The baseline is $Z_R/Z_H$ with the forced terminals also removed
+from $R$, still coefficientwise nonnegative by the logarithm argument.
+Deleting a terminal outright gives a forest. The biclique columns
+restrict directly to every induced subgraph.
+
+**Sampling columns.** By (2) the coefficients $c_S(t)$ of the
+prescribed columns are nonnegative. The columns have equal trace
+$2^n$, so these coefficients are probabilities. On path cores compute
+prefix masses by summing
+
+$$
+ c_S(t)=\sum_{T\supseteq S}t_T h_{T\setminus S}g(T,S)
+$$
+
+over all continuations of the prefix. The three site labels are outside
+$T$, in $T\setminus S$ and in $S$. Accumulate the factors $t_i$ and
+the signs of $h$ locally. Keep terminal labels and record for each
+link whether it is complete, which mark colours occur, whether it is
+wholly marked and whether an edge joins the two labels inside $T$.
+Such an edge forbids an incomplete link. These flags determine the
+[normalized inverse](squarefree-rank3.md) $g$ on the three cores.
+On parallel paths keep just the presence and parity of the number of
+complete links, the union of their mark colours and whether they are
+all wholly marked. A core with both marks and nonmarks gives one
+exactly for even positive count and a single mark colour, zero
+otherwise. All other allowed cases give one. For bicliques use
+the [colour-parity sampler](complete-bipartite.md).
+
+The scan gives a product of bounded-size matrices with two choices
+per position, according to membership in $S$. Store suffix products
+of sums of both choices. With the current prefix product this gives
+both next masses in constant time. Internal entries can be signed.
+Normalize only the final two prefix masses for the next coin.
+On small blocks draw $T$ by (2), then a column by multiplicity.
+
+Draw uniformly in the common local axes subject to the generator
+signs. Sample outside Z bits first. On path cores each connected
+support component leaves at most three parity checks, solved in
+linear time. They stay independent on the component by their X masks.
+The column has constant positive eigenvalue on the allowed space.
 
 There is a way to glue these draws without rejection. Join one new
 block at a time at $v$. For normalized one-qubit inputs $\psi,\phi$
@@ -452,14 +529,17 @@ operations and excluding rational bit costs.
 ## Formalization
 
 The reduction, simplex, cut, composition and sampling arguments are written proofs by
-Codex. The finite step is an exhaustive computer-assisted proof using
-Python integers. There is no Lean verification.
+Codex. The small-block step uses Python integers and the cycle-rank
+step uses bounded integer arrays in NumPy. The general linear-time
+sampler is a written algorithm. There is no Lean verification.
 
 ## Checks
 
 ```sh
 python3 -B Applications/QuantumChannels/algorithms/squarefree_check.py
 python3 -B Applications/QuantumChannels/algorithms/squarefree_families_check.py
+python3 -B Applications/QuantumChannels/algorithms/squarefree_rank3.py
+python3 -B Applications/QuantumChannels/algorithms/squarefree_rank3_check.py
 # Optional independent comparison with nauty on PATH
 python3 -B Applications/QuantumChannels/algorithms/squarefree_nauty_check.py
 ```

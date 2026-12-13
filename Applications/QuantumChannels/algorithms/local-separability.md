@@ -23,6 +23,7 @@ $A=\rho_0^\Gamma$ is positive semidefinite and singular.
 Allow any combination of the following blocks joined at single vertices.
 
 * Blocks of order at most ten, including bridges.
+* Blocks of [cycle rank at most three](squarefree-rank3.md), of arbitrary order.
 * Arbitrarily many internally disjoint paths of common length parity
   between two vertices, including even rings and rings sharing an edge.
 * Complete bipartite graphs of any order.
@@ -146,7 +147,7 @@ The squarefree proof now covers all these blocks. An independent
 argument applies to any unit triangular separable expansion
 in the stabilizers with strictly positive coefficients on **all**
 nonempty supports at the threshold. Here are the strictness details
-for the other blocks in the theorem.
+for several unbounded families.
 
 * In the [second proof for $K_{m,n}$](complete-bipartite.md#a-second-proof-by-splitting-supports)
   every mixed coefficient is a positive monomial. Each negative

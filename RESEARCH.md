@@ -70,8 +70,10 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 
 When can one partial transpose decide full separability? For independent
 phase flips on bipartite graph states, the colour test suffices when
-each block consists of internally disjoint paths between two terminals,
-is complete bipartite or has at most ten vertices.
+each block has cycle rank at most three, has at most ten vertices,
+consists of internally disjoint paths between two terminals or is
+complete bipartite. A linear arithmetic algorithm tests the state and
+samples a Pauli product preparation on acceptance.
 This proves cases of [Kay’s conjectures on thermal graph
 states](Applications/QuantumChannels/algorithms/kay-questions.md).
 The proof constructs a simplex of graph-diagonal states with positive
@@ -86,6 +88,8 @@ formula for coherent gate errors.
   and [uniform ring threshold](Applications/QuantumChannels/algorithms/ring-dephasing.md)
 * [Moving the kernel and projecting onto separable states](Applications/QuantumChannels/algorithms/local-separability.md)
   and [controlled-phase perturbations](Applications/QuantumChannels/algorithms/phase-response.md)
+* [Three independent cycles and arbitrary subdivisions](Applications/QuantumChannels/algorithms/squarefree-rank3.md)
+  and the [finite calculation](Applications/QuantumChannels/algorithms/squarefree_rank3.py)
 * [Exhaustive integer checker](Applications/QuantumChannels/algorithms/squarefree_check.py)
   and [prescribed bases for parallel paths and bicliques](Applications/QuantumChannels/algorithms/squarefree_families_check.py)
 
