@@ -63,6 +63,8 @@ file maps them to the canonical term and the module that develops it.
 | pinned count | The number of extensions at a request equal to the display. | |
 | pinned table | The pinned count at every display. A multiplier is a positive integer by which all entries are scaled together. | |
 | complementary counts | The pinned counts at a Boolean display and at its bitwise complement. | |
+| independent partition | A partition of ports across which the normalized tensor of observations factors into the product of its block marginals. | |
+| conditional association | Within a conditioning event, the joint count times the conditioning count is at least the product of the two individual counts. Strict positive association uses strict inequality. | |
 | port status | For a Boolean port, the pair of display bit and original supply bit, in increasing order off (0,0), deficient (1,0), supplied (1,1). | |
 | blocked, free, supplied | Categories of an acyclic Boolean port after removing its mark. A hidden upset omits some strict successor, contains all strict successors and no strict predecessor, or contains a strict predecessor, respectively. | |
 | central order | For incomparable acyclic port marks, the induced order on the hidden points comparable with neither mark. Its upsets index the states where both ports are free. | |

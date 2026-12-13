@@ -135,6 +135,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Recognizing all nine extension counts | [Divisibility and the limits of polynomial tests](RESULTS.md#result-28) |
 | Which common scales are possible? | [Ratio tests and the exact multiplier in the divisibility family](RESULTS.md#result-30) |
 | Pinned counts at three or more ports | [Hidden independence, exact scale and Fourier support](RESULTS.md#result-31) |
+| Which ports belong together? | [Independent factors from graph structure or scalar experiments](RESULTS.md#result-32) |
+| Pinned counts at selected pairs | [Sharp change at the first cycle](RESULTS.md#result-33) |
 | Preserving every visible equilibrium | [Minimum hidden vertices and an optimality certificate](RESULTS.md#result-25) |
 | Replacing nonlinear network pieces under feedback | [Boundary closure and single-port tests](RESULTS.md#result-24) |
 | Cheapest changed returns under gluing | [Port distances, the two-record test and summary size](RESULTS.md#result-23) |
@@ -174,6 +176,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Finite-horizon hitting and barrier certificates | [`StochasticProcesses.HittingBarrier`](Applications/StochasticProcesses/StochasticProcesses/HittingBarrier.lean) |
 | Harmonicity under stationary laws and rigidity under ergodic holonomy | [Stationary sections](Applications/StochasticProcesses/StochasticProcesses/StationarySections.lean) and [ergodic sections](Applications/StochasticProcesses/StochasticProcesses/ErgodicSections.lean) |
 | Quantum detector report sensitivity and exactness under faithful states | [Minimum suppression costs](RESULTS.md#result-16) and [faithful sections](Applications/QuantumChannels/QuantumTransport/FaithfulSections.lean) |
+| Entanglement after local dephasing | [A separability test for forests and sharp phase bounds](RESULTS.md#result-34) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

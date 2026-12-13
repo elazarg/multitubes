@@ -1,0 +1,96 @@
+"""Check graph-indexed certificates and inequalities for small marked partial orders."""
+
+from itertools import combinations, product
+from math import prod
+
+from boundary_network import equilibria
+from pinned_graph import certify_minimum, scale_lower_bound
+
+
+def _replay(vertices: int, edges: tuple[tuple[int, int], ...], n: int, d: int,
+            scale: int) -> None:
+    """Count equilibria at the observed displays using the original Bellman equations."""
+    result = certify_minimum(vertices, edges, n, d)
+    assert result.status == "certified" and result.lower_bound == scale, result
+    assert result.network is not None
+    counts = {}
+    for state in equilibria(result.network):
+        key = state[:vertices]
+        counts[key] = counts.get(key, 0) + 1
+
+    observations = [((), 1), (tuple(range(vertices)), d)]
+    observations.extend(((port,), 1) for port in range(vertices))
+    observations.extend((pair, n) for pair in edges)
+    for marks, expected in observations:
+        display = tuple(int(port in marks) for port in range(vertices))
+        assert counts.get(display, 0) == scale * expected, (display, counts, expected)
+
+
+def check_certificates() -> None:
+    """Replay trees, branching unicyclic graphs and a complete graph."""
+    path = ((0, 1), (1, 2), (2, 3))
+    star = ((0, 1), (0, 2), (0, 3))
+    branched = ((0, 1), (1, 2), (2, 0), (1, 3), (3, 4), (3, 5))
+    clique = tuple(combinations(range(4), 2))
+    _replay(4, path, 2, 10, 1)
+    _replay(4, star, 2, 8, 1)
+    _replay(6, branched, 2, 33, 2)
+    _replay(6, branched, 2, 65, 1)
+    _replay(4, clique, 4, 514, 2)
+    assert scale_lower_bound(4, clique, 5, 2000) == 2
+    inconclusive = certify_minimum(4, clique, 5, 2000)
+    assert inconclusive.status == "inconclusive"
+    assert inconclusive.lower_bound == 2 and inconclusive.network is None
+    impossible = certify_minimum(4, path, 2, 7)
+    assert impossible.status == "infeasible"
+    assert impossible.lower_bound is None and impossible.network is None
+    print("Replayed five graph certificates against the original equations.")
+
+
+def _connected_graphs(marks: int) -> list[tuple[tuple[tuple[int, int], ...], tuple[int, ...]]]:
+    """Return edge sets and degrees for every connected labelled graph on the marks."""
+    pairs = tuple(combinations(range(marks), 2))
+    graphs = []
+    for size in range(marks - 1, len(pairs) + 1):
+        for edges in combinations(pairs, size):
+            reached = {0}
+            for _ in range(marks - 1):
+                reached |= {a for a, b in edges if b in reached}
+                reached |= {b for a, b in edges if a in reached}
+            if len(reached) == marks:
+                degrees = tuple(sum(port in pair for pair in edges) for port in range(marks))
+                graphs.append((edges, degrees))
+    return graphs
+
+
+def check_orders() -> None:
+    """Test every connected graph on three or four marks against small partial orders."""
+    checked = 0
+    graphs = {marks: _connected_graphs(marks) for marks in (3, 4)}
+    assert tuple(map(len, graphs.values())) == (4, 38)
+    for size in range(3, 6):
+        pairs = tuple(combinations(range(size), 2))
+        for choices in product(range(2), repeat=len(pairs)):
+            relation = {pair for pair, chosen in zip(pairs, choices, strict=True) if chosen}
+            if any((a, c) not in relation for a, b in relation for src, c in relation if b == src):
+                continue
+            upsets = tuple(state for state in product(range(2), repeat=size)
+                           if all(state[a] <= state[b] for a, b in relation))
+            for marks, connected in graphs.items():
+                for vertices in combinations(range(size), marks):
+                    counts = [0] * (1 << marks)
+                    for state in upsets:
+                        mask = sum(state[vertex] << i for i, vertex in enumerate(vertices))
+                        counts[mask] += 1
+                    for edges, degrees in connected:
+                        left = prod(counts[(1 << a) | (1 << b)] for a, b in edges)
+                        right = counts[-1] * prod(counts[1 << i] ** (degree - 1)
+                                                  for i, degree in enumerate(degrees))
+                        assert left <= right, (relation, vertices, edges, counts)
+                        checked += 1
+    print(f"Verified {checked:,} graph inequalities on marked partial orders.")
+
+
+if __name__ == "__main__":
+    check_certificates()
+    check_orders()

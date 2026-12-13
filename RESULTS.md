@@ -283,3 +283,43 @@ pass all the Fourier sign tests.
 
 *Proof + check* for factorization, exact multipliers, Boolean synthesis and Fourier support.
 [Proofs, prior work and algorithms](Applications/Networks/algorithms/pinned-scales.md)
+
+### <a id="result-32"></a>32. Recovering the finest independent partition
+
+A finite-chain max-network splits into independent pieces on a unique
+finest partition of its ports. The same partition works for pinned
+displays, for displays with original supplies and for all scalar
+feedback counts. It can be recovered in linear time on the threshold
+graph or with $O(k\log(k+1))$ scalar counts for $k$ ports. Even adaptive
+uniform equilibrium sampling can take exponentially many trials.
+
+*Lean* for conditional association of conjunctions. *Proof + check* for decomposition and recovery. *Proof* for the sampling bound.
+[Proof and algorithms](Applications/Networks/algorithms/observation-partition.md)
+
+### <a id="result-33"></a>33. A cycle of observations can force an arbitrary multiplier
+
+Prescribe pinned counts of one at the empty display and each singleton,
+$n$ at the pairs of a connected graph on $k\ge3$ Boolean ports, and
+$d\ge n^{k-1}$ at the full display. Leave other entries free. A tree
+needs no scaling. With one independent cycle the least multiplier is
+$\lceil n^k/d\rceil$. At $d=n^{k-1}+1$ adding one edge to a tree can
+raise the minimum from one to $n$. For three ports this happens even
+with every square determinant strictly positive.
+
+*Proof + check* for the general graph inequality, thresholds and constructions.
+[Proof and algorithms](Applications/Networks/algorithms/pinned-cycles.md)
+
+### <a id="result-34"></a>34. Separability after local dephasing on a forest
+
+For a pure qubit state with nonzero complex pair factors across a cut
+forming a forest, independent local dephasing leaves a separable state
+across the cut exactly when the partial transpose is positive. A linear
+number of scalar operations decides this. For a whole forest with
+one-site factors the test determines full separability. The sharp uniform
+coherence threshold for paths of every length is the square of the
+two-qubit threshold. For a fixed nontrivial interaction the shortest
+entangled path grows as the inverse square root of the distance to
+that threshold. All its proper reduced states are fully separable.
+
+*Proof + check* using the two-qubit separability theorem. Numerical checks compare with dense partial transposes.
+[Proof and algorithm](Applications/QuantumChannels/algorithms/forest-dephasing.md)

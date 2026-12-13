@@ -22,7 +22,10 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can fixed polynomial inequalities decide all nine counts? | A variable divisibility constraint rules them out even with fixed-modulus congruences | [Result 28](RESULTS.md#result-28) |
 | Is a single count per experiment enough? | A basis of contexts on the ports recovers every deficit count | [Result 29](RESULTS.md#result-29) |
 | How much common scaling suffices for two ports? | Two pinned matrices give a sharp general bound and a finite minimum search | [Result 30](RESULTS.md#result-30) |
-| Does independence in the data force independent hidden components? | Factorization off the extreme displays forces a product inside every realization. The next question is the least multiplier for three ports when every square minor is positive | [Result 31](RESULTS.md#result-31) |
+| Does independence in the data force independent hidden components? | Factorization off the extreme displays forces a product inside every realization. The general three-port minimum remains open | [Result 31](RESULTS.md#result-31) |
+| What can the observer learn about a decomposition? | A unique finest partition is recoverable from scalar counts, while sampling can be exponentially costly | [Result 32](RESULTS.md#result-32) |
+| Can one additional pair count make a difference? | The first cycle gives an exact scale threshold. Determine when more cycles make the bound unattainable | [Result 33](RESULTS.md#result-33) |
+| Which quantum correlations survive dephasing? | Leaf elimination gives an exact test on crossing forests. A single crossing cycle is the next case | [Result 34](RESULTS.md#result-34) |
 
 ## Manuscripts
 

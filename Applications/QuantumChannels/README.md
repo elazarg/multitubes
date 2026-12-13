@@ -57,3 +57,10 @@ the probability of a logged hit by the deadline. Two passes through the Kraus op
 compute all the costs and retain witnesses. Even commuting projective measurements give an
 NP-hard problem when the change must reach a prescribed positive magnitude.
 [Derivation and executable checks](algorithms/README.md) · [Lean formalization](algorithms/README.md#formalization) · [Result 16](../../RESULTS.md#result-16)
+
+## Which states stay entangled under local dephasing?
+
+For a forest of pair factors across a cut, a calculation from the leaves
+decides separability. It also bounds what display probabilities alone
+allow when phases are unknown. See [Result 34](../../RESULTS.md#result-34)
+and the [derivation and dense checks](algorithms/forest-dephasing.md).

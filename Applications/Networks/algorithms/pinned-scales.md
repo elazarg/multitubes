@@ -99,7 +99,7 @@ vanish by symmetry, pair coefficients are nonnegative by association
 for the log-supermodular complement product, and the only remaining
 nontrivial coefficient is the zero just computed.
 
-[Bulatov, Dyer, Goldberg, Jerrum and McQuillan, `11](https://arxiv.org/pdf/1108.5288#page=32)
+[Bulatov, Dyer, Goldberg, Jerrum and McQuillan, §11](https://arxiv.org/pdf/1108.5288#page=32)
 prove the Fourier sign test for the weighted implication setting. Their
 example $(1,1,1,2,4)$ has a negative coefficient. The support argument
 above exploits the existence of a finite order and also detects failure
@@ -238,7 +238,7 @@ $$
 Necessity is the four-functions inequality on the upset lattice applied
 to the two display fibers. The top upset supplies the all-on display.
 Sufficiency is closely related to the weighted arity-three theorem of
-[Bulatov et al., `11](https://arxiv.org/pdf/1108.5288#page=29).
+[Bulatov et al., §11](https://arxiv.org/pdf/1108.5288#page=29).
 Here is an exact rational construction, including zeros, with a linear
 bound on the number of Boolean vertices and wires in the input bit length.
 
@@ -288,9 +288,9 @@ vertices and wires. The resulting scale need not be minimal.
 The factorization theorem, strict Fourier support and constructions
 above are written proofs by Codex with executable checks. They have
 not been formalized in Lean. The two-bit building blocks use
-[Result 27](../../../RESULTS.md#result-27). The main open question here
-is which multipliers work for an arbitrary three-bit table, especially
-when every square minor is strictly positive.
+[Result 27](../../../RESULTS.md#result-27). [The cycle bound](pinned-cycles.md) determines minimum
+multipliers for a family with all square minors strictly positive.
+Which scales work for an arbitrary three-bit table remains open.
 
 ## Checks
 
