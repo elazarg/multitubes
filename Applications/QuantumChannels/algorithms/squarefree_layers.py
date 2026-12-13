@@ -75,12 +75,12 @@ def verify(batch):
 if __name__ == "__main__":
     if not __debug__ or len(sys.argv) not in (2, 3):
         raise SystemExit("Run with assertions and the path to the C++ verifier.")
-    orders = [int(sys.argv[2])] if len(sys.argv) == 3 else [8, 9]
+    orders = [int(sys.argv[2])] if len(sys.argv) == 3 else [8, 9, 10]
     expected = counts()
     maps = list(images([m for m in range(32) if m.bit_count() >= 2]))
     with ProcessPoolExecutor(max_workers=4) as pool:
         for k in orders:
-            for size in range(6, k+1):
+            for size in (10,) if k == 10 else range(6, k+1):
                 families = sorted(representatives(k, size, maps))
                 assert len(families) == expected[k, size]
                 audit(families)

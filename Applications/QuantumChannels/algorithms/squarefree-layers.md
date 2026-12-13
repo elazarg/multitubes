@@ -9,30 +9,39 @@ $$
 Leaves and isolates are handled by the block argument. In particular
 the right side may be much larger than $k$.
 
-**Theorem.** If $k\le9$, PPT on the five terminals is equivalent
+**Theorem.** If $k\le10$, PPT on the five terminals is equivalent
 to full separability for arbitrary independent dephasing. In particular
-this covers every subgraph of $K_{5,9}$. For instance one can take a
+this covers every subgraph of $K_{5,10}$. For instance one can take a
 pentagon of pairs, one of its edges repeated arbitrarily often,
-and three distinct four-element sets. The capped count is nine.
+and four distinct four-element sets. The capped count is ten.
 
 For $k\le7$ use the twelve-site theorem after capping. With at
 most five types use the [earlier computation](squarefree-twins.md#formalization).
-The remaining representatives are counted below. Every one has
+At ten take just the families with ten distinct types. The other
+cases at ten follow from the [one-site split](squarefree-split.md).
+The remaining representatives for the certificate test are counted below. Every one has
 a verified integer decomposition of its squarefree operator into
 locally commuting Pauli columns.
 
-| Capped sites $k$ | 6 types | 7 types | 8 types | 9 types | Total |
-|---|---:|---:|---:|---:|---:|
-| 8 | 29,269 | 40,764 | 14,742 | | 84,775 |
-| 9 | 39,579 | 119,521 | 110,714 | 28,963 | 298,777 |
+| Capped sites $k$ | 6 types | 7 types | 8 types | 9 types | 10 types | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| 8 | 29,269 | 40,764 | 14,742 | | | 84,775 |
+| 9 | 39,579 | 119,521 | 110,714 | 28,963 | | 298,777 |
+| 10 | | | | | 48,469 | 48,469 |
 
 Deleting a right site cannot increase $k$. Deleting a terminal
 leaves at most four. Thus we have all induced certificates and
-can restore every repetition. Use the [simplex](squarefree.md)
-to pass to all noise levels. A failure of the five-terminal
-implication must therefore have capped count at least ten.
+can restore repetitions up to capped count nine. Use the
+[simplex](squarefree.md) to pass to all noise levels. When $k=10$
+and some type repeats, reduce that one type to one representative.
+Now $k=9$, so this graph is certified. Split the chosen representative
+last, which proves the independent-noise assertion. This covers
+854,939 orbits with six to nine types at $k=10$ in a single step,
+using the same degree filter as the table. This last step
+also covers $k=11$ with ten types, by splitting from ten distinct
+types. A failure must have capped count at least eleven.
 A failure of the [fixed-cut implication](cut-ppt.md) with five
-sites on one side needs **ten distinct** nontrivial neighbourhoods,
+sites on one side needs **eleven distinct** nontrivial neighbourhoods,
 since for that question we can keep one representative per type.
 
 ## The search space
@@ -116,11 +125,11 @@ python3 -B squarefree_layer_counts.py
 python3 -B squarefree_layers.py /tmp/squarefree_blocks
 ```
 
-For the first 64 graphs in each of the seven table entries the
+For the first 64 graphs in each of the eight table entries the
 driver uses `--audit-five`. It rechecks all groups and independently
 tests the signed reciprocal convolution on the summed coefficients,
 in addition to the partition calculation. This compares
-$64(3\cdot2^{13}+4\cdot2^{14})=5{,}767{,}168$ coefficients.
+$64(3\cdot2^{13}+4\cdot2^{14}+2^{15})=7{,}864{,}320$ coefficients.
 The driver also checks the orbit totals against the independent
-permutation calculation. The proof uses all 383,552 new checks.
+permutation calculation. The proof uses all 432,021 checks.
 Some cases also occur in the earlier table for pairs and triples.

@@ -32,7 +32,8 @@ neighbourhood of size at least two. The 26 types are ten pairs,
 ten triples, five four-sets and the full set. Opposite leaves
 and isolates are covered by the block rule. Certification includes
 all induced subgraphs of the target graph. That finite question
-remains open. It suffices for the desired PPT implication. Failure
+remains open. For the independent-noise implication alone a
+[final split](squarefree-split.md) reduces the target to 56 sites. Failure
 of the certificate alone would not imply entanglement.
 
 All dephasing rates can be different. The theorem preserves the entire
@@ -48,7 +49,7 @@ leaves and isolates.
 
 * The [total count after capping](squarefree-layers.md) is at most nine.
 * At most five types occur, with arbitrary multiplicities and sizes.
-* Up to ten distinct pairs and triples occur, each once.
+* Up to ten distinct types occur, each once.
 * Only triples occur and the sum of the multiplicities capped
   individually at two is at most ten.
 
@@ -61,9 +62,13 @@ multiplicities when all types are pairs.
 First cap the multiplicities. With at most seven remaining sites
 on the right we have at most twelve vertices. For eight through ten
 sites the [enumerator](squarefree_triples.py) takes the multisets
-in the last three cases modulo the 120 permutations of the terminals.
+in the last three cases modulo the 120 permutations of the terminals,
+restricting the distinct-type case to pairs and triples.
 The [layer calculation](squarefree-layers.md) adds the remaining
-cases with capped count eight and nine.
+cases with capped count eight and nine, and all ten distinct types.
+For independent noise, [splitting one site last](squarefree-split.md)
+also gives the implication at capped count ten with repetitions.
+This does not assert simplex certification in these additional cases.
 If a terminal has degree below two, removing it leaves a four-terminal
 graph and gluing back its possible bridge suffices. The
 [integer verifier](squarefree_blocks.cpp) checks the rest. Deleting a

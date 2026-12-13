@@ -194,10 +194,10 @@ and all its right sites have degree at least two. Embed it in the
 stated graph by setting unused coherences to zero. This reduction
 still leaves a continuum of inputs on that one graph.
 
-There must be at least ten distinct right neighbourhoods in such a
+There must be at least eleven distinct right neighbourhoods in such a
 counterexample. Indeed the [capped calculation](squarefree-layers.md)
-covers all subgraphs of $K_{5,9}$. Thus even with unboundedly many
-right sites, nine distinct neighbourhoods of size at least two
+covers all subgraphs of $K_{5,10}$. Thus even with unboundedly many
+right sites, ten distinct neighbourhoods of size at least two
 suffice for the fixed-cut implication after merging. Singletons
 contribute only bridges.
 
