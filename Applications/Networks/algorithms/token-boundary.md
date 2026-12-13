@@ -91,6 +91,50 @@ input bit length for the exponents in the product equality problem.
 Use a separate profile per coprime base. For $k=1$ this recovers
 the [single-vertex message](separator-budget.md).
 
+## Bounded attachments in both models
+
+Suppose each connected interior component touches at most $d$
+terminals, counting demands between terminals as pieces of size two.
+Assume feasibility with unrestricted terminal budgets. Then
+$$
+                f(A)=\sum_{S\subseteq A,\ |S|\le d} m_S .
+$$
+Indeed each component contributes a function of its own terminal
+set by the maximum formula, and each terminal edge contributes
+its demand times a pair indicator. Expand each function separately
+by inclusion-exclusion. The coefficient $m_S$ is zero unless some
+piece touches every site in $S$. In particular only
+$D=\sum_{j=1}^d\binom{k}{j}$ nonempty subset values are needed.
+A known attachment list allows restricting this further to its
+downward closure. Coefficients can be negative. A center with
+one slot and three unit edges has $f(A)=\max(0,|A|-1)$ and
+$m_{123}=-1$.
+
+For the [quantum profile](../../QuantumChannels/algorithms/parity-profile.md)
+the same expansion holds for $\log R$, after forced zeros have been
+handled. Each component contributes additively and depends only on
+its terminal neighbors. In this case the known terminal edges
+enter the test separately. The threshold equation of
+[Result 43](../../QuantumChannels/algorithms/ppt-boundary.md#recovering-the-profile)
+recovers each needed ratio from smaller ones. The
+[adaptive algorithm](../../QuantumChannels/algorithms/parity-recovery.md)
+can use fewer queries if the parity expansion is sparse.
+
+The order $d$ is sharp in both models. A center with budget $d-1$
+and one unit demand to each of $d$ terminals contributes only at
+the full set. For quantum tests the even-versus-odd construction
+in the adaptive proof agrees on every proper subset. Moreover,
+using separate centers for every subset up to $d$ gives $M^D$
+distinct profiles in either model by the same independence arguments
+as for unrestricted size. This is a storage lower bound. It does
+not by itself bound the number of real-valued queries.
+
+[The integer implementation](local_profile.py) uses exactly $D$
+minimum-payment queries and $O(2^d D)$ arithmetic operations for
+inversion when $1\le d\le k$. It stores nonzero coefficients and
+answers a joint-payment query by summation. For two profiles the
+smallest differing coefficient supplies a distinguishing subset.
+
 ## Formalization
 
 The proof is by Codex, without Lean verification. The subset
@@ -103,6 +147,7 @@ matching and supermodular optimization.
 
 ```sh
 python3 -B Applications/Networks/algorithms/token_boundary_check.py
+python3 -B Applications/Networks/algorithms/local_profile_check.py
 ```
 
 The checker compares the solver to the defining maxima, exercises

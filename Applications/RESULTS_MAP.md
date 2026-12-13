@@ -61,6 +61,11 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Rings sharing an edge | Full separability by a linear scan of the page interiors | [Result 41](../RESULTS.md#result-41) |
 | Tripled pinned counts | Three-state rounding and optimal orientations | [Result 42](../RESULTS.md#result-42) |
 | Terminal subsets | Recoverable summaries for partial transpose and integer allocations | [Result 43](../RESULTS.md#result-43) |
+| Parallel paths | Exact dephasing test, nonmonotone thresholds under lengthening and linear sampling | [Result 44](../RESULTS.md#result-44) |
+| Complete bipartite graphs | Full separability by four scalar products | [Result 45](../RESULTS.md#result-45) |
+| Signed partition polynomials | Connected coefficients and convexity in noise exposures | [Result 46](../RESULTS.md#result-46) |
+| Compressed terminal profiles | Binary row spaces, exact recovery from small experiments, bounded attachments | [Result 47](../RESULTS.md#result-47) |
+| Partial transpose on dense graphs | Two passes over a rank decomposition | [Result 48](../RESULTS.md#result-48) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

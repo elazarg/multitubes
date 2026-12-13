@@ -197,6 +197,14 @@ $O((n+m+1)(k+w+1)2^{k+w})$ arithmetic operations. Evaluating (1)
 is a subset sum transform on $k$ terminals. Rational bit costs and
 the search for a good order are separate.
 
+## Smaller representations
+
+[Parity factors](parity-profile.md) characterize the exact support
+of the logarithm of the profile. This yields
+[adaptive recovery](parity-recovery.md) with small terminal sets.
+A [rank decomposition](rank-ppt.md) gives a separate decision
+algorithm for an individual setting.
+
 ## Formalization
 
 The profile, recovery, size bound and normalized elimination are

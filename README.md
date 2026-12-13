@@ -186,6 +186,11 @@ It is likely a good fit if you need to formalize one of the following.
 | Composition at a shared vertex | [Multiplying coherence capacities and adding integer costs](RESULTS.md#result-40) |
 | Cycles through one edge | [An exact separability criterion for any number of even rings](RESULTS.md#result-41) |
 | Larger boundaries | [Recoverable subset profiles for dephasing and integer demands](RESULTS.md#result-43) |
+| Parallel paths | [Exact separability and sampling, including a threshold reversal](RESULTS.md#result-44) |
+| Complete bipartite graphs | [Linear decision and product-state sampling](RESULTS.md#result-45) |
+| Noise allocation | [A convex region from a zero-free polydisc](RESULTS.md#result-46) |
+| Learning a hidden graph's response | [Small experiments and exact parity compression](RESULTS.md#result-47) |
+| Dense graph states | [Partial transpose by binary cut rank](RESULTS.md#result-48) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

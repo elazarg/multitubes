@@ -332,6 +332,13 @@ First $z/\log r\to1$, and substituting back yields (6).
 This is a threshold for full separability under the specified noise
 model. No thermodynamic singularity is assumed.
 
+## Sampling without enumeration
+
+[The product-state sampler](parallel-sampler.md) draws from the
+decomposition using linear arithmetic and storage and at most two
+biased coin tosses per site. It contracts signed contributions to
+prefix probabilities before making each random choice.
+
 ## Formalization
 
 The proof is by Codex and has not been formalized in Lean.

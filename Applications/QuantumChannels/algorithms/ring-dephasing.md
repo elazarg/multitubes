@@ -278,6 +278,12 @@ takes $O((n+m)(w+1)2^w)$ arithmetic operations. These counts do
 not include bit costs of rational arithmetic or finding a low-width
 order. The width test need not enumerate any eigenvectors.
 
+For dense graphs with low binary cut ranks see the
+[two-pass rank algorithm](rank-ppt.md). Two further families where
+PPT suffices for full separability are
+[parallel paths](theta-dephasing.md) and
+[complete bipartite graphs](complete-bipartite.md).
+
 ## Formalization
 
 The coefficient proof, gluing argument and elimination criterion are

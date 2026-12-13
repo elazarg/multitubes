@@ -440,3 +440,65 @@ using $M$ choices per internal parameter.
 *Proof + check* for composition, recovery and algorithms. *Proof* for worst-case size.
 [Quantum profiles](Applications/QuantumChannels/algorithms/ppt-boundary.md) ·
 [Integer budgets](Applications/Networks/algorithms/token-boundary.md)
+
+### <a id="result-44"></a>44. Parallel paths and a reversal under lengthening
+
+On a controlled-Z graph consisting of internally disjoint paths of
+the same parity between two vertices, independent site-dependent
+Z dephasing leaves a fully separable state exactly when the partial
+transpose on one color is positive. Both testing and drawing a
+product state from the mixture take linear arithmetic time.
+Among twelve two-edge paths, lengthening just one to four edges
+lowers the uniform coherence threshold. Lengthening all twelve raises it.
+
+*Proof + check* for the decomposition, decision rule, sampler and reversal.
+[Proof](Applications/QuantumChannels/algorithms/theta-dephasing.md) ·
+[Linear sampler](Applications/QuantumChannels/algorithms/parallel-sampler.md)
+
+### <a id="result-45"></a>45. Full separability on complete bipartite graphs
+
+For an independently Z-dephased controlled-Z graph state on
+$K_{m,n}$, one partial-transpose eigenvalue decides full separability.
+The test and an exact sampler of product states use $O(m+n)$
+arithmetic operations without constructing the $mn$ edges.
+
+*Proof + check* with exact density-matrix reconstruction on small inputs.
+[Proofs and sampler](Applications/QuantumChannels/algorithms/complete-bipartite.md)
+
+### <a id="result-46"></a>46. A convex region of noise exposures
+
+For any fixed cut of a controlled-Z graph state, strict positivity
+after partial transpose is equivalent to a signed partition polynomial
+having no zeros on a closed complex polydisc. The passing region,
+including the boundary, is convex in the negative logarithms of the
+retained coherences. A positive connected expansion proves this
+for real pair weights in $[-1,1]$ in the polynomial model.
+
+*Proof + check* for coefficient signs and interpolation. *Proof* for convergence.
+[Proof and checks](Applications/QuantumChannels/algorithms/signed-log.md)
+
+### <a id="result-47"></a>47. Recovering a hidden graph's response from small tests
+
+The logarithm of the partial-transpose profile in [Result 43](#result-43)
+has a unique nonnegative expansion in odd-intersection indicators.
+Binary row spaces give its exact support. With $s$ nonzero factors
+and $k$ terminals, at most $k(s+1)$ exact one-site threshold queries
+recover a feasible profile. Each query activates at most
+$1+\lfloor\log_2(s+1)\rfloor$ sites at the boundary. Bounded
+attachments also allow smaller summaries for integer demands.
+
+*Proof + check* under exact threshold or minimum-payment access.
+[Compression](Applications/QuantumChannels/algorithms/parity-profile.md) ·
+[Recovery](Applications/QuantumChannels/algorithms/parity-recovery.md) ·
+[Integer analogue](Applications/Networks/algorithms/token-boundary.md#bounded-attachments-in-both-models)
+
+### <a id="result-48"></a>48. A rank-based partial-transpose test
+
+For a controlled-Z graph state under independent Z dephasing,
+given a binary rank decomposition of width $r$ for the graph of
+crossing edges, two passes decide positivity under partial transpose
+using $O(n4^r)$ arithmetic operations and $O(n2^r)$ table entries.
+The second pass tests every prefix of a vertex order.
+
+*Proof + check* against exact bucket elimination and dense examples.
+[Proof and solver](Applications/QuantumChannels/algorithms/rank-ppt.md)

@@ -80,3 +80,11 @@ a product decomposition and a linear decision procedure.
 [Result 43](../../RESULTS.md#result-43) gives an exact
 [partial-transpose profile](algorithms/ppt-boundary.md) for an arbitrary
 set of terminals and constructs distinguishing experiments.
+
+Two families have linear-time product-state samplers on the fully
+separable side of their thresholds. See [parallel paths](../../RESULTS.md#result-44)
+and [complete bipartite graphs](../../RESULTS.md#result-45).
+The [signed logarithm](../../RESULTS.md#result-46) explains why
+[small terminal experiments](../../RESULTS.md#result-47) can suffice.
+For dense crossing graphs, [Result 48](../../RESULTS.md#result-48)
+uses a supplied rank decomposition.
