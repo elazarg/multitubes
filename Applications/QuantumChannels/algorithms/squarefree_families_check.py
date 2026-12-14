@@ -17,7 +17,7 @@ def product_column(factors):
     return result
 
 
-def check(adj, left, ring, paths=()):
+def check(adj, left, ring, paths=(), *, reserve=False):
     n = len(adj)
     full = (1 << n) - 1
 
@@ -74,6 +74,19 @@ def check(adj, left, ring, paths=()):
         reciprocal.append(-sum(h[t] * reciprocal[mask ^ t] for t in masks(mask)))
     residual = reciprocal[::-1]
     terms = []
+    if reserve:
+        for mask in range(1, full+1):
+            terms.append((1, {0: 1, mask: -h[mask]}))
+            residual[0] -= 1
+            residual[mask] += h[mask]
+        if ring and (n//2) % 2:
+            for side in (left, full ^ left):
+                first = side & -side
+                repair = product_column((i, -1 if i == first else 1)
+                                        for i in (1 << j for j in range(n)) if i & side)
+                terms.append((2, repair))
+                for mask, sign in repair.items():
+                    residual[mask] -= 2*sign
     for mask in range(full, 0, -1):
         weight = residual[mask]
         assert weight >= 0
@@ -119,14 +132,17 @@ if __name__ == "__main__":
         raise RuntimeError("Run with assertions enabled.")
     for n in range(4, 13, 2):
         adj = tuple((1 << ((i - 1) % n)) | (1 << ((i + 1) % n)) for i in range(n))
-        check(adj, sum(1 << i for i in range(0, n, 2)), True)
+        for reserve in (False, True):
+            check(adj, sum(1 << i for i in range(0, n, 2)), True, reserve=reserve)
     count = 0
     for n in range(2, 13):
         for a in range(1, n // 2 + 1):
             left = (1 << a) - 1
-            check((((1 << n) - 1) ^ left,) * a + (left,) * (n - a), left, False)
+            for reserve in (False, True):
+                check((((1 << n) - 1) ^ left,) * a + (left,) * (n - a),
+                      left, False, reserve=reserve)
             count += 1
-    print(f"Verified prescribed columns on 5 even cycles and {count} complete bipartite graphs.")
+    print(f"Verified prescribed columns with and without reserves on 5 even cycles and {count} complete bipartite graphs.")
     count = 0
     for first in (1, 2):
         for lengths in families(10, first):

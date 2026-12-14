@@ -967,3 +967,17 @@ graph if at most seven of its neighbours have degree above two.
 
 *Proof + check* with 163,840 exact coefficient comparisons.
 [Proof and checks](Applications/QuantumChannels/algorithms/terminal-copies.md)
+
+### <a id="result-80"></a>80. A uniform separable part at the singular face
+
+At the full squarefree vertex of every connected bipartite graph
+the colour transpose has a simple kernel. On all other cuts its
+minimum eigenvalue admits a lower bound in terms of lost cycle rank.
+Removing a uniform separable part leaves every transpose positive
+semidefinite. For blocks through twelve vertices, even cycles and
+complete bipartite blocks the remainder is fully separable. The
+local separability and distance formulas then extend to correlated
+noise up to and including the full vertex.
+
+*Proof + check* with 566,056 cut eigenvalues and 73,723 block certificates.
+[Proof and checks](Applications/QuantumChannels/algorithms/uniform-reserve.md)

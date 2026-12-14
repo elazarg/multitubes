@@ -196,6 +196,12 @@ The [edge-deletion comparison](odd-parity.md) proves the PPT
 assertion even for nonbipartite graphs. Undoing any subset of the
 controlled-Z gates maps the simplex into the new graph's simplex.
 
+For connected bipartite graphs the [uniform part](uniform-reserve.md)
+of the full vertex leaves a remainder PPT on every cut. Its
+product preparation on cycles, complete bipartite graphs and
+blocks of order at most twelve yields a local separability test
+even at the full vertex itself.
+
 **Blocks suffice even for the squarefree operators.** For disjoint
 components (1) factors. Suppose $G$ joins $G_1,G_2$ at a single vertex
 $v$. Then

@@ -176,7 +176,7 @@ bool repair(int target) {
 // Five left vertices. Each partition of a left subset contributes one
 // product over the right subset, by expanding the reciprocal in left sites.
 // Only the five by (n-5) case uses this path.
-bool layered = false, audit = false;
+bool layered = false, audit = false, reserve = false;
 struct Term {
     int coefficient;
     int factor[32];
@@ -272,7 +272,7 @@ bool solve() {
         }
     }
     for (int s = 0; s <= full; s++)
-        res[s] = b[full ^ s];
+        res[s] = b[full ^ s] + (reserve ? h[s] - (s ? 0 : full + 1) : 0);
     for (int s = full; s; s--)
         if (res[s])
             for (auto [t, v] : base[s])
@@ -325,6 +325,10 @@ void check() {
         }
     for (auto &[q, c] : added)
         add(q, c, full);
+    // Put back each reserved column explicitly before checking the convolution.
+    if (reserve)
+        for (int s = 1; s <= full; ++s)
+            add(1, {{0, 1}, {s, -h[s]}}, full);
     if (layered) {
         for (int s = 0; s <= full; ++s)
             assert(sumval[full ^ s] == b[s]);
@@ -350,8 +354,9 @@ void check() {
 }
 int main(int argc, char **argv) {
     audit = argc == 2 && string(argv[1]) == "--audit-five";
-    assert(argc == 1 || audit || (argc == 2 && string(argv[1]) == "--five"));
-    bool fast = argc == 2;
+    reserve = argc == 2 && string(argv[1]) == "--reserve";
+    assert(argc == 1 || audit || reserve || (argc == 2 && string(argv[1]) == "--five"));
+    bool fast = argc == 2 && !reserve;
     string row;
     int total = 0, changes = 0, needed = 0;
     while (cin >> row) {

@@ -10,6 +10,10 @@ Hilbert–Schmidt distance, and compute how the threshold moves under
 coherent gate errors. A weak interaction between previously unconnected
 sites can let the state retain **more** coherence while staying separable.
 
+For a [family of correlated errors](uniform-reserve.md) the same
+local conclusions hold even at an extreme point of the squarefree
+simplex, with an explicit radius from the full coefficient alone.
+
 ## Statement
 
 Start with a connected bipartite controlled-Z graph on $n\ge2$ qubits,

@@ -224,6 +224,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Deleting gates and testing parity](RESULTS.md#result-77) |
 | Thermal graph states | [One variable phase at arbitrary strength](RESULTS.md#result-78) |
 | Thermal graph states | [Copying a terminal of unbounded degree](RESULTS.md#result-79) |
+| Thermal graph states | [A uniform separable part at the singular face](RESULTS.md#result-80) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
