@@ -14,7 +14,9 @@ coherence is below $\varepsilon$.
 
 Thus on a smallest graph violating the joint assertion there
 is a failure on the positive singular boundary. Only a compact
-part of this smooth hypersurface remains to be checked.
+part of this smooth hypersurface remains to be checked. The
+[stationary argument](stationary-edges.md) gives simultaneous
+necessary conditions on every edge there.
 
 We prove a more general statement. It removes the lower bound on
 rescaled coherences in the [independent-noise reduction](multiple-thresholds.md#a-reduction-using-only-independent-noise).

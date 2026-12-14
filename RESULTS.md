@@ -1226,3 +1226,28 @@ of the transpose the separable radius is comparable to its spectral gap.
 *Written proof* with exact checks of nested changes of coordinates.
 The unrestricted assertion remains open.
 [Proof and checks](Applications/QuantumChannels/algorithms/nested-thresholds.md)
+
+### <a id="result-99"></a>99. One functional must detect every edge
+
+If the [joint global and local assertion](#result-98) fails, a
+smallest failure admits a positive threshold and one functional
+that detects entanglement in a specific mixture on every edge.
+The mixed second derivatives, after rescaling, are squared
+Euclidean distances. On each edge it suffices to test one
+orientation, with four times the single-endpoint weight of the
+[oriented edge construction](#result-89).
+
+*Written proof* with exact checks of the identities. The unrestricted
+conjecture remains open.
+[Proof](Applications/QuantumChannels/algorithms/stationary-edges.md)
+
+### <a id="result-100"></a>100. Repeated edge splitting can produce entanglement
+
+On a square, the paired term of an edge split has a fully separable
+preparation with one product orbit and none with Pauli axes alone.
+Repeated splits can produce an entangled twelve-qubit term that is
+PPT on every cut. The initial independent state is fully separable.
+The entangled term has correlated noise.
+
+*Written proof* with exact checks of the product formula and spectra.
+[Proof and checks](Applications/QuantumChannels/algorithms/paired-parity.md)
