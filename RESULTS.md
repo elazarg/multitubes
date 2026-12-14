@@ -671,3 +671,18 @@ perturbations.
 
 *Proof + check* with 429,084 deletion bounds and 12,304 transformed rows.
 [Construction and weighted bound](Applications/QuantumChannels/algorithms/overlap-frame.md)
+
+### <a id="result-59"></a>59. The exact threshold over finite covers
+
+Copy the noise at each vertex to every copy of that vertex.
+Full separability on every finite cover is equivalent to positivity
+of the colour partial transpose on every bipartite finite cover.
+A finite system of directed inequalities decides both. Along any
+positive profile on a connected cyclic bipartite graph the common
+infimum is strictly below full separability's threshold on every
+finite cover. Every connected cover of more than one sheet strictly
+lowers the colour-PPT threshold. Preparing edges separately reaches the infimum exactly
+when the graph has at most one independent cycle.
+
+*Proof + check* with 512 labelled graphs, six preparations and four intervals.
+[Cover theorem and cycle correction](Applications/QuantumChannels/algorithms/thermal-covers.md)

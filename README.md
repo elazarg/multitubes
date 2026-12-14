@@ -21,7 +21,7 @@ The repository has two layers.
   summarizes them in the library's vocabulary. [`RESULTS.md`](RESULTS.md) states them for readers
   who do not need the framework.
 
-Two [thermal graph state manuscripts](RESEARCH.md#full-separability-of-thermal-graph-states-beyond-trees)
+The [thermal graph state manuscripts](RESEARCH.md#manuscripts)
 study when a single partial transpose certifies full separability and
 [how hard it is to compute the entanglement threshold](RESEARCH.md#the-complexity-of-entanglement-thresholds-in-thermal-graph-states).
 
@@ -203,6 +203,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Fixed accuracy | [Local positivity tests](RESULTS.md#result-54) and [tree neighbourhoods](RESULTS.md#result-55) |
 | Shared neighbours and paths | [Relative threshold bound](RESULTS.md#result-56) and [exact boundary patches](RESULTS.md#result-57) |
 | Many shared neighbours | [Exactness from a weighted independent set bound](RESULTS.md#result-58) |
+| Finite graph covers | [Exact criterion and strict separations between preparation methods](RESULTS.md#result-59) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

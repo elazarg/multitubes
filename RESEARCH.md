@@ -50,11 +50,12 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How much additional dephasing suffices? | Shared neighbours give a relative bound. Can one exploit the exact parity cancellation at each overlap? | [Result 56](RESULTS.md#result-56) |
 | Does every bipartite graph have an exact part of the boundary? | Induced paths give an open piece around a threshold with one free coherence. How far does it extend? | [Result 57](RESULTS.md#result-57) |
 | Can arbitrarily weak common neighbours suffice together? | Seven common neighbours at coherence one third suffice at any size when every pair overlaps. Can the dependence on disjoint stars be removed? | [Result 58](RESULTS.md#result-58) |
+| What persists on all finite covers? | The two physical infima agree. Can cycle corrections reach the colour threshold on the base? | [Result 59](RESULTS.md#result-59) |
 
 ## Manuscripts
 
 Open `00-index.tex` in the separate Overleaf checkout for the manuscript index.
-All eight documents compile from the project root. Only `closed-walks.tex` uses
+All nine documents compile from the project root. Only `closed-walks.tex` uses
 support files, in `closed-walks/`. Keep local build output outside the checkout.
 
 | Manuscript | Source | Verification and next question |
@@ -67,6 +68,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | [Full separability of thermal graph states beyond trees](#full-separability-of-thermal-graph-states-beyond-trees) | `thermal-separability.tex` | [Integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52) |
 | [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thermal-complexity.tex` | [Hardness](RESULTS.md#result-53), [fixed accuracy](RESULTS.md#result-54) and [tree bounds](RESULTS.md#result-55) |
 | How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56), [one free site](RESULTS.md#result-57) and [exactness from many shared neighbours](RESULTS.md#result-58) |
+| Separability on finite covers of a graph | `thermal-covers.tex` | [Directed inequalities, strict gaps and cycle corrections](RESULTS.md#result-59) |
 
 ### Full separability of thermal graph states beyond trees
 
@@ -142,8 +144,8 @@ for the colour-PPT and full-separability thresholds.
 * [Exact checks for the diameter-three reduction](Applications/QuantumChannels/algorithms/threshold_hardness_check.py)
   and [maximum-degree-three construction](Applications/QuantumChannels/algorithms/subcubic_threshold_check.py)
 
-Both manuscripts use written mathematical proofs. The small-block
-enumeration in the first is computer-assisted. Neither has a Lean companion.
+The graph-state manuscripts use written mathematical proofs. The small-block
+enumeration is computer-assisted. These papers have no Lean companion.
 
 ## Publication plan
 
