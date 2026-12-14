@@ -67,7 +67,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | What if a single vertex meets all cycles? | The colour test is exact, even with some cycles left after deleting that vertex. The [outerplanar theorem](RESULTS.md#result-76) covers every cactus. | [Result 73](RESULTS.md#result-73) |
 | Does the colour test suffice on every incidence graph? | Yes, even after adding one site with arbitrary contacts. Can one maintain the same simultaneous bounds at a terminal with only higher-degree neighbours? | [Result 74](RESULTS.md#result-74) |
 | How many larger sites does the incidence proof allow? | Three, using a factor of two. Can the transverse cost control a split with two private contacts on each side? | [Result 75](RESULTS.md#result-75) |
-| Can a path be shortened away from the marked vertex? | Yes for outerplanar remainders. Can we treat a degree-three neighbour when there is no such path? | [Result 76](RESULTS.md#result-76) |
+| Can a path be shortened away from the marked vertex? | Yes for outerplanar remainders. A [conditional degree-three step](Applications/QuantumChannels/algorithms/degree-three.md) isolates an odd-parity operator when there is no such path. | [Result 76](RESULTS.md#result-76) |
 
 ## Manuscripts
 
