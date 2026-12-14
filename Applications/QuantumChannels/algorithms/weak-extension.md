@@ -346,7 +346,10 @@ of colour-PPT but entangled inputs cannot approach a singular
 input whose positive sites form a connected core satisfying the
 interior hypothesis. This leaves the interior of the positive
 parameter region and limits with several active components as
-distinct issues.
+distinct issues. The [several-component theorem](multiple-thresholds.md)
+handles the latter when the exterior sets with at most one contact
+per old component have interior squarefree operators on connected
+supports. In that case it even allows arbitrary exterior coherences.
 
 ## Finding a certified neighbourhood
 

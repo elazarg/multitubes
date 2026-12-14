@@ -1195,3 +1195,20 @@ positive thresholds too.
 of the path cancellation. The neighbourhood size depends on the
 graph and the starting point.
 [Proof and checks](Applications/QuantumChannels/algorithms/weak-extension.md)
+
+### <a id="result-97"></a>97. Several components near their separability thresholds
+
+Choose mutually nonadjacent connected pieces near positive singular
+thresholds where the colour test works locally for arbitrary states.
+For independent noise the test decides full separability throughout
+this range, with arbitrary coherences elsewhere, if connected exterior
+sets touching each piece at most once have interior squarefree operators
+on the colour face. This includes all attachments for which every
+exterior cycle touches some piece at two or more sites.
+If each exterior coherence stays above a fixed positive fraction
+of its individual PPT bound from the selected pieces, it suffices
+to know the independent-noise and local results on those smaller sets.
+
+*Written proof* with integer checks of the limiting expansion. The
+distances to the thresholds can vary independently.
+[Proof and checks](Applications/QuantumChannels/algorithms/multiple-thresholds.md)
