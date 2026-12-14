@@ -176,3 +176,8 @@ Written proof, without Lean formalization. Run
 and the product construction and a comparison against the prefix test.
 Run `python3 -B cut_ppt_check.py` for full spectra, variable elimination
 and an exact singular threshold.
+Run [the boundary check](cut_boundary_check.py) with
+`python3 -B cut_boundary_check.py`. For every connected labelled subgraph
+of $K_{3,3}$ it solves for the last coherence at a rational zero,
+checks the entire reconstructed spectrum and diagonal span, and tests
+every connected double cover obtained by exchanging one edge.

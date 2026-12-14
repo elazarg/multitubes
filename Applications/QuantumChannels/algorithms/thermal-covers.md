@@ -291,3 +291,6 @@ Written proof, without Lean formalization. Run
 `python3 thermal_covers_check.py` from this directory with assertions enabled.
 The checks use exact rational arithmetic and do not establish the theorem
 by enumeration.
+The [boundary check](cut_boundary_check.py) independently constructs
+205 exact singular inputs and verifies strict descent on 639 connected
+double covers obtained by a single edge exchange.

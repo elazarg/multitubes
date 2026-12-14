@@ -684,7 +684,8 @@ finite cover. Every connected cover of more than one sheet strictly
 lowers the colour-PPT threshold. Preparing edges separately reaches the infimum exactly
 when the graph has at most one independent cycle.
 
-*Proof + check* with 512 labelled graphs, six preparations and four intervals.
+*Proof + check* with 512 labelled graphs, six preparations, four intervals
+and 639 connected double covers.
 [Cover theorem and cycle correction](Applications/QuantumChannels/algorithms/thermal-covers.md)
 
 ### <a id="result-60"></a>60. Kay's fixed-cut conjecture
@@ -700,5 +701,5 @@ rational operations after graph processing and binary elimination.
 Full separability over all individual qubits remains open in general.
 
 *Proof + check* with 25,200 matrix entries, 36 compressions, 35 rank
-comparisons and 1,131 full spectra.
+comparisons, 1,131 full spectra and 205 singular inputs.
 [Proof, algorithm and local geometry](Applications/QuantumChannels/algorithms/cut-preparation.md)
