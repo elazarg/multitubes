@@ -1328,3 +1328,14 @@ difference in a preparation at the actual noise threshold.
 
 *Written proof* with exact checks of 275 expressions.
 [Proof and checks](Applications/QuantumChannels/algorithms/physical-substitution.md)
+
+### <a id="result-107"></a>107. Keeping formal copies at a fixed noise level
+
+Given a one-copy preparation satisfying the even-part bound, fix
+some copies with combined coherence at least $(3-\sqrt5)/2$.
+Any number of additional copies can keep their formal variables.
+This gives the global and local tests at further sixth-terminal
+thresholds where the symmetric difference occurs elsewhere.
+
+*Written proof* with rational series checks through order 16.
+[Proof and checks](Applications/QuantumChannels/algorithms/mixed-copies.md)

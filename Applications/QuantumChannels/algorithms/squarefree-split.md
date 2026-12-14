@@ -22,6 +22,9 @@ noise rates of one group of copies at a time. The key is to keep
 the other variables formal, so a split leaves us with exactly what
 we need to perform the next split.
 
+With fixed copies of combined coherence at least $(3-\sqrt5)/2$,
+[any number of additional copies may remain formal](mixed-copies.md).
+
 ## The invariant
 
 Fix the coherences of all copies already introduced to arbitrary

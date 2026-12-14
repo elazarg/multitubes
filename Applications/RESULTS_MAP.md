@@ -124,6 +124,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Using polynomial certificates at physical noise levels | [Result 104](../RESULTS.md#result-104) |
 | Thermal graph states | One representative for a pair | [Result 105](../RESULTS.md#result-105) |
 | Thermal graph states | Substitution at a physical threshold | [Result 106](../RESULTS.md#result-106) |
+| Thermal graph states | Keeping formal copies at a fixed noise level | [Result 107](../RESULTS.md#result-107) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

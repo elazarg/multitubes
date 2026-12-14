@@ -30,6 +30,11 @@ The [pair rule](pair-doubling.md) removes the absence hypothesis
 when the symmetric difference has size at most two. The new
 terminals may also be replaced by a [marked expression](physical-substitution.md).
 
+For a repeated symmetric difference of any size the
+[mixed-copy rule](mixed-copies.md) gives a result at positive
+singular passes where the other copies have combined coherence
+at least $(3-\sqrt5)/2$.
+
 ## Averaging over the formal sites
 
 Take a strictly passing positive background $B$. Leave variables

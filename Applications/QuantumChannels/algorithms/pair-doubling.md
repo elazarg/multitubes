@@ -79,6 +79,9 @@ odd parts, whereas that of $K_1 F_0$ changes from
 $2r_2r_3-r_{23}$ to $10r_2r_3-r_{23}$. The ratios here use
 the background with all three contacts removed.
 
+There is a [different parity calculation](mixed-copies.md)
+at any degree if some copies already have fixed noise levels.
+
 ## Replacing links by networks
 
 Suppose every subgraph of a bipartite graph is certified, allowing
