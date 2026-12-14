@@ -17,7 +17,7 @@ pentagon and their five complements, each repeated a thousand times.
 The calculation below proves squarefree certification for $k\le9$
 and for ten distinct sites. By [successive splitting](squarefree-split.md)
 the distinct-site cases alone suffice for the theorem. Certificates
-with repetitions also give the stronger simplex and local results.
+with repetitions also give the stronger simplex result.
 
 For $k\le7$ use the twelve-site theorem after capping. With at
 most five types use the [earlier computation](squarefree-twins.md#formalization).
@@ -34,9 +34,9 @@ locally commuting Pauli columns.
 
 Deleting a right site preserves the conditions, and deleting a
 terminal leaves at most four. Thus all induced graphs are covered.
-Restoring arbitrary multiplicities now proves the theorem. A
-counterexample needs at least eleven distinct nontrivial types,
-both here and for the [fixed-cut implication](cut-ppt.md).
+Restoring arbitrary multiplicities now proves the theorem. The
+[grouped calculation](squarefree-flow.md) handles eleven through
+26 distinct types, completing the independent-noise proof.
 
 ## The search space
 

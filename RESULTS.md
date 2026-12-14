@@ -524,30 +524,25 @@ three independent cycles, has at most twelve vertices, is complete
 bipartite or is built on up to three terminals. The last construction
 allows internally disjoint paths between pairs of terminals and any
 number of additional sites joined to all three. Also allow any block with
-at most four vertices in one colour, or five with up to ten distinct
-opposite neighbourhoods and arbitrary multiplicities.
-Two representatives per neighbourhood suffice for Pauli product certificates on all
-induced subgraphs when one colour has at most five sites, or for
-any repeated neighbourhood of size at most three. Thus the full
-five-terminal certificate problem reduces to one 57-site graph.
-For independent noise one representative per neighbourhood suffices,
-reducing the target to 31 sites.
-Independent site-dependent Z dephasing leaves a fully separable state exactly
-when the partial transpose on one color is positive. This includes the cube, the
-open three-by-three lattice and every subgraph of $K_{4,n}$ or $K_{5,10}$.
-On an arbitrary graph, positivity of the partial transpose decides
-separability across any cut with at most four sites on one side,
-and across every cut on up to twelve qubits.
-On any bipartite graph every passing input lies in a simplex of states
-positive under every partial transpose. For the blocks with squarefree
-certificates every point of this simplex is fully separable and testing
-and sampling take linear arithmetic time with exact biased coins.
-Restoring repeated neighbourhoods by successive splitting gives only the
-independent-noise equivalence unless another certificate applies.
+at most five vertices in one colour. Independent site-dependent Z
+dephasing leaves a fully separable state exactly when the partial
+transpose on one colour is positive. This includes every subgraph of
+$K_{5,n}$ for arbitrary $n$. On any graph PPT decides separability
+across any cut with at most five sites on one side and every cut on
+up to twelve qubits. Testing and sampling a product preparation take
+linear arithmetic time with exact biased coins on the stated bipartite blocks.
 
-*Proof + check* with integer proofs for 73,723 graphs, arbitrary subdivisions
-at cycle rank three and the constructions on three to five terminals,
-including 442,044 distinct five-terminal representatives.
+On every bipartite graph all passing states lie in a simplex positive
+under every partial transpose. With five terminals we certify the
+entire simplex on the 31-site graph with one site per nontrivial
+neighbourhood. Restoring arbitrary repetitions uses independence.
+For the whole simplex two representatives suffice, leaving a stronger
+57-site question open.
+
+*Proof + check* with integer proofs for 73,723 small blocks, arbitrary
+subdivisions at cycle rank three and the constructions on three to five
+terminals. The five-terminal checks cover 442,044 representatives
+through ten opposite sites and 508,924 more with distinct neighbourhoods.
 Two eleven-site examples require going beyond columns with positive
 leading sign. The sampler has a written proof.
 [Reduction and sampling](Applications/QuantumChannels/algorithms/squarefree.md) ·
@@ -557,6 +552,7 @@ leading sign. The sampler has a written proof.
 [Five terminals with arbitrary pairs](Applications/QuantumChannels/algorithms/squarefree-pairs.md) ·
 [Repeated neighbourhoods and triples](Applications/QuantumChannels/algorithms/squarefree-twins.md) ·
 [Ten distinct types](Applications/QuantumChannels/algorithms/squarefree-layers.md) ·
+[All distinct types](Applications/QuantumChannels/algorithms/squarefree-flow.md) ·
 [Successive splitting](Applications/QuantumChannels/algorithms/squarefree-split.md)
 
 ### <a id="result-50"></a>50. The precision cost of learning a boundary

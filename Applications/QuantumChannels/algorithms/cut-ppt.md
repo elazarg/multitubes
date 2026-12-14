@@ -194,12 +194,13 @@ and all its right sites have degree at least two. Embed it in the
 stated graph by setting unused coherences to zero. This reduction
 still leaves a continuum of inputs on that one graph.
 
-There must be at least eleven distinct right neighbourhoods in such a
-counterexample. Indeed the [capped calculation](squarefree-layers.md)
-covers all subgraphs of $K_{5,10}$. Thus even with unboundedly many
-right sites, ten distinct neighbourhoods of size at least two
-suffice for the fixed-cut implication after merging. Singletons
-contribute only bridges.
+The [grouped certificate](squarefree-flow.md) settles this graph
+for every input. Thus a smallest counterexample has at least six
+sites per party and at least thirteen overall. In fact, after merging
+and removing bridges, five remaining sites on one side of each
+block suffice. On the crossing graph itself, [successive splitting](squarefree-split.md)
+gives full separability when one side has at most five sites, even
+before merging.
 
 ## Testing at any rank
 

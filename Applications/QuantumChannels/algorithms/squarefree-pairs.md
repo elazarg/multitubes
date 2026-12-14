@@ -18,8 +18,8 @@ arithmetic time with exact biased coins.
 Here the middle sites are called right sites. The ten possible
 pairs are their classes. The result allows all subgraphs of the
 incidence graph above. A [second reduction](squarefree-twins.md) allows any five
-neighbourhood types simultaneously. Arbitrary right neighbourhoods on five terminals
-remain open.
+neighbourhood types simultaneously. For independent noise,
+[all right neighbourhoods](squarefree-flow.md) are allowed.
 
 ## Which cycles to remove
 

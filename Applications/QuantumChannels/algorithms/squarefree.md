@@ -22,10 +22,10 @@ For example, this covers the three-by-three square lattice with open
 boundary, the cube, every subgraph of $K_{4,n}$ or
 [$K_{5,9}$](squarefree-layers.md) and any number of
 these joined at single vertices.
-For independent noise [successive splitting](squarefree-split.md)
-extends the global conclusion to any ten neighbourhoods on five
-terminals with arbitrary multiplicities, including every subgraph of $K_{5,10}$.
-This extra step gives no conclusion about the whole simplex.
+For independent noise the [31-site certificate](squarefree-flow.md)
+and [successive splitting](squarefree-split.md) extend the theorem,
+sampling and local geometry to **every subgraph of $K_{5,n}$**.
+For repeated neighbourhoods the whole simplex remains open in general.
 The proof uses an exhaustive integer check on 73,723 two-connected graphs
 of orders four through twelve. A [separate finite calculation](squarefree-rank3.md)
 handles paths of arbitrary lengths, including every bipartite subdivision
@@ -513,8 +513,9 @@ three vertices have degree above two in a three-terminal block, one
 of any four of them is a hub. Try the neighbourhood of each candidate
 of degree three as the terminal set and check the remaining paths
 and hubs by a linear scan. For four terminals choose any order on the
-colour of size four. The same scan works on five terminals after
-checking that the opposite sites have degree two.
+colour of size four. The same scan works on five terminals with
+arbitrary opposite neighbourhoods. For the general five-terminal
+sampler use [successive splitting](squarefree-split.md#sampling).
 
 **One basis on the path families.** For the three rank-three
 cores, restore deleted sites as isolated marks. Each contributes

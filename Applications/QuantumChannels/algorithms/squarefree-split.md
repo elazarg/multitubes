@@ -8,10 +8,10 @@ chosen site by any positive number of vertices with its neighbourhood.
 For independent dephasing on the enlarged graph, PPT on one colour
 implies full separability.
 
-In particular, [any ten types](squarefree-layers.md) on five
-terminals can occur simultaneously with arbitrary multiplicities.
-For the unrestricted independent-noise question it now suffices
-to certify **one graph on 31 sites** and its induced subgraphs.
+In particular, **all 26 nontrivial types on five terminals** can occur
+simultaneously with arbitrary multiplicities. The
+[grouped calculation](squarefree-flow.md) certifies one graph on 31
+sites and its induced subgraphs.
 Use five terminals and one site for every neighbourhood of size
 at least two. Delete unused sites, restore repetitions, then
 attach leaves and isolates by the block rule.
@@ -143,6 +143,137 @@ $b\ge4$ the quarter covers it. Otherwise $W$ is a singleton of
 exponent one and the original joint payment with $I+K_w$ applies.
 Restore a site missing $U$ as before, gluing at $w$ with the old
 edge operator plus $(2l_j-2)(I+K_j)$.
+
+## Sampling
+
+After removing zero-coherence sites and allocating coherences at
+joins as in [the block sampler](squarefree.md), consider a passing
+five-terminal block with at least one edge. All its coherences are
+strictly between zero and one. Use at most 26 groups, starting from
+at most 31 formal variables. Draw $S$ with probability
+$t_S Z_{V-S}(t)\operatorname{tr}(C_S)/2^{|V|}$, then use the
+preparation above. Traces and scalar series at each stage require
+bounded formal arithmetic after scanning the fixed sites. Indeed
+each signed polynomial factors over fixed sites for each formal
+selection. Its constant is a product of $1-t_j$ in the denominator
+of the quotient.
+
+As in [sampling the two-copy construction](squarefree-twins.md),
+give each site a label describing its choices at each step. There
+are boundedly many steps. The transverse weights reduce to products
+of $t_j$ on selected sites conditioned on parity. In the diagonal
+weights divide hyperbolic functions by $\prod_j\cosh x_j$. Each
+exponential then becomes a product of $1\pm t_j$ and all denominators
+are independent of the word. In the star estimate distinguish
+$l_j=0$, $l_j=1$ and $l_j\ge2$, and cap the count of participating
+neighbours at two. These flags decide the exceptional case $b=2$.
+Within each label sum the local coefficients against $t_j^{l_j}$.
+These sums are rational functions since the factors are bounded
+products of the local ratios and geometric series, or polynomials
+in the exponent from the string payments.
+
+The resulting finite sums of products, with a bounded number of
+parity bits and flags, give prefix probabilities by one backward
+scan and one forward scan. Sum signed contributions before drawing
+each label. The cost is linear in arithmetic operations with exact
+biased coins. The constants include the finite base certificates.
+
+## The span after splitting
+
+There may now be only 32 operators $C_S$. To obtain a
+[diagonal neighborhood](local-separability.md) at a positive
+threshold we need $2^{|V|}-1$ independent directions. They come
+from the individual products in these operators.
+
+For a projector $W$ put $p(W)_B=\operatorname{tr}(K_B W)$ and
+$\ell(p)=\sum_B h_B p_B$. These coordinates record the stabilizer
+twirl. The functional is nonnegative on products since it evaluates
+the all-minus eigenvalue after colour transpose times the dimension.
+On the formal quotient it is the constant $2^{|V|}$.
+
+**Claim.** Suppose each fixed site has a neighbour and fixed
+coherences are in $(0,1)$. In preparations of nonempty $C_S$
+require computational bits at omitted formal sites. The vectors
+$p$ of the products available with positive weight span $\ker\ell$.
+
+The restriction is possible by dephasing the omitted sites, where
+only identity and Z occur. We can average any finite collection
+of preparations. Each product used has $\ell=0$ by positivity.
+Initially triangularity gives equality of spans. Induct on the
+number of fixed groups. At earlier stages, on any induced graph,
+including the constant coefficient gives the whole space. Indeed
+it has nonzero evaluation, and isolated fixed sites can be factored
+out using both X signs with positive weights. Restore omitted
+formal sites as classical bits controlling local Z corrections,
+preserving all retained coordinates.
+
+For the next split write coordinates as $(B,J)$ with $B\subseteq H$
+and $J$ a subset of the new copies. Sum over even and odd $J$
+separately for each $B$ to recover the indices omitting and selecting
+$v$ respectively. This map preserves $\ell$. Call $B$ odd if
+$|B\cap N|$ is odd.
+
+* For odd $B$ the axes are Y on $J$ and Z on the remaining copies.
+  The transverse substitution at pattern $J$ contributes only at
+  that pattern, with exactly the old value by the phase correction.
+  On even $B$ it contributes only at the empty pattern.
+* For even $B$ an X word $s$ with product $W$ on $H$ gives
+  $(\prod_{j\in J}s_j)\operatorname{tr}(K_B T^{|J|} W)$, using
+  generators of $H$. It contributes zero for odd $B$.
+
+The image contains the old span. Old products omitting $v$ use Z
+there. At coefficients of $M$ omitting $N$ the X axis is forced
+by support in the positive $X_vT$ space and computational bits
+on $N$. Every transverse pattern of the appropriate parity is
+available. Constant X words give the old X vectors up to the
+factor $2^{\#\text{copies}-1}$ under parity sums. Even the constant
+coefficient of $M$ occurs in nonempty coefficients since
+$[z_i]G>0$ for $i\in N$, by $[z_i]R=2r_i$.
+
+To span the kernel on odd $B$, take differences of transverse
+patterns of the same parity. The old hyperplane projects onto
+the entire list of odd $B$ coordinates of either parity since
+the identity lies outside the list. Only the corresponding
+transverse products contribute and their even-$B$ entries cancel.
+
+For even $B$ use Walsh characters of $J$. Parity sums fix the
+two constant words. Pair each other word $s$ with $-s$ so sums
+and differences separate even and odd $J$. Both words occur
+with each old X product by strict positivity of the two scalar
+factors $1-E/\tau\pm\sinh x/\sinh h$ on mixed words. For odd $J$
+the amplitudes $\operatorname{tr}(K_B T W)$ span all even-$B$
+coordinates by projecting the old span onto those selecting $v$
+with even $B$. Only X products can contribute there.
+
+For even $J$ we need $\operatorname{tr}(K_B W)$. Work by increasing
+size of $U=B\cap N$.
+
+* For empty $U$ use $(I+X_vT)F_0$ in $M$ and assign the X sign
+  from the computational bits on $N$. The earlier full span
+  on $H-N$ supplies every amplitude here, including the constant.
+* For two or four neighbours the term $RF_0-A$ is available on
+  both words because $E>0$. At $z_U$ take a positive fraction of
+  the sign average $(q_U I-K_U)F_0$. Pairs already use this.
+  For four sites the [reserve proof](squarefree-twins.md) leaves
+  at least $(3-7/4)p_U$. Also $q_U\le75p_U$ by the 75 ordered
+  partitions of four sites in the reciprocal, bounding each
+  $r_D$ by $\prod_{i\in D}r_i$. Compare logarithms for the latter
+  inequality. Every odd sign reversal includes at least one
+  individual reversal. Hence one hundredth of the four-site
+  payment can use the sign average.
+* In that average use the earlier preparations of $F$ on
+  $H-(N\setminus U)$. They span every entry selecting $U$, and
+  only coefficients containing $U$ can supply these entries
+  because of the computational bits at omitted sites. Individual
+  products survive the average with a common reversal on these
+  entries. They have no entries selecting neighbours outside $U$.
+  This spans the required amplitudes modulo smaller intersections
+  with $N$ already obtained.
+
+This proves the claim. At a connected singular input with positive
+coherences every nonempty $C_S$ has positive weight by strict
+deletion. Twirling gives the entire required diagonal span, which
+also [survives joining](local-separability.md#joining-at-one-site).
 
 ## Formalization
 

@@ -33,8 +33,8 @@ ten triples, five four-sets and the full set. Opposite leaves
 and isolates are covered by the block rule. Certification includes
 all induced subgraphs of the target graph. That finite question
 remains open. For the independent-noise implication alone a
-[successive splitting argument](squarefree-split.md) reduces the target to 31 sites. Failure
-of the certificate alone would not imply entanglement.
+[successive splitting argument](squarefree-split.md) needs only the
+[certified 31-site graph](squarefree-flow.md).
 
 All dephasing rates can be different. The theorem preserves the entire
 simplex certificate, so it also preserves the local result at a
@@ -43,13 +43,13 @@ simplex certificate, so it also preserves the local result at a
 ## Five terminals
 
 Choose subsets of five terminals. For each chosen subset add one
-or more sites adjacent to precisely those terminals. The colour PPT
-test decides full separability in each of these cases, ignoring
+or more sites adjacent to precisely those terminals. The entire simplex has
+certificates in each of these cases, ignoring
 leaves and isolates.
 
 * The [total count after capping](squarefree-layers.md) is at most nine.
 * At most five types occur, with arbitrary multiplicities and sizes.
-* Up to ten distinct types occur, each once.
+* [Any number of distinct types](squarefree-flow.md) occur, each once.
 * Only triples occur and the sum of the multiplicities capped
   individually at two is at most ten.
 
@@ -66,9 +66,9 @@ in the last three cases modulo the 120 permutations of the terminals,
 restricting the distinct-type case to pairs and triples.
 The [layer calculation](squarefree-layers.md) adds the remaining
 cases with capped count eight and nine, and all ten distinct types.
+For eleven or more distinct sites use the [grouped calculation](squarefree-flow.md).
 For independent noise, [successive splitting](squarefree-split.md)
-allows any ten types with arbitrary multiplicities.
-This does not assert simplex certification in these additional cases.
+allows arbitrary multiplicities of all types.
 If a terminal has degree below two, removing it leaves a four-terminal
 graph and gluing back its possible bridge suffices. The
 [integer verifier](squarefree_blocks.cpp) checks the rest. Deleting a
