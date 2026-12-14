@@ -1166,3 +1166,17 @@ program with the second vertex attached by a single even path.
 *Proof + exact checks* of 1,914 branch types, including 767
 opposite-colour types with both colours at the merged mark.
 [Proof and checks](Applications/QuantumChannels/algorithms/two-hub-rate.md)
+
+### <a id="result-95"></a>95. Replacing an edge by a graph
+
+Glue bipartite graphs of order at most eight along edges, as
+many times as desired, then take any subgraph. Colour PPT
+decides full separability under independent phase flips. More
+generally one can remove up to six internal vertices attached
+through two opposite-colour sites if the remaining graph has
+induced Pauli preparations with and without the edge between
+the two sites.
+
+*Proof + exact checks* of all 767 connected branches through
+six internal vertices meeting both sites.
+[Proof and checks](Applications/QuantumChannels/algorithms/edge-replacement.md)

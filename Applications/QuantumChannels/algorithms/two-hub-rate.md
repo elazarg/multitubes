@@ -256,6 +256,11 @@ On each type the explicit constant above is at most $267/2$,
 checked by integer arithmetic. This bound still allows a price
 above one on a particular graph.
 
+For opposite-colour endpoints a [separate test](edge-replacement.md)
+certifies the squarefree operator itself for any number of
+branches through six vertices. It also lets a single such
+branch be removed in the presence of an arbitrary remainder.
+
 ## Formalization
 
 Written proof without Lean formalization. With SciPy installed run

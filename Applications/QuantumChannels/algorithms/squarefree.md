@@ -18,6 +18,10 @@ disjoint paths between pairs of up to three terminals, plus any
 number of additional common neighbours of all three. The graph can be arbitrarily large.
 Here blocks are maximal two-connected subgraphs, bridges and isolated vertices.
 
+The [edge replacement theorem](edge-replacement.md) also allows
+iterated gluing along edges of bipartite graphs through eight
+vertices, followed by arbitrary deletions.
+
 For example, this covers the three-by-three square lattice with open
 boundary, the cube, every subgraph of $K_{4,n}$ or
 [$K_{5,9}$](squarefree-layers.md) and any number of
