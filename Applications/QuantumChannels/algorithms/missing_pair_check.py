@@ -47,7 +47,42 @@ def check(n, extra, powers=None, gaps=(3,)):
                 both[v] &= adj[i]
         even = sum(both.values())
         odd = adj[whole] ^ even ^ cycle
-        assert all(not (odd & adj[i] & adj[j]) for i, j in combinations(_bits(whole), 2))
+        boundary = {s: 0 for s in subsets(whole)}
+        for s in boundary:
+            for i in _bits(s):
+                boundary[s] ^= adj[i]
+
+        def split(term, selected, edges, leaves, nodes):
+            """Recurse on even cuts, stripping edges that have become isolated."""
+            for h in _bits(edges & ~adj[term]):
+                leaves.append(h)
+                nodes.append((term | selected | (edges ^ h), -(-1)**(term | (edges ^ h)).bit_count(),
+                              h, 1))
+                edges ^= h
+            # At a split, isolated right leaves are separate. Non-isolated
+            # edges have both endpoints in the same terminal part.
+            assert not (edges & boundary[term]) and not (selected & ~boundary[term])
+            if (term | edges).bit_count() % 2:
+                leaves.append(term | selected | edges)
+                return
+            for a1 in subsets(term ^ (term & -term)):
+                if not a1 or boundary[a1] & edges:
+                    continue
+                a2 = term ^ a1
+                o1 = selected & boundary[a1]
+                o2 = selected ^ o1
+                for p1 in subsets(edges):
+                    p2 = edges ^ p1
+                    if any((adj[i] & group).bit_count() % 2
+                           for side, group in ((a1, o2 | p2), (a2, o1 | p1))
+                           for i in _bits(side)):
+                        continue
+                    sign = -(-1)**(a1 | p1).bit_count()
+                    nodes.append((a1 | o1 | p1, sign, a2 | o2 | p2, sign))
+                    split(a1, o1, p1, leaves, nodes)
+                    split(a2, o2, p2, leaves, nodes)
+                    return
+            raise AssertionError('No even cut')
 
         def project(u):
             for v, h in paths.items():
@@ -55,47 +90,60 @@ def check(n, extra, powers=None, gaps=(3,)):
                     u ^= h
             return u
 
-        anchors = [(0, gap | c), (ac | bc, gap | c), (ac | ad, other | a), (ac | bd, a | c)]
+        anchors = (0, ac | bc, ac | ad, ac | bd)
         for m in subsets(r ^ adj[whole]):
             for o in subsets(odd):
                 base = whole | m | o
-                g = Counter()
+                f = Counter()
                 for u in subsets(even):
                     amount = values[base | u]
                     assert all(values[base | u | w] == amount for w in subsets(cycle))
-                    g[project(u)] = amount
+                    f[u] = amount
                 for e in _bits(cycle):
-                    emit(m, g, (whole | o | e, 1), (cycle, 1))
-                for w, left in anchors:
+                    emit(m, Counter({project(u): v for u, v in f.items()}),
+                         (whole | o | e, 1), (cycle, 1))
+                for w in anchors:
+                    leaves, nodes = [], []
+                    split(whole, o, w, leaves, nodes)
+                    # A projected opposite pair goes through the third vertex
+                    # of its terminal leaf, if there is one.
+                    inner = {}
+                    for h in leaves:
+                        v = h & whole
+                        assert v.bit_count() <= 3
+                        if v.bit_count() == 3:
+                            paths[gap if gap & v == gap else other] = cycle & ~adj[whole ^ v]
+                        inner[h] = even & ~adj[whole ^ v]
+                    kept = sum(inner.values())
+                    g, twice, joint = Counter(), Counter(), Counter()
+                    for u, amount in f.items():
+                        g[project(u)] = amount
+                        twice[project(u)] = 2*amount
+                        joint[project(u & kept)] += 2*amount
                     z = whole | o | w
                     emit(m, g, (z ^ cycle, 1), (cycle, -1))
-                    fixed = []
-                    for v in (left, whole ^ left):
-                        h = v | (o & adj[v]) | (w & adj[v])
-                        inner = even & ~adj[whole ^ v]
-                        cap = Counter()
-                        for t, amount in g.items():
-                            cap[project(t & inner)] += 2*amount
-                        if v.bit_count() == 1:
-                            assert set(cap) == {0}
-                            singleton[v, m, h ^ v] -= cap[0]
-                            residual[m] -= cap[0]
-                        else:
-                            paid[m | h].update(cap)
-                        fixed.append((h, inner, cap))
-                    (f, u, cap1), (h, v, cap2) = fixed
-                    joint, twice = Counter(), Counter()
-                    for t, amount in g.items():
-                        joint[project(t & (u | v))] += 2*amount
-                        twice[t] += 2*amount
-                    emit(m, joint, (f, 1), (h, 1))
                     diff = joint.copy()
                     diff.subtract(twice)
                     emit(m, diff, (z, -1))
-                    for index, _, cap in fixed:
+                    for left, sx, right, sy in nodes:
+                        emit(m, joint, (left, sx), (right, sy))
+                    for h in leaves:
+                        cap = Counter()
+                        for u, amount in f.items():
+                            cap[project(u & inner[h])] += 2*amount
+                        i = h & whole
+                        if not i:
+                            assert set(cap) == {0} and h.bit_count() == 1
+                            residual[m | h] -= cap[0]
+                        elif i.bit_count() == 1:
+                            assert set(cap) == {0}
+                            singleton[i, m, h ^ i] -= cap[0]
+                            residual[m] -= cap[0]
+                        else:
+                            paid[m | h].update(cap)
                         gapcost = cap.copy()
                         gapcost.subtract(joint)
-                        emit(m, gapcost, (index, 1))
+                        emit(m, gapcost, (h, 1))
 
     for omitted in gaps:
         first, last = _bits(omitted)
@@ -123,7 +171,7 @@ def check(n, extra, powers=None, gaps=(3,)):
                     s = sum(g.values())
                     for h in (a | o, a | o | d | e):
                         used = paid.pop(m | h, Counter())
-                        bound = Counter({c: 2*v for c, v in g.items()})
+                        bound = Counter({c: 8*v for c, v in g.items()})
                         bound.subtract({c: 9*v for c, v in used.items()})
                         assert min(walsh([bound[c] for c in sorted(subsets(shared | d | e))])) >= 0
                         left = g.copy()
@@ -202,7 +250,7 @@ def check(n, extra, powers=None, gaps=(3,)):
                     gap.subtract(t)
                     emit(m, gap, (a | o, -1))
                     used = paid.pop(base | h, Counter())
-                    scale, limit = (3, 1) if len(gaps) == 1 else (18, 7)
+                    scale, limit = (3, 1) if len(gaps) == 1 else (9, 5)
                     bound = Counter({c: limit*v for c, v in t.items()})
                     bound.subtract({c: scale*v for c, v in used.items()})
                     assert min(walsh([bound[c] for c in sorted(subsets(shared | h))])) >= 0
@@ -258,11 +306,11 @@ if __name__ == '__main__':
             for powers in product(range(5), repeat=2)]
     print(len(runs), 'power choices,', sum(runs), 'coefficients', flush=True)
     for n, cap in [(4, 3), (5, 1)]:
-        types = [u for u in range(1 << n) if u.bit_count() >= 2 and (u & 15).bit_count() != 3]
+        types = [u for u in range(1 << n) if u.bit_count() >= 2]
         runs = [check(n, extra, gaps=(3, 12)) for k in range(cap+1)
                 for extra in combinations_with_replacement(types, k)]
         print(n, 'terminals, two gaps,', len(runs), 'graphs,', sum(runs), 'coefficients', flush=True)
     runs = [check(4, extra, powers, (3, 12))
-            for extra in [(3, 12), (5, 10), (3, 15), (15, 15)]
+            for extra in [(3, 12), (5, 10), (3, 15), (15, 15), (7, 11), (7, 15), (7, 7)]
             for powers in product(range(5), repeat=2)]
     print(len(runs), 'power choices, two gaps,', sum(runs), 'coefficients', flush=True)

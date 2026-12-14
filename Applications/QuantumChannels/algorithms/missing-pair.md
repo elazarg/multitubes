@@ -21,7 +21,7 @@ certify all induced subgraphs. Any counterexample to the
 squarefree conjecture must have at least two pairs lacking
 dedicated neighbours on each side.
 The [four-cycle identity](matching-pairs.md) allows any matching
-of missing pairs under a restriction on extra sites.
+of missing pairs with arbitrary extra sites.
 
 ## An orientation formula for arbitrary missing pairs
 

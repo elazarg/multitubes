@@ -832,13 +832,12 @@ two-connected representatives and the one-missing-pair theorem.
 ### <a id="result-69"></a>69. A matching of missing pairs
 
 The [dedicated-pair certificate](#result-66) allows arbitrarily many
-missing pairs with disjoint endpoints, provided no extra site meets
-exactly three endpoints of any two missing pairs. Each such pair of
-gaps leaves a four-cycle. Complementary selections on that cycle
+missing pairs with disjoint endpoints. Extra sites are unrestricted.
+Two gaps leave a four-cycle. Complementary selections on that cycle
 cancel each other's identity costs. The result concerns the squarefree
 operators. Arbitrary further deletions may destroy the matching condition.
 
-*Proof + check* with 507,648 stabilizer coefficients on 139 graphs
-and 102,400 additional coefficients with varying powers. A three-gap
+*Proof + check* with 1,093,376 stabilizer coefficients on 391 graphs
+and 179,200 additional coefficients with varying powers. A three-gap
 test covers another 262,144 coefficients.
 [Proof and checks](Applications/QuantumChannels/algorithms/matching-pairs.md)

@@ -60,7 +60,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can the 63-site operator itself be certified? | Yes, and so can every restriction retaining a dedicated neighbour for each pair. Can the two-terminal decomposition absorb the loss of one such neighbour? | [Result 66](RESULTS.md#result-66) |
 | Can one pair lose its dedicated site? | Yes. Source sets control simultaneous charges. Can the orientation formula also handle several missing pairs? | [Result 67](RESULTS.md#result-67) |
 | Does the missing-pair argument give a thermal result? | Yes on six terminals with pairs and one larger type. Does every incidence graph admit a squarefree certificate? | [Result 68](RESULTS.md#result-68) |
-| Can disjoint gaps be treated simultaneously? | Yes if no extra site meets three of the four endpoints of two gaps. Can the four-cycle cancellation handle those contacts too? | [Result 69](RESULTS.md#result-69) |
+| Can disjoint gaps be treated simultaneously? | Yes. Recursive even cuts handle arbitrary extra sites. Can two missing pairs share an endpoint? | [Result 69](RESULTS.md#result-69) |
 
 ## Manuscripts
 
