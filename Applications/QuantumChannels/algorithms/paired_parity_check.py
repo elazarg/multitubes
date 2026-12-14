@@ -140,16 +140,26 @@ def stationary():
         if not adj[i] >> j & 1:
             continue
         mix = {}
+        weights = []
         for m in (1 << i, 1 << j, pair):
             top = {s | m: w * table(63)[m] for s, w in base.items()}
             weight = -value(top, h) / d
             assert weight > 0
+            weights.append(weight)
             part = {s: weight*w for s, w in base.items()} | top
             assert value(part, h) == 0
             assert value(part, f) == b * ((-1 if m == pair else 1) - weight)
             for s, w in part.items():
                 mix[s] = mix.get(s, 0) + w
         assert mix == table(63)
+        x, y, z = weights
+        di = value(table(63 ^ (1 << i)), h)
+        dj = value(table(63 ^ (1 << j)), h)
+        u, v = y*(1-x)/(1+z), x*(1-y)/(1+z)
+        assert 1/u == (1 + di/dj)/y > (1 + di/dj)**2
+        assert 1/v == (1 + dj/di)/x > (1 + dj/di)**2
+        assert 1 - u - v > 0
+        assert (1 - u - v)**2 == 4*(1 + z/(x*y))*u*v
     print('stationary identities: 15 pairs, 7 edge decompositions')
 
 

@@ -183,6 +183,66 @@ single-endpoint sum without the paired term. Stationarity
 is what lets us use just one orientation and still address
 local interiority.
 
+## A test with no choice of orientation
+
+The preferred orientation need not be guessed. For each ordered
+edge $ij$ let $L_{ij}$ be the least $L\ge0$ for which
+$$
+                    L ac S_i+k T_{ij}
+$$
+is fully separable. This number depends on the background alone
+and can be bounded above by any explicit preparation. Both
+directions may be used, so a directed cycle can have length two.
+
+**Corollary.** On a smallest failing graph every $L_{ij}$ is
+finite at every positive singular pass. At the point given by
+the theorem, every directed cycle $C$ satisfies
+$$
+ L_{ij}>1\quad\text{on each edge},\qquad
+             \prod_{ij\in C}(\sqrt{L_{ij}}-1)>1 .
+ \tag{5}
+$$
+In particular two upper bounds $9$ and $9/4$ on opposite
+orientations exclude a candidate, just as two bounds of $4$ do.
+More generally one can certify a cycle using only bounds computed
+on the respective backgrounds.
+
+**Proof.** First establish finiteness. Regard $j$ as the new
+site and $G-j$ as its connected core. The coefficients selecting
+$j$ in $k T_{ij}$ are the core table $K_i V_H$. Its evaluations
+on the core at the all-minus label and after reversal at the
+neighbours of $j$ are respectively $-ad$ and $kd$. The second
+flip includes $i$ and every site of $D$. Since $D$ is nonempty
+by two-connectivity, strict sign monotonicity gives $k>a$.
+Thus every nonzero functional in the one-site projection dual
+has strictly positive value $d(\alpha k-\beta a)$ on the table.
+It lies in the interior of the projection. Lift it to a separable
+table $B$ of zero all-minus value. Now $k T_{ij}-B$ belongs to
+the zero hyperplane on $G-j$, where $S_i$ is interior by
+minimality. Adding enough $S_i$ absorbs the difference. Closedness
+gives attainment.
+
+At the stationary point apply $W$ to an optimal preparation.
+Equation (2) gives
+$$
+ L_{ij}\ge\frac{1+z}{y(1-x)}
+          =\frac{1+d_i/d_j}{y}
+          >(1+d_i/d_j)^2 .
+$$
+Indeed $d_i/d_j=(1-y)/(1-x)$ and $1-x=y+z>y$.
+Taking square roots, subtracting one and multiplying around
+the cycle cancels all the $d_i$. $\square$
+
+One can keep the exact dependence on the background in the
+two-direction test. With $u=1/L_{ij}$ and $v=1/L_{ji}$ the same
+bounds give
+$$
+                 u+v+2\sqrt{(1+\kappa)uv}\le1.
+$$
+Substitute $u\le y(1-x)/(1+z)$ and $v\le x(1-y)/(1+z)$
+and use $(1-x)(1-y)=(1+\kappa)xy$. In particular equal
+upper bounds strictly below $2+2\sqrt{1+\kappa}$ suffice.
+
 ## Formalization
 
 Written proof without Lean verification. The functional is
@@ -190,7 +250,6 @@ nonnegative on the separable part of the zero hyperplane.
 The argument does not assert that a failure of interiority
 would itself give an entangled independent input. See the
 [parity calculation](paired-parity.md) for the paired terms.
-
 
 The [rational check](paired_parity_check.py) tests (1)–(3)
 on a six-site graph using a synthetic stationary functional.

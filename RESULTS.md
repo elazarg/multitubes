@@ -1235,7 +1235,10 @@ that detects entanglement in a specific mixture on every edge.
 The mixed second derivatives, after rescaling, are squared
 Euclidean distances. On each edge it suffices to test one
 orientation, with four times the single-endpoint weight of the
-[oriented edge construction](#result-89).
+[oriented edge construction](#result-89). The minimum weight
+needed for separability is finite in either direction. Bounds
+on these weights around any directed cycle give a test independent
+of the preferred orientations.
 
 *Written proof* with exact checks of the identities. The unrestricted
 conjecture remains open.
