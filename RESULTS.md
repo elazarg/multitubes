@@ -1339,3 +1339,16 @@ thresholds where the symmetric difference occurs elsewhere.
 
 *Written proof* with rational series checks through order 16.
 [Proof and checks](Applications/QuantumChannels/algorithms/mixed-copies.md)
+
+### <a id="result-108"></a>108. A sixth terminal with no restriction on repetitions
+
+Take any subgraph of $K_{5,n}$ and two sites on the $n$-site side.
+If one has at most one neighbour missing from the other, add
+arbitrarily many terminals adjacent just to these two sites, or
+attach any marked expression as in [Result 106](#result-106).
+The global and local conclusions hold for all induced subgraphs,
+even if the symmetric difference occurs elsewhere at arbitrary
+multiplicity and arbitrary noise levels.
+
+*Written proof* with exact checks of the product weights and 16,416 scalar examples.
+[Proof and checks](Applications/QuantumChannels/algorithms/physical-twins.md)

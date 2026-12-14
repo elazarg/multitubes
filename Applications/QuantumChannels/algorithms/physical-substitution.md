@@ -34,6 +34,10 @@ the [opposite orientation](physical-transfer.md#adding-common-neighbours-on-the-
 The useful feature is that the argument on the smaller graphs
 can use arbitrary product axes.
 
+The [physical cost comparison](physical-twins.md) proves this
+theorem with just $|A\setminus D|\le1$, allowing arbitrary
+repetitions of the symmetric difference.
+
 ## What a preparation must supply
 
 In fact consider any site $v$ of a connected core with an edge.

@@ -35,6 +35,9 @@ For a repeated symmetric difference of any size the
 singular passes where the other copies have combined coherence
 at least $(3-\sqrt5)/2$.
 
+The [physical cost comparison](physical-twins.md) removes the
+absence hypothesis entirely in the sixth-terminal theorem.
+
 ## Averaging over the formal sites
 
 Take a strictly passing positive background $B$. Leave variables

@@ -43,11 +43,8 @@ Allow any combination of the following blocks joined at single vertices.
   including their [odd subdivisions and parallel odd paths](independent-paths.md).
 * [Subgraphs of $K_{5,n}$ with private common neighbours](independent-split.md)
   added to disjoint pairs with nested neighbourhoods on the $n$-site side.
-* [Substitution at a physical threshold](physical-substitution.md)
-  allows a marked expression in place of a sixth terminal.
-* [A sixth terminal and copies](physical-transfer.md) joining two sites when one
-  has at most one private contact and their symmetric difference
-  is absent among the other neighbourhoods.
+* [A sixth terminal or a marked expression](physical-twins.md)
+  joining two sites when one has at most one private contact.
 * [Incidence graphs with up to three extra sites](three-extra.md) of arbitrary order.
 * Complete bipartite graphs of any order.
 

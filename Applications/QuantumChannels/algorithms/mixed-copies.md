@@ -47,6 +47,10 @@ on the repeated type leaving the merged site formal. This
 supplies the two coefficients for the averaging proof, with
 all original terminals formal. The strict saving is unchanged.
 
+The [physical cost comparison](physical-twins.md) removes the
+coherence bound for this application. The coefficient question
+at small combined coherence remains open.
+
 ## Splitting a positive formal degree
 
 Write $h=\sum_i\operatorname{arctanh}t_i$. Give each formal
