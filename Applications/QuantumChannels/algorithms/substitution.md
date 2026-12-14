@@ -229,10 +229,9 @@ $$
 $$
 Its $st$ coefficient is $-768$. This obstruction to the separate
 bounds already occurs for [ordinary twins](squarefree-twins.md#limits-and-computation). The underlying core
-is complete bipartite and has a product preparation. Whether
-the neighbourhood inequality itself always holds is open.
-Even a proof of it would still leave the squarefree case on
-unrestricted cores.
+is complete bipartite and has a product preparation. The [neighbourhood inequality itself fails in general](neighbourhood-obstruction.md),
+even with unrestricted product states. The squarefree case on
+unrestricted cores remains open.
 
 The [six-terminal theorem](six-terminal.md) proves the neighbourhood
 inequality with no degree restriction on the right when there are at

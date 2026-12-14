@@ -208,6 +208,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Full separability at rank-width one | [A linear product preparation for nested complete bipartite joins](RESULTS.md#result-61) |
 | Replacing adjacent sites in graph states | [Full separability for nested joins around an even cycle and other certified cores](RESULTS.md#result-62) |
 | Graph states with six terminals | [A finite reduction for arbitrary neighbourhood multiplicities](RESULTS.md#result-63) |
+| A limit of the graph-state substitution proof | [An entangled remainder on a union of four-cycles](RESULTS.md#result-64) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

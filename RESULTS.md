@@ -747,3 +747,17 @@ the 57 types and its induced subgraphs. That certificate remains open.
 *Proof + check* for the reduction, including three partition identities,
 6,715 contact cases, 20,474 assignments and a counterexample at seven
 to the scalar estimate. [Proof and checks](Applications/QuantumChannels/algorithms/six-terminal.md)
+
+### <a id="result-64"></a>64. An entangled remainder in the substitution argument
+
+For four-cycles sharing a single vertex, the thermal state is fully
+separable whenever it passes the colour test. Yet a remainder in the
+substitution proof can be separable across every bipartition and fail
+full separability. This occurs for a squarefree coefficient with
+19 cycles and for actual positive coherences at a singular colour
+pass with 640 cycles. The inequality also fails after making
+the graph two-connected by adding one twin. This rules out the general neighbourhood
+inequality used in the proof. The thermal conjecture remains open.
+
+*Proof + check* with a three-qubit witness and exact tensor powers.
+[Proof and checks](Applications/QuantumChannels/algorithms/neighbourhood-obstruction.md)

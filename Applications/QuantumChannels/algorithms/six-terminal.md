@@ -353,6 +353,9 @@ $-2816$. The original graph is a union of complete bipartite
 blocks at $v$. This disproves the scalar bound alone. Already
 here a more economical proof can work separately on the blocks.
 
+The [neighbourhood inequality itself can fail](neighbourhood-obstruction.md)
+at larger degrees, even with arbitrary one-qubit factors.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

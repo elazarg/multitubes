@@ -81,6 +81,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Bipartite distance-hereditary graphs | Full separability and sampling at rank-width one | [Result 61](../RESULTS.md#result-61) |
 | Nested bipartite joins on a core | Full separability under simultaneous substitution | [Result 62](../RESULTS.md#result-62) |
 | Six terminals | Reduction to a graph on 63 sites and a limit of the scalar estimate at seven | [Result 63](../RESULTS.md#result-63) |
+| Limits of graph-state substitution | Separate cut decompositions and an obstruction to a common product mixture | [Result 64](../RESULTS.md#result-64) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |
