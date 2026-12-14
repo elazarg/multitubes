@@ -227,6 +227,10 @@ chosen parties and $w_\varnothing=0$ forces the same kernel.
 The stabilizer twirl and [moving hyperplane argument](cut-preparation.md#arbitrary-perturbations-of-a-singular-threshold)
 give local equivalence and the nearest-state formula.
 
+The [dephased part at a single control](control-residual.md)
+is separable across every cut. On a four-cycle that part alone
+already requires entangled states among the other three qubits.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

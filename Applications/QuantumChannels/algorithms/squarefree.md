@@ -281,6 +281,11 @@ the residual. Subtract it and record it in the answer. Each subtraction
 strictly reduces the total negative mass. Either the search succeeds
 or it stops inconclusively. The proof uses only successful certificates.
 
+The [induced star formula](control-residual.md#a-product-direction-beyond-the-pauli-axes)
+adds columns from arbitrary one-qubit axes. On a correlated
+four-cycle family it gives product preparations strictly beyond
+the reach of the Pauli search.
+
 ### A limitation at arbitrarily large girth
 
 Consider the rule using products on components, $I+K_T$ on every

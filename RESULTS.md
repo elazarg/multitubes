@@ -995,3 +995,16 @@ the uniform subtraction of Result 80 is separable across each cut.
 
 *Proof + check* with 3,060,740 exact mixed differences and reconstructed eigenvalues.
 [Proof and checks](Applications/QuantumChannels/algorithms/mixed-cut.md)
+
+### <a id="result-82"></a>82. Subtracting a control and going beyond Pauli products
+
+In the squarefree preparation of a bipartite graph, subtract any
+fraction of the terms using the auxiliary edge at a given control.
+Every cut stays separable. On a four-cycle the Pauli product limit
+is one half, while arbitrary product axes allow at least five sevenths.
+Conditioning on the new bit gives exact limits of 9/11 and about
+0.942415 respectively. A formula on induced stars supplies the
+additional product states.
+
+*Proof + check* with 136,194 coefficients and 4,186,594 cut eigenvalues.
+[Proof and checks](Applications/QuantumChannels/algorithms/control-residual.md)

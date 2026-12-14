@@ -226,6 +226,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Copying a terminal of unbounded degree](RESULTS.md#result-79) |
 | Thermal graph states | [A uniform separable part at the singular face](RESULTS.md#result-80) |
 | Thermal graph states | [Cut separability of the entire squarefree simplex](RESULTS.md#result-81) |
+| Thermal graph states | [Subtracting a control and going beyond Pauli products](RESULTS.md#result-82) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
