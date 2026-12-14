@@ -59,6 +59,55 @@ def coefficients(g, mark):
     return [0 if s & mark else diag[full ^ s] for s in range(full+1)] + inv[::-1]
 
 
+def tilted(odd, signs, target, witness):
+    """Verify one non-Pauli product orbit and the remaining signed Pauli columns."""
+    # Nonzero entry (sign, squared Bloch component), with axes I, X, Z, Y.
+    one = (1, Fraction(1))
+    zero = (1, Fraction(0))
+    b = (one, (1, Fraction(1, 3)), (1, Fraction(2, 3)), zero)
+    x = (one, (1, Fraction(1, 2)), zero, (1, Fraction(1, 2)))
+    axes = ((one, zero, zero, (-1, Fraction(1))), b, b, x, x,
+            (one, (-1, Fraction(3, 4)), zero, (-1, Fraction(1, 4))))
+    assert all(sum(v for _, v in row[1:]) == 1 for row in axes)
+
+    column = []
+    for s in range(64):
+        phase = signs[s]*(-1)**(s.bit_count()+(s & odd[s]).bit_count()//2)
+        square = Fraction(144)
+        for i, row in enumerate(axes):
+            direction, factor = row[(s >> i & 1)+2*(odd[s] >> i & 1)]
+            phase *= direction
+            square *= factor
+        root = next(t for t in range(13) if t*t == square)
+        column.append(phase*root)
+    assert sum(x*w for x, w in zip(column, witness)) == -2
+
+    # Signed generator masks. Each row in paired also contributes its reflection.
+    fixed = [(15, (24, -40)), (12, (56,)), (1, (62,)), (35, (8, 16, 32)),
+             (9, (38,)), (9, (33,)), (1, (39,))]
+    paired = [(1, (42,)), (3, (3, 41)), (1, (3, 45)), (3, (-5, -48)),
+              (1, (-5, -50)), (2, (46,)), (1, (8, 52)), (23, (8, -16, 32)),
+              (4, (8, 36)), (23, (34,)), (2, (13, -48)), (2, (13, 52)), (3, (35,))]
+
+    def swap(i):
+        s = abs(i)
+        return (-1 if i < 0 else 1)*((s & 33) | ((s & 10) << 1) | ((s & 20) >> 1))
+
+    total = column.copy()
+    for weight, group in fixed+paired+[(w, tuple(map(swap, row))) for w, row in paired]:
+        assert weight > 0
+        values = {0: 1}
+        for entry in group:
+            t = abs(entry)
+            assert t not in values
+            assert all(s & odd[t] == t & odd[s] for s in values)
+            values.update({s ^ t: v if entry > 0 else -v for s, v in values.items()})
+        assert sum(witness[s]*v for s, v in values.items()) == 0
+        for s, v in values.items():
+            total[s] += weight*v
+    assert total == target
+
+
 def obstruction():
     # Order a,b,c,x,y,f. The first five sites induce the path b-x-a-y-c.
     h = graph(5, [(1, 3), (0, 3), (0, 4), (2, 4)])
@@ -78,6 +127,8 @@ def obstruction():
     assert sum(x*y for x, y in zip(values[:32], d[:32])) == 160
     assert sum(x*y for x, y in zip(values[32:], d[32:])) == -162
     assert [d[s] for s in (0, 8, 16, 24, 31, 63)] == [232, 40, 40, 8, 0, 1]
+
+    tilted(odd, _tables(g)[1], d, values)
 
     # Pull back the witness to the seven-site graph. Add a new leaf
     # as bit 5 before the new centre at bit 6. In the Y group the

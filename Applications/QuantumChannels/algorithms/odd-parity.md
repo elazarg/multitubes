@@ -16,6 +16,8 @@ partial-transpose test at **any** degree. At degree four it can
 nevertheless lie outside the cone of Pauli products. The example
 is a six-cycle with a chord and a pendant edge. Its original graph
 state at passing noise levels has a full product preparation.
+Even the odd operator itself is fully separable, as we show by
+using one additional product orbit outside the Pauli axes.
 
 ## Monotonicity under edge deletion
 
@@ -180,12 +182,92 @@ neighbour parity the new selection contains $l$ and
 $K_v K_l=Y_vY_l Z_N$. For odd neighbour parity it omits $l$
 and $K_v$ carries the extra $Z_l$. After fixing $Y_v=+1$
 these rules send the old central $X$ to $Y_l$ and the old $Y$
-to $Z_l$, preserving all signs. A product preparation would
+to $Z_l$, preserving all signs. A Pauli product preparation would
 survive conditioning, contradicting (4).
 
 The failure concerns a proposed decomposition. The original
 seven-site graph is certified by the block theorem. The
 degree-three odd operator remains open for arbitrary backgrounds.
+
+## One additional product restores separability
+
+**Theorem.** The six-site operator $C$ and the seven-site odd
+operator just constructed are both fully separable. For $C$, a
+single product orbit outside the Pauli axes suffices. Its total
+coefficient is 12 in an operator with identity coefficient 232.
+
+Number the sites $a,b,c,x,y,v$ by bits $1,2,4,8,16,32$.
+Use the following unit Bloch vectors in $X,Y,Z$ coordinates.
+$$
+ \begin{aligned}
+ a &: (0,-1,0),&
+ b,c &: (1,0,\sqrt2)/\sqrt3,\\
+ x,y &: (1,1,0)/\sqrt2,&
+ v &: (-\sqrt3,-1,0)/2.
+ \end{aligned}
+$$
+Twirl the product of $I+r_X X+r_Y Y+r_Z Z$ at these sites by
+the stabilizer group, obtaining a separable operator $D$.
+Its coefficient at $K_s$ is the product of the indicated Bloch
+coordinates with the Pauli sign. To compute the sign write
+$K_s=(-1)^{e(s)} X^s Z^{Ms}$ and use $XZ=-iY$ at common bits.
+For $12D$ the only nonzero entries are
+$$
+ \begin{array}{c|rrrrrrrrrrrr}
+ s&0&13&19&24&40&42&48&52&57&59&61&63\\\hline
+ &12&-4&-4&4&-6&2&-6&2&-3&3&3&1 .
+ \end{array}
+$$
+In particular $W(12D)=-2$. The remaining terms all have
+zero pairing with the witness.
+
+Here is a certificate for $C-12D$. A row $(w;s_1,\ldots,s_k)$
+denotes $w\prod_j(I+\operatorname{sgn}(s_j)K_{|s_j|})$.
+Take the following rows once.
+$$
+ \begin{gathered}
+ (15;24,-40),\ (12;56),\ (1;62),\ (35;8,16,32),\\
+ (9;38),\ (9;33),\ (1;39).
+ \end{gathered}
+$$
+Take the following rows and also their reflections exchanging
+$b,c$ and $x,y$ simultaneously.
+$$
+ \begin{gathered}
+ (1;42),\ (3;3,41),\ (1;3,45),\ (3;-5,-48),\ (1;-5,-50),\\
+ (2;46),\ (1;8,52),\ (23;8,-16,32),\ (4;8,36),\\
+ (23;34),\ (2;13,-48),\ (2;13,52),\ (3;35).
+ \end{gathered}
+$$
+Within each row the masks satisfy the local commutation test
+above. Expanding by binary addition gives the four diagonal
+coefficients and the 32 transverse coefficients of $C$ after
+adding $12D$. The identity check is $82+2\cdot69+12=232$.
+This proves full separability.
+
+For the seven-site operator, the $Y_v=-1$ block is conjugate
+to the $+1$ block by $X_l$, by invariance under $K_l=X_l Z_v$.
+There is no off-diagonal block in the $Y_v$ basis. Thus the
+same preparation works after the indicated local change of axes.
+
+## A sufficient test at every size
+
+The leaf argument applies to **every** graph with a marked
+vertex $v$ and a nonempty neighbourhood. Adding a leaf at $v$
+turns its $\mathcal C$ into the two conditional blocks of the
+new $\mathcal Y$ up to local Clifford conjugations. It follows
+that full separability of all the odd operators with a leaf at
+the mark would imply the unrestricted bipartite conjecture.
+
+Indeed this would give the full coefficient of $\mathcal C$ on
+every marked graph. In the remainder $R(F-F_0)$ of (3), only
+coefficients of $F$ with some neighbour variable present survive.
+Each is a smaller squarefree vertex, with the omitted sites
+conditioned in the computational basis. The coefficients of $R$
+are nonnegative. Induction thus gives all $Q_G$ and the simplex
+expansion handles independent noise. The example shows exactly
+why a proof of this sufficient condition must allow more than
+Pauli axes. The general condition remains open.
 
 ## Formalization
 
@@ -194,4 +276,7 @@ Run `python3 -B odd_parity_check.py` with assertions enabled.
 The [checker](odd_parity_check.py) verifies 258,436 coefficients
 of (2) through four sites, the character and negative pairing
 in (4), and the complete stabilizer correspondence under the
-leaf conditioning, including local commutation.
+leaf conditioning, including local commutation. It checks all
+64 coefficients of the new certificate by computing the signs
+and squared magnitudes directly from the Bloch vectors, verifying
+all 33 Pauli columns and comparing the total with (3).

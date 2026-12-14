@@ -255,6 +255,10 @@ in both cases. At zero use the ordinary cycle certificate.
 The strict gap concerns a correlated subtraction from the full
 vertex. The original independent-noise conjecture remains open.
 
+Arbitrary axes also resolve the [degree-four Pauli
+obstruction](odd-parity.md#one-additional-product-restores-separability)
+in the one-site induction.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

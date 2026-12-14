@@ -1008,3 +1008,14 @@ additional product states.
 
 *Proof + check* with 136,194 coefficients and 4,186,594 cut eigenvalues.
 [Proof and checks](Applications/QuantumChannels/algorithms/control-residual.md)
+
+### <a id="result-83"></a>83. Resolving the degree-four Pauli obstruction
+
+The seven-qubit odd operator in Result 77 and its six-qubit
+conditional block are fully separable. One product orbit outside
+the Pauli axes suffices with 33 ordinary Pauli terms. At every size,
+full separability of the odd operators with a leaf at the marked
+vertex would imply the unrestricted bipartite conjecture.
+
+*Proof + check* with an exact certificate for all 64 stabilizer coefficients.
+[Proof and checks](Applications/QuantumChannels/algorithms/odd-parity.md#one-additional-product-restores-separability)
