@@ -41,6 +41,8 @@ Allow any combination of the following blocks joined at single vertices.
 * [All subgraphs of $K_{4,n}$](squarefree-four.md), with arbitrary $n$.
 * [All subgraphs of $K_{5,n}$](squarefree-flow.md), with arbitrary $n$,
   including their [odd subdivisions and parallel odd paths](independent-paths.md).
+* [Subgraphs of $K_{5,n}$ with private common neighbours](independent-split.md)
+  added to disjoint pairs with nested neighbourhoods on the $n$-site side.
 * [Incidence graphs with up to three extra sites](three-extra.md) of arbitrary order.
 * Complete bipartite graphs of any order.
 

@@ -23,6 +23,10 @@ in a quotient. Here the inputs to every smaller problem are
 physical independent states. The extra freedom is to choose
 different endpoint coherences in different summands.
 
+The [single-site reduction](independent-split.md) also removes
+a degree-two site between neighbours with nested neighbourhoods
+when the smaller degree is at most six or the neighbourhoods agree.
+
 ## A path and its two shorter graphs
 
 It suffices to prove a local rule on a two-connected graph $G$

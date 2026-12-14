@@ -120,6 +120,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Repeated edge splitting can produce entanglement | [Result 100](../RESULTS.md#result-100) |
 | Thermal graph states | Shortening paths using only independent noise | [Result 101](../RESULTS.md#result-101) |
 | Thermal graph states | Five independent cycles | [Result 102](../RESULTS.md#result-102) |
+| Thermal graph states | Removing a degree-two site between nested neighbourhoods | [Result 103](../RESULTS.md#result-103) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

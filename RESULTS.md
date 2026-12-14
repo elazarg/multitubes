@@ -1278,3 +1278,16 @@ Every induced subgraph has a squarefree Pauli preparation.
 *Written proof and finite verification* on 67 residual graphs
 of orders 14, 16 and 18.
 [Proof and checks](Applications/QuantumChannels/algorithms/cycle-five.md)
+
+### <a id="result-103"></a>103. Removing a degree-two site between nested neighbourhoods
+
+In a smallest failure of the colour test under independent noise,
+a degree-two site cannot join two vertices with nested neighbourhoods
+if the smaller degree is at most six or the neighbourhoods agree.
+The same restriction holds for the joint global and local assertion.
+In any subgraph of $K_{5,n}$ one may add any number of private common
+neighbours to each of several disjoint nested pairs on the $n$-site side.
+
+*Written proof* with exact checks of the preparation and a four-leaf
+obstruction to extending the interpolation argument.
+[Proof and checks](Applications/QuantumChannels/algorithms/independent-split.md)

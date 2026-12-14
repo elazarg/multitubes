@@ -41,6 +41,9 @@ and [successive splitting](squarefree-split.md) extend the theorem,
 sampling and local geometry to **every subgraph of $K_{5,n}$**.
 The [independent path rule](independent-paths.md) allows arbitrary
 odd subdivisions and parallel odd paths on these graphs.
+One may also [add private common neighbours](independent-split.md)
+to disjoint pairs with nested neighbourhoods on the $n$-site side
+of a subgraph of $K_{5,n}$ under independent noise.
 A [separate preparation](rank-one.md) proves the independent-noise
 result and local geometry at rank-width one. The [substitution
 theorem](substitution.md) permits inserting marked graphs of this
