@@ -230,6 +230,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Resolving the degree-four Pauli obstruction](RESULTS.md#result-83) |
 | Thermal graph states | [Exponentially many forbidden Pauli coefficients](RESULTS.md#result-84) |
 | Thermal graph states | [An optimal product preparation on parallel paths](RESULTS.md#result-85) |
+| Thermal graph states | [A fully PPT obstruction to the marked induction](RESULTS.md#result-86) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

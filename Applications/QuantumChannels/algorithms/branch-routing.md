@@ -190,6 +190,10 @@ $$
 since $4/2^{k-1}+21/3^{k-1}\le2$. This finishes the construction
 with one tilted orbit per nonempty even set.
 
+The [shared-vertex example](shared-branches.md) shows why the
+internal disjointness matters. Replacing each $b_i$ by two
+copies can make the marked operator entangled.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

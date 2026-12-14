@@ -1044,3 +1044,14 @@ even set. An explicit pairing of stabilizers covers the remainder.
 
 *Proof + check* with 7,282 paired columns and 55,986 group evaluations.
 [Proof and checks](Applications/QuantumChannels/algorithms/branch-routing.md)
+
+### <a id="result-86"></a>86. A fully PPT obstruction to the marked induction
+
+If several paths share their first internal vertex, the marked
+operator of Result 85 can be entangled even though it passes every
+partial transpose. The first example has eight qubits. Adding a leaf
+disproves the proposed universal odd-operator test on nine qubits.
+The original graph states still satisfy the colour criterion.
+
+*Proof + check* with 2,008 zero evaluations and 1,212,416 cut eigenvalues.
+[Proof and checks](Applications/QuantumChannels/algorithms/shared-branches.md)

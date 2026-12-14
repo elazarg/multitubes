@@ -270,9 +270,11 @@ coefficients of $F$ with some neighbour variable present survive.
 Each is a smaller squarefree vertex, with the omitted sites
 conditioned in the computational basis. The coefficients of $R$
 are nonnegative. Induction thus gives all $Q_G$ and the simplex
-expansion handles independent noise. The example shows exactly
-why a proof of this sufficient condition must allow more than
-Pauli axes. The general condition remains open.
+expansion handles independent noise. The general condition is [false](shared-branches.md), even with
+arbitrary axes. On an eight-qubit graph the first operator is
+entangled, and adjoining a leaf gives an entangled odd operator
+on nine qubits. The argument would still work if every nontrivial
+connected graph had at least one mark with separable first operator.
 
 ## Formalization
 
