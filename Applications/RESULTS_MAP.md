@@ -86,6 +86,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Squarefree graph-state certificates | A dedicated neighbour for every pair, with unrestricted extra sites | [Result 66](../RESULTS.md#result-66) |
 | Squarefree graph-state certificates | Counting orientations to allow one missing pair | [Result 67](../RESULTS.md#result-67) |
 | Thermal graph states | Six terminals with pairs and one larger neighbourhood | [Result 68](../RESULTS.md#result-68) |
+| Squarefree graph-state certificates | Four-cycles and a matching of missing pairs | [Result 69](../RESULTS.md#result-69) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

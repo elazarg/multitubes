@@ -20,6 +20,8 @@ and any subset of the 42 larger neighbourhoods. It does not
 certify all induced subgraphs. Any counterexample to the
 squarefree conjecture must have at least two pairs lacking
 dedicated neighbours on each side.
+The [four-cycle identity](matching-pairs.md) allows any matching
+of missing pairs under a restriction on extra sites.
 
 ## An orientation formula for arbitrary missing pairs
 
