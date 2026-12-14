@@ -961,7 +961,9 @@ more sites with arbitrary sets of original neighbours. Replace one
 original vertex by any number of vertices with its neighbourhood.
 The colour partial transpose decides full separability for independent
 noise. With at most one extra site the whole squarefree simplex has
-Pauli product preparations, even for an even number of copies.
+Pauli product preparations for every copy count. For independent
+noise one can also copy a vertex whose deletion leaves an outerplanar
+graph if at most seven of its neighbours have degree above two.
 
 *Proof + check* with 163,840 exact coefficient comparisons.
 [Proof and checks](Applications/QuantumChannels/algorithms/terminal-copies.md)

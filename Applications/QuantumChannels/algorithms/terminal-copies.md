@@ -15,7 +15,7 @@ full separability under independent phase flips. The local equivalence
 at a connected positive singular threshold follows as well.
 
 For **independent noise** we can allow three extra vertices instead
-of one, or three higher-degree neighbours instead of two in the
+of one, or seven higher-degree neighbours instead of two in the
 outerplanar case. We may even put an arbitrary [marked expression](rank-one.md)
 at $f$ and simultaneously substitute at every other site of core
 degree at most seven.
@@ -119,6 +119,15 @@ $P_X\ge_P\pm TA$ and holds in every positive degree.
 Apply the construction after deletion of any core sites or copies.
 With no copies left use $L$.
 
+## Keeping just the even part
+
+For the first inequality we can instead require only
+$RP_X\ge_P A$. This gives a stronger theorem in the outerplanar
+case. The induction below propagates either version, provided we
+use the same choice throughout. Denote the identity or the map
+$Q\mapsto(Q+TQT)/2$ by $E_N$, respectively. Averaging always
+preserves the product cone.
+
 ## How the inequalities propagate
 
 For up to three neighbours, the [joint estimate](joint-substitution.md#two-bounds-from-one-calculation)
@@ -143,6 +152,15 @@ They follow by multiplying $b^{-1}=\sum_U(-1)^{|U|}r_U z_U$.
 At degrees above one any certificate suffices for this first
 bound, after symmetrizing $P_X$.
 
+For the even version we can go up to seven neighbours. In the
+same sign average keep only even selections on the left. This
+gives $A\le_P b b_{\rm even}F_0$, where the subscript now refers
+to the degree in neighbour variables. The required scalar estimate
+$R(1+l)\ge b b_{\rm even}$ is the second line of (13) in the
+[joint estimate](joint-substitution.md#two-bounds-from-one-calculation).
+Its finite proof uses the positive sums in rows four through
+seven of the [partition table](joint-partitions.txt).
+
 The second bound is automatic at zero neighbours. At one neighbour
 the leaf preparation has exactly the required computational term.
 At two neighbours the [path decomposition](path-reduction.md#accounting-for-the-three-generators)
@@ -156,6 +174,8 @@ A leaf $i$ attached to $f$ is easy to restore. The sign ratio
 acquires the factor $1+2z_i$, while the deleted quotient acquires
 $1+z_i(1+X_i)$. The old $X$ contribution at zero degree in $i$
 therefore suffices for the first bound, as $2I\ge_P I+X_i$.
+For the even version apply $E_N$ to this last comparison
+tensored with the deleted quotient on $L-i$.
 Gluing the computational term of the edge to the entire old
 preparation gives the old zero-bit entry $R_{N-i}^{L-i}F_{L-i}$
 times $1+X_i$ at degree one. This gives the second bound.
@@ -180,8 +200,10 @@ Write $D_0,D_w,D_i,D_{iw}$ for the four coefficients of $P_X$
 in the same order. Use the induction on $G-i$ for the first two,
 conditioning on the bit of $i$. Thus
 $$
- sD_0\ge_P F_*,\qquad sD_w+(sr-c)D_0\ge_P(r+U)F_* .
+ sD_0\ge_P E_N F_*,\qquad sD_w+(sr-c)D_0\ge_P E_N((r+U)F_*) .
 $$
+Indeed the bit of $i$ is computational, so the extra conjugation
+at $i$ in the even version has no effect on these coefficients.
 Gluing the edge when $w$ is omitted gives $D_i\ge_P D_0$,
 since $X$ glued to $X$ gives $X$. At full degree the first
 group of the path decomposition is twice the preparation on
@@ -190,11 +212,12 @@ under the required sign change, so one may average at $f$.
 In particular
 $$
  [ut]RP_X\ge_P 4sD_w+(sr-c)D_0+4srD_0
-           \ge_P (r+U+4r)F_* .
+           \ge_P E_N((5r+U)F_*) .
 $$
-This covers (2) since $(r+PU)F_*\le_P2r F_*$ by rotating the
+To compare with (2), apply $E_N$ to
+$[ut]F\le_P(5r+U)F_*$. This holds since $(r+PU)F_*\le_P2r F_*$ by rotating the
 signed certificate on $B+w$, and $r(1+P)F_*\le_P2r F_*$.
-The $u$ coefficient uses $2sD_0\ge_P(1+P)F_*$.
+The $u$ coefficient uses $2sD_0\ge_P E_N((1+P)F_*)$.
 
 When $w$ is omitted the same leaf gluing as above, conditioned
 on its bit, supplies the second inequality at degree $u$.
@@ -217,14 +240,15 @@ inequality. With only one extra site the [factor-one theorem](incidence-split.md
 also supplies the second. In the outerplanar case deleting the
 merged vertex leaves $B$, still outerplanar, so factor one
 is always available. The induction at $f$ stops with at most
-three neighbours for the first bound and at most two for the
+three neighbours for the full first bound or seven for its even
+version, and at most two for the
 second, or at most one in the class with one extra site. All
 hypotheses persist under deletion.
 
 ## Formalization
 
 Written proof without Lean formalization. Run
-`python3 -B terminal_copies_check.py` with assertions enabled.
+`python3 -B terminal_copies_check.py` and `python3 -B joint_check.py` with assertions enabled.
 The [checker](terminal_copies_check.py) compares 32,768 entries in
 the path calculation and 131,072 entries in the three-neighbour
 calculation with direct division on all two-by-two backgrounds.
