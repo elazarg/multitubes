@@ -250,6 +250,11 @@ to the $+1$ block by $X_l$, by invariance under $K_l=X_l Z_v$.
 There is no off-diagonal block in the $Y_v$ basis. Thus the
 same preparation works after the indicated local change of axes.
 
+On adding more three-edge paths between the endpoints of the
+central edge, [exponentially many coefficients](branch-parity.md)
+obstruct Pauli preparations. Even two arbitrary axes per product
+cannot suffice.
+
 ## A sufficient test at every size
 
 The leaf argument applies to **every** graph with a marked

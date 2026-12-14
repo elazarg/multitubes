@@ -228,6 +228,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Cut separability of the entire squarefree simplex](RESULTS.md#result-81) |
 | Thermal graph states | [Subtracting a control and going beyond Pauli products](RESULTS.md#result-82) |
 | Thermal graph states | [Resolving the degree-four Pauli obstruction](RESULTS.md#result-83) |
+| Thermal graph states | [Exponentially many forbidden Pauli coefficients](RESULTS.md#result-84) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

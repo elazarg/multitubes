@@ -1019,3 +1019,15 @@ vertex would imply the unrestricted bipartite conjecture.
 
 *Proof + check* with an exact certificate for all 64 stabilizer coefficients.
 [Proof and checks](Applications/QuantumChannels/algorithms/odd-parity.md#one-additional-product-restores-separability)
+
+### <a id="result-84"></a>84. Exponentially many forbidden Pauli coefficients
+
+Add $k$ parallel paths of length three to an edge and mark one endpoint.
+For the intermediate operator in Result 83, the zero eigenvalues of
+partial transposes force $2^{k-1}-1$ positive coefficients to vanish
+in any Pauli preparation. The obstruction persists with two arbitrary
+axes per product. We bound the weight and number of product orbits
+required in any full preparation.
+
+*Proof + check* with 21,840 coefficients and 126 zero eigenvalues.
+[Proof and checks](Applications/QuantumChannels/algorithms/branch-parity.md)
