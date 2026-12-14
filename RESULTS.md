@@ -1063,6 +1063,8 @@ marked operator at one vertex whose deletion preserves two-connectivity
 in each block without adjacent degree-two vertices. Each such operator
 has only two singular transposes, related by moving the mark alone,
 each with a simple kernel. The extra zeros of Result 86 are excluded.
+Result 93 shows that
+a prescribed mark of this kind can still fail.
 
 *Conditional reduction + spectral proof*. The graph alternative is
 checked on 1,159 blocks, including 90,908 choices of a prescribed
@@ -1094,3 +1096,59 @@ in the single-cut case would settle the unrestricted conjecture.
 *Conditional reduction + spectral proof*. Checked 35,890 orientations
 through ten vertices. All 1,234 through eight have exact Pauli certificates.
 [Proof and checks](Applications/QuantumChannels/algorithms/oriented-edge.md)
+
+### <a id="result-90"></a>90. The sharp cost of splitting a marked vertex
+
+Give each subset of the marked contacts a decreasing weight on
+the diagonal. The smallest universal factor for copying that
+diagonal to one side of a split is the sum of the weights on
+subsets of its private contacts. A star attains the factor.
+One oriented-edge certificate at a degree-four mark pays for
+every split. Symmetric singleton weights
+meet the same cost bound at every degree.
+
+*Proof + check* of 10,240,000 scalar
+comparisons and exact Pauli certificates for the symmetric
+singleton weights at all 431 marks of two-connected blocks
+through eight vertices.
+[Proof and checks](Applications/QuantumChannels/algorithms/diagonal-weights.md)
+
+### <a id="result-91"></a>91. An unbounded gap in the diagonal comparison
+
+Even at minimum degree three, every decreasing choice of diagonal
+weights giving a fully separable operator can exceed an arbitrarily
+large prescribed cost on both sides of one split. The actual
+transverse cost for that split admits factor one. The proof uses
+a local compression to eight qubits and a map that removes whole
+pieces joined at a vertex.
+
+*Proof + check* of 65,536 compressed terms and 2,592 contraction
+coefficients. The size threshold is qualitative.
+[Proof and checks](Applications/QuantumChannels/algorithms/joined-weights.md)
+
+### <a id="result-92"></a>92. The exact cost of a simultaneous split
+
+Minimize the common factor needed to supply the terms that flip a
+marked qubit in a Pauli preparation. The cost multiplies under joining
+at that qubit. Attaching a graph elsewhere leaves the cost unchanged
+when the enlarged graph minus the mark has all induced preparations.
+Any finite uniform bound on all graphs would therefore give factor
+one and settle the unrestricted conjecture.
+
+*Proof + check* of 3,145,728 scalar and as many gluing coefficients,
+with rational factor-one certificates for 96 marked examples.
+[Proof and checks](Applications/QuantumChannels/algorithms/transverse-price.md)
+
+### <a id="result-93"></a>93. Entanglement with only two singular cuts
+
+Even when deleting the mark preserves two-connectivity, the marked
+operator can be entangled. Both singular transposes have simple
+kernels. The diagonal obstruction of Result 91 persists on individual
+two-connected blocks of arbitrarily high minimum degree. If any cost in
+Result 92 exceeds one, some sequence of such blocks has exponential
+cost even though removing three vertices leaves bounded components.
+
+*Proof + check* of 77,600 coefficients. A chain of length $m$
+gives an exact parameter $1-1/m$. The existence proof gives
+no numerical chain length for entanglement.
+[Proof and checks](Applications/QuantumChannels/algorithms/chain-limit.md)

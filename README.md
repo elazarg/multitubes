@@ -234,6 +234,10 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Choosing a mark with only two singular cuts](RESULTS.md#result-87) |
 | Thermal graph states | [Counting singular cuts without diagonalization](RESULTS.md#result-88) |
 | Thermal graph states | [Reducing at an oriented edge](RESULTS.md#result-89) |
+| Thermal graph states | [The sharp cost of splitting a marked vertex](RESULTS.md#result-90) |
+| Thermal graph states | [An unbounded gap in the diagonal comparison](RESULTS.md#result-91) |
+| Thermal graph states | [The exact cost of a simultaneous split](RESULTS.md#result-92) |
+| Thermal graph states | [Entanglement with only two singular cuts](RESULTS.md#result-93) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

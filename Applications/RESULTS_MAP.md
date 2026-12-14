@@ -107,6 +107,10 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Choosing a mark with only two singular cuts | [Result 87](../RESULTS.md#result-87) |
 | Thermal graph states | Counting singular cuts without diagonalization | [Result 88](../RESULTS.md#result-88) |
 | Thermal graph states | Reducing at an oriented edge | [Result 89](../RESULTS.md#result-89) |
+| Thermal graph states | The sharp cost of splitting a marked vertex | [Result 90](../RESULTS.md#result-90) |
+| Thermal graph states | An unbounded gap in the diagonal comparison | [Result 91](../RESULTS.md#result-91) |
+| Thermal graph states | The exact cost of a simultaneous split | [Result 92](../RESULTS.md#result-92) |
+| Thermal graph states | Entanglement with only two singular cuts | [Result 93](../RESULTS.md#result-93) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

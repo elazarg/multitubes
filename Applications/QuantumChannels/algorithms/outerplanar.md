@@ -203,19 +203,13 @@ A leaf at $f$ or a degree-two neighbour of $f$ gives the
 [incidence step](incidence-split.md). After merging at a degree-two neighbour,
 deleting the new mark leaves a subgraph of $G-f$.
 
-Any leaf $k$ distinct from and nonadjacent to the mark can be
-glued back at its parent $g$ using the edge preparation. Write $X'$ for the two ratios multiplied
-on $L-k$. At full degree gluing their target to the edge gives
-$X'F_L$ at that degree. Indeed a term of $X'$ omitting $g$ uses
-the ordinary gluing identity. If the term contains $g$, the remaining
-operator is diagonal there, so gluing just multiplies it by $3+K_k^L$,
-as required when $g$ is omitted from the quotient coefficient.
-The shift at $g$ can be made on the original factor of the gluing.
-If $k$ is absent from both masks, the new ratio product dominates
-$X'$ by positivity. If present in both, each ratio $a$ becomes
-$a+z_k(ar'+p)$ with $r'=R_{\{g\}}^{L-k}$ and $p\ge0$ by deletion.
-Their product dominates $X'(1+2z_k r')=X'R_{\{k\}}^L$, paying
-for the extra shift by sign comparison. This proves the leaf step.
+For a leaf $k$ distinct from and nonadjacent to $f$, glue the edge
+back at its parent $g$. Use the upper bound for attachment away
+from the mark in [the block rule](transverse-price.md#a-join-away-from-the-mark). The required
+preparations on $L$ and its induced subgraphs hold by induction.
+In this application the scalar substitution is
+$z_g\leftarrow z_g(1+2z_k)$. It accounts for terms where a
+ratio has already used $g$ before the edge is attached.
 
 Every leaf of $L$ either sees $f$ in $G$ or is still a leaf.
 Thus we may assume $L$ has minimum degree at least two. Choose a

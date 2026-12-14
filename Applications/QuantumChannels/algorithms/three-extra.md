@@ -140,6 +140,14 @@ For independent noise, one original terminal can have
 [arbitrary multiplicity](terminal-copies.md) without any restriction
 on its degree.
 
+The [weighted comparison](diagonal-weights.md) sharpens (6) by
+bounding the two choices of presence or absence of the private
+contact separately. Its general version also treats any number
+of private contacts.
+
+The [exact transverse price](transverse-price.md) shows that uniform
+versions of (4) and (7) on all bipartite graphs are equivalent.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

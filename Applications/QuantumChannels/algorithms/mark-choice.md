@@ -16,7 +16,9 @@ moving $v$ alone. The two transposes are related by conjugation
 by $X_v$, since $C$ has no $Z$ letter there.
 
 This excludes the extra zeros used in the obstruction. The
-separability assertion at these marks remains open.
+[chain construction](chain-limit.md) gives entangled examples
+even at marks of this kind. Whether some such mark always works
+remains open.
 
 ## Finding a mark
 

@@ -112,6 +112,11 @@ of the endpoints are accounted for and connectivity leaves
 nothing else. Conversely each parallel three-edge path provides
 the two required singletons. This proves the exception exactly.
 
+Assume Pauli certificates on all induced subgraphs after deleting
+the mark. At a degree-four mark a Pauli preparation of a single
+oriented edge then supplies [one preparation for every split](diagonal-weights.md)
+of the contacts, with factor two.
+
 ## Formalization
 
 Written proof without Lean formalization. With SciPy installed, run
