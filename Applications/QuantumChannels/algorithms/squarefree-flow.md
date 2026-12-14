@@ -24,8 +24,9 @@ The proof has two parts.
    [local result](local-separability.md) at positive singular inputs.
 
 The whole simplex on a graph with repetitions is a stronger question.
-The [two-copy reduction](squarefree-twins.md) for it still has a
-57-site target. The independent-noise theorem does not require that step.
+Combining the [two-copy reduction](squarefree-twins.md) with
+[one representative per pair](pair-doubling.md) gives a 47-site
+target. The independent-noise theorem does not require that step.
 
 For arbitrarily many terminals the [pair construction](pair-cover.md)
 handles every family retaining all neighbourhoods of size two,

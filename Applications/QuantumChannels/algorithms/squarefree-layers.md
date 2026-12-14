@@ -47,6 +47,8 @@ graph, and we can restore its possible bridge. There are **21,284,415,873**
 remaining capped families up to terminal permutations. This counts
 families before other reductions such as splitting at articulation
 sites. It includes all sizes, even those already settled.
+With the [sharper cap on pairs](pair-doubling.md) the same
+count falls to 373,479,904.
 
 For independent dephasing we only need the diagonal $s=k$,
 one site per type. Taking $11\le s=k\le26$ leaves **508,924**

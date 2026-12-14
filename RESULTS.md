@@ -536,8 +536,8 @@ On every bipartite graph all passing states lie in a simplex positive
 under every partial transpose. With five terminals we certify the
 entire simplex on the 31-site graph with one site per nontrivial
 neighbourhood. Restoring arbitrary repetitions uses independence.
-For the whole simplex two representatives suffice, leaving a stronger
-57-site question open.
+For the whole simplex [one representative per pair](#result-105)
+and two per larger type suffice, leaving a stronger 47-site question open.
 
 *Proof + check* with integer proofs for 73,723 small blocks, arbitrary
 subdivisions at cycle rank three and the constructions on three to five
@@ -1304,3 +1304,27 @@ a bound on the [cost of an oriented edge](#result-99) at any degree.
 
 *Written proof* with exact checks of the averaging and sign identities.
 [Proof and checks](Applications/QuantumChannels/algorithms/physical-transfer.md)
+
+### <a id="result-105"></a>105. One representative for a pair
+
+Repeating any degree-two site preserves squarefree Pauli certificates
+on every induced subgraph of an arbitrary bipartite graph. If every
+subgraph has certificates, an edge or two-edge link can be replaced
+by any two-terminal series-parallel network of matching parity.
+On five terminals the entire simplex question reduces to 47 sites.
+
+*Written proof* with integer checks of 746,496 two-copy entries and two orbit counts.
+[Proof and checks](Applications/QuantumChannels/algorithms/pair-doubling.md)
+
+### <a id="result-106"></a>106. Substitution at a physical threshold
+
+The new terminal in [Result 104](#result-104) can be replaced
+by an arbitrary marked expression built by unions and complete
+joins on marks. Both endpoints see every final mark. If the
+symmetric difference has size at most two it may occur elsewhere.
+The global and local conclusions hold throughout. A sufficient
+condition for substitution at any site uses a single separable
+difference in a preparation at the actual noise threshold.
+
+*Written proof* with exact checks of 275 expressions.
+[Proof and checks](Applications/QuantumChannels/algorithms/physical-substitution.md)

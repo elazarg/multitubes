@@ -33,6 +33,10 @@ pairs have rank at most one. Conversely a cycle of length at least
 six survives as an induced subgraph and has neither pendants nor
 twins, ruling out rank-width one.
 
+A [physical threshold proof](physical-substitution.md) permits
+a substitution at a degree-two vertex in some cores for which
+induced squarefree certificates are unknown.
+
 ## Seven local generators
 
 At each core vertex take five independent formal vectors $p,b,x,y,d$.

@@ -26,6 +26,10 @@ except $\{1,4,5\}$ can occur together with arbitrary multiplicities,
 including further occurrences of both endpoint types. Neither
 neighbourhood contains the other.
 
+The [pair rule](pair-doubling.md) removes the absence hypothesis
+when the symmetric difference has size at most two. The new
+terminals may also be replaced by a [marked expression](physical-substitution.md).
+
 ## Averaging over the formal sites
 
 Take a strictly passing positive background $B$. Leave variables

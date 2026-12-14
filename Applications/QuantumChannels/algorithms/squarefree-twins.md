@@ -31,8 +31,9 @@ number. To handle multiple classes, restore one class at a time.
 The converse follows by deletion.
 
 This reduces certification of all subgraphs of $K_{5,n}$ to
-**one graph on 57 sites**. Include two right sites for every
-neighbourhood of size at least two. The 26 types are ten pairs,
+one graph on 57 sites. The [pair rule](pair-doubling.md) reduces
+this to **47 sites**. Include one right site per pair and two
+per larger neighbourhood. The 26 types are ten pairs,
 ten triples, five four-sets and the full set. Opposite leaves
 and isolates are covered by the block rule. Certification includes
 all induced subgraphs of the target graph. That finite question
