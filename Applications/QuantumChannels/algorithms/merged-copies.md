@@ -362,6 +362,10 @@ $0.12504$. Thus even on an edge the merged tables approach
 the threshold from outside the convex hull of independent
 thresholds.
 
+A [finite simplex](threshold-window.md) gives an exact test
+at one threshold. It detects failure of relative interior at
+that point without assuming minimality.
+
 ## Formalization
 
 Written proof without Lean verification. The [integer algorithm](merged_copies.py)

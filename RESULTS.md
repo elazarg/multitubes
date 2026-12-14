@@ -1450,3 +1450,16 @@ approach it from outside that hull.
 *Written proof* with 426 direct comparisons and an exact check at
 1,024 qubits. The unrestricted implication remains open.
 [Proof and algorithm](Applications/QuantumChannels/algorithms/merged-copies.md)
+
+### <a id="result-116"></a>116. A finite simplex around each threshold
+
+At any positive threshold on a connected $n$-qubit bipartite graph
+with an edge, $2^n-1$ [merged tables](#result-115) suffice to
+surround the state in its normalized face. The copy counts differ
+from their central values by order $\sqrt k$ at scale $k$.
+If relative interior fails at the specified point, at least one
+of these tables is entangled at every sufficiently large scale.
+
+*Written proof* with a rational seven-table example. General
+separability of the surrounding tables remains open.
+[Proof and check](Applications/QuantumChannels/algorithms/threshold-window.md)
