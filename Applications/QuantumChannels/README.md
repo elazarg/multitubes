@@ -100,3 +100,10 @@ At a positive threshold, [Result 51](../../RESULTS.md#result-51)
 extends the separability test to a [neighborhood](algorithms/local-separability.md)
 in the full state space. [Result 52](../../RESULTS.md#result-52)
 computes how the threshold responds to [coherent gate errors](algorithms/phase-response.md).
+
+## Related open problems
+
+[Quantum information questions from Left to Solve](algorithms/quantum-open-problems.md)
+compares the graph-state results with three targets. It gives a finite test for
+the stabilizer purity conjecture, a classical entropy model for graph-diagonal
+states, and the scope of the existing certificates for white-noise robustness.
