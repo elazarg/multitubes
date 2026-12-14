@@ -1180,3 +1180,18 @@ the two sites.
 *Proof + exact checks* of all 767 connected branches through
 six internal vertices meeting both sites.
 [Proof and checks](Applications/QuantumChannels/algorithms/edge-replacement.md)
+
+### <a id="result-96"></a>96. Growing a separable threshold inside an arbitrary graph
+
+Start at a positive singular colour-PPT threshold on a connected
+induced subgraph where the colour test decides full separability
+locally among arbitrary states. Add the rest of any connected
+bipartite graph. The test stays exact near the original settings
+when the added sites retain sufficiently little coherence, at
+independent rates. The local property holds at the resulting
+positive thresholds too.
+
+*Written proof* using general product states, with exact checks
+of the path cancellation. The neighbourhood size depends on the
+graph and the starting point.
+[Proof and checks](Applications/QuantumChannels/algorithms/weak-extension.md)

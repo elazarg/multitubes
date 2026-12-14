@@ -14,6 +14,11 @@ For a [family of correlated errors](uniform-reserve.md) the same
 local conclusions hold even at an extreme point of the squarefree
 simplex, with an explicit radius from the full coefficient alone.
 
+The [extension theorem](weak-extension.md) starts at any of
+these singular thresholds. Attach an arbitrary bipartite
+exterior. The colour test stays exact near the old settings
+when all new sites retain sufficiently little coherence.
+
 ## Statement
 
 Start with a connected bipartite controlled-Z graph on $n\ge2$ qubits,

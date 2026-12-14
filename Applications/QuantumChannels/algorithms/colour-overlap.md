@@ -173,6 +173,12 @@ limits on each restriction.
 
 ## A free site and the first paths
 
+A [vector version](weak-extension.md) of the following
+cancellation works near a threshold on a connected induced
+subgraph of arbitrary size. It uses general product states.
+Here one free vertex gives an explicit estimate with Pauli
+products.
+
 Use the [triangular columns](threshold-hardness.md#a-vertex-with-adjustable-coherence)
 that multiply across components, use one string for a negative
 connected support and split along one even cut for a positive
