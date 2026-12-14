@@ -14,6 +14,9 @@ mixture for each. Indeed a colour pass implies PPT on all cuts by
 the [signed comparison](squarefree.md#what-holds-at-every-size).
 The existence of a **common** mixture over individual qubits remains open.
 
+A [mixed difference argument](mixed-cut.md) extends the preparation
+and local geometry to the squarefree simplex with correlated noise.
+
 ## One matrix block is sufficient
 
 Let a system $A$ start in an arbitrary density matrix $D$. Prepare $m$

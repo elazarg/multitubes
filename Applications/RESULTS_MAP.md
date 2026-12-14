@@ -98,6 +98,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | One variable phase at arbitrary strength | [Result 78](../RESULTS.md#result-78) |
 | Thermal graph states | Copying a terminal of unbounded degree | [Result 79](../RESULTS.md#result-79) |
 | Thermal graph states | A uniform separable part at the singular face | [Result 80](../RESULTS.md#result-80) |
+| Thermal graph states | Cut separability of the entire squarefree simplex | [Result 81](../RESULTS.md#result-81) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

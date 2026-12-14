@@ -72,6 +72,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can one angle give a fully separable state between two entangled endpoints? | Yes. The exact PPT interval is known. Does full separability extend along the whole interval? | [Result 78](RESULTS.md#result-78) |
 | Can a terminal with arbitrarily many neighbours in one component be copied? | Yes on incidence graphs with three extra sites. Can the same axis bounds be propagated when every neighbour has high degree? | [Result 79](RESULTS.md#result-79) |
 | Does the full squarefree vertex contain a uniform separable part with separable remainder? | Every remainder is PPT. Product preparations work for blocks through twelve vertices, cycles and complete bipartite graphs. | [Result 80](RESULTS.md#result-80) |
+| Is every simplex point separable across each cut? | Yes, with one colour kept separate at a time. Can mixed differences also pay for separating the grouped qubits? | [Result 81](RESULTS.md#result-81) |
 
 ## Manuscripts
 
@@ -90,7 +91,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thermal-complexity.tex` | [Hardness](RESULTS.md#result-53), [fixed accuracy](RESULTS.md#result-54) and [tree bounds](RESULTS.md#result-55) |
 | How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56), [one free site](RESULTS.md#result-57) and [exactness from many shared neighbours](RESULTS.md#result-58) |
 | Separability on finite covers of a graph | `thermal-covers.tex` | [Directed inequalities, strict gaps and cycle corrections](RESULTS.md#result-59) |
-| One partial transpose decides separability across any cut of a thermal graph state | `thermal-cut.tex` | [Kay’s fixed-cut conjecture, arbitrary controls and the fast rank test](RESULTS.md#result-60) |
+| One partial transpose decides separability across any cut of a thermal graph state | `thermal-cut.tex` | [Kay’s fixed-cut conjecture, arbitrary controls and the fast rank test](RESULTS.md#result-60) and [the entire squarefree simplex](RESULTS.md#result-81) |
 | Full separability under nested bipartite joins | `thermal-rank-one.tex` | [Rank-width one](RESULTS.md#result-61), [simultaneous substitution](RESULTS.md#result-62), [six terminals](RESULTS.md#result-63), [limits of substitution](RESULTS.md#result-64), [joint substitution](RESULTS.md#result-65), [dedicated pairs](RESULTS.md#result-66), [one missing pair](RESULTS.md#result-67), [six-terminal pair families](RESULTS.md#result-68), [a matching of gaps](RESULTS.md#result-69), [components of gaps](RESULTS.md#result-70) and [the clique reduction](RESULTS.md#result-71) |
 
 ### Full separability of thermal graph states beyond trees

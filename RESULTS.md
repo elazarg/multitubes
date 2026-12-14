@@ -981,3 +981,15 @@ noise up to and including the full vertex.
 
 *Proof + check* with 566,056 cut eigenvalues and 73,723 block certificates.
 [Proof and checks](Applications/QuantumChannels/algorithms/uniform-reserve.md)
+
+### <a id="result-81"></a>81. Cut separability of the entire squarefree simplex
+
+For any graph, every simplex point is separable across every cut,
+with one party per connected component on one chosen side and the
+other side grouped. For a connected bipartite graph the local
+colour test and distance formula hold at the full vertex and its
+singular mixtures of positive full weight, keeping the qubits
+of either colour separate. The two preparations may differ.
+
+*Proof + check* with 3,060,740 exact mixed differences and reconstructed eigenvalues.
+[Proof and checks](Applications/QuantumChannels/algorithms/mixed-cut.md)

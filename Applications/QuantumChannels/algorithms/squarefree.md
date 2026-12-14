@@ -202,6 +202,10 @@ product preparation on cycles, complete bipartite graphs and
 blocks of order at most twelve yields a local separability test
 even at the full vertex itself.
 
+In fact [every simplex point](mixed-cut.md) is separable across
+each cut. One can keep one party for each connected component
+of the graph induced on either chosen side.
+
 **Blocks suffice even for the squarefree operators.** For disjoint
 components (1) factors. Suppose $G$ joins $G_1,G_2$ at a single vertex
 $v$. Then

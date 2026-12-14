@@ -237,6 +237,10 @@ its coefficients at $(I-h_S K_S)/d$ have modulus at most one
 by the Pauli expectation bound. This gives the required reserve
 of $p_V$ without any lower bound on the proper simplex weights.
 
+If either colour can be treated as one party, the [mixed difference
+construction](mixed-cut.md) gives the local result at every full
+vertex without block hypotheses.
+
 ## Formalization
 
 Written proof with exact computer checks, without Lean formalization.
