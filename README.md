@@ -219,6 +219,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Shortening paths and four independent cycles](RESULTS.md#result-72) |
 | Thermal graph states | [One vertex meeting every cycle](RESULTS.md#result-73) |
 | Thermal graph states | [Arbitrary incidence graphs and one extra site](RESULTS.md#result-74) |
+| Thermal graph states | [Three sites of arbitrary degree](RESULTS.md#result-75) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

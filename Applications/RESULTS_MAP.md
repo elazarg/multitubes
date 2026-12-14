@@ -92,6 +92,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Degree-two reduction and the colour test through cycle rank four | [Result 72](../RESULTS.md#result-72) |
 | Thermal graph states | Full separability with one vertex meeting every cycle | [Result 73](../RESULTS.md#result-73) |
 | Thermal graph states | Full separability for arbitrary incidence graphs and one extra site | [Result 74](../RESULTS.md#result-74) |
+| Thermal graph states | Three sites of arbitrary degree on one side | [Result 75](../RESULTS.md#result-75) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

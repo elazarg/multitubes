@@ -910,3 +910,14 @@ sets whose common contacts cancel.
 *Proof + check* with 4,194,304 target coefficients in 32,768 mask
 and background choices.
 [Proof and checks](Applications/QuantumChannels/algorithms/incidence-split.md)
+
+### <a id="result-75"></a>75. Three sites of arbitrary degree
+
+The colour partial transpose decides full separability under independent
+phase flips if each bipartite block has a colour with at most three
+vertices of degree above two. This includes all blocks with at most
+seven such vertices in total. All induced squarefree operators have
+Pauli product preparations.
+
+*Proof + check* with 11,059,200 exact scalar comparisons.
+[Proof and checks](Applications/QuantumChannels/algorithms/three-extra.md)

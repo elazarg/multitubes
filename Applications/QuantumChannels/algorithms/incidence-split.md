@@ -215,6 +215,9 @@ graphs must have a marked terminal with at least two neighbours,
 all of degree at least three. A failure of this stronger statement
 would leave the original separability question open.
 
+[Allowing a factor of two](three-extra.md) handles three right
+sites of arbitrary degree. It gives the same physical conclusions.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

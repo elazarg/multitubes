@@ -20,6 +20,9 @@ six-terminal restriction for a single larger site. Joint substitution
 then allows repetitions through ten terminals or when the larger
 neighbourhood has at most seven vertices.
 
+The [mask comparison](three-extra.md) now permits three distinct
+larger neighbourhoods with arbitrary repetitions on six terminals.
+
 ## Deletions
 
 Keep one right site for each distinct neighbourhood of size at
