@@ -1026,8 +1026,10 @@ Add $k$ parallel paths of length three to an edge and mark one endpoint.
 For the intermediate operator in Result 83, the zero eigenvalues of
 partial transposes force $2^{k-1}-1$ positive coefficients to vanish
 in any Pauli preparation. The obstruction persists with two arbitrary
-axes per product. We bound the weight and number of product orbits
-required in any full preparation.
+axes per product. Even allowing arbitrary axes everywhere, a single product orbit
+can supply at most one of the required coefficients. A construction
+supplies those coefficients at every size and gives full separability
+through six branches.
 
-*Proof + check* with 21,840 coefficients and 126 zero eigenvalues.
+*Proof + check* with 21,840 coefficients, 126 zero eigenvalues and 820 orbit sums.
 [Proof and checks](Applications/QuantumChannels/algorithms/branch-parity.md)

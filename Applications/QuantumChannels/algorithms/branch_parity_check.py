@@ -1,9 +1,32 @@
 """Check the marked operators on parallel three-edge paths by direct division."""
 
+from itertools import product
 from math import prod
 
 from odd_parity_check import coefficients, graph, insert, sign
 from squarefree import _tables
+
+
+def overlaps():
+    # Gaussian integers, small enough that all real and imaginary parts are exact.
+    values = [p+q*1j for p in range(-2, 3) for q in range(-2, 3)]
+    for b, x in product(values, repeat=2):
+        def u(r, s):
+            # Direct sum on the four internal words for each transpose choice.
+            def overlap(y, z):
+                return sum((-1)**(i*j)*(s*y)**i*(r*z)**j
+                           for i, j in product(range(2), repeat=2))
+            return overlap(b, x), overlap(-b.conjugate(), x.conjugate())
+
+        def det(v, w):
+            return v[0]*w[1]-v[1]*w[0]
+
+        for s in (-1, 1):
+            assert det(u(1, s), u(-1, s)).real == -8*s*b.real*x.real
+            assert det(u(1, s), u(-1, -s)).real == 4*s*b.real*(1+x.real**2+x.imag**2)
+        assert sum(det(u(r, 1), u(r, -1)) for r in (-1, 1)) == (
+            8*b.real*(1-x.real**2-x.imag**2))
+    return len(values)**2
 
 
 def check(k):
@@ -55,5 +78,6 @@ def check(k):
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Enable assertions.')
+    print(overlaps(), 'Gaussian integer pairs')
     totals = map(sum, zip(*(check(k) for k in range(1, 7))))
     print(*totals, 'coefficients, zero eigenvalues, isolated masks')

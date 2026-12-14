@@ -75,7 +75,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Is every simplex point separable across each cut? | Yes, with one colour kept separate at a time. Can mixed differences also pay for separating the grouped qubits? | [Result 81](RESULTS.md#result-81) |
 | Do Pauli products exhaust the preparations needed for correlated subtractions? | No, already on a four-cycle. Can the induced star formula handle the higher-degree parity terms? | [Result 82](RESULTS.md#result-82) |
 | Is the degree-four Pauli obstruction entangled? | No. Do arbitrary axes suffice for all odd operators with a leaf at the mark? | [Result 83](RESULTS.md#result-83) |
-| Can the single tilted orbit handle arbitrarily many parallel paths? | A bounded number of branches with arbitrary axes per product requires exponentially many orbits. Can a construction use all branches at once? | [Result 84](RESULTS.md#result-84) |
+| Can the single tilted orbit handle arbitrarily many parallel paths? | No. Even arbitrary axes require exponentially many distinct product orbits. Does the Pauli remainder after averaging over pairs work beyond six branches? | [Result 84](RESULTS.md#result-84) |
 
 ## Manuscripts
 
