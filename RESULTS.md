@@ -1434,3 +1434,19 @@ by attaching trees without changing any cycle.
 
 *Written proof* with 898 rational checks. The unrestricted implication remains open.
 [Proof and algorithm](Applications/QuantumChannels/algorithms/marked-capacity.md)
+
+### <a id="result-115"></a>115. Recovering a thermal threshold from integer tables
+
+Replace each vertex by $k$ copies, form the squarefree operator and
+merge each class by computational parity. The unrestricted global
+conjecture is equivalent to these normalized tables approaching the
+separable face on every fixed graph. Allowing unequal counts in
+fixed positive proportions recovers every positive threshold.
+Even a failure of relative interior alone would force entangled
+squarefree operators. Each positive threshold is exposed in the
+convex hull of passing independent inputs, and the merged tables
+approach it from outside that hull.
+
+*Written proof* with 426 direct comparisons and an exact check at
+1,024 qubits. The unrestricted implication remains open.
+[Proof and algorithm](Applications/QuantumChannels/algorithms/merged-copies.md)

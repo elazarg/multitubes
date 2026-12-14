@@ -259,6 +259,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [How much can one colour pay?](RESULTS.md#result-112) |
 | Thermal graph states | [Three sign words at one temperature](RESULTS.md#result-113) |
 | Thermal graph states | [Full-separability thresholds multiply at a shared qubit](RESULTS.md#result-114) |
+| Thermal graph states | [Recovering a thermal threshold from integer tables](RESULTS.md#result-115) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

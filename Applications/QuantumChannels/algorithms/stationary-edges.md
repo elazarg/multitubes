@@ -247,6 +247,10 @@ The [averaging lemma](physical-transfer.md#a-bound-on-any-oriented-edge)
 gives a sufficient coefficient test for an upper bound on either
 cost, with any subset of the background coherences fixed.
 
+The [integer table limit](merged-copies.md) uses the strict
+second derivative in (3) to detect even a failure of relative
+interiority by entangled squarefree operators.
+
 ## Formalization
 
 Written proof without Lean verification. The functional is

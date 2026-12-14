@@ -173,6 +173,12 @@ cannot even be a mixture of passing independent inputs. Conversely
 the simplex need not capture every separable graph-diagonal state.
 On an edge $(I-K_1)/4$ is separable but has $w_{\{1\}}=-1$.
 
+The [merged tables](merged-copies.md) of larger graphs can also
+lie outside the convex hull of passing independent inputs on
+the original graph. Their asymptotic distance from the separable
+face gives a necessary and sufficient test for the unrestricted
+global implication.
+
 ## What holds at every size
 
 **Every bipartite squarefree operator is positive and PPT across
