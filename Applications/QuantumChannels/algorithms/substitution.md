@@ -234,6 +234,10 @@ the neighbourhood inequality itself always holds is open.
 Even a proof of it would still leave the squarefree case on
 unrestricted cores.
 
+The [six-terminal theorem](six-terminal.md) proves the neighbourhood
+inequality with no degree restriction on the right when there are at
+most six left sites. It uses a different bound on each $L_U$.
+
 ## Sampling
 
 Call `substitution.prepare(levels, edges, trees)` with positive

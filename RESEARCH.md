@@ -54,6 +54,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does PPT decide separability across one cut? | Yes for independent phase flips at arbitrary rates. Can the separate preparations over the two choices of controls be combined? | [Result 60](RESULTS.md#result-60) |
 | Can a tree of dense joins still permit full separability? | Yes at rank-width one. Can a second independent parity be carried at a separator? | [Result 61](RESULTS.md#result-61) |
 | Can adjacent sites both be replaced by dense graphs? | Yes at degree up to three in a core with induced Pauli certificates. Does the neighbourhood inequality hold at degree four? | [Result 62](RESULTS.md#result-62) |
+| How many copies of a neighbourhood matter with six terminals? | One representative suffices given induced certificates. Can the 63-site graph be certified without listing its induced subgraphs? | [Result 63](RESULTS.md#result-63) |
 
 ## Manuscripts
 
@@ -73,7 +74,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56), [one free site](RESULTS.md#result-57) and [exactness from many shared neighbours](RESULTS.md#result-58) |
 | Separability on finite covers of a graph | `thermal-covers.tex` | [Directed inequalities, strict gaps and cycle corrections](RESULTS.md#result-59) |
 | One partial transpose decides separability across any cut of a thermal graph state | `thermal-cut.tex` | [Kay’s fixed-cut conjecture, arbitrary controls and the fast rank test](RESULTS.md#result-60) |
-| Full separability under nested bipartite joins | `thermal-rank-one.tex` | [Rank-width one](RESULTS.md#result-61) and [simultaneous substitution](RESULTS.md#result-62) |
+| Full separability under nested bipartite joins | `thermal-rank-one.tex` | [Rank-width one](RESULTS.md#result-61), [simultaneous substitution](RESULTS.md#result-62) and [six terminals](RESULTS.md#result-63) |
 
 ### Full separability of thermal graph states beyond trees
 

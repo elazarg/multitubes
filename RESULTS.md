@@ -730,3 +730,20 @@ of $K_4$ at once.
 
 *Proof + check* with 2,325 exact tensor coefficients.
 [Substitution proof and sampler](Applications/QuantumChannels/algorithms/substitution.md)
+
+### <a id="result-63"></a>63. A finite reduction for six terminals
+
+Suppose a bipartite core has at most six left sites and squarefree
+Pauli certificates on every induced subgraph. All right sites may
+be replaced simultaneously by marked trees of bipartite joins and
+unions. The colour partial transpose decides full separability with
+local stability at connected positive singular thresholds. In
+particular, arbitrary multiplicities are allowed for any six distinct
+right neighbourhoods of size at least two, with leaves and isolates
+unrestricted. To cover every subgraph of $K_{6,n}$ it suffices to
+certify the graph on 63 sites with one representative of each of
+the 57 types and its induced subgraphs. That certificate remains open.
+
+*Proof + check* for the reduction, including three partition identities,
+6,715 contact cases, 20,474 assignments and a counterexample at seven
+to the scalar estimate. [Proof and checks](Applications/QuantumChannels/algorithms/six-terminal.md)
