@@ -25,6 +25,8 @@ these joined at single vertices.
 Another [path reduction](hub-reduction.md) covers every block with
 one vertex on all its cycles, including a tree with a new vertex
 joined to all leaves of one colour.
+A [marked path reduction](outerplanar.md) allows any outerplanar
+graph after deleting one vertex, including every cactus.
 The [simultaneous split proof](incidence-split.md) covers all blocks
 where at most one site in a chosen colour has degree above two.
 A [mask comparison](three-extra.md) extends this to three such sites.

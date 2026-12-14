@@ -921,3 +921,13 @@ Pauli product preparations.
 
 *Proof + check* with 11,059,200 exact scalar comparisons.
 [Proof and checks](Applications/QuantumChannels/algorithms/three-extra.md)
+
+### <a id="result-76"></a>76. Deleting one vertex to reach an outerplanar graph
+
+The colour partial transpose decides full separability under independent
+phase flips if each bipartite block becomes outerplanar on deleting one
+vertex. This includes every bipartite subdivision of a wheel. The same
+preparation at the deleted vertex works for every split of its contacts.
+
+*Proof + check* with 64 parity cases and exact coefficient tests.
+[Proof and checks](Applications/QuantumChannels/algorithms/outerplanar.md)

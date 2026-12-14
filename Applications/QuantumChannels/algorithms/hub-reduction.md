@@ -31,6 +31,9 @@ rim junction has the hub's colour. The proof below also works
 with arbitrary trees growing off the cactus under the stated
 degree condition.
 
+The [marked path proof](outerplanar.md) removes the degree
+condition on the cycles and lets $G-o$ be any outerplanar graph.
+
 ## Two contacts, one shared
 
 We strengthen the [path reduction](path-reduction.md), keeping

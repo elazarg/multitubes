@@ -131,6 +131,11 @@ times that of $R_A R_D$. The transverse cost itself can still
 satisfy (7), as the [star calculation](hub-reduction.md#how-much-of-the-diagonal-must-be-copied)
 illustrates.
 
+The [marked path reduction](outerplanar.md) preserves even (4)
+when shortening certain paths away from the marked vertex. It
+handles arbitrary masks when deleting the mark leaves an
+outerplanar graph.
+
 ## Formalization
 
 Written proof without Lean formalization. Run
