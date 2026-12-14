@@ -36,7 +36,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does balancing outdegrees survive at higher scales? | It works at three and can fail at four, where a private variable may split into independent parts | [Result 42](RESULTS.md#result-42) |
 | What can be learned about a larger boundary? | All subset parameters are observable. The worst-case cost is exponential | [Result 43](RESULTS.md#result-43) |
 | Does lengthening lower the threshold? | Parallel paths without a direct edge show both directions of change | [Result 44](RESULTS.md#result-44) |
-| Can a dense entanglement pattern have a short classical preparation? | Complete bipartite graphs admit linear product-state sampling up to the exact threshold. Arbitrary missing edges are now covered for four sites on one side by [Result 49](RESULTS.md#result-49). What happens at five? | [Result 45](RESULTS.md#result-45) |
+| Can a dense entanglement pattern have a short classical preparation? | Complete bipartite graphs admit linear product-state sampling up to the exact threshold. Arbitrary missing edges are now covered for five sites on one side by [Result 49](RESULTS.md#result-49). What happens at six? | [Result 45](RESULTS.md#result-45) |
 | Which patterns of dephasing pass a cut test? | A zero-free criterion makes the allowed exposures convex. Optimize the cost of reaching that boundary | [Result 46](RESULTS.md#result-46) |
 | Can a boundary be learned locally? | Positive parity factors admit small exact experiments | [Result 47](RESULTS.md#result-47) |
 | How does graph structure affect testing? | Binary rank three suffices for a fixed cut. What happens at rank four? | [Result 48](RESULTS.md#result-48) |
@@ -49,6 +49,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can we bracket full separability too? | Tree neighbourhoods give a common interval for all three thresholds. What if short cycles occur throughout the graph? | [Result 55](RESULTS.md#result-55) |
 | How much additional dephasing suffices? | Shared neighbours give a relative bound. Can one exploit the exact parity cancellation at each overlap? | [Result 56](RESULTS.md#result-56) |
 | Does every bipartite graph have an exact part of the boundary? | Induced paths give an open piece around a threshold with one free coherence. How far does it extend? | [Result 57](RESULTS.md#result-57) |
+| Can arbitrarily weak common neighbours suffice together? | A pairwise product bound gives exactness for any left size. Can one remove the dependence on that size? | [Result 58](RESULTS.md#result-58) |
 
 ## Manuscripts
 
@@ -65,7 +66,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | When does one partial transpose decide full separability? | `thermal-brief.tex` | Short research note on [integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52). Written proofs and integer verification. |
 | [Full separability of thermal graph states beyond trees](#full-separability-of-thermal-graph-states-beyond-trees) | `thermal-separability.tex` | [Integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52) |
 | [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thermal-complexity.tex` | [Hardness](RESULTS.md#result-53), [fixed accuracy](RESULTS.md#result-54) and [tree bounds](RESULTS.md#result-55) |
-| How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56) and [an exact boundary patch](RESULTS.md#result-57) |
+| How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56), [one free site](RESULTS.md#result-57) and [exactness from many shared neighbours](RESULTS.md#result-58) |
 
 ### Full separability of thermal graph states beyond trees
 

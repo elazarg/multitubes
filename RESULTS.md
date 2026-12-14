@@ -656,3 +656,17 @@ preparation are indexed by induced paths.
 *Proof + check* with 47,292 path bounds and an eight-site obstruction
 to extending the simple decomposition.
 [Path proof](Applications/QuantumChannels/algorithms/colour-overlap.md#a-free-site-and-the-first-paths)
+
+### <a id="result-58"></a>58. Exactness from many shared neighbours
+
+On a bipartite graph with $m$ left sites put $q_j=(1-t_j)/(1+t_j)$
+on the right. If every pair of left sites with a common neighbour
+has $\prod_{j\sim i,k}q_j\le2^{-20(m+1)^2}$ over its common neighbours,
+the colour test decides full separability for every left coherence
+vector. This includes sufficiently many repetitions at any fixed
+positive right coherence. At a positive singular threshold on a
+connected graph the equivalence is locally stable under arbitrary
+perturbations.
+
+*Proof + check* with 217,180 product columns and 6,096 raw coefficients.
+[Construction and uniform bound](Applications/QuantumChannels/algorithms/overlap-frame.md)
