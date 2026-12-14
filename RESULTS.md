@@ -896,3 +896,17 @@ simplex is certified.
 *Proof + check* with 1,929,216 exact scalar comparisons and reductions
 on 26,778 labelled graphs.
 [Proof and checks](Applications/QuantumChannels/algorithms/hub-reduction.md)
+
+### <a id="result-74"></a>74. Arbitrary incidence graphs and one extra site
+
+Insert a qubit in each edge of any loopless multigraph. Add one
+more qubit adjacent to any subset of the original vertices.
+The colour partial transpose decides full separability under
+independent phase flips. This holds throughout the squarefree
+simplex. The proof constructs one preparation at a marked terminal
+that works for every division of its contacts, including overlapping
+sets whose common contacts cancel.
+
+*Proof + check* with 4,194,304 target coefficients in 32,768 mask
+and background choices.
+[Proof and checks](Applications/QuantumChannels/algorithms/incidence-split.md)

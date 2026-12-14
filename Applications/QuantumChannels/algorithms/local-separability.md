@@ -31,6 +31,7 @@ Allow any combination of the following blocks joined at single vertices.
   of all three, including every subgraph of $K_{3,n}$.
 * [All subgraphs of $K_{4,n}$](squarefree-four.md), with arbitrary $n$.
 * [All subgraphs of $K_{5,n}$](squarefree-flow.md), with arbitrary $n$.
+* [Incidence graphs with one extra site](incidence-split.md) of arbitrary order.
 * Complete bipartite graphs of any order.
 
 **Theorem.** In an open neighborhood of $\rho_0$ in the trace-one

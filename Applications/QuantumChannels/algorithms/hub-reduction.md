@@ -202,6 +202,10 @@ has room to spare where copying the whole diagonal fails.
 It remains open whether it can always be met under the two
 smaller certification hypotheses.
 
+The [simultaneous bound](incidence-split.md) satisfies this test
+for all splits of the marked terminal of an incidence graph, even
+with one additional site of arbitrary degree.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

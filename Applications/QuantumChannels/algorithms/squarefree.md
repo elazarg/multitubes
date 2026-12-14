@@ -25,6 +25,8 @@ these joined at single vertices.
 Another [path reduction](hub-reduction.md) covers every block with
 one vertex on all its cycles, including a tree with a new vertex
 joined to all leaves of one colour.
+The [simultaneous split proof](incidence-split.md) covers all blocks
+where at most one site in a chosen colour has degree above two.
 For independent noise the [31-site certificate](squarefree-flow.md)
 and [successive splitting](squarefree-split.md) extend the theorem,
 sampling and local geometry to **every subgraph of $K_{5,n}$**.

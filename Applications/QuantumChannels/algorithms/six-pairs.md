@@ -15,6 +15,11 @@ The largest core before repetitions has sixteen right sites. The
 key issue is that deleting a terminal can create a repeated pair
 even if the initial core has no repetitions.
 
+The [simultaneous split proof](incidence-split.md) removes the
+six-terminal restriction for a single larger site. Joint substitution
+then allows repetitions through ten terminals or when the larger
+neighbourhood has at most seven vertices.
+
 ## Deletions
 
 Keep one right site for each distinct neighbourhood of size at
