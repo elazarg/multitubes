@@ -1379,3 +1379,17 @@ The oriented preparations on that family remain open.
 
 *Written proof* with 5,518 exact coordinate checks.
 [Proof and verifier](Applications/QuantumChannels/algorithms/edge-copy.md)
+
+### <a id="result-111"></a>111. Matching the flips at one end of an edge
+
+On the colour-transpose boundary, prescribing just the Pauli
+coefficients that flip one site has an exact test by connected
+components. Every [oriented edge](#result-89) through order
+twelve passes it. For independent inputs the two orientations
+can use different prices on each induced subgraph. An infinite
+family admits price one while paying for each difference from
+the uniform reserve alone requires an exponentially large price.
+
+*Written proof* with exact checks on 3,035,928 orientations.
+The unrestricted price bound remains open.
+[Proof and checks](Applications/QuantumChannels/algorithms/flip-components.md)

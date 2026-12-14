@@ -128,6 +128,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | A sixth terminal with no restriction on repetitions | [Result 108](../RESULTS.md#result-108) |
 | Thermal graph states | Adding common neighbours to two of six terminals | [Result 109](../RESULTS.md#result-109) |
 | Thermal graph states | Restoring repeated sites around an oriented edge | [Result 110](../RESULTS.md#result-110) |
+| Thermal graph states | Matching the flips at one end of an edge | [Result 111](../RESULTS.md#result-111) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

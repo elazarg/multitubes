@@ -294,6 +294,10 @@ the two choices $|N|=4,5$ are needed up to permutations.
 The calculation proving (3) leaves the oriented preparations
 on this finite family open.
 
+The [two-price extension](flip-components.md) preserves
+a common pair of prices for the two orientations. With two
+representatives per type it also restores all copies formally.
+
 ## Formalization
 
 Written proof with a computer-assisted inequality, without

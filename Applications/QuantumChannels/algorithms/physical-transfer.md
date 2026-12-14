@@ -311,6 +311,9 @@ $L=4$ would exclude that edge in a smallest joint failure by the
 [stationary inequality](stationary-edges.md). The argument does
 not establish such certificates for every graph.
 
+The [support-dependent test](flip-components.md) allows both
+directions to contribute, at different prices on every restriction.
+
 ## Formalization
 
 Written proof without Lean verification. The [exact check](physical_transfer_check.py)

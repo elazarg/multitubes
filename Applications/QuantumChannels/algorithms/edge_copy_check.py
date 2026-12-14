@@ -1,4 +1,4 @@
-"""Exact coefficient check for the three-row reserve in edge-copy.md.
+"""Exact coefficient check for the three-row reserve in edge-copy.md and flip-components.md.
 
 SciPy proposes positive mixtures. Only integer identities certify them.
 """
@@ -52,7 +52,7 @@ def reserve(n):
     return {word: value for word, value in words.items() if value}
 
 
-def expand(m, adj, side, active, row, col):
+def expand(m, adj, side, active, row, col, direct=True, via=True):
     """Return the polynomial in q, keyed by partitions. Strip the row tags.
 
     Ordinary labels use the low m bits. The endpoint on the side of the
@@ -74,15 +74,23 @@ def expand(m, adj, side, active, row, col):
                 return ((1, (f+u,)),) if mask & f else ()
             return ((1, (f, u)), (-a, (f+u,))) if mask == u else ()
         if (r, s) == (2, 1):
+            if not via:
+                return ()
             if tag == i:
                 return ((1, (i+u,)),) if mask & i else ()
             return ((1, (i, u)), (-b, (i+u,))) if mask == u else ()
         assert (r, s) == (2, 0)
+        # Separate the direct step 20 and the two-step path 21,10.
         if tag == f:
-            return ((b, (i+f+u,)), (1, (i, f+u))) if mask & f else ()
-        if tag == i:
-            return ((a, (i+f+u,)),) if mask & i else ()
-        return ((1, (i+f, u)), (-a*b, (i+f+u,)), (1, (i, f, u)), (-a, (i, f+u)))
+            first = ((b, (i+f+u,)),) if mask & f else ()
+            second = ((1, (i, f+u)),) if mask & f else ()
+        elif tag == i:
+            first = ((a, (i+f+u,)),) if mask & i else ()
+            second = ()
+        else:
+            first = ((1, (i+f, u)), (-a*b, (i+f+u,)))
+            second = ((1, (i, f, u)), (-a, (i, f+u)))
+        return (first if direct else ()) + (second if via else ())
 
     @cache
     def coefficient(word, mask, r):
@@ -192,7 +200,7 @@ def certify(m, adj, target):
     return len(rhs)
 
 
-def audit(m, adj, side, active):
+def audit(m, adj, side, active, direct=True, via=True):
     """Independently divide M C = M_0 and M W = M^- on a small exterior.
 
     Use one vertex of each colour, joined by an edge, at coherences 1/7
@@ -214,6 +222,8 @@ def audit(m, adj, side, active):
         return (f if s == 0 < r else 0) | (i if r == 2 and s < 2 else 0)
 
     def matrix(r, s, subset):
+        if ((r, s) == (2, 0) and not direct) or ((r, s) == (2, 1) and not via):
+            return 0
         ends = step(r, s)
         if (subset & tag) != (ends & tag):
             return 0
@@ -253,7 +263,7 @@ def audit(m, adj, side, active):
     return compare
 
 
-def main():
+def verify(direct, via):
     if not __debug__:
         raise RuntimeError('enable assertions')
     assert not reserve(0)
@@ -263,10 +273,11 @@ def main():
             m = n-int(active)
             for k in range(m+1):
                 adj = (1 << k)-1
-                compare = audit(m, adj, side, active)
-                for r, s in [(0, 0), (1, 0), (2, 1), (2, 0)]:
+                compare = audit(m, adj, side, active, direct, via)
+                entries = [(0, 0), (1, 0), (2, 1), (2, 0)] if direct and via else [(2, 0)]
+                for r, s in entries:
                     cases += 1
-                    target = expand(m, adj, side, active, r, s)
+                    target = expand(m, adj, side, active, r, s, direct, via)
                     compare(r, s, target)
                     if target:
                         coordinates += certify(m, adj, target)
@@ -275,4 +286,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    for direct, via in [(True, True), (True, False), (False, True)]:
+        print('direct', direct, 'via', via, flush=True)
+        verify(direct, via)

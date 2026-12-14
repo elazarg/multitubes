@@ -121,6 +121,10 @@ The [three-row calculation](edge-copy.md) restores arbitrarily
 many copies of other sites of degree at most five, with the
 two endpoints still formal.
 
+The [component test](flip-components.md) decides whether
+one can reproduce the coefficients selecting the head while
+leaving the remaining coefficients free.
+
 ## Formalization
 
 Written proof without Lean formalization. With SciPy installed, run
