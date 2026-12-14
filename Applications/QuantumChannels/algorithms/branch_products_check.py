@@ -4,8 +4,6 @@ from fractions import Fraction
 from itertools import combinations_with_replacement, product
 from math import comb, isqrt
 
-from scipy.optimize import linprog
-
 from odd_parity_check import coefficients, graph, insert, sign
 from squarefree import _subsets, _tables
 
@@ -77,6 +75,8 @@ def solve(rows, target, candidate):
 
 
 def check(k):
+    from scipy.optimize import linprog
+
     v = 2 << (2*k)
     edges = [(j, i+k) for i in range(1, k+1) for j in (0, i)]
     old = graph(2*k+1, edges)

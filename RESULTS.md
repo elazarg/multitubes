@@ -1033,3 +1033,14 @@ through six branches.
 
 *Proof + check* with 21,840 coefficients, 126 zero eigenvalues and 820 orbit sums.
 [Proof and checks](Applications/QuantumChannels/algorithms/branch-parity.md)
+
+### <a id="result-85"></a>85. An optimal product preparation on parallel paths
+
+The marked operator in Result 84 is fully separable for every
+number $k$ of paths. Exactly $2^{k-1}-1$ stabilizer orbits of
+products outside the Pauli axes are necessary and sufficient.
+One can choose any two special branches independently in each
+even set. An explicit pairing of stabilizers covers the remainder.
+
+*Proof + check* with 7,282 paired columns and 55,986 group evaluations.
+[Proof and checks](Applications/QuantumChannels/algorithms/branch-routing.md)

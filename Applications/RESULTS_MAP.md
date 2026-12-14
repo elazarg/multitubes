@@ -102,6 +102,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Subtracting a control and going beyond Pauli products | [Result 82](../RESULTS.md#result-82) |
 | Thermal graph states | Resolving the degree-four Pauli obstruction | [Result 83](../RESULTS.md#result-83) |
 | Thermal graph states | Exponentially many forbidden Pauli coefficients | [Result 84](../RESULTS.md#result-84) |
+| Thermal graph states | An optimal product preparation on parallel paths | [Result 85](../RESULTS.md#result-85) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

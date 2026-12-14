@@ -22,8 +22,9 @@ The count grows exponentially while the probability bound tends
 to zero. These are obstructions to a restricted preparation of an
 intermediate operator. The graphs themselves have squarefree Pauli
 certificates by the [incidence theorem](incidence-split.md).
-We give the required coefficients at every size and a full
-preparation through six branches. The general case remains open.
+The [matching construction](branch-routing.md) attains the bound
+on the number of orbits outside the Pauli axes for the entire
+operator, at every size.
 
 ## The four products
 
@@ -220,7 +221,9 @@ has $1+3|D|$ edges and two $Y$ factors. The original product
 has expectation $1/12$ there and the added factors have expectation
 one. All other required coefficients vanish on this orbit.
 This attains the orbit bound for these coordinates and zeros
-alone. Matching the entire operator still requires the remainder.
+alone. The [general proof](branch-routing.md) covers the rest
+by Pauli products with any fixed choice of the pairs. Here is
+an independent finite verification using their average.
 
 **Finite theorem.** For $2\le k\le6$, $C_k$ is fully separable.
 In the construction above, average uniformly over the choice of
@@ -244,9 +247,8 @@ a product basis. Retain columns with zero colour evaluation and
 average over permutations by the same orbit sums. The numbers
 of distinct columns are $79,242,577,1261,2451$ respectively.
 The finite check finds a nonnegative combination in each case
-and verifies every orbit sum exactly. In particular the upper
-construction takes an average over choices, so the lower bound
-on individual orbits need not be sharp for the full operator.
+and verifies every orbit sum exactly. This averaged
+construction can use more tilted orbits than the optimum.
 
 ## Formalization
 
