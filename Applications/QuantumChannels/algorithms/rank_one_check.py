@@ -7,7 +7,7 @@ from math import prod
 from random import Random
 
 from cut_ppt import ppt
-from rank_one import expression, prepare, sampler
+from rank_one import _compile, expression, prepare, sampler
 
 
 def graph(t):
@@ -66,6 +66,32 @@ def expected(levels, edges):
     return out
 
 
+def check_message(levels, tree):
+    """Recover A,D,TA,iDT directly from the graph-state Pauli expansion."""
+    marks, edges = graph(tree)
+    mask = sum(1 << i for i in marks)
+    msg = _compile(levels, tree)
+    p, gap = expand(msg.p), expand(msg.delta)
+    targets = [{}, {}, {}]
+    even = {}
+    for (x, z), value in expected(levels, edges).items():
+        odd = (x & mask).bit_count() % 2
+        # Right multiplication by T sends X to -iY and Y to iX.
+        phase = odd + (x & mask & z).bit_count() - (x & mask & ~z).bit_count()
+        assert phase % 2 == 0
+        targets[odd][x, z ^ mask] = (-1)**(phase//2 % 2)*value
+        (targets[2] if odd else even)[x, z] = value
+    def combine(a, b, scale):
+        return {k: v for k in a.keys() | b.keys()
+                if (v := a.get(k, 0)+scale*b.get(k, 0))}
+    assert combine(p, gap, -msg.u) == even
+    up = {k: msg.u*v for k, v in p.items()}
+    r = combine(up, gap, -1)
+    for bound, signal, pair in zip([p, up, r], targets, [msg.x, msg.y, msg.d]):
+        for sign, node in zip((1, -1), pair):
+            assert combine(bound, signal, sign) == {k: v for k, v in expand(node).items() if v}
+
+
 def check(levels, tree, rng):
     edges = graph(tree)[1]
     recovered = expression(len(levels), edges)
@@ -74,6 +100,7 @@ def check(levels, tree, rng):
     assert (state is not None) == ppt(levels, edges)
     if state is None:
         return False
+    check_message(levels, tree)
     assert expand(state) == expected(levels, edges), (tree, levels)
     assert set(state.draw(rng.randrange)) == set(range(len(levels)))
     return True
@@ -112,7 +139,7 @@ def main():
             levels = singular([Q(i+1, 50) for i in range(n-1)], tree)
             assert check(levels, tree, rng)
             passed += check([Q(rng.randint(1, 8), 8) for _ in range(n)], tree, rng)
-    # Both inputs have nonzero h and k-h, and both operations occur above them.
+    # Both inputs have nonzero delta, and both operations occur above them.
     def block(i):
         return "join", ("union", i, i+1), i+2
     for op in ("union", "join"):

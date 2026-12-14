@@ -79,6 +79,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Finite covers | Directed inequalities and corrections on induced cycles | [Result 59](../RESULTS.md#result-59) |
 | One bipartition | A preparation by independent qubits controlling commuting involutions | [Result 60](../RESULTS.md#result-60) |
 | Bipartite distance-hereditary graphs | Full separability and sampling at rank-width one | [Result 61](../RESULTS.md#result-61) |
+| Nested bipartite joins on a core | Full separability under simultaneous substitution | [Result 62](../RESULTS.md#result-62) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

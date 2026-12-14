@@ -26,7 +26,9 @@ For independent noise the [31-site certificate](squarefree-flow.md)
 and [successive splitting](squarefree-split.md) extend the theorem,
 sampling and local geometry to **every subgraph of $K_{5,n}$**.
 A [separate preparation](rank-one.md) proves the independent-noise
-result and local geometry at rank-width one. For repeated
+result and local geometry at rank-width one. The [substitution
+theorem](substitution.md) permits inserting marked graphs of this
+kind at adjacent core vertices of degree at most three. For repeated
 neighbourhoods the whole simplex remains open in general.
 The proof uses an exhaustive integer check on 73,723 two-connected graphs
 of orders four through twelve. A [separate finite calculation](squarefree-rank3.md)

@@ -716,3 +716,17 @@ be arbitrarily large.
 
 *Proof + check* with 277 exact singular preparations and 275 additional
 decisions. [Construction and local geometry](Applications/QuantumChannels/algorithms/rank-one.md)
+
+### <a id="result-62"></a>62. Full separability under simultaneous substitution
+
+In a bipartite core with squarefree Pauli certificates on every induced
+subgraph, replace any vertices of degree at most three by arbitrary
+trees of marked unions and complete bipartite joins. Every core edge
+joins all marks at its two ends. The colour partial transpose still
+decides full separability under independent dephasing, with local
+stability at connected positive singular thresholds. This includes
+replacing every vertex of an even cycle or a bipartite subdivision
+of $K_4$ at once.
+
+*Proof + check* with 2,325 exact tensor coefficients.
+[Substitution proof and sampler](Applications/QuantumChannels/algorithms/substitution.md)

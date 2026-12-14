@@ -68,20 +68,22 @@ def _cross(x, y):
 @dataclass(slots=True)
 class _Message:
     u: Q
-    f: Circuit
-    h: Circuit
-    gap: Circuit  # k - h
+    p: Circuit
+    delta: Circuit  # uP - R
     x: tuple  # P +/- X
-    y: tuple  # Q +/- Y
+    y: tuple  # uP +/- Y
     d: tuple  # R +/- D
 
     @property
-    def k(self):
-        return _mix((1, self.h), (1, self.gap))
-
-    @property
     def state(self):
-        return _mix((1-self.u, self.f), (1, self.d[0]))
+        return _mix((1-self.u, self.p), (1-self.u, self.delta), (1, self.d[0]))
+
+    def triples(self):
+        """Write (P,A,D) as a positive combination of (1,a,d)."""
+        u = self.u
+        yield 1-u*u, 0, _mix((1/u, self.delta))
+        for sign, node in zip((1, -1), self.d):
+            yield 1, sign*u, _mix((1/(2*u), node))
 
 
 def _leaf(i, u):
@@ -89,28 +91,27 @@ def _leaf(i, u):
         return tuple(Circuit(2*c, "site", (i, axis, sign)) for sign in (1, -1))
 
     x = pauli("Z", Q(1))
-    f = _mix((Q(1, 2), x[0]), (Q(1, 2), x[1]))
-    zero = _mix((0, f))
-    return _Message(u, f, zero, zero, x, pauli("Y", u), pauli("X", u))
+    p = _mix((Q(1, 2), x[0]), (Q(1, 2), x[1]))
+    zero = _mix((0, p))
+    return _Message(u, p, zero, x, pauli("Y", u), pauli("X", u))
 
 
 def _union(a, b):
     u, v = a.u, b.u
     w = (u+v)/(1+u*v)
-    f = _mix((1+u*v, _prod(a.f, b.f)))
-    h = _mix((1-v, _prod(a.h, b.f)), (1-u, _prod(a.f, b.h)), (2, _prod(a.h, b.h)))
-    # k' - h' using the positive difference RS - DE.
-    r = _mix((Q(1, 2), a.d[0]), (Q(1, 2), a.d[1]))
-    s = _mix((Q(1, 2), b.d[0]), (Q(1, 2), b.d[1]))
-    gap = _mix((1, _cross(a.d, b.d)[1]),
-               (1-v, _prod(a.gap, b.f)), (1-u, _prod(a.f, b.gap)),
-               (2, _prod(a.gap, b.k)), (2, _prod(a.h, b.gap)),
-               (2, _prod(a.k, s)), (2, _prod(r, b.k)))
+    p = _mix((1+u*v, _prod(a.p, b.p)))
     x = _sum(_cross(a.x, b.x), _cross(a.y, b.y)[::-1])
     y = _sum(_cross(a.y, b.x), _cross(a.x, b.y))
-    d = tuple(_mix((1-v, _prod(a.d[i], b.f)), (1-u, _prod(a.f, b.d[i])),
-                   (1, _prod(a.d[i], b.d[i]))) for i in range(2))
-    return _Message(w, f, h, gap, x, y, d)
+    gap, plus, minus = [], [], []
+    for h, d, c in a.triples():
+        for k, e, f in b.triples():
+            node = _prod(c, f)
+            delta = (1+u*v-h*k-d*e)/w
+            r = w*(1+u*v)-delta
+            gap.append((delta, node))
+            plus.append((r+d*k+h*e, node))
+            minus.append((r-d*k-h*e, node))
+    return _Message(w, p, _mix(*gap), x, y, (_mix(*plus), _mix(*minus)))
 
 
 def _join(a, b):
@@ -118,28 +119,40 @@ def _join(a, b):
     if u+v+u*v > 1:
         return None
     w = u*(1+v)/(1-v)
-    kph = _mix((2, a.h), (1, a.gap))
-    s = _mix((Q(1, 2), b.d[0]), (Q(1, 2), b.d[1]))
-    extra = _mix((1, _prod(kph, b.k)), (1, _cross(a.x, b.d)[0]))
-    f = _mix((1-v, _prod(a.f, b.f)), (1, extra))
-    h = _mix((1, _prod(kph, s)), (1-v, _prod(a.h, b.f)))
-    gap = _mix((1-v, _prod(a.gap, b.f)), (1, _prod(kph, b.k)))
-    x = tuple(_mix((1, _prod(a.x[i], _mix((1-v, b.f), (1, b.d[i])))),
-                   (1, _prod(kph, _mix((1, b.d[1-i]), (1, b.k))))) for i in range(2))
+    even = _mix((1-v, b.p), (1-v, b.delta), (Q(1, 2), b.d[0]), (Q(1, 2), b.d[1]))
+    delta = _mix((1-v, _prod(a.delta, even)))
+    extra = _mix((1-v, _prod(a.p, b.delta)), (1, _cross(a.x, b.d)[0]),
+                 (u*v, _prod(a.delta, even)))
+    p = _mix((1-v, _prod(a.p, b.p)), (1, extra))
+    x = tuple(_mix((1, _prod(a.x[i], _mix((1-v, b.p), (1-v, b.delta), (1, b.d[i])))),
+                   (u, _prod(a.delta, _mix((1-v*v, b.delta), (1, b.d[1-i]))))) for i in range(2))
     y = _sum(_cross(a.y, b.x), _cross(a.d, b.y)[::-1],
-             _pair(_mix((w, extra), (1, _prod(a.gap, b.gap)), (2, _prod(a.h, b.k)))))
+             _pair(_mix((w, extra), (v, _prod(a.delta, b.p)))))
     d = _sum(_cross(a.d, b.x), _cross(a.y, b.y),
-             _pair(_mix((w, extra), (1, _prod(a.gap, b.h)))))
-    return _Message(w, f, h, gap, x, y, d)
+             _pair(_mix((w, extra), (1, _prod(a.delta,
+                        _mix((v, b.p), (v*(1-v), b.delta)))))))
+    return _Message(w, p, delta, x, y, d)
 
 
-def prepare(levels, tree):
-    """Return a circuit of trace 2^n, or None exactly when the colour test fails."""
+def _compile(levels, tree):
+    """Return the marked message, or None on failure."""
     levels = tuple(map(Q, levels))
     if not all(0 < t <= 1 for t in levels):
         raise ValueError("Use positive coherences at most one.")
-    stack = [(tree, False)]
+    return _forest(levels, (tree,))[0]
+
+
+def _forest(levels, trees):
+    """Compile disjoint trees covering all sites with positive rational levels."""
     seen = set()
+    messages = [_tree(levels, tree, seen) for tree in trees]
+    if len(seen) != len(levels):
+        raise ValueError("Missing sites.")
+    return messages
+
+
+def _tree(levels, tree, seen):
+    stack = [(tree, False)]
     messages = []
     while stack:
         node, combine = stack.pop()
@@ -160,9 +173,13 @@ def prepare(levels, tree):
                     messages.append((_union if operation == "union" else _join)(a, b))
             else:
                 stack.extend(((node, True), (right, False), (left, False)))
-    if len(seen) != len(levels):
-        raise ValueError("Missing sites.")
     result, = messages
+    return result
+
+
+def prepare(levels, tree):
+    """Return a circuit of trace 2^n, or None exactly when the colour test fails."""
+    result = _compile(levels, tree)
     return None if result is None else result.state
 
 
