@@ -1,4 +1,4 @@
-"""Exact product certificates for the substitution theorem in substitution.md.
+"""Exact product certificates for the degree-seven theorem in joint-substitution.md.
 
 Graphs are tuples of neighbour masks as in squarefree.py. A certificate is
 a rational combination of product words. Lower/upper case indicates +/-.
@@ -8,7 +8,8 @@ are nonnegative combinations of the seven local generators.
 
 This reference implementation is exponential in the core size. It uses
 squarefree.certificate for the base cases, which may fail to find an
-existing certificate.
+existing certificate. The stronger block and ten-terminal variants need
+different preparations and are not implemented here.
 """
 
 from collections import Counter
@@ -107,71 +108,98 @@ def _base(g, q):
     return out
 
 
+def _outside(n, q):
+    return tuple(0 if n >> i & 1 else a for i, a in enumerate(q))
+
+
+@cache
+def _restricted_ratio(g, n, q):
+    """Coefficient of Z_{H-N}/Z_H."""
+    s = _support(q)
+    value = 0 if s & n or max(q, default=0) > 1 else _sign(g, s)
+    while s:
+        k = tuple(a-((s >> i) & 1) for i, a in enumerate(q))
+        value -= _sign(g, s)*_restricted_ratio(g, n, k)
+        s = (s-1) & _support(q)
+    return value
+
+
+@cache
+def _slack(g, n, q):
+    """Scalar remaining after bounding even selections separately."""
+    value = _ratio(g, n, q)
+    for a in _parts(q):
+        k = _minus(q, a)
+        u = _support(a) & n
+        if u.bit_count() == 1:
+            i = u.bit_length()-1
+            value += _ratio(g, g[i], _outside(n, a))*_ratio(g, n, k)
+        if u.bit_count() % 2 == 0:
+            value -= _restricted_ratio(g, n, a)*_restricted_ratio(g, n, k)
+    if value < 0:
+        raise ValueError("The joint scalar estimate failed on this core.")
+    return value
+
+
 @cache
 def _reserve(g, n, q):
-    """Coefficient of R F_0 minus the even part of F at the neighbours n."""
+    """Coefficient of R (1 + sum_i z_i r_i) F_0 minus the even part of F."""
     out = Counter()
+    base = _outside(n, q)
     for i in _bits(n):
         if q[i] != 2:
             continue
         h, k = _delete(g, i), _drop(q, i)
+        adj, rest = _omit(g[i], i), _omit(n, i)
         for a in _parts(k):
-            scale = _ratio(h, _omit(g[i], i), a)
             j = _minus(k, a)
+            scale = _ratio(h, adj, a)
             _add(out, _reserve(g, n, j[:i]+(1,)+j[i:]), scale)
-        extra = _even(_even(coefficient(h, k), _omit(n, i)), _omit(g[i], i))
+            # The numerator of R now has a linear term multiplying z_i r_i F0.
+            if _support(j) & rest:
+                continue
+            scale = _ratio(h, adj ^ rest, a)
+            if not scale:
+                continue
+            for c in _parts(j):
+                d = _minus(j, c)
+                _add(out, coefficient(g, d[:i]+(0,)+d[i:]), scale*_ratio(h, adj, c))
+        extra = _even(_even(coefficient(h, k), rest), adj)
         _add(out, {w[:i]+'b'+w[i:]: c for w, c in extra.items()})
         return out
 
-    s = _support(q) & n
-    size = s.bit_count()
-    if not size:
-        return out
-    # At two sites, instead of r_i r_j + r_j r_i use c_ij + r_ij.
-    for i in _bits(s):
-        if size == 2:
-            break
-        part = s ^ (1 << i)
-        for a in _parts(tuple(0 if n >> j & 1 else m for j, m in enumerate(q))):
-            k = list(_minus(q, a))
-            k[i] = 0
-            scale = _ratio(g, g[i], a)
-            if not scale:
-                continue
-            terms = coefficient(g, tuple(k))
-            if part:
-                # Two sites remain. Average the two odd sign choices.
-                for j in _bits(part):
-                    _add(out, _flip(terms, 1 << j), Q(scale, 2))
-            else:
-                _add(out, terms, scale)
-
-    if size == 2:
-        for i in _bits(s):
-            _add(out, _flip(coefficient(g, q), 1 << i), Q(1, 2))
-    if size >= 2:
-        # Remaining positive terms r_U c_{S-U} F0, |U| >= 2.
-        u = s
-        while u:
-            if u.bit_count() >= 2:
-                mask = 0
-                for i in _bits(u):
-                    mask ^= g[i]
-                base = tuple(0 if n >> i & 1 else m for i, m in enumerate(q))
-                for a in _parts(base):
-                    scale = _ratio(g, mask, a)*(2 if size == 2 else 1)
-                    if not scale:
-                        continue
-                    k = list(_minus(q, a))
-                    for i in _bits(u):
-                        k[i] = 0
-                    # Average all sign choices to retain only c_{S-U} F0.
-                    terms = coefficient(g, tuple(k))
-                    for i in _bits(s ^ u):
-                        terms = _even(terms, 1 << i)
-                    _add(out, terms, scale)
-            u = (u-1) & s
+    for a in _parts(base):
+        scale = _slack(g, n, _minus(q, a))
+        if scale:
+            _add(out, coefficient(g, a), scale)
+    # Average odd sign changes on each nonempty even selection U.
+    for a in _parts(q):
+        u = _support(a) & n
+        if not u or u.bit_count() % 2:
+            continue
+        scale = _restricted_ratio(g, n, _minus(q, a))
+        if not scale:
+            continue
+        terms = coefficient(g, a)
+        part = u
+        weight = Q(scale, 1 << (u.bit_count()-1))
+        while part:
+            if part.bit_count() % 2:
+                _add(out, _flip(terms, part), weight)
+            part = (part-1) & u
     return out
+
+
+def _sectors(word, n):
+    """Dephase on n and resolve in the computational basis."""
+    for i in _bits(n):
+        if word[i] not in 'xX':
+            assert word[i] in 'pdDyY'
+            for letter in 'xX':
+                for w, p in _sectors(word[:i]+letter+word[i+1:], n ^ (1 << i)):
+                    yield w, p/2
+            return
+    yield word, Q(1)
 
 
 @cache
@@ -182,8 +210,6 @@ def coefficient(g, q):
     if 2 not in q:
         return _base(g, q)
     v = q.index(2)
-    if g[v].bit_count() > 3:
-        raise ValueError("Only expand sites of degree at most three.")
     h, k = _delete(g, v), _drop(q, v)
     n = _omit(g[v], v)
     out = Counter()
@@ -193,14 +219,36 @@ def coefficient(g, q):
             continue
         j = _minus(k, a)
         terms = coefficient(g, j[:v]+(1,)+j[v:])
+        if sum(j[i] for i in _bits(n)) > 1:
+            _add(out, terms, scale)
+            continue
+        # The d signal is diagonal at N for zero or one neighbour power.
+        # Twirl by the paired sign flip on the active neighbour and v.
+        # On the d axis move the signed computational parity into b.
+        active = _support(j[:v]+(1,)+j[v:]) & g[v]
         for word, value in terms.items():
-            if _support(j) & n:
-                out[word] += scale*value
-            else:
-                # This coefficient factors through the d axis at v.
-                assert word[v] in 'dD'
-                letter = 'r' if word[v] == 'd' else 'R'
-                out[word[:v]+letter+word[v+1:]] += scale*value
+            if word[v] not in 'dD':
+                for w, p in _sectors(word, g[v] ^ active):
+                    weight = scale*value*p
+                    if not active:
+                        out[w] += weight
+                        continue
+                    i = active.bit_length()-1
+                    flipped = list(w)
+                    if w[i] in 'dDyY':
+                        flipped[i] = w[i].swapcase()
+                    if w[v] in 'xXyY':
+                        flipped[v] = w[v].swapcase()
+                    out[w] += weight/2
+                    out[''.join(flipped)] += weight/2
+                continue
+            for w, p in _sectors(word, g[v]):
+                weight = scale*value*p
+                parity = sum(w[i] == 'X' for i in _bits(g[v])) % 2
+                letter = 'r' if w[v] == 'd' else 'R'
+                out[w[:v]+letter+w[v+1:]] += weight
+                if parity != (w[v] == 'D'):
+                    out[w[:v]+'b'+w[v+1:]] += 2*weight
     for word, value in _reserve(h, n, k).items():
         out[word[:v]+'b'+word[v:]] += value
     return out

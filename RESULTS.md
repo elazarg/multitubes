@@ -761,3 +761,25 @@ inequality used in the proof. The thermal conjecture remains open.
 
 *Proof + check* with a three-qubit witness and exact tensor powers.
 [Proof and checks](Applications/QuantumChannels/algorithms/neighbourhood-obstruction.md)
+
+### <a id="result-65"></a>65. Joint substitution in certified bipartite cores
+
+Suppose every induced subgraph of a bipartite core has a squarefree
+Pauli certificate. Replace sites simultaneously by marked expressions
+at sites where each component after deletion contains at most three
+neighbours, allowing one component to contain up to seven. This includes
+all sites of degree at most seven. With at most ten left sites, all
+right sites are also eligible. The colour test still decides full separability under
+independent noise, including local stability at connected positive
+singular thresholds. This covers every bipartite cactus
+with all vertices replaced. On four-cycles the correction can require
+terms involving a linear number of branches.
+
+For repeated right neighbourhoods of size at most seven, or with at
+most ten left sites, two representatives suffice for the entire simplex
+certificate. One suffices for the independent-noise implication given
+induced certificates. The general core problem remains open.
+
+*Proof + check* with 131 rational terms in ten identities, a branch
+lower bound and 2,329 tensor checks for the degree-seven construction.
+[Proof and checks](Applications/QuantumChannels/algorithms/joint-substitution.md)

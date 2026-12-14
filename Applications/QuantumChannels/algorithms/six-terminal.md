@@ -368,5 +368,6 @@ sites in $U$ and up to four contacts. We also compare (10)
 with direct extraction in (8) on 20,474 assignments to up to
 four sites, including all contact exponents one and two.
 These checks do not certify
-the graph on 63 sites. The degree-three reference sampler does
-not implement the extended theorem.
+the graph on 63 sites. The [joint argument](joint-substitution.md)
+extends substitution to degree seven and to ten left terminals.
+The reference sampler now covers the six-terminal case by degree alone.

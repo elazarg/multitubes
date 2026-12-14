@@ -17,6 +17,10 @@ Certification is equivalent to certification after keeping only
 **two** representatives (one if there is only one). Apply this
 repeatedly whenever either condition holds at the time of reduction.
 
+The [joint estimate](joint-substitution.md#two-representatives)
+extends these two bounds to seven and ten respectively, using
+the same odd-copy construction below.
+
 It suffices to prove a single step. Replace one vertex of a certified
 graph by an odd number of identical copies. We prove that the new
 full-support operator has a certificate. For any induced subgraph

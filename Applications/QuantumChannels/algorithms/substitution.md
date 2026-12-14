@@ -236,6 +236,9 @@ unrestricted cores remains open.
 The [six-terminal theorem](six-terminal.md) proves the neighbourhood
 inequality with no degree restriction on the right when there are at
 most six left sites. It uses a different bound on each $L_U$.
+[Joint substitution](joint-substitution.md) uses more of $M$ and
+extends the theorem to degree seven, junctions of unbounded degree
+and right sites with up to ten left terminals.
 
 ## Sampling
 
@@ -252,7 +255,7 @@ exception.
 ## Formalization
 
 Written proof without Lean formalization. The [reference solver](substitution.py)
-constructs rational certificates recursively. Its squarefree base
+constructs rational certificates recursively through degree seven. Its squarefree base
 solver is a search and can fail to find a certificate. Run
 `python3 -B substitution_check.py` with assertions enabled. The
 [check](substitution_check.py) expands the products in the five

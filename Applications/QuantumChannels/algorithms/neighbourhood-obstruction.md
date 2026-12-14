@@ -164,6 +164,11 @@ since $(208397/208165)^{640}>2(1+1/2449)$. Compression on one
 qubit preserves full separability, so this disproves the
 inequality even on two-connected graphs of rank-width one.
 
+[Joint substitution](joint-substitution.md) resolves this obstruction
+on the original family by using additional terms of the linear
+coefficient in many branches at once. Any such allocation needs
+terms spanning a linear number of branches.
+
 ## Formalization
 
 Written proof without Lean formalization. Run
