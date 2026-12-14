@@ -47,11 +47,13 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How hard is the thermal threshold? | [Kay’s questions and prior work](Applications/QuantumChannels/algorithms/kay-questions.md). Hardness holds at maximum degree three. Does hardness persist on square grids? | [Result 53](RESULTS.md#result-53) |
 | How much can local information decide? | Fixed additive accuracy suffices for a local colour-PPT algorithm. Can the dependence on inverse accuracy be improved? | [Result 54](RESULTS.md#result-54) |
 | Can we bracket full separability too? | Tree neighbourhoods give a common interval for all three thresholds. What if short cycles occur throughout the graph? | [Result 55](RESULTS.md#result-55) |
+| How much additional dephasing suffices? | Shared neighbours give a relative bound. Can one exploit the exact parity cancellation at each overlap? | [Result 56](RESULTS.md#result-56) |
+| Does every bipartite graph have an exact part of the boundary? | Induced paths give an open piece around a threshold with one free coherence. How far does it extend? | [Result 57](RESULTS.md#result-57) |
 
 ## Manuscripts
 
 Open `00-index.tex` in the separate Overleaf checkout for the manuscript index.
-All seven documents compile from the project root. Only `closed-walks.tex` uses
+All eight documents compile from the project root. Only `closed-walks.tex` uses
 support files, in `closed-walks/`. Keep local build output outside the checkout.
 
 | Manuscript | Source | Verification and next question |
@@ -63,6 +65,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | When does one partial transpose decide full separability? | `thermal-brief.tex` | Short research note on [integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52). Written proofs and integer verification. |
 | [Full separability of thermal graph states beyond trees](#full-separability-of-thermal-graph-states-beyond-trees) | `thermal-separability.tex` | [Integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52) |
 | [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thermal-complexity.tex` | [Hardness](RESULTS.md#result-53), [fixed accuracy](RESULTS.md#result-54) and [tree bounds](RESULTS.md#result-55) |
+| How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56) and [an exact boundary patch](RESULTS.md#result-57) |
 
 ### Full separability of thermal graph states beyond trees
 
@@ -73,10 +76,9 @@ phase flips on bipartite graph states, the colour test suffices when
 each block has cycle rank at most three, has at most twelve vertices,
 is complete bipartite or is built from internally disjoint paths
 between up to three terminals and additional sites adjacent to all
-three. We also cover every subgraph of $K_{4,n}$ for arbitrary $n$ and
-the incidence graph of every loopless multigraph on five vertices.
+three. We also cover [every subgraph of $K_{5,n}$](Applications/QuantumChannels/algorithms/squarefree-flow.md) for arbitrary $n$.
 Consequently, even on a nonbipartite graph, PPT decides separability
-across any cut with at most four qubits on one side and every cut
+across any cut with at most five qubits on one side and every cut
 on up to twelve qubits. At binary cut rank at most three this also
 holds for unbounded sizes on both sides, by an exact
 [reduction to one qubit per neighbourhood](Applications/QuantumChannels/algorithms/cut-ppt.md).

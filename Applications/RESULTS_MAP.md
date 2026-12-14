@@ -73,6 +73,8 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Counting independent sets from uniform separability and color PPT thresholds | [Result 53](../RESULTS.md#result-53) |
 | Local tests of signed partition functions | Fixed-slack membership and additive approximation of the colour threshold | [Result 54](../RESULTS.md#result-54) |
 | Long cycles | Simultaneous bounds on three entanglement thresholds from tree neighbourhoods | [Result 55](../RESULTS.md#result-55) |
+| Shared neighbours | Relative threshold gap and a classical limit | [Result 56](../RESULTS.md#result-56) |
+| One free site | Induced paths and exactness at low remaining coherences | [Result 57](../RESULTS.md#result-57) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

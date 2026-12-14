@@ -631,3 +631,28 @@ computable product decomposition.
 
 *Proof + check* with exact product expansions and ring intervals.
 [Proof and algorithm](Applications/QuantumChannels/algorithms/local-threshold.md#a-common-interval-for-full-separability-and-ppt)
+
+### <a id="result-56"></a>56. A relative bound from shared neighbours
+
+On every independently dephased bipartite graph passing the colour
+partial-transpose test, suppose each right site retains at least a
+fraction $u$ of its coherence. Multiplying the left coherences by
+$2u/(1+u)$ suffices for full separability. As the right coherences
+approach one, the rescaled thresholds converge to the same classical
+independent-set threshold on the graph of shared neighbours.
+
+*Proof + check* with 27,648 coefficient comparisons and 562 boundary tests.
+[Comparison and preparation](Applications/QuantumChannels/algorithms/colour-overlap.md)
+
+### <a id="result-57"></a>57. An exact part of every bipartite graph's boundary
+
+Leave one site $v$ free. If $\prod_{i\ne v}(1+t_i)\le\sqrt2$,
+the colour test decides full separability on every bipartite graph.
+With strict bound, positive coherences and connectivity on at least
+two sites, the equivalence extends to arbitrary small perturbations
+at the singular threshold. The leading contributions to the product
+preparation are indexed by induced paths.
+
+*Proof + check* with 47,292 path bounds and an eight-site obstruction
+to extending the simple decomposition.
+[Path proof](Applications/QuantumChannels/algorithms/colour-overlap.md#a-free-site-and-the-first-paths)

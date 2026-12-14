@@ -201,6 +201,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Coherent gate errors | [The threshold response of all pairs in one reverse pass](RESULTS.md#result-52) |
 | Thermal graph states | [Counting independent sets from separability thresholds](RESULTS.md#result-53) |
 | Fixed accuracy | [Local positivity tests](RESULTS.md#result-54) and [tree neighbourhoods](RESULTS.md#result-55) |
+| Shared neighbours and paths | [Relative threshold bound](RESULTS.md#result-56) and [exact boundary patches](RESULTS.md#result-57) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
