@@ -23,6 +23,11 @@ gives this strict drop at a full closing gate on any connected
 bipartite graph with a missing opposite-colour edge and positive
 coherences at the colour threshold.
 
+For a single variable gate the [exact interval](phase-interval.md)
+gives all angles passing PPT across every cut. It also gives
+fully separable examples at intermediate angles where both deleting
+the gate and applying the full controlled-$Z$ gate create entanglement.
+
 ## General response
 
 Let the unperturbed controlled-Z graph be connected and bipartite on

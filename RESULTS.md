@@ -942,3 +942,14 @@ all cuts, although at degree four it can lack a Pauli product preparation.
 
 *Proof + check* with 258,436 coefficient comparisons and a seven-site witness.
 [Proof and checks](Applications/QuantumChannels/algorithms/odd-parity.md)
+
+### <a id="result-78"></a>78. One variable phase at arbitrary strength
+
+For a bipartite graph with one variable controlled phase, colour PPT
+decides PPT across every cut. After two endpoint deletions pass,
+four signed sums determine the entire interval in the squared sine
+of the half-angle. An intermediate angle can give full separability
+even when both endpoint angles give entangled states.
+
+*Proof + check* with 302 exact intervals and 1,556 dense partial transposes.
+[Proof and checks](Applications/QuantumChannels/algorithms/phase-interval.md)

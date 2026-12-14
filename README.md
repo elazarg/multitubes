@@ -222,6 +222,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Three sites of arbitrary degree](RESULTS.md#result-75) |
 | Thermal graph states | [Deleting one vertex to reach an outerplanar graph](RESULTS.md#result-76) |
 | Thermal graph states | [Deleting gates and testing parity](RESULTS.md#result-77) |
+| Thermal graph states | [One variable phase at arbitrary strength](RESULTS.md#result-78) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
