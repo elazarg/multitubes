@@ -105,8 +105,8 @@ positive since $H$ is connected and $N$ nonempty.
 We use the following positivity facts. The sign ratio for a mask
 on a graph has positive full coefficient exactly when every
 component meets the mask. In the exponential of its logarithm
-one may partition each component into connected trees rooted at
-the mask vertices, each containing just one such vertex. Likewise
+one may use a spanning forest rooted at the mask vertices,
+each tree containing just one such vertex. Likewise
 a coefficient of $b$ is positive whenever every component of
 its support meets $N$, since its logarithm keeps all connected
 terms meeting $N$. These follow from the [strict logarithm](signed-log.md).
@@ -115,8 +115,8 @@ The comparison bounds $q$ first by
 $$
  q_0 b\, Z_D(-_N z)/Z_{D_B}
 $$
-and then by $q_0 R$. The intermediate bound increases coefficientwise
-on restoring edges of either kind, in any order. For edges inside
+and then by $q_0 R$. Holding $q_0$ fixed, the intermediate bound increases
+coefficientwise on restoring edges of either kind, in any order. For edges inside
 $B$ this follows by expanding in the $N$ variables. The coefficient
 at $T\subseteq N$ in $Z_D(-_N z)/Z_{D_B}$ is the sign ratio on
 $D_B$ at the odd neighbourhood of $T$ in $D$. For edges from $N$
