@@ -12,7 +12,7 @@
 
 using namespace std;
 using Z = int64_t;
-constexpr int N = 15, K = 1 << N;
+constexpr int N = 16, K = 1 << N;
 int n, full, adj[N], odd[K], h[K];
 Z b[K], res[K], sumval[K];
 int bit(int x) { return __builtin_ctz(x); }
@@ -264,7 +264,7 @@ bool solve() {
             int t = s & (s - 1);
             odd[s] = odd[t] ^ adj[bit(s)];
             h[s] = (odd[t] & s & -s) ? h[t] : -h[t];
-            // The absolute sum is bounded by the ordered Bell number on 15 letters.
+            // The absolute sum is bounded by the ordered Bell number on 16 letters.
             Z val = 0;
             SUB(x, s) val -= h[x] * b[s ^ x];
             b[s] = val;

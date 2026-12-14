@@ -212,6 +212,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Joint substitution in a certified graph state | [Degree seven, ten terminals and unbounded junctions](RESULTS.md#result-65) |
 | Squarefree graph-state certificates | [A dedicated neighbour for every pair](RESULTS.md#result-66) |
 | Squarefree graph-state certificates | [One missing pair and the orientation formula](RESULTS.md#result-67) |
+| Thermal graph states | [Six terminals with pairs and one larger neighbourhood](RESULTS.md#result-68) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

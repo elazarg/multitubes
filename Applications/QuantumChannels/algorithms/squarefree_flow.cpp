@@ -12,20 +12,26 @@
 #include <string>
 #include <vector>
 using namespace std;
-using Z = int64_t;
 using Wide = __int128_t;
+#ifdef FLOW_SIX
+constexpr int states = 64, partitions = 203;
+using Z = Wide;
+#else
+constexpr int states = 32, partitions = 52;
+using Z = int64_t;
+#endif
 #define SUB(i, x) for (int i = (x); i >= 0; i = i ? ((i - 1) & (x)) : -1)
 int pc(int a) { return __builtin_popcount(a); }
 int sign(int a) { return __builtin_parity(a) ? -1 : 1; }
-int n, R, D[26], I[32], O[32], E[32];
+int n, R, D[26], I[states], O[states], E[states];
 struct Part {
     vector<int> blocks;
     int fac;
 };
-vector<Part> parts[32];
+vector<Part> parts[states];
 void init() {
     parts[0].push_back({{}, 1});
-    for (int t = 1; t < 32; t++) {
+    for (int t = 1; t < states; t++) {
         int bit = t & -t;
         for (auto a : parts[t ^ bit]) {
             a.fac *= -1;
@@ -105,8 +111,8 @@ struct Factor {
 // For each active terminal set, index the subsets of E by the XOR
 // of their projected neighbourhoods. The first in each group is its anchor.
 struct Node {
-    vector<int> bucket[32], keys, idx;
-    int base[32], shift;
+    vector<int> bucket[states], keys, idx;
+    int base[states], shift;
     vector<Z> val, cycle;
     void init(int a) {
         keys.clear();
@@ -132,9 +138,9 @@ struct Node {
         val.assign(j << shift, 0);
         cycle.assign(1 << pc(E[a] | I[a]), 0);
     }
-    int num[32];
+    int num[states];
 };
-Node nodes[32];
+Node nodes[states];
 vector<Wide> rightcost;
 vector<int> rightidx;
 void pay(int m, Wide v) {
@@ -145,8 +151,8 @@ void pay(int m, Wide v) {
     rightcost[m] += v;
 }
 vector<Z> entry;
-vector<int> pending[32];
-vector<Z> added[32];
+vector<int> pending[states];
+vector<Z> added[states];
 // Add one side of a split. Each newly isolated site in c uses
 // -K_j = I - (I+K_j). Transfer each resulting term to its anchor
 // immediately, charging its absolute weight before any cancellations.
@@ -179,11 +185,11 @@ bool layer(int a) {
     auto &nd = nodes[a];
     int e = E[a], o = O[a], iso = I[a];
     int cm = e | iso;
-    for (auto &u : parts[31 ^ a]) {
+    for (auto &u : parts[(states - 1) ^ a]) {
         Factor f(a, u);
         f.table(v, e, Z(sign(a)));
         f.table(w, R ^ e, Z(u.fac));
-        Z sum[32] = {};
+        Z sum[states] = {};
         Z total = f.all(o, Z(u.fac));
         // Sum the even-site factors with their signs, keeping the
         // odd and isolated factors common to the whole group.
@@ -251,14 +257,14 @@ bool layer(int a) {
 // Only charged entries need to be evaluated on zero or one terminal.
 // Tabulate the two halves separately. All full products here use 128 bits.
 struct Simple {
-    vector<Z> lo[52], hi[52];
+    vector<Z> lo[partitions], hi[partitions];
     int half, npart, mask;
     void init(int a) {
         int j = 0;
         half = n / 2;
         mask = (1 << half) - 1;
-        for (auto &u : parts[31 ^ a]) {
-            assert(j < 52);
+        for (auto &u : parts[(states - 1) ^ a]) {
+            assert(j < partitions);
             Factor f(a, u);
             f.table(lo[j], mask, Z(u.fac));
             f.table(hi[j], R ^ mask, Z(1));
@@ -290,7 +296,7 @@ bool singleton(int a) {
         }
         entry[h] = 0;
     }
-    for (auto &u : parts[31 ^ a]) {
+    for (auto &u : parts[(states - 1) ^ a]) {
         Factor f(a, u);
         f.table(ww, iso, f.all(o, Wide(u.fac)));
         for (int j = 0; j < (int)ww.size(); j++)
@@ -303,7 +309,7 @@ bool solve() {
     entry.assign(R + 1, 0);
     rightcost.assign(R + 1, 0);
     rightidx.clear();
-    for (int a = 0; a < 32; a++) {
+    for (int a = 0; a < states; a++) {
         I[a] = O[a] = 0;
         for (int j = 0; j < n; j++) {
             if (!(D[j] & a))
@@ -319,10 +325,10 @@ bool solve() {
             added[a].clear();
         }
     }
-    for (int a = 31; a >= 1; a--)
+    for (int a = states - 1; a >= 1; a--)
         if (pc(a) > 1 && !layer(a))
             return false;
-    for (int a = 1; a <= 16; a *= 2)
+    for (int a = 1; a < states; a *= 2)
         if (!singleton(a))
             return false;
     simple.init(0);
@@ -346,7 +352,24 @@ bool solve() {
         }
     return true;
 }
-#ifndef FLOW_AUDIT
+#ifdef FLOW_SIX
+// Six terminals, at most sixteen right sites. Report one result per
+// graph so the caller can pass any failures to the direct checker.
+int main() {
+    init();
+    int count = 0;
+    while (cin >> n) {
+        assert(n > 0 && n <= 16);
+        for (int i = 0; i < n; i++) {
+            cin >> D[i];
+            assert(cin && D[i] > 0 && D[i] < states);
+        }
+        cout << solve() << '\n';
+        count++;
+    }
+    assert(cin.eof() && count);
+}
+#elif !defined(FLOW_AUDIT)
 // Take the first element in each S5 orbit, then filter by terminal degree.
 int types[26], pos[32];
 void representatives() {

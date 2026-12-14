@@ -21,7 +21,8 @@ The [pair argument](pair-cover.md) certifies this graph itself
 and all deletions of the 42 sites of degree above two. The
 [orientation argument](missing-pair.md) also allows the deletion
 of any one pair site.
-The full induced hypothesis remains open. Unconditionally
+The full induced hypothesis remains open. The [six-terminal pair calculation](six-pairs.md)
+allows every pair and one larger type with arbitrary repetitions. Also
 the theorem applies to all six-terminal graphs in which the
 right sites have at most six distinct neighbourhoods of size
 at least two, since

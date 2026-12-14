@@ -815,3 +815,16 @@ general missing pairs remains open.
 *Proof + check* with 1,359,392 stabilizer coefficients on 435 graphs
 and 12,800 additional coefficients with varying powers.
 [Proof and checks](Applications/QuantumChannels/algorithms/missing-pair.md)
+
+### <a id="result-68"></a>68. Six terminals with pairs and one larger neighbourhood
+
+On six terminals allow any pairs and at most one distinct larger
+neighbourhood on the other side. All multiplicities are arbitrary.
+PPT on one colour decides full separability under independent phase
+flips, with local stability at connected positive singular thresholds.
+The result includes the incidence graph of every multigraph on six
+vertices with any number of additional sites adjacent to all six.
+
+*Computer-assisted proof* using induced certificates on 1,833
+two-connected representatives and the one-missing-pair theorem.
+[Proof and checks](Applications/QuantumChannels/algorithms/six-pairs.md)
