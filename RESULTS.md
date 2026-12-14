@@ -1254,3 +1254,27 @@ The entangled term has correlated noise.
 
 *Written proof* with exact checks of the product formula and spectra.
 [Proof and checks](Applications/QuantumChannels/algorithms/paired-parity.md)
+
+### <a id="result-101"></a>101. Shortening paths using only independent noise
+
+On any subgraph-closed family where colour PPT decides full
+separability for independent noise, replace edges by arbitrary
+collections of parallel odd paths. Both this property and the
+local assertion at positive singular passes, when known, survive.
+This includes odd subdivisions of every subgraph of $K_{5,n}$.
+A smallest failure of either the global or the joint assertion
+has no adjacent degree-two sites.
+
+*Written proof* with exact checks of the eleven summands.
+[Proof and checks](Applications/QuantumChannels/algorithms/independent-paths.md)
+
+### <a id="result-102"></a>102. Five independent cycles
+
+The colour test for full separability and its local version hold
+when each block has cycle rank at most five. In particular this
+covers all bipartite subdivisions of cubic graphs on eight vertices.
+Every induced subgraph has a squarefree Pauli preparation.
+
+*Written proof and finite verification* on 67 residual graphs
+of orders 14, 16 and 18.
+[Proof and checks](Applications/QuantumChannels/algorithms/cycle-five.md)

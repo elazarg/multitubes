@@ -31,6 +31,10 @@ For any fixed cycle rank $r\ge2$ the universal squarefree question
 through that rank reduces to blocks on at most $5(r-1)$ vertices.
 The reduction does not need a choice of triangular basis on the paths.
 
+The [cycle rank five proof](cycle-five.md) extends this bound to five.
+A [direct reduction](independent-paths.md) shortens odd paths
+even when only independent inputs on the smaller graphs are known.
+
 ## A more general local rule
 
 Let $v$ have precisely two neighbours $a,b$. Write

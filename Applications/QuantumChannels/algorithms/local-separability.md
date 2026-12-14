@@ -34,12 +34,13 @@ Allow any combination of the following blocks joined at single vertices.
 * Blocks of order at most twelve, including bridges.
 * Blocks that [become outerplanar on deleting one vertex](outerplanar.md),
   including those with [one vertex on every cycle](hub-reduction.md).
-* Blocks of [cycle rank at most four](path-reduction.md), of arbitrary order.
+* Blocks of [cycle rank at most five](cycle-five.md), of arbitrary order.
 * [Up to three terminals](squarefree-bundles.md) with internally disjoint
   paths between pairs and any number of additional common neighbours
   of all three, including every subgraph of $K_{3,n}$.
 * [All subgraphs of $K_{4,n}$](squarefree-four.md), with arbitrary $n$.
-* [All subgraphs of $K_{5,n}$](squarefree-flow.md), with arbitrary $n$.
+* [All subgraphs of $K_{5,n}$](squarefree-flow.md), with arbitrary $n$,
+  including their [odd subdivisions and parallel odd paths](independent-paths.md).
 * [Incidence graphs with up to three extra sites](three-extra.md) of arbitrary order.
 * Complete bipartite graphs of any order.
 

@@ -6,8 +6,8 @@ We can remove the noise parameters from the certificate search altogether.
 
 **Theorem.** Prepare a controlled-Z graph state on a bipartite graph.
 At each vertex independently apply Z dephasing, retaining any fraction
-$t_i\in[0,1]$ of the coherence. If every block has [at most four independent
-cycles](path-reduction.md), has at most **twelve vertices**, is complete bipartite, has
+$t_i\in[0,1]$ of the coherence. If every block has [at most five independent
+cycles](cycle-five.md), has at most **twelve vertices**, is complete bipartite, has
 the [three-terminal construction](squarefree-bundles.md), has
 [at most four sites in one colour](squarefree-four.md), or has
 [five sites in one colour with every opposite site of degree two](squarefree-pairs.md)
@@ -39,6 +39,8 @@ for the simplex with one extra site and independent noise with three.
 For independent noise the [31-site certificate](squarefree-flow.md)
 and [successive splitting](squarefree-split.md) extend the theorem,
 sampling and local geometry to **every subgraph of $K_{5,n}$**.
+The [independent path rule](independent-paths.md) allows arbitrary
+odd subdivisions and parallel odd paths on these graphs.
 A [separate preparation](rank-one.md) proves the independent-noise
 result and local geometry at rank-width one. The [substitution
 theorem](substitution.md) permits inserting marked graphs of this
