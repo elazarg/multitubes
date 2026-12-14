@@ -22,6 +22,9 @@ For example, this covers the three-by-three square lattice with open
 boundary, the cube, every subgraph of $K_{4,n}$ or
 [$K_{5,9}$](squarefree-layers.md) and any number of
 these joined at single vertices.
+Another [path reduction](hub-reduction.md) covers every block with
+one vertex on all its cycles, including a tree with a new vertex
+joined to all leaves of one colour.
 For independent noise the [31-site certificate](squarefree-flow.md)
 and [successive splitting](squarefree-split.md) extend the theorem,
 sampling and local geometry to **every subgraph of $K_{5,n}$**.

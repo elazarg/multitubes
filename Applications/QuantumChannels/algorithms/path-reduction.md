@@ -53,6 +53,9 @@ vertices of $B$. If one of $a,v,b$ is absent use $H$ or
 the block rule at a leaf or isolate. We prove the full operator
 statement with all three present.
 
+A [shared contact](hub-reduction.md) also permits two contacts
+at one end. This settles every graph with a vertex on all cycles.
+
 ## The scalar comparison
 
 Work modulo $z_i^2$ for every vertex. Use $\ge_P$ for

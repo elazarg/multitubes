@@ -883,3 +883,16 @@ when every block has at most four independent cycles.
 *Proof + check* with 32,768 stabilizer coefficients and direct
 integer certificates on the eight remaining blocks.
 [Proof and checks](Applications/QuantumChannels/algorithms/path-reduction.md)
+
+### <a id="result-73"></a>73. One vertex meeting every cycle
+
+The colour partial transpose decides full separability under independent
+phase flips if each bipartite block has a vertex meeting every cycle.
+After removing that vertex one may even leave a cactus, provided each
+surviving cycle has at most one site of the removed vertex's colour
+with degree above two in the original block. The whole squarefree
+simplex is certified.
+
+*Proof + check* with 1,929,216 exact scalar comparisons and reductions
+on 26,778 labelled graphs.
+[Proof and checks](Applications/QuantumChannels/algorithms/hub-reduction.md)

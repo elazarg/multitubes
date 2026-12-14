@@ -64,6 +64,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can missing pairs share endpoints? | Yes when their graph is triangle-free and its components have induced certificates. Can a whole triangle be omitted? | [Result 70](RESULTS.md#result-70) |
 | Can all three pairs on a triple be missing? | Yes, by reserving one extra terminal along a clique. What can replace the clique in a graph with few pair sites? | [Result 71](RESULTS.md#result-71) |
 | Can a long path always be shortened? | Yes. Test deletion and a shortcut modulo two. This settles four independent cycles. Can every degree-two site be removed? | [Result 72](RESULTS.md#result-72) |
+| What if a single vertex meets all cycles? | The colour test is exact, even with some cycles left after deleting that vertex. What if deleting it leaves an arbitrary cactus? | [Result 73](RESULTS.md#result-73) |
 
 ## Manuscripts
 
@@ -78,7 +79,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | Exact least solutions of max-networks with fractional linear edges | `mobius.tex` | [Companion](Paper/Mobius.lean). The comparison-program theorem counts queries and the numeric theorem bounds intermediate heights. Formalize the compilation of the concrete relaxation into that program and the weighted schedule. |
 | Counting equilibria under feedback | `counting-equilibria.tex` | [Companion](Paper/Counting.lean). The connection matrix rank, network realization, completion theorem and limits of polynomial tests use written proofs. |
 | When does one partial transpose decide full separability? | `thermal-brief.tex` | Short research note on [integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52). Written proofs and integer verification. |
-| [Full separability of thermal graph states beyond trees](#full-separability-of-thermal-graph-states-beyond-trees) | `thermal-separability.tex` | [Integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51), [phase response](RESULTS.md#result-52) and [path reduction](RESULTS.md#result-72) |
+| [Full separability of thermal graph states beyond trees](#full-separability-of-thermal-graph-states-beyond-trees) | `thermal-separability.tex` | [Integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51), [phase response](RESULTS.md#result-52), [path reduction](RESULTS.md#result-72) and [a vertex on all cycles](RESULTS.md#result-73) |
 | [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thermal-complexity.tex` | [Hardness](RESULTS.md#result-53), [fixed accuracy](RESULTS.md#result-54) and [tree bounds](RESULTS.md#result-55) |
 | How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56), [one free site](RESULTS.md#result-57) and [exactness from many shared neighbours](RESULTS.md#result-58) |
 | Separability on finite covers of a graph | `thermal-covers.tex` | [Directed inequalities, strict gaps and cycle corrections](RESULTS.md#result-59) |
@@ -94,14 +95,15 @@ phase flips on bipartite graph states, the colour test suffices when
 each block has cycle rank at most four, has at most twelve vertices,
 is complete bipartite or is built from internally disjoint paths
 between up to three terminals and additional sites adjacent to all
-three. We also cover [every subgraph of $K_{5,n}$](Applications/QuantumChannels/algorithms/squarefree-flow.md) for arbitrary $n$.
+three. [A separate proof](RESULTS.md#result-73) allows a block
+with one vertex on all cycles. We also cover [every subgraph of $K_{5,n}$](Applications/QuantumChannels/algorithms/squarefree-flow.md) for arbitrary $n$.
 The separate [fixed-cut theorem](RESULTS.md#result-60) applies without
 a block hypothesis. The [one-qubit reduction](Applications/QuantumChannels/algorithms/cut-ppt.md)
 preserves cut separability but can entangle qubits inside each side.
 Two eleven-site graphs separate the cone of locally commuting Pauli
 certificates from the subcone requiring a positive coefficient on the
-union of each column’s supports. With the cycle rank bound lowered
-to three, a linear arithmetic algorithm tests the state and
+union of each column’s supports. For the earlier families with cycle rank bound
+three, a linear arithmetic algorithm tests the state and
 samples a Pauli product preparation on acceptance.
 Duplicating vertices also shows that both separability conjectures
 over all graphs are equivalent to their independent-noise versions.

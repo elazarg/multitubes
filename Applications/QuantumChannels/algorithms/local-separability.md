@@ -23,6 +23,8 @@ $A=\rho_0^\Gamma$ is positive semidefinite and singular.
 Allow any combination of the following blocks joined at single vertices.
 
 * Blocks of order at most twelve, including bridges.
+* Blocks with [one vertex on every cycle](hub-reduction.md), or with
+  the more general cactus condition there.
 * Blocks of [cycle rank at most four](path-reduction.md), of arbitrary order.
 * [Up to three terminals](squarefree-bundles.md) with internally disjoint
   paths between pairs and any number of additional common neighbours
