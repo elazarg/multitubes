@@ -4,77 +4,52 @@ The [eight-qubit obstruction](shared-branches.md) uses 36 vanishing
 expectations from different partial transposes. Can an induction
 avoid this phenomenon by choosing where to start?
 
-**Reduction.** For the unrestricted bipartite conjecture it suffices
-to prove full separability of the [marked coefficient](odd-parity.md)
-$C$ on two-connected bipartite graphs with a mark $v$ satisfying
-either condition below.
+**Reduction.** For the unrestricted bipartite conjecture consider
+two-connected bipartite graphs without
+adjacent vertices of degree two. In each, it suffices to prepare
+the [marked coefficient](odd-parity.md) $C$ at **one** vertex $v$
+whose deletion leaves a two-connected graph. Such vertices exist
+even outside any prescribed nonspanning two-connected subgraph.
+At every such vertex just two cuts up to complementation give
+singular transposes, each with a simple kernel. They differ by
+moving $v$ alone. The two transposes are related by conjugation
+by $X_v$, since $C$ has no $Z$ letter there.
 
-1. Deleting $v$ leaves a two-connected graph.
-2. The mark has degree two, with neighbours $i,i'$, and deleting
-   $v,j$ leaves a connected graph for every other common neighbour
-   $j$ of $i,i'$.
-
-**Spectrum.** At any such mark exactly two cuts, up to complementation,
-give singular partial transposes of $C$. Each has a simple kernel.
-They are the colour cut and the cut obtained by moving $v$ alone.
-The latter follows from the former by conjugation by $X_v$, since
-$C$ has no $Z$ letter there.
-
-Thus the zero constraints used to disprove the arbitrary-mark
-test can be excluded from the remaining problem. This is a
-sufficient reduction. Full separability at the specified marks
-remains open.
+This excludes the extra zeros used in the obstruction. The
+separability assertion at these marks remains open.
 
 ## Finding a mark
 
-Every two-connected bipartite graph has such a mark or has two
-adjacent vertices of degree two. Suppose neither conclusion holds.
+A two-connected graph other than a cycle contains a cycle missing
+at least one vertex. Indeed a chord of a spanning cycle gives a
+shorter cycle. Start with such a cycle, or the prescribed nonspanning
+two-connected subgraph. Enlarge it to a maximal proper induced
+two-connected subgraph $L$.
 
-Call a component left by deleting a separating pair a fragment.
-If some separating pair is adjacent, choose a smallest fragment
-$U$ among such pairs. Otherwise take $U=V$. For any $z\in U$,
-deleting $z$ and one other vertex leaves the surviving exterior
-of $U$ connected within the exterior, when nonempty. Indeed the
-two boundary vertices are joined by an edge and every surviving
-exterior vertex reaches a surviving boundary vertex before entering
-$U$, by two-connectivity.
-
-Every vertex lies in a separating pair by failure of the first
-condition. Thus some fragment lies inside $U$, counting equality.
-Choose a smallest such fragment $S$ over all separating pairs,
-and denote its boundary by $p,q$. We claim $S$ is a singleton.
-Otherwise take $z\in S$ and a partner $w$ separating the graph
-with $z$. If $w\in S$ then the exterior of $S$ stays connected
-through another component of the deletion of $p,q$. This gives
-a smaller fragment inside $S$. If $w$ is exterior, every
-component of $S-z$ touches at least one of $p,q$ by connectivity
-after deleting $z$. If one touches just one, deleting that boundary
-vertex and $z$ exhibits a smaller fragment. If all touch both,
-then the survivors of $p,q$ and all of $S-z$ are connected.
-All other surviving vertices reach a surviving boundary vertex
-by connectivity after deleting $w$. This contradicts separation.
-
-The singleton is a degree-two vertex $z\in U$. Failure of the
-second condition gives a common neighbour $j$ of its two neighbours
-such that deleting $z,j$ disconnects the graph. Each component
-contains a neighbour of $z$, so there are exactly two. One lies
-inside $U$ by exterior connectivity. Its neighbour $i$ of $z$
-has degree at least three by assumption. Besides $z,j$ it has a
-neighbour in that component. Deleting $i,j$ separates that neighbour
-from $z$ and gives a strictly smaller fragment inside $U$ for an
-adjacent pair. This contradiction proves the claim.
+If just one vertex remains, we have the mark. Otherwise there is
+a path with distinct ends in $L$ and nonempty interior outside it,
+since each exterior component has at least two attachments.
+Choose a shortest such path. Adding it preserves two-connectivity,
+so its interior exhausts the exterior. No chord between internal
+vertices is possible. Nor can an internal vertex have any further
+neighbour in $L$, since going from that neighbour to a suitable
+end would shorten the path. Thus there are adjacent vertices of
+degree two. This is the removable ear argument of
+[Borse and Waphare, Theorem 1.4](https://doi.org/10.1080/09728600.2010.12088913).
+A cycle itself already has the degree-two pair.
 
 ## Induction with arbitrary axes
 
 Take a smallest bipartite graph whose full squarefree coefficient
 is not fully separable. Joining at a vertex preserves full product
-preparations, so it must be two-connected. At a mark satisfying
-either condition, use the hypothesis on $C$ and the identity
+preparations, so it must be two-connected. In the absence of adjacent
+degree-two vertices use the hypothesized preparation and
 $$
  [z_v]F_G=\mathcal C+R(F-F_0).
 $$
 All coefficients needed in the remainder have product preparations
-by minimality and the scalar coefficients of $R$ are nonnegative.
+by minimality, since they use only $F$ on subsets of $G-v$,
+and the scalar coefficients of $R$ are nonnegative.
 
 In the other case use the [path reduction](path-reduction.md).
 Its argument works with arbitrary product axes in the two smaller
@@ -87,7 +62,69 @@ matrix on both parity sectors. Hence arbitrary projectors lift
 to separable operators too. A square on its own already has a
 certificate. This completes the reduction by the simplex expansion.
 
-## Excluding additional singular cuts
+## Exactly which transposes are singular?
+
+Take **any** mark $v$ in a two-connected bipartite graph $G$.
+Write $H=G-v$, $N=N_G(v)$ and $B=H-N$. Represent each cut by
+keeping $v$ untransposed and switching a set $W$ of vertices of
+$H$ from their sides in the colour cut. Call an edge of $H$ lost
+if just one endpoint switches.
+
+For each cut vertex $j$ of $H$ outside $N$, count the components
+$U$ of $H-j$ satisfying
+$$
+                  U\cap N=U\cap N_H(j).
+$$
+Write $m_j$ for this count, taking it to be zero at all other
+vertices. Each side of the equality is nonempty
+since $G-j$ is connected. Call these the matching components at $j$.
+
+**Spectrum.** The partial transpose of $C$ is singular exactly when
+both rules hold.
+
+1. Only edges $ij$ with $i\in N$ and $m_j>0$ may be lost.
+2. At each $j$ with $m_j>0$ at least one matching component keeps
+   all its edges to $j$.
+
+Every singular transpose has a one-dimensional kernel. Its graph
+label is minus everywhere except on $W\cap N$. Delete all edges
+allowed to be lost by rule 1, and let $r$ count the components
+apart from the matching components. The exact number of singular
+cuts up to complementation is
+$$
+                   2^r\prod_{j:m_j>0}(2^{m_j}-1).
+$$
+Thus the count takes polynomial time even if exponentially many
+cuts are singular.
+
+For two-connected $H$ the count is two. It is also two when
+$N=\{i,i'\}$ and $H-j$ is connected for every common neighbour
+$j$ in $H$ of $i,i'$. Indeed at a cut vertex with a matching
+component the two contacts must lie in different components and
+only one can be adjacent to $j$ under this hypothesis. Losing
+that edge violates rule 2. In the eight-qubit example each of
+two cut vertices has two matching singletons and $r=3$, giving
+72 singular cuts. The entanglement proof uses 36 of them.
+
+### Counting the cuts
+
+Every component of $H-x$ meets $N$ for every $x$, by connectivity
+of $G-x$. No matching component $U$ at $j$ contains a cut vertex
+$x$ of $H$. Indeed all surviving contacts inside $U$ reach $j$
+directly and those outside still reach it through the other
+components of $H-j$. Hence $H-x$ is connected. In particular the
+matching components are pairwise disjoint. An intersection for
+different cut vertices would put each connected set inside the
+other, which is impossible since their unique exterior neighbours
+differ.
+
+After the deletions of rule 1 each matching component is therefore
+a whole connected component. Switching is constant on each
+surviving component. Choose the $r$ other switches freely. At
+each $j$ exactly one assignment to its $m_j$ components switches
+them all oppositely to $j$. Excluding it proves the count.
+
+### Comparing the eigenvalues
 
 Use the [signed comparison](odd-parity.md#a-comparison-with-an-independent-set)
 with $H=G-v$, $N=N_G(v)$, $B=H-N$, $D$ the crossing graph on $H$
@@ -121,7 +158,7 @@ $B$ this follows by expanding in the $N$ variables. The coefficient
 at $T\subseteq N$ in $Z_D(-_N z)/Z_{D_B}$ is the sign ratio on
 $D_B$ at the odd neighbourhood of $T$ in $D$. For edges from $N$
 to $B$ use the single-edge difference in the comparison. Thus
-for strictness we can restore all but one missing edge.
+to prove strictness we can first restore any subset of the lost edges.
 
 ### A missing edge inside B
 
@@ -151,64 +188,84 @@ its positive full coefficient. Assign the others and $N-i$ to
 $b$. This gives a strictly positive difference, since all log
 terms are nondecreasing.
 
-### A missing edge from N
+### Edges from N
 
-Let the only missing edge be $ij$, $i\in N$. After removing the
-factor $q_0$, the increase in the intermediate bound is
+We may now assume $D_B=B$. Suppose $j$ has lost some edges to $N$.
+Restore all losses except those at $j$, then restore one missing
+edge $ij$ there. With $q_0$ factored out, the increase is
 $$
- 2z_i z_j R_M^{H-\{i,j\}},\quad
- M=\big((N-i)\triangle N_H(i)\triangle N_H(j)\big)-\{i,j\}.
+ 2z_i z_j R_M^{H-\{i,j\}},\qquad
+ M=\big(N\triangle N_H(i)\triangle N_D(j)\big)-\{i,j\},
 $$
-This follows by retaining selections containing both endpoints.
-Every component touching $i$ has a vertex in $M$, since its
-neighbours are in the opposite colour to $N$. If $H-j$ is
-connected, this suffices. Otherwise under condition 2 the other
-neighbour $i'$ of $v$ is not adjacent to $j$. Any component
-missing contacts to $i$ contains $i'$ by connectivity of $G-j$.
-Thus every component meets $M$, giving strictness again.
+where $D$ here denotes the graph just before this last restoration.
+Indeed only selections containing both endpoints change sign,
+and the factor $z_i z_j$ deletes both sites in the denominator.
+Every component touching $i$ meets $M$, since its neighbours are
+in the opposite colour to $N$. A component missing $i$ is an
+entire component $U$ of $H-j$ away from $i$. It misses $M$ exactly
+when $U\cap N=U\cap N_D(j)$.
 
-### All edges of H cross
+Equality forces every
+contact in $U$ to retain its edge to $j$. Every neighbour of $j$
+in $U$ outside $N$ also retains its edge. Thus equality says
+precisely that $U$ is a matching component with all edges to $j$
+retained. If none exists, the increase has positive full coefficient
+even using only the constant of $q_0$. This proves necessity of
+both rules.
 
-Write $S\subseteq B$ for the negative signs of $\sigma$ on $B$.
-Now $q_0=R_S^B$. In $q_0R-q$ the singleton selection $i\in N$
-in the numerator expansion contributes
+Conversely suppose the rules hold. At the signs negative exactly
+on $N$ we have $q_0=1$. Restore the missing edges in any order.
+For each $ij$ restored, the same difference formula, with $D$ the current graph, has numerator
+on $D-\{i,j\}$ with mask
+$(N\triangle N_D(i)\triangle N_D(j))-\{i,j\}$ and denominator on
+$H-\{i,j\}$. A retained matching component at $j$ is disjoint
+from $i$ and unchanged internally by rule 1, since it contains
+no cut vertex. Its mask is empty and it cancels completely from
+the quotient. The increase therefore has zero full coefficient.
+After restoration the quotient is $R$, giving equality.
+
+### The unique null label
+
+Under the two rules every component of $B$ has a surviving edge
+to $N$. Indeed it originally had one, and a loss at $j$ requires
+a retained contact there. Write $S\subseteq B$ for the negative
+signs of $\sigma$ on $B$, so $q_0=R_S^B$. In the first comparison
+the singleton selection $i\in N$ contributes to the difference
 $$
  z_i b q_0\left(R_A^B(z)+\sigma_i R_A^B(\sigma z)\right),
- \qquad A=N_H(i).
+ \qquad A=N_D(i).
 $$
 All selections have nonnegative contributions. If $\sigma_i=+1$
-use the constant two in parentheses and assign all remaining
-vertices to $b$. Every component of $H-i$ meets $N-i$ by
-connectivity of $G-i$. Thus all signs in $N$ must be negative
-at equality.
+use the constant two in parentheses and assign the remaining
+vertices to $b$. Every component of $H-i$ meets $N-i$. Thus all
+signs in $N$ must be negative at equality.
 
-If $S$ is nonempty take a shortest path from $N$ to $S$, starting
-at $i$. Its part inside $B$ meets $A$ and contains just one
-vertex of $S$. As before add the components of the remainder
-in $B$ touching neither $N$ nor $S$, without changing the odd
-intersection with $S$. Give this connected set to the parenthesis,
-where its positive coefficient is doubled. Give all remaining
-components meeting $S$ to $q_0$, those touching $i$ but missing
-$S$ to the parenthesis, and the rest with $N-i$ to $b$. The
-whole support in the parenthesis still meets $S$ oddly and each
-of its components meets $A$. Hence equality requires $S$ empty.
+If $S$ is nonempty take a shortest path in $D$ from $N$ to $S$,
+starting at $i$. Its part in $B$ meets $A$ and contains just one
+vertex of $S$. Add every component of the remainder in $B$ which
+misses $S$ and has no edge in $H$ to $N-i$. Each attaches to
+the path since every component of $H-i$ meets $N-i$. Give this
+connected set to the parenthesis, where its positive coefficient
+is doubled by odd intersection with $S$. Give the remaining
+components meeting $S$ to $q_0$ and the rest with $N-i$ to $b$.
+This proves strictness.
 
-Only $\sigma=-_N$ remains, which gives equality directly. Since
-$H$ is connected, having all its edges cross fixes the cut on
-$H$ up to complementation. There are two choices for $v$ and
-one null label for each. This proves the spectral assertion.
+Hence only signs negative precisely on $N$ and the minus choice
+in $Rq_0\pm q$ give zero. Undoing the sign flips from the edges
+crossing at $v$ gives the claimed graph label.
 
 ## Formalization
 
 Written proof without Lean formalization. With SciPy installed, run
 `python3 -B mark_choice_check.py` with assertions enabled. The
-[checker](mark_choice_check.py) tests the choice of mark on all
-1,159 two-connected bipartite graphs of orders four through ten.
-Through order eight it checks 11,533,312 cut eigenvalues at 431
-marks. For all 253 marks satisfying the hypotheses it verifies
-the two exact kernel labels and certifies a Pauli product
-preparation. A numerical linear program proposes a support.
-Rational elimination finds the weights and an independent check
-tests nonnegativity, local commutation, subgroup signs and the
-complete coefficient sum. The finite check does not settle the
-separability question at larger orders.
+[checker](mark_choice_check.py) tests the graph alternative on
+1,159 blocks through order ten, including 90,908 choices of a
+prescribed core in blocks without adjacent degree-two sites.
+Through order eight it checks 11,533,312 eigenvalues at 431 marks
+and recovers all 2,112 null labels. All 318 marks with just two
+singular cuts, including the 215 whose deletion preserves
+two-connectivity, have Pauli product preparations. A numerical
+linear program proposes a support. Rational elimination finds
+the weights and an independent check tests nonnegativity, local
+commutation, subgroup signs and the complete coefficient sum.
+The finite check does not settle separability at larger orders.

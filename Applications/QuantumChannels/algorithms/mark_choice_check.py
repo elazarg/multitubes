@@ -1,6 +1,7 @@
 """Test the choice of mark, the two simple kernels and rational product certificates."""
 
 from itertools import product
+from math import prod
 
 from scipy.optimize import linprog
 from scipy.sparse import csc_matrix
@@ -24,6 +25,58 @@ def eligible(g, i):
     full = (1 << len(g))-1
     return all(connected(g, full ^ (1 << i) ^ (1 << j)) for j in range(len(g))
                if i != j and (g[i].bit_count() != 2 or g[j] & g[i] == g[i]))
+
+
+def components(g, mask):
+    """Connected components of the induced subgraph on mask."""
+    while mask:
+        part = mask & -mask
+        todo = part
+        while todo:
+            bit = todo & -todo
+            fresh = g[bit.bit_length()-1] & mask & ~part
+            part |= fresh
+            todo = (todo ^ bit) | fresh
+        yield part
+        mask ^= part
+
+
+def singular(g, contacts):
+    """Switch masks and count from the cut vertices of the unmarked graph."""
+    full = (1 << len(g))-1
+    branches = {}
+    forced = list(g)
+    outside = full
+    for j, neighbours in enumerate(g):
+        if not neighbours & contacts:
+            continue
+        pieces = list(components(g, full ^ (1 << j)))
+        matches = [u for u in pieces if u & contacts == u & neighbours]
+        if len(pieces) < 2 or not matches:
+            continue
+        branches[j] = matches
+        for u in matches:
+            assert u & outside == u
+            outside ^= u
+        for bit in _bits(neighbours & contacts):
+            forced[bit.bit_length()-1] ^= 1 << j
+            forced[j] ^= bit
+    core = list(components(forced, outside))
+    count = (1 << len(core))*prod((1 << len(row))-1 for row in branches.values())
+    words = [0]
+    for part in components(forced, full):
+        words += [w | part for w in words]
+    switches = [w for w in words if all(
+        any(bool(u & w) == bool(w >> j & 1) for u in row) for j, row in branches.items())]
+    assert len(switches) == count
+    return switches
+
+
+def removable(g, full):
+    """Vertices whose deletion preserves two-connectivity."""
+    return sum(1 << i for i in range(len(g))
+               if all(connected(g, full ^ (1 << i) ^ (1 << j))
+                      for j in range(len(g)) if i != j))
 
 
 def columns(odd, h):
@@ -76,12 +129,18 @@ def certify(odd, h, target):
 
 
 def check(n):
-    count = marks = certificates = entries = 0
+    count = marks = certificates = entries = cores = simple = narrow = 0
     for g in blocks(n):
         count += 1
-        choices = [i for i in range(n) if eligible(g, i)]
+        full = (1 << n)-1
+        choices = removable(g, full)
         two = sum(1 << i for i, mask in enumerate(g) if mask.bit_count() == 2)
-        assert choices or any(mask & two for mask in g if mask.bit_count() == 2)
+        if not any(mask & two for mask in g if mask.bit_count() == 2):
+            assert choices
+            for u in _subsets(full):
+                if u != full and u.bit_count() >= 3 and all(connected(g, u ^ b) for b in _bits(u)):
+                    assert choices & ~u
+                    cores += 1
         if n > 8:
             continue
         for i in range(n):
@@ -104,15 +163,23 @@ def check(n):
                 assert min(row) >= 0
                 entries += len(row)
                 zeros.update((cut, m) for m, x in enumerate(row) if x == 0)
-            if i in choices:
-                assert zeros == {(colour, full), (colour ^ (v-1), full ^ contacts)}
+            switches = singular(old, contacts)
+            assert zeros == {(colour ^ w, full ^ (w & contacts)) for w in switches}
+            simple += len(zeros)
+            if choices >> i & 1:
+                assert len(zeros) == 2
+                narrow += 1
+            if eligible(g, i):
+                assert len(zeros) == 2
+            if len(zeros) == 2:
                 certify(odd, h, c)
                 certificates += 1
-    print(n, count, marks, certificates, entries, flush=True)
+    print(n, count, cores, marks, narrow, certificates, entries, simple, flush=True)
 
 
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Enable assertions.')
+    assert len(singular((96, 32, 32, 64, 64, 7, 25), 31)) == 72
     for order in range(4, 11):
         check(order)

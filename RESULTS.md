@@ -1059,12 +1059,25 @@ The original graph states still satisfy the colour criterion.
 ### <a id="result-87"></a>87. Choosing a mark with only two singular cuts
 
 For the unrestricted bipartite conjecture it suffices to prepare the
-marked operator when deletion leaves a two-connected graph or at
-degree two with a condition on common neighbours. Each such operator
+marked operator at one vertex whose deletion preserves two-connectivity
+in each block without adjacent degree-two vertices. Each such operator
 has only two singular transposes, related by moving the mark alone,
 each with a simple kernel. The extra zeros of Result 86 are excluded.
 
 *Conditional reduction + spectral proof*. The graph alternative is
-checked on 1,159 blocks and all 253 eligible marks through order
-eight have exact Pauli certificates.
+checked on 1,159 blocks, including 90,908 choices of a prescribed
+nonspanning two-connected subgraph.
 [Proof and checks](Applications/QuantumChannels/algorithms/mark-choice.md)
+
+### <a id="result-88"></a>88. Counting singular cuts without diagonalization
+
+For any mark in a two-connected bipartite graph, cut vertices
+after deletion of the mark determine exactly which partial
+transposes of the marked operator are singular. Each has a simple
+kernel with an explicit graph label. A product formula counts the
+cuts in polynomial time, even when there are exponentially many.
+
+*Proof + check* of all 2,112 null labels through eight vertices.
+All 318 marks with exactly two singular cuts have rational Pauli
+certificates in that range.
+[Proof and checks](Applications/QuantumChannels/algorithms/mark-choice.md#exactly-which-transposes-are-singular)
