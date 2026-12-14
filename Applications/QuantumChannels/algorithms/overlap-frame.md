@@ -1,31 +1,50 @@
-# Exactness from many shared neighbours
+# Exactness from shared neighbours and disjoint stars
 
-Take a bipartite graph with colours $L,R$, $m=|L|\ge1$ and independent
-phase flips. Write $t_i$ for retained coherence. Put $q_j=(1-t_j)/(1+t_j)$
-on $R$ and join vertices of $L$ in $H$ when they share a neighbour.
-
-**Theorem.** Suppose that for every edge $ik$ of $H$,
+Consider independent phase flips on a bipartite graph with colours
+$L,R$ and retained coherences $t_i$. On $R$ put $q_j=(1-t_j)/(1+t_j)$.
+Join two sites on the left in $H$ when they share a neighbour.
+Define
 $$
-           \prod_{j\sim i,k}q_j\le 2^{-20(m+1)^2}.
+ e_i=\max_{k\sim_H i}\sqrt{\prod_{j\sim i,k}q_j},\qquad
+ a(U)=\max_{I\subseteq U\text{ independent in }H}\sum_{i\in I}e_i .
 $$
-Then positivity under partial transpose on $L$ (PPT) decides full
-separability for **all** left coherences. On a connected graph with
-at least two sites and positive coherences, the equivalence extends
-to an open neighbourhood of each singular PPT input, allowing
-arbitrary perturbations of the density matrix.
+The product uses all common neighbours and an empty maximum is zero.
 
-For example, at coherence $1/3$ on the right, $20(m+1)^2$ common
-neighbours per overlapping pair suffice. These can be the same
-sites for several pairs. The bound is conservative. One can check
-the actual columns at specific coherences well outside this region.
+**Theorem.** If $a(L)\le1/10$, positivity under partial transpose on
+$L$ (PPT) decides full separability for **all** left coherences.
+On a connected graph with at least two sites and positive coherences,
+the equivalence extends to an open neighbourhood of each singular
+PPT input, allowing arbitrary perturbations of the density matrix.
 
-The [relative estimate](colour-overlap.md) allows a gap between the
-two thresholds at every finite stage of a sequence. This theorem
-closes it after finitely many repetitions at any fixed positive
-coherence. The qualification matters. The star test forces
-$t_i\le\prod_{j\sim i}q_j$ on the left. Even with exponentially small
-thresholds the result covers the whole allowed range in these units.
-It leaves open the case of arbitrary overlaps at arbitrary noise.
+If at most $\alpha$ left stars have pairwise disjoint sets of leaves,
+it suffices to have
+$$
+                \prod_{j\sim i,k}q_j\le 1/(100\alpha^2)
+                       \qquad(ik\in E(H)).
+$$
+
+* If every pair overlaps, **seven** common right neighbours per
+  pair at coherence $1/3$ suffice, since $2^{-7}<1/100$. They may
+  differ from pair to pair. A single universal right neighbour at
+  coherence $99/101$ also suffices. Further right neighbourhoods
+  and their coherences are arbitrary in both examples.
+* In general at coherence $1/3$ one needs at most
+  $\lceil\log_2(100\alpha^2)\rceil$ copies per overlapping pair
+  for this guarantee. The [relative bound](colour-overlap.md)
+  allows a gap at every finite stage. Here the gap vanishes after
+  finitely many repetitions. The allowed left coherences themselves
+  can be exponentially small by the star test.
+* On an arbitrary graph apply the theorem to the graph of crossing
+  edges of a fixed cut. Internal controlled-Z gates act within one
+  party and commute with dephasing. Undoing and restoring those gates
+  gives equivalence for separability **across that cut**.
+
+The [packing test](overlap_packing.py) takes pairs of left neighbour
+masks and rational right coherences. It uses a maximum weight
+independent set calculation with upward rounding of irrational roots.
+A returned bound above $1/10$ is inconclusive. One can also certify
+a bound by covering the vertices with cliques and summing the maximum
+weight in each clique. The unrestricted implication remains open.
 
 ## A quotient with one colour fixed
 
@@ -34,7 +53,11 @@ In particular $a_i=\prod_{j\sim i}q_j$, $t_i=a_i\lambda_i$ on $L$
 and $P$ is the rescaled signed polynomial. Work with $0<t_i<1$,
 discarding zero sites as classical controls and isolated sites as
 separate factors. A unit coherence at PPT forces its neighbours to
-zero. None of these operations increases a surviving pair product.
+zero. The hypothesis persists on every left restriction, as the products
+on surviving pairs stay unchanged and the weights cannot increase.
+A zero right coherence may instead be handled by a limit in the
+quotient certificates below, increasing it slightly before taking
+the limit to keep the overlap graph fixed.
 
 Put $K_i=X_i\prod_{j\sim i}Z_j$, $F_R=\prod_{j\in R}(I+t_jK_j)$
 and $b(S)=[z_S]1/P(z)$. As in the [quotient identity](squarefree-split.md),
@@ -49,6 +72,70 @@ bits. Connected components factor, so assume connectivity and at
 least one edge. The functional $\ell(K_S)=h_S=(-1)^{|S|+e(S)}$
 gives the all-minus transpose eigenvalue. We have $\ell(C_L)=0$
 since it maps the quotient to the constant $\prod_R(1-t_j)$.
+
+## A weighted deletion inequality
+
+Write $P(z)=\sum_F(-1)^{|F|} w(F)z_F$. For $r_i\in[0,1]$ on $S$
+let $p_i=1-r_i$ and
+$$
+  d(S,r)=[z_S]\frac{P_S(pz)}{P_S(z)},\qquad
+  d_F=d(S-F,r^F).
+$$
+Here $r^F$ sets all surviving neighbours of $F$ in $H$ to one,
+leaving other entries alone. Use $d_i$ for $d_{\{i\}}$. Expanding
+the exponential of the log ratio gives a sum over partitions,
+each block $C$ contributing $(1-p_C)[z_C](-\log P)$. The
+[logarithmic comparison](colour-overlap.md#why-the-comparison-holds)
+makes these terms nonnegative and the logarithmic coefficient
+positive for connected $C$.
+
+**Lemma.** Under the theorem's condition, for every $U\subseteq S$,
+$$
+                      \sum_{i\in U}e_i r_i d_i\le1.05\,a(U)d(S,r).
+$$
+Induct on $|S|$ from the empty set. Iterating on smaller sets,
+the sum over $k$ successive deletions of products of the current
+$e_i r_i$ times the final $d$ is at most $K^k$ times the initial
+$d$, where $K=0.105$. First use this after one vertex has been
+deleted.
+
+Group numerator selections containing $i$ by the component $F$ of
+$i$. Remaining numerator sites must avoid the closed neighbourhood
+of $F$, giving exactly the update in $d_F$. Hence
+$$
+ \partial_{r_i}d(S,r)=
+ \sum_{i\in F\subseteq S,\ H[F]\text{ connected}}
+               (-1)^{|F|-1}w(F)p_{F-\{i\}}d_F.
+$$
+The singleton term is $d_i$. For any larger connected $F$,
+$w(F)\le\prod_{j\in F} e_j$. Indeed a right site meeting $F$ in
+$k\ge2$ places contributes exponent $2\lfloor k/2\rfloor\ge k/2$.
+Give half a power to each incident vertex. Each vertex then has all
+the half powers shared with a neighbour in $F$. Order $F$ from $i$
+with every new vertex touching an earlier one, hence having updated
+$r$ equal to one. Bounding by all such deletion sequences gives
+$$
+             |\partial_{r_i}d-d_i|\le e_i\sum_{k\ge1} K^k d_i
+                                      \le(e_i/8)d_i .
+$$
+
+Order $U$ and turn its $r_j$ to zero one after another. Let $r(j)$
+be the vector just before changing $j$ and $b_j=d_j(r(j))$.
+Multiaffinity, the derivative estimate and nonnegativity give
+$\sum_j r_j(1-e_j/8)b_j\le d(S,r)$. Telescope each $d_i(r)$ down
+to $b_i$. An earlier neighbour $j$ has no effect because it is
+already set to one in $d_i$. An earlier non-neighbour costs at most
+$r_j(1+e_j/8)d_{\{i,j\}}(r(j))$. For fixed $j$ its later non-neighbours
+in $U$ have maximum independent weight at most $a(U)-e_j$ since
+$j$ can be added. Apply induction on $S-\{j\}$ to these sites,
+with the neighbours of $j$ set to one, obtaining
+$$
+ \sum_{i\in U} e_i r_i d_i
+ \le\sum_{j\in U}r_j b_j
+       \bigl(e_j+(1+e_j/8)\,1.05(a(U)-e_j)\bigr).
+$$
+The bracket is at most $1.05\,a(U)(1-e_j/8)$ since $a(U)\le1/10$.
+This proves the lemma.
 
 ## A product column for every left set and right selection
 
@@ -105,155 +192,167 @@ $$
 The first pair commutes locally because $C$ has even columns and
 zero column sum. Each product is positive in a product basis and
 annihilated by $\ell$. The absolute coefficient sum is at most
-$6^m$ across all components. For the four sites of types
+six per connected component. For the four sites of types
 $12,13,23,123$ labelled $a,b,c,d$, taking all seven sites forces
 all left bits equal in a direct split. With $C=abc$ use
 $X=\{2,3,c\}$ and $Y=\{1,c,d\}$. The site $c$ cancels.
 
-## Choosing where to correct the bits
+## Randomly allowing more positions
 
-Group sites by neighbourhood in $A$. For even groups $g$ write
-$s=\sum_{j\in g}t_j$, $n=|J\cap g|$. Choose a basis from the
-group vectors with $n>0$ or $s\ge1$, spanning their column space.
-For each basis group choose a representative independently. If
-$n\ge s$ take a uniform selected site. Otherwise $s\ge1$ and
-we choose with probabilities $t_j/s$. Average the resulting columns.
-Only selected even sites and these representatives are allowed.
+For each $J$ sample $V'\supseteq J$ by adding missing sites of
+$N(A)$ independently with probabilities $t_j$. Fix a basis of the
+even columns in $V'$ as a function of $A,V'$ alone. Allow only
+the basis positions and the selected even sites. Once the left
+split is known, at sites touching just one part give that part
+its original bit in $J$ and determine the opposite bit by $J'$.
+Odd columns already obey this rule. On even sites touching both
+parts start with zero on the first side. Solve the left equation
+by adjusting just the basis bits. In each term retaining $B$,
 
-In either split solve the left equation by adjusting the representative
-bits alone. First copy the original bit on the touching side at any
-site meeting just one side, determining the opposite bit by $J'$.
-Odd columns already obey this rule. For even sites touching both
-sides start at zero on the first side. Thus in a term with left set $B$,
+* the bits on $N(B)-N(A-B)$ match $J$ except at basis positions,
+* anywhere on the right, only a basis position can add a one.
 
-* on $N(B)-N(A-B)$ bits can change only at representatives,
-* any added one must be a representative, even in the transfer term.
-
-## Coordinates and inversion
-
-Write $E_A=R-N(A)$ and take the basis
+Take the average of these columns independently on each component.
+The point of the superset is the identity
 $$
- U(A,J)D_\sigma,\qquad
- D_\sigma=\prod_{j\in E_A}(I+\sigma_jK_j)/2
+             t_J\Pr(V'|J)=t_{V'}\prod_{j\in N(A)-V'}(1-t_j)
+                    \qquad(J\subseteq V').
 $$
-for exterior sign words $\sigma$. The factors commute locally.
-Triangularity on the left and the exterior sign transform give
-independence. Only the empty left set with all signs minus has
-nonzero $\ell$. Evaluate each stabilizer row $(A,J)$ on its
-exterior word. Scale the corresponding column up and row down by
+For fixed $V'$ every original selection now has equal weight.
+
+## Changing the rows
+
+Write $E_A=R-N(A)$ and $F_D(\sigma)=\prod_{j\in D}(1+t_j\sigma_j)$.
+For exterior sign word $\sigma$ use the scaled column
 $$
-                      a_A t_J\prod_{j\in E_A}(1+t_j\sigma_j).
+       a_A t_J F_{E_A}(\sigma) U(A,J)
+                   \prod_{j\in E_A}\frac{I+\sigma_jK_j}{2}.
 $$
-The target row is now $b(L-A)$ and the diagonal entry one.
-For a term $u K_{B\cup D}$ with $B\subsetneq A$ write
-$\Delta=N(A)-N(B)$, $k_j=|N(j)\cap(A-B)|$. Its contribution to
-$(B,D\cap N(B),\tau)$ requires $\sigma=\tau|_{E_A}$ and equals
+The factors commute locally. Triangularity on the left and the
+exterior sign transform give independence. Only the empty left set
+with all signs minus has nonzero $\ell$.
+
+At row $(B,J_0,\tau)$ extract the left coefficient $B$, fixing the
+bits $J_0$ on $N(B)$, evaluate the exterior word and divide by
+$a_B t_{J_0}F_{E_B}(\tau)$. This gives a unit triangular system
+with target $b(L-B)$. The implementation solves this system.
+For the bound use the following additional terms in the rows.
+
+Put $S=L-B$. Let $p_i=0$ on neighbours of $B$ in $H$ and
+$p_i=\prod_{j\sim i:\tau_j=+1}q_j$ elsewhere in $S$. Set
+$r_i=1-p_i$. Include every left set $B\cup C$ with $C\subseteq S$
+having no edge to $B$. For a term $K_{B\cup C\cup D}$ with $D$
+on the right require $D\cap N(B)=J_0$ and give it value
 $$
- u\,\tau_{D\cap\Delta}
- \prod_{j\in N(B)}q_j^{k_j}t_j^{[j\in J]-[j\in D]}
- \prod_{j\in\Delta}\frac{t_j^{[j\in J]}}{1+t_j}
-                     q_j^{k_j-1+[\tau_j=+1]} .
+ \frac{p_C}{a_B t_{J_0}}
+ \frac{h_{C\cup(D\cap N(C))}}{\prod_{j\in N(C)}(1-t_j)}
+ \frac{\tau_{D\cap E_{B\cup C}}}{F_{E_{B\cup C}}(\tau)} .
 $$
-This follows by cancellation. Denote this system by $T$.
+All other terms give zero. For $C$ empty this is the original row.
+For nonempty $C$ take the all-minus transpose eigenvalue on $C$
+and its right neighbours. Summing the right terms of $C_L$ gives
+$\sum_{C\subseteq S}(-1)^{|C|}w(C)p_C b(S-C)=d(S,r)$.
 
-Keep just deletions of singleton components of $H[A]$, including
-the diagonal, to obtain $T_*$. Each deletion uses the identity in
-the singleton column. The right bits on $\Delta$ are averaged with
-the displayed probabilities. The multiplier per deleted site is
-$p_i=\prod_{j\sim i:\tau_j=+1}q_j$. Thus extensions of $B$ are
-independent sets avoiding the closed neighbourhood of $B$.
-The inverse has the same terms with sign $(-1)^{\#\text{added}}$.
-Successive extensions use disjoint right sets, so their averages
-compose and inclusion-exclusion cancels every nonempty extension.
-
-For $b_0(S)=[z_S]1/I_H$ this gives
+For an upper column with $A=B\cup F$ only $\sigma=\tau|_{E_A}$
+contributes. Its own target is exactly $d_F$ since other surviving
+sites keep their $r_i$. Put $\Delta=N(A)-N(B)$ and $k_j=|N(j)\cap F|$.
+For an admitted term $uK_{B\cup C\cup D}$ of the unaveraged
+$U(A,J)$, cancelling the scales gives
 $$
- c^*_B=(T_*^{-1}b_0)_B
-    =\mathbb E [z_{L-B}]\frac{I_W}{I_{L-B}},
-$$
-where $W$ admits eligible sites independently with probabilities
-$p_i$. The logarithm counts connected sets meeting the complement
-of $W$, by the [connected count](colour-overlap.md#why-the-comparison-holds).
-For $B\ne\varnothing$ each component of $H[L-B]$ meets that
-complement by connectivity. Taking these components in the exponential
-gives at least one. For empty $B$ the same holds unless $W=L$.
-Hence the margin there is at least $1-\prod_i p_i\ge w(\tau)/2$
-where $w(\tau)=\min(1,\sum_{\tau_j=+1}t_j)$, since $q_j\le e^{-2t_j}$.
-
-## Uniform error estimate
-
-Use the maximum of absolute entries and differences from the all-minus
-word divided by $w(\tau)$ for other words in the same row.
-Then $\|T_*^{-1}\|\le L_m=3\cdot2^m$. Each extension restricts the
-input word, averages independently of the signs and changes its
-multiplier by at most $2w(\tau)$. Write
-$\eta=\max_{ik\in E(H)}\prod_{j\sim i,k}\sqrt{q_j}$, or zero if empty.
-
-For fixed $B,A$ in $T-T_*$ a deleted site shares a neighbour
-with some other site in $A$. On $\Delta$ sum the input bits with
-their displayed probabilities. Each common neighbour of this pair
-there has $k_j\ge2$. On $N(B)$ fix the output bits. When $k_j=0$
-ordinary bits agree. For $k_j>0$ ordinary input bits dominate
-output bits, costing at most $q_j^{k_j}(1+t_j)\le\sqrt{q_j}$
-after summation. For exceptions keep $q_j^{k_j}\le\sqrt{q_j}$
-when $k_j>0$. Thus the whole pair gives a factor at most $\eta$.
-
-Only one exception per basis group is possible. The value of $k_j$
-is constant within each group.
-
-* Losing a one with $k_j=0$ fixes $n$ to the output count plus one.
-  The total cost over possible positions is at most $s/n\le1$
-  if $n\ge s$, and $\sum_{j\in g}t_j^2/s\le1$ otherwise.
-* Adding a one requires $n<s$. The probability $t_j/s$ pays the
-  factor $1/t_j$ up to $1/s$. At most $s+1$ output ones can occur
-  since the output count is at most $n+1$. Allowing ordinary choices
-  elsewhere gives an extra factor at most two.
-
-Drop the condition that the groups were chosen for the basis, keeping
-their independent representative probabilities given the input.
-At most $m$ exceptional groups among $2^m$ choices cost at most
-$(1+4\cdot2^m)^m$ in total. For each input and representative choice
-the absolute column sum costs at most $6^m$.
-
-The word difference costs at most another $7w(\tau)$. Restricting
-the input costs $w(\tau)$ and the extra powers on $\Delta$ cost
-$2w(\tau)$. A sign can change only on a plus site in $D\cap\Delta$.
-Its input bit is selected with probability at most $t_j$ and an
-unselected bit can be added with probability at most $t_j$.
-Groups in $\Delta$ are separate from those on $N(B)$, so the same
-bound applies after dropping the basis selection condition above.
-A union bound times two gives the remaining $4w(\tau)$.
-Summing over $A$ proves
-$$
-        \|T-T_*\|\le D_m\eta,\qquad D_m=7\cdot12^m(1+4\cdot2^m)^m .
+ u h_{C\cup(D\cap N(C))}\tau_{D\cap(\Delta-N(C))}
+ p_C\prod_{j\in\Delta-N(C):\tau_j=+1} q_j
+ \frac{t_J}{t_{J_0}}\prod_{j\in N(B)}q_j^{k_j}
+ \prod_{j\in\Delta}\frac{q_j^{k_j-1}}{1+t_j}.
 $$
 
-Expanding the reciprocal into ordered partitions gives
-$\|b_0\|\le M_m=2^m m!$ and $\|b-b_0\|\le\eta^4 M_m$.
-Encode a partition by a permutation with separators. A changed
-term contains a pair in one block giving all their common factors
-squared. The theorem gives $\eta\le1/(16 L_m^2 D_m M_m)$.
-A geometric series gives $\|T^{-1}\|\le2L_m$ and
+## Bounding a row by its own target
+
+Sum absolute entries over $J$ for fixed $A$. Everything factors
+across components of $H[A]$, so restrict the letters to one such
+component. Unchanged components contribute one.
+
+**Component meeting $B$ and losing vertices.** For each input
+and random choice at most one proper term can retain $B$, because
+the split has disjoint left parts. The leading term is excluded by
+connectivity. Call a site in $N(B)$ crossing if $k_j>0$. Fix
+$V'\supseteq J_0$. Specify the input bits on $\Delta$ and the
+crossing bits off the basis. At the latter sites an output one
+forces an input one. Noncrossing bits off the basis are fixed by
+the output.
+
+The retained vertices have the same neighbour parity in the original
+and output strings. Both select each retained vertex. The output commutes with
+$K_{S'}$ at this vertex and the transfer has zero column sum,
+so it leaves the original axis there unchanged.
+Thus the remaining basis bits have prescribed incidence sum on $B$.
+Their columns are independent on $A$. Deleting $|F|$ rows loses
+at most $|F|$ in rank, so at most $2^{|F|}$ inputs remain.
+
+Summing the equal weights over $V'$ pays $t_{J_0}$ for requiring
+$J_0$. Each further crossing site costs at most $1+t_j$ for the
+two choices when present. On $\Delta$ the same factor cancels the
+denominator. This bounds the row sum by
 $$
-       \|T^{-1}b-c^*\|\le 2L_m M_m(\eta^4+D_m\eta L_m)<1/2.
+ 2^{|F|}\prod_{j\text{ crossing}} q_j^{k_j}(1+t_j)
+          \prod_{j\in\Delta}q_j^{k_j-1}
+              \le 2^{|F|}\prod_{i\in F} e_i .
 $$
-For empty left set both solutions vanish at all-minus by the
-functional and the inverse formula. Thus the difference bound
-beats the small margin as well. At a positive singular PPT input
-the coefficient of $C_L$ is positive. Its independent columns
-span the diagonal kernel face after transposition, with positive
-weights. The [moving hyperplane argument](local-separability.md)
-now gives the local equivalence.
+Indeed $q_j(1+t_j)\le\sqrt{q_j}$, and $k_j-1\ge k_j/2$ for
+$k_j\ge2$. Each deleted site has a neighbour in this component.
+
+**Component missing $B$.** A singleton gives $p_i-p_i=0$ after
+removing common factors. For larger components $F$ take out
+$\prod_{\Delta}q_j^{k_j-1}\le\prod_{i\in F}e_i$. The remaining
+weights of $(V',J)$ sum to one. Under this law the sites of $V'$
+are independent with probabilities $2t_j/(1+t_j)=1-q_j$.
+The terms cancel at all-minus by $\ell$. Changing the word moves
+each nonnegative multiplier from one into $[\prod_{i\in F}p_i,1]$.
+Positive and negative masses initially agree and are each at most
+three. Thus this costs at most $3\sum_{i\in F}r_i$. A sign itself
+can change only if $V'$ contains a plus site. The probability is at
+most $\sum_{i\in F}r_i$ by taking the union over vertices. Only the
+transfer term and the two proper parts can flip, so this costs at
+most $6\sum_{i\in F}r_i$ more.
+
+**Summation.** Since $9\le3^k$ for $k\ge2$, the whole row sum
+for this upper set is bounded by
+$$
+ 3^{|F|}\prod_{i\in F} e_i
+   \prod_{D\text{ component of } H[B\cup F],\, D\cap B=\varnothing}
+                                    \sum_{i\in D}r_i .
+$$
+Choose a root in each component missing $B$ by expanding this
+product. Order $F$ by growing from $B$ and the chosen roots. Fix
+one such order per choice. Each root is recoverable as first in
+its component and every nonroot has updated value one. These are
+therefore among the ordered deletions of the lemma.
+
+For the transformed matrix $T$ and vector of targets $d$ this gives
+$|T-I|d\le\sum_{k\ge1}(3K)^k d=(63/137)d$ entrywise.
+The finite triangular inverse gives $|T^{-1}d-d|\le(63/74)d$.
+All coordinates are nonnegative. On a connected graph every component
+of $H[S]$ touches a nonempty $B$. For empty $B$ any plus site
+has a neighbour with positive $r_i$. The partition formula gives
+$d>0$ except for the empty all-minus row. At a positive singular
+PPT input the coefficient of $C_L$ is positive. Its independent
+columns span the diagonal kernel face after transposition with
+positive weights. The [moving hyperplane argument](local-separability.md)
+gives the local equivalence.
 
 ## Formalization
 
 Written proof and exact Python checks, without Lean formalization.
 OpenAI Codex assisted with the proof, code and writing.
 Run `python3 -B overlap_frame_check.py` here. The [test](overlap_frame_check.py)
-checks 217,180 columns including 10,666 using transfers, compares
+checks 216,862 columns including 10,418 using transfers, compares
 4,944 limiting entries with independent-set inversion and reconstructs
 6,096 raw stabilizer coefficients. It includes a shared coherence of
-$10^{-9}$ and both branches of the representative rule.
+$10^{-9}$ and the independent random supersets.
+Run `python3 -B overlap_packing_check.py` for the [second test](overlap_packing_check.py).
+It checks 429,084 deletion bounds and 12,304 transformed rows on
+68 graphs, including every labelled overlap graph on four vertices.
+It constructs the transformed matrix directly from raw stabilizer
+coefficients, independently summing the supersets.
 
 The [implementation](overlap_frame.py) is exponential. Use
 `Frame(m, neighbourhood_masks).coefficients(right_coherences)` with

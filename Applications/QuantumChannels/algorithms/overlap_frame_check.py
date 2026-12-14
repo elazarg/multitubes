@@ -126,7 +126,7 @@ if __name__ == '__main__':
     assert c[2, 0, 0] == Q(-1090, 1331)
     reconstruct(f, t, c, averaged=False)
     assert f.coefficients(t)[2, 0, 0] == Q(-1090, 1331)
-    # Some groups have total coherence below one, some above it.
+    # Independent inclusion with different probabilities at repeated sites.
     # One plus sign on a very weak shared site tests the small margin.
     f = Frame(3, [3, 3, 3, 5, 5, 6, 7])
     t = [Q(1, 10**9), Q(3, 4), Q(2, 3), Q(1, 4), Q(1, 2), Q(3, 5), Q(4, 5)]

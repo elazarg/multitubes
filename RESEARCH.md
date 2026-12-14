@@ -49,7 +49,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can we bracket full separability too? | Tree neighbourhoods give a common interval for all three thresholds. What if short cycles occur throughout the graph? | [Result 55](RESULTS.md#result-55) |
 | How much additional dephasing suffices? | Shared neighbours give a relative bound. Can one exploit the exact parity cancellation at each overlap? | [Result 56](RESULTS.md#result-56) |
 | Does every bipartite graph have an exact part of the boundary? | Induced paths give an open piece around a threshold with one free coherence. How far does it extend? | [Result 57](RESULTS.md#result-57) |
-| Can arbitrarily weak common neighbours suffice together? | A pairwise product bound gives exactness for any left size. Can one remove the dependence on that size? | [Result 58](RESULTS.md#result-58) |
+| Can arbitrarily weak common neighbours suffice together? | Seven common neighbours at coherence one third suffice at any size when every pair overlaps. Can the dependence on disjoint stars be removed? | [Result 58](RESULTS.md#result-58) |
 
 ## Manuscripts
 

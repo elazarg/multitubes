@@ -117,33 +117,26 @@ class Frame:
         return blocks
 
     def choices(self, a, j, t):
-        """Yield (probability, pivot mask) for the averaged columns.
+        """Pivot masks from independent inclusion of unselected sites.
 
-        Group by incidence restricted to a. Each group meets just one
-        component of a. Choose a basis of the available even types first.
+        Only even sites can affect the greedy basis. After a dependent
+        column is reached, its inclusion probability can be summed out.
         """
-        groups = {}
+        states = [(Fraction(1), 0, {0})]
         for k in bits(self.N[a] ^ self.odd[a]):
             d = self.d[k] & a
-            groups[d] = groups.get(d, 0) | k
-        span = {0}
-        states = [(Fraction(1), 0)]
-        for d, g in groups.items():
-            if d in span:
-                continue
-            w = sum(t[k] for k in bits(g))
-            n = (j & g).bit_count()
-            if not n and w < 1:
-                continue
-            span |= {v ^ d for v in span}
-            # When the representative is selected it still has to be
-            # the pivot. Record the pivots separately from the allowed set.
-            if n >= w:
-                picks = [(Fraction(1, n), k) for k in bits(g & j)]
-            else:
-                picks = [(t[k]/w, k) for k in bits(g)]
-            states = [(p*v, mask | k) for p, mask in states for v, k in picks]
-        return states
+            prob = 1 if j & k else t[k]
+            update = []
+            for weight, pivots, span in states:
+                if d in span:
+                    update.append((weight, pivots, span))
+                    continue
+                if prob < 1:
+                    update.append((weight*(1-prob), pivots, span))
+                if prob:
+                    update.append((weight*prob, pivots | k, span | {v ^ d for v in span}))
+            states = update
+        return [(weight, pivots) for weight, pivots, _ in states]
 
     def mixture(self, a, j, t, averaged):
         if not averaged:

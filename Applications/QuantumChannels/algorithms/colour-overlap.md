@@ -19,7 +19,8 @@ other side can then be extremely small. The second gives an exact
 piece of the boundary even when the graph has many short cycles.
 A [third argument](overlap-frame.md) closes the relative gap
 altogether when each overlapping pair has a sufficiently small
-product of noise ratios over its common neighbours. This can happen
+product of noise ratios over its common neighbours. The bound depends
+on the number of pairwise disjoint left stars. This can happen
 even if every individual right coherence is small.
 The unrestricted implication remains open.
 

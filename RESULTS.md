@@ -657,16 +657,17 @@ preparation are indexed by induced paths.
 to extending the simple decomposition.
 [Path proof](Applications/QuantumChannels/algorithms/colour-overlap.md#a-free-site-and-the-first-paths)
 
-### <a id="result-58"></a>58. Exactness from many shared neighbours
+### <a id="result-58"></a>58. Exactness from shared neighbours and disjoint stars
 
-On a bipartite graph with $m$ left sites put $q_j=(1-t_j)/(1+t_j)$
-on the right. If every pair of left sites with a common neighbour
-has $\prod_{j\sim i,k}q_j\le2^{-20(m+1)^2}$ over its common neighbours,
-the colour test decides full separability for every left coherence
-vector. This includes sufficiently many repetitions at any fixed
-positive right coherence. At a positive singular threshold on a
+Let $\alpha$ be the maximum number of left vertices with pairwise
+disjoint right neighbourhoods. If every overlapping pair $i,k$ has
+$\prod_{j\sim i,k}(1-t_j)/(1+t_j)\le1/(100\alpha^2)$, the colour test
+decides full separability for every left coherence vector. When
+every pair overlaps, seven common neighbours of coherence $1/3$
+per pair suffice at any size. A weighted version allows different
+bounds at different sites. At a positive singular threshold on a
 connected graph the equivalence is locally stable under arbitrary
 perturbations.
 
-*Proof + check* with 217,180 product columns and 6,096 raw coefficients.
-[Construction and uniform bound](Applications/QuantumChannels/algorithms/overlap-frame.md)
+*Proof + check* with 429,084 deletion bounds and 12,304 transformed rows.
+[Construction and weighted bound](Applications/QuantumChannels/algorithms/overlap-frame.md)
