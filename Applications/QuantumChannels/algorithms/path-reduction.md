@@ -157,6 +157,10 @@ a product mixture on $B$. Condition on the computational bits
 to insert the remainder. Both values of $x$ now give product
 preparations, proving (3) and the theorem.
 
+The [choice-of-mark reduction](mark-choice.md#induction-with-arbitrary-axes)
+also uses this lift on arbitrary one-qubit projectors. Local
+diagonal filtering on the second site reduces it to the $X$ case.
+
 ## Four independent cycles
 
 Take a smallest failing full squarefree operator among graphs

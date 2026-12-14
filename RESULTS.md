@@ -1055,3 +1055,16 @@ The original graph states still satisfy the colour criterion.
 
 *Proof + check* with 2,008 zero evaluations and 1,212,416 cut eigenvalues.
 [Proof and checks](Applications/QuantumChannels/algorithms/shared-branches.md)
+
+### <a id="result-87"></a>87. Choosing a mark with only two singular cuts
+
+For the unrestricted bipartite conjecture it suffices to prepare the
+marked operator when deletion leaves a two-connected graph or at
+degree two with a condition on common neighbours. Each such operator
+has only two singular transposes, related by moving the mark alone,
+each with a simple kernel. The extra zeros of Result 86 are excluded.
+
+*Conditional reduction + spectral proof*. The graph alternative is
+checked on 1,159 blocks and all 253 eligible marks through order
+eight have exact Pauli certificates.
+[Proof and checks](Applications/QuantumChannels/algorithms/mark-choice.md)

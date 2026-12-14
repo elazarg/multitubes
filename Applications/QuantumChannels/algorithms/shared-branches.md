@@ -138,6 +138,9 @@ entanglement. The [leaf conditioning](odd-parity.md#a-sufficient-test-at-every-s
 gives the assertion for $\mathcal Y$, since conditioning a
 fully separable state on one qubit preserves full separability.
 
+The [choice of mark](mark-choice.md) avoids these extra zero
+constraints in a sufficient reduction for the unrestricted problem.
+
 ## Formalization
 
 Written proof without Lean formalization. Run
