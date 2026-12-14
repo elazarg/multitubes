@@ -49,6 +49,10 @@ meet at one vertex. Replacing just this vertex by two
 nonadjacent copies removes the articulation and prevents
 direct use of the block rule on the resulting graph.
 
+The [terminal calculation](terminal-copies.md) gives another way
+to handle a site of unbounded degree, even when all its neighbours
+remain in a single component after deletion.
+
 ## The additional terms
 
 Continue the induction in (4). Take $v$ ordinary when preparing

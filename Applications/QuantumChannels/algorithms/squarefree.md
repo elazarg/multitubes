@@ -30,6 +30,8 @@ graph after deleting one vertex, including every cactus.
 The [simultaneous split proof](incidence-split.md) covers all blocks
 where at most one site in a chosen colour has degree above two.
 A [mask comparison](three-extra.md) extends this to three such sites.
+[Copying one terminal](terminal-copies.md) works at unbounded degree,
+for the simplex with one extra site and independent noise with three.
 For independent noise the [31-site certificate](squarefree-flow.md)
 and [successive splitting](squarefree-split.md) extend the theorem,
 sampling and local geometry to **every subgraph of $K_{5,n}$**.

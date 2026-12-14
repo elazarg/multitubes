@@ -96,6 +96,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | One deletion to an outerplanar graph | [Result 76](../RESULTS.md#result-76) |
 | Thermal graph states | Deleting gates and testing parity | [Result 77](../RESULTS.md#result-77) |
 | Thermal graph states | One variable phase at arbitrary strength | [Result 78](../RESULTS.md#result-78) |
+| Thermal graph states | Copying a terminal of unbounded degree | [Result 79](../RESULTS.md#result-79) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

@@ -321,6 +321,11 @@ this expression. Exchange $u,v$ for the other sign. Taking the
 odd part and multiplying each word by its X projector finishes
 the proof.
 
+The [even-copy argument](terminal-copies.md) can dispense with the
+second representative when the computational group supplies enough
+of the deleted quotient. It applies to one terminal of an incidence
+graph with one extra site, regardless of degree.
+
 ## Limits and computation
 
 To see why (4) matters, at degree four (2) alone would charge $b_N$ for the four-site term

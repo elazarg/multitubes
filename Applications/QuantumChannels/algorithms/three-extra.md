@@ -136,6 +136,10 @@ when shortening certain paths away from the marked vertex. It
 handles arbitrary masks when deleting the mark leaves an
 outerplanar graph.
 
+For independent noise, one original terminal can have
+[arbitrary multiplicity](terminal-copies.md) without any restriction
+on its degree.
+
 ## Formalization
 
 Written proof without Lean formalization. Run
