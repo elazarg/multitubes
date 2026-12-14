@@ -38,8 +38,8 @@ that cut is equivalent to separability across that cut. Indeed, removing
 all noncrossing gates is a local unitary on each side and commutes with
 the noise. Restoring the gates can entangle qubits within a side. For this
 question we can also [merge repeated neighbourhoods](cut-ppt.md)
-within each party. Two additional certificates after merging settle
-all cuts of binary rank at most three.
+within each party. The [commuting controls theorem](cut-preparation.md)
+proves the cut equivalence without a block or rank restriction.
 
 [Kay's questions](https://www.ma.rhul.ac.uk/akay/technicalities/multipartite.php)
 concern thermal graph states, a special case with uniform coherence.

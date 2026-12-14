@@ -1,4 +1,9 @@
-# What would settle Kay's questions?
+# Kay's questions on graph states
+
+**Fixed-cut question settled here.** The [commuting controls proof](cut-preparation.md)
+works on every graph at every cut, with arbitrary independent noise.
+For two colours the remaining question is whether the different cut
+preparations can always be replaced by one mixture over individual qubits.
 
 **Literature check, 13 December 2026.** I found a tree theorem and several
 nearby results, but no general proof or counterexample for either
@@ -94,18 +99,11 @@ The [ring proof](ring-dephasing.md) handles arbitrary even lengths.
 [arbitrary pairs on five terminals](squarefree-pairs.md),
 [all subgraphs of $K_{5,n}$](squarefree-flow.md)
 and [all bipartite blocks through twelve vertices](squarefree.md) give
-further cases, including nonuniform noise. For question 2 these size
-and structure tests apply **after** the deletion. In particular, PPT
-decides separability across any cut with at most five qubits on one side,
-even in a nonbipartite graph. It also decides every cut on at most
-twelve qubits. The [parity reduction](cut-ppt.md) settles question 2
-at binary cut rank at most three, with both sides unbounded. At any
-rank a smallest counterexample has distinct nonempty crossing
-neighbourhoods within each side. Gates restored within a side can entangle
-qubits on that side. The
-[local theorem](local-separability.md) extends the equivalence near
-certain boundary states to perturbations outside the thermal family.
-It gives no global test for an arbitrary bipartite graph.
+further cases, including nonuniform noise. For question 2 the [unrestricted theorem](cut-preparation.md)
+also gives local stability under arbitrary perturbations when the
+crossing graph is connected on all sites and the threshold has positive
+levels. For full separability the [local result](local-separability.md)
+still needs additional hypotheses.
 
 The [complexity arguments](threshold-hardness.md) use high precision.
 One works at diameter three, the other at maximum degree three.

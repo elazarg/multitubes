@@ -49,7 +49,11 @@ $$
 $$
 The distance is to normalized states.
 
-**A cut in an arbitrary graph.** Suppose the graph of crossing edges
+**A cut in an arbitrary graph.** The
+[fixed-cut proof](cut-preparation.md#arbitrary-perturbations-of-a-singular-threshold)
+removes the block hypothesis for cut separability. The following
+argument also yields a fully separable nearest state after removing internal
+gates under the block hypothesis. Suppose the graph of crossing edges
 is connected on all sites and satisfies the block hypothesis above.
 This includes any such cut with at most five sites on one side.
 At a positive-coherence singular PPT threshold for that cut, the same

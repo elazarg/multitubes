@@ -39,7 +39,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can a dense entanglement pattern have a short classical preparation? | Complete bipartite graphs admit linear product-state sampling up to the exact threshold. Arbitrary missing edges are now covered for five sites on one side by [Result 49](RESULTS.md#result-49). What happens at six? | [Result 45](RESULTS.md#result-45) |
 | Which patterns of dephasing pass a cut test? | A zero-free criterion makes the allowed exposures convex. Optimize the cost of reaching that boundary | [Result 46](RESULTS.md#result-46) |
 | Can a boundary be learned locally? | Positive parity factors admit small exact experiments | [Result 47](RESULTS.md#result-47) |
-| How does graph structure affect testing? | Binary rank three suffices for a fixed cut. What happens at rank four? | [Result 48](RESULTS.md#result-48) |
+| How does graph structure affect testing? | A Walsh transform gives a single-exponential algorithm in binary cut rank. | [Result 48](RESULTS.md#result-48) |
 | Can the noise parameters be eliminated? | One integer operator per induced graph suffices. Does every bipartite squarefree operator admit a decomposition in local Pauli bases? | [Result 49](RESULTS.md#result-49) |
 | How much threshold precision is needed? | Bounded rational height gives exact recovery. Determine the cost when the settings themselves are uncertain | [Result 50](RESULTS.md#result-50) |
 | Does the test survive arbitrary errors in the state? | A product parametrization gives an explicit radius. Can one avoid the worst-case root multiplicity? | [Result 51](RESULTS.md#result-51) |
@@ -51,11 +51,12 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does every bipartite graph have an exact part of the boundary? | Induced paths give an open piece around a threshold with one free coherence. How far does it extend? | [Result 57](RESULTS.md#result-57) |
 | Can arbitrarily weak common neighbours suffice together? | Seven common neighbours at coherence one third suffice at any size when every pair overlaps. Can the dependence on disjoint stars be removed? | [Result 58](RESULTS.md#result-58) |
 | What persists on all finite covers? | The two physical infima agree. Can cycle corrections reach the colour threshold on the base? | [Result 59](RESULTS.md#result-59) |
+| Does PPT decide separability across one cut? | Yes for independent phase flips at arbitrary rates. Can the separate preparations over the two choices of controls be combined? | [Result 60](RESULTS.md#result-60) |
 
 ## Manuscripts
 
 Open `00-index.tex` in the separate Overleaf checkout for the manuscript index.
-All nine documents compile from the project root. Only `closed-walks.tex` uses
+All ten documents compile from the project root. Only `closed-walks.tex` uses
 support files, in `closed-walks/`. Keep local build output outside the checkout.
 
 | Manuscript | Source | Verification and next question |
@@ -69,6 +70,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thermal-complexity.tex` | [Hardness](RESULTS.md#result-53), [fixed accuracy](RESULTS.md#result-54) and [tree bounds](RESULTS.md#result-55) |
 | How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56), [one free site](RESULTS.md#result-57) and [exactness from many shared neighbours](RESULTS.md#result-58) |
 | Separability on finite covers of a graph | `thermal-covers.tex` | [Directed inequalities, strict gaps and cycle corrections](RESULTS.md#result-59) |
+| One partial transpose decides separability across any cut of a thermal graph state | `thermal-cut.tex` | [Kay’s fixed-cut conjecture, arbitrary controls and the fast rank test](RESULTS.md#result-60) |
 
 ### Full separability of thermal graph states beyond trees
 
@@ -80,11 +82,9 @@ each block has cycle rank at most three, has at most twelve vertices,
 is complete bipartite or is built from internally disjoint paths
 between up to three terminals and additional sites adjacent to all
 three. We also cover [every subgraph of $K_{5,n}$](Applications/QuantumChannels/algorithms/squarefree-flow.md) for arbitrary $n$.
-Consequently, even on a nonbipartite graph, PPT decides separability
-across any cut with at most five qubits on one side and every cut
-on up to twelve qubits. At binary cut rank at most three this also
-holds for unbounded sizes on both sides, by an exact
-[reduction to one qubit per neighbourhood](Applications/QuantumChannels/algorithms/cut-ppt.md).
+The separate [fixed-cut theorem](RESULTS.md#result-60) applies without
+a block hypothesis. The [one-qubit reduction](Applications/QuantumChannels/algorithms/cut-ppt.md)
+preserves cut separability but can entangle qubits inside each side.
 Two eleven-site graphs separate the cone of locally commuting Pauli
 certificates from the subcone requiring a positive coefficient on the
 union of each column’s supports. A linear

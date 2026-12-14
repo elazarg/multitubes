@@ -1,17 +1,17 @@
-# A single cut of binary rank at most three
+# Binary rank and a single cut
 
 Take any graph state under independent phase flips and split its
 qubits into two parties. Let $r$ be the binary rank of the matrix
 of crossing edges. This is the rank of **one cut**, distinct from
 the width of a [rank decomposition](rank-ppt.md).
 
-**Theorem.** For $r\le3$, positivity under partial transpose (PPT)
+**[Theorem at every rank](cut-preparation.md).** Positivity under partial transpose (PPT)
 on the given cut is equivalent to separability across that cut.
 There is no restriction on the size of either party.
 
 At arbitrary rank, both questions reduce exactly to the same two
 questions on at most $2^r-1$ sites per party. An [exact algorithm](cut_ppt.py)
-decides PPT in $O(n+4^r)$ rational operations with $O(2^r)$ working
+decides PPT in $O(n+r2^r)$ rational operations with $O(2^r)$ working
 rational entries after grouping, in addition to graph processing
 and binary elimination. No decomposition tree is needed.
 
@@ -91,10 +91,6 @@ induced graph is covered by the [exhaustive step](squarefree.md).
 Consequently a PPT quotient is fully separable. The reduction above
 proves the cut theorem.
 
-In particular a smallest independent-noise counterexample to the
-fixed-cut assertion would have distinct nonzero neighbourhoods on each side, binary rank
-at least four and at least thirteen sites. With five on one side,
-[26 opposite sites suffice](#fixing-the-size-of-one-party-instead).
 For **full** separability the basis change above does not suffice.
 For neighbourhoods of size at most three, or arbitrary right
 neighbourhoods on at most five left sites, a
@@ -137,14 +133,6 @@ crossing matrix repeats rows and columns, preserving rank. Statement
 gives separability at $u$. The separable set is closed in the fixed
 dimension of the quotient, proving the claim at $t$.
 
-Thus if the fixed-cut conjecture fails, thermal counterexamples exist
-at **every sufficiently high temperature**, with the graph allowed
-to grow. In fact a nontrivial connected PPT counterexample has
-$t_i<1$ at all active sites by the edge test. Then fewer than
-$\sum_i\operatorname{arctanh}(t_i)/s+1$ copies suffice. This says
-nothing about bounded degree. It also does not preserve a bound on
-the number of qubits in a party.
-
 ## The colouring question also transfers
 
 Fix the number of colours. Consider the following implication on
@@ -180,52 +168,18 @@ on the rank survives duplication. A bound on a colour size need not.
 
 ## Fixing the size of one party instead
 
-With independent noise and at most five left sites, the fixed-cut question is
-equivalent to checking a single 31-qubit graph. Take the five sites
-and one right site for each of the 26 neighbourhoods of size at
-least two. To see sufficiency, merge repeated right sites and take
-a smallest counterexample. It has no articulation vertex. Indeed
-at a join the maximum passing coherence at the shared site is the
-product of the two maxima by the [block calculation](squarefree.md).
-Allocate that coherence between the two smaller passing pieces.
-The joining map acts within one party and preserves separability
-across the cut. Hence a smallest counterexample is two-connected,
-and all its right sites have degree at least two. Embed it in the
-stated graph by setting unused coherences to zero. This reduction
-still leaves a continuum of inputs on that one graph.
-
-The [grouped certificate](squarefree-flow.md) settles this graph
-for every input. Thus a smallest counterexample has at least six
-sites per party and at least thirteen overall. In fact, after merging
-and removing bridges, five remaining sites on one side of each
-block suffice. On the crossing graph itself, [successive splitting](squarefree-split.md)
-gives full separability when one side has at most five sites, even
-before merging.
+The [grouped certificate](squarefree-flow.md) and
+[successive splitting](squarefree-split.md) prove full separability
+when one side has at most five sites, even before merging. A smallest
+counterexample to full separability requires at least six sites on
+each side and thirteen overall.
 
 ## Testing at any rank
 
-Work on one connected quotient component with positive coherences.
-The [prefix test](rank-ppt.md#why-prefixes-suffice) requires strictly
-positive signed sums on proper prefixes and a nonnegative final sum.
-Put the left vertices first. Their prefixes are products of $1-t_i$.
-Start a table $A$ on the binary $r$-space at the unit mass at zero.
-For each left vertex $i$ with row label $x_i$ update simultaneously
-
-$$
- A(k)\gets A(k)-t_i A(k\oplus x_i).
-$$
-
-This groups selected subsets by the sum of their labels, with
-weight $\prod_{i\text{ selected}}(-t_i)$. For each successive right
-vertex $j$ multiply entry $k$ by $1-(-1)^{k\cdot y_j}t_j$. Its two
-choices differ by precisely the edge sign from the selected left
-vertices. The sum of the table now gives that prefix's signed sum.
-
-Each vertex costs $O(2^r)$ rational operations. Grouping costs
-$O(n)$ such operations, and the entire quotient has at most
-$2(2^r-1)$ vertices. This proves the claimed bound, excluding
-bit costs. The procedure needs no assertion about separability
-at rank above three.
+The [one-sided sign test](cut-preparation.md#a-faster-test-at-one-cut)
+uses two multiplicative transforms and two ordinary Walsh transforms
+on the labels above. It replaces testing all prefixes in sequence.
+The decision is exact for both PPT and separability across the cut.
 
 ## Formalization
 

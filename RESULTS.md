@@ -504,9 +504,9 @@ The second pass tests every prefix of a vertex order.
 
 For a single crossing matrix of binary rank $k$, merging equal
 neighbourhoods reduces both PPT and cut separability to at most
-$2^k-1$ qubits per party. PPT costs $O(n+4^k)$ rational operations
-after graph processing and binary elimination. At $k\le3$ it decides
-separability across the cut even when both parties are arbitrarily large.
+$2^k-1$ qubits per party. PPT costs $O(n+k2^k)$ rational operations
+after graph processing and binary elimination. It decides cut separability
+at every rank by [Result 60](#result-60).
 At each rank bound the thermal cut conjecture reduces to one explicit
 graph with independent noise. For both of Kay’s separability questions
 over all graphs, common temperature and independent noise give
@@ -686,3 +686,19 @@ when the graph has at most one independent cycle.
 
 *Proof + check* with 512 labelled graphs, six preparations and four intervals.
 [Cover theorem and cycle correction](Applications/QuantumChannels/algorithms/thermal-covers.md)
+
+### <a id="result-60"></a>60. Kay's fixed-cut conjecture
+
+For any graph state with independent Z dephasing, PPT across a
+specified cut is equivalent to separability across that cut.
+The proof works for independent qubits controlling commuting
+involutions on an arbitrary quantum system. It keeps the controls
+individually separate. On a connected crossing graph at a positive
+singular threshold, the cut equivalence persists under arbitrary
+small perturbations. A binary rank $r$ cut takes $O(n+r2^r)$
+rational operations after graph processing and binary elimination.
+Full separability over all individual qubits remains open in general.
+
+*Proof + check* with 25,200 matrix entries, 36 compressions, 35 rank
+comparisons and 1,131 full spectra.
+[Proof, algorithm and local geometry](Applications/QuantumChannels/algorithms/cut-preparation.md)
