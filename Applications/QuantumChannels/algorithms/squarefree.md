@@ -190,6 +190,10 @@ An entangled $Q_G$ would itself give an operator positive under all
 partial transposes. Such a finding alone would leave open whether an
 actual dephased graph state in (2) is entangled.
 
+The [edge-deletion comparison](odd-parity.md) proves the PPT
+assertion even for nonbipartite graphs. Undoing any subset of the
+controlled-Z gates maps the simplex into the new graph's simplex.
+
 **Blocks suffice even for the squarefree operators.** For disjoint
 components (1) factors. Suppose $G$ joins $G_1,G_2$ at a single vertex
 $v$. Then

@@ -115,6 +115,11 @@ vanishes and each other summand is at most the contribution to
 $p$. A record of size three reduces each summand to at most a
 third of that contribution. This proves the bound and the lemma.
 
+The [edge-deletion comparison](odd-parity.md) proves that (1)
+passes every partial transpose. The analogous operator at degree
+four can fail to have a Pauli preparation, even on a seven-site
+graph with certified simplex vertices.
+
 ## Formalization
 
 Written conditional argument without Lean formalization. With SciPy

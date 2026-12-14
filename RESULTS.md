@@ -931,3 +931,14 @@ preparation at the deleted vertex works for every split of its contacts.
 
 *Proof + check* with 64 parity cases and exact coefficient tests.
 [Proof and checks](Applications/QuantumChannels/algorithms/outerplanar.md)
+
+### <a id="result-77"></a>77. Deleting gates and testing parity
+
+Undoing any subset of the controlled-Z gates maps the squarefree
+simplex into that of the new graph. A connected positive singular
+colour pass becomes strict on every proper subgraph. A sharper bound
+proves that the odd part proposed for a one-site induction is PPT on
+all cuts, although at degree four it can lack a Pauli product preparation.
+
+*Proof + check* with 258,436 coefficient comparisons and a seven-site witness.
+[Proof and checks](Applications/QuantumChannels/algorithms/odd-parity.md)

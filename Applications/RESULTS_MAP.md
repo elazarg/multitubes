@@ -94,6 +94,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Full separability for arbitrary incidence graphs and one extra site | [Result 74](../RESULTS.md#result-74) |
 | Thermal graph states | Three sites of arbitrary degree on one side | [Result 75](../RESULTS.md#result-75) |
 | Thermal graph states | One deletion to an outerplanar graph | [Result 76](../RESULTS.md#result-76) |
+| Thermal graph states | Deleting gates and testing parity | [Result 77](../RESULTS.md#result-77) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

@@ -16,7 +16,12 @@ $$
 The coefficient on the previously missing edge is larger than any
 single existing-edge coefficient. In particular, at $s=1$ the state
 becomes interior to full separability under a small nonzero closing
-phase. This concerns the mixed state near its noise threshold.
+phase. At the full closing angle $\pi$, however, the all-minus signed sum
+is $-2t_1t_4(1+t_2+t_3-t_2t_3)=-11/36$ at $s=1$.
+Thus the threshold must turn back. The [edge-deletion comparison](odd-parity.md)
+gives this strict drop at a full closing gate on any connected
+bipartite graph with a missing opposite-colour edge and positive
+coherences at the colour threshold.
 
 ## General response
 
