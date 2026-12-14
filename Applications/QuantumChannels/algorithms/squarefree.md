@@ -52,8 +52,11 @@ proves the cut equivalence without a block or rank restriction.
 concern thermal graph states, a special case with uniform coherence.
 The [tree proof and Appendix C](https://arxiv.org/pdf/1008.2316#page=12)
 use compatible stabilizers. Our reduction leads to one fixed operator
-per graph, with no temperature or dephasing parameters. Its separability
-for unrestricted bipartite graphs remains open.
+per graph, with no temperature or dephasing parameters.
+The [pair construction](pair-cover.md) certifies this operator
+for arbitrarily many terminals when each pair has a dedicated
+neighbour. Its separability for unrestricted bipartite graphs
+remains open.
 
 At a connected positive-coherence threshold the simplex also gives a
 [neighborhood theorem](local-separability.md) for arbitrary perturbations

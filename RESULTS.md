@@ -742,7 +742,8 @@ particular, arbitrary multiplicities are allowed for any six distinct
 right neighbourhoods of size at least two, with leaves and isolates
 unrestricted. To cover every subgraph of $K_{6,n}$ it suffices to
 certify the graph on 63 sites with one representative of each of
-the 57 types and its induced subgraphs. That certificate remains open.
+the 57 types and its induced subgraphs. [Result 66](#result-66)
+certifies the full graph. The full set of induced certificates remains open.
 
 *Proof + check* for the reduction, including three partition identities,
 6,715 contact cases, 20,474 assignments and a counterexample at seven
@@ -783,3 +784,19 @@ induced certificates. The general core problem remains open.
 *Proof + check* with 131 rational terms in ten identities, a branch
 lower bound and 2,329 tensor checks for the degree-seven construction.
 [Proof and checks](Applications/QuantumChannels/algorithms/joint-substitution.md)
+
+### <a id="result-66"></a>66. A dedicated neighbour for every pair
+
+In a bipartite graph let every pair in one colour have a site in the
+other colour adjacent to exactly that pair. The squarefree operator has
+a preparation over single-qubit Pauli eigenstates. Both colours can be
+arbitrarily large and all additional sites on the second side are free
+to have any neighbourhood. For six terminals this covers the 63-site
+operator and all $2^{42}$ choices of the extra neighbourhoods.
+The unrestricted thermal conjecture still needs a way to handle
+deletions of the dedicated sites. A separate two-terminal identity
+determines the minimum singleton coefficients for a local decomposition.
+
+*Proof + check* with 376,120 stabilizer coefficients on 154 graphs and
+19,200 additional coefficients with varying powers.
+[Proof and checks](Applications/QuantumChannels/algorithms/pair-cover.md)

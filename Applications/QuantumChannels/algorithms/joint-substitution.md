@@ -33,8 +33,10 @@ on all subgraphs of $K_{m,n}$ reduces to induced squarefree
 certificates on one graph. Use $m$ terminals and one opposite
 site for each subset of size at least two, giving $2^m-1$ sites
 in total. Restore multiplicities by unions, then attach leaves
-and isolates. For $6\le m\le10$ these sufficient certificates
-are open. The reduction does not require the full graph if
+and isolates. For $6\le m\le10$ the [pair argument](pair-cover.md)
+certifies the full graph and every restriction retaining a
+dedicated site for each surviving pair. Other restrictions
+remain open. The reduction does not require the full graph if
 only certain neighbourhoods occur.
 
 Every bipartite cactus qualifies at every vertex. Its blocks

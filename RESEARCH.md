@@ -54,9 +54,10 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does PPT decide separability across one cut? | Yes for independent phase flips at arbitrary rates. Can the separate preparations over the two choices of controls be combined? | [Result 60](RESULTS.md#result-60) |
 | Can a tree of dense joins still permit full separability? | Yes at rank-width one. Can a second independent parity be carried at a separator? | [Result 61](RESULTS.md#result-61) |
 | Can adjacent sites both be replaced by dense graphs? | Yes by the first substitution argument at degree up to three in a core with induced Pauli certificates. | [Result 62](RESULTS.md#result-62) |
-| How many copies of a neighbourhood matter with six terminals? | One representative suffices given induced certificates. Can the 63-site graph be certified without listing its induced subgraphs? | [Result 63](RESULTS.md#result-63) |
+| How many copies of a neighbourhood matter with six terminals? | One representative suffices given induced certificates. Can all induced subgraphs of the 63-site graph be certified at once? | [Result 63](RESULTS.md#result-63) |
 | Is the neighbourhood inequality universal? | No. A union of four-cycles gives an entangled remainder even at positive physical rates. Can a decomposition use the other linear terms in (4)? | [Result 64](RESULTS.md#result-64) |
 | Can the other linear terms overcome this obstruction? | Yes for branches meeting at most three neighbours each, with one allowed up to seven. Can the terms with two selected neighbours be used together? | [Result 65](RESULTS.md#result-65) |
+| Can the 63-site operator itself be certified? | Yes, and so can every restriction retaining a dedicated neighbour for each pair. Can the two-terminal decomposition absorb the loss of one such neighbour? | [Result 66](RESULTS.md#result-66) |
 
 ## Manuscripts
 
@@ -76,7 +77,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56), [one free site](RESULTS.md#result-57) and [exactness from many shared neighbours](RESULTS.md#result-58) |
 | Separability on finite covers of a graph | `thermal-covers.tex` | [Directed inequalities, strict gaps and cycle corrections](RESULTS.md#result-59) |
 | One partial transpose decides separability across any cut of a thermal graph state | `thermal-cut.tex` | [Kay’s fixed-cut conjecture, arbitrary controls and the fast rank test](RESULTS.md#result-60) |
-| Full separability under nested bipartite joins | `thermal-rank-one.tex` | [Rank-width one](RESULTS.md#result-61), [simultaneous substitution](RESULTS.md#result-62), [six terminals](RESULTS.md#result-63), [limits of substitution](RESULTS.md#result-64) and [joint substitution](RESULTS.md#result-65) |
+| Full separability under nested bipartite joins | `thermal-rank-one.tex` | [Rank-width one](RESULTS.md#result-61), [simultaneous substitution](RESULTS.md#result-62), [six terminals](RESULTS.md#result-63), [limits of substitution](RESULTS.md#result-64), [joint substitution](RESULTS.md#result-65) and [dedicated pairs](RESULTS.md#result-66) |
 
 ### Full separability of thermal graph states beyond trees
 

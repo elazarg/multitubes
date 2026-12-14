@@ -83,6 +83,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Six terminals | Reduction to a graph on 63 sites and a limit of the scalar estimate at seven | [Result 63](../RESULTS.md#result-63) |
 | Limits of graph-state substitution | Separate cut decompositions and an obstruction to a common product mixture | [Result 64](../RESULTS.md#result-64) |
 | Joint graph-state substitution | Degree seven, ten terminals and unbounded junctions in certified cores | [Result 65](../RESULTS.md#result-65) |
+| Squarefree graph-state certificates | A dedicated neighbour for every pair, with unrestricted extra sites | [Result 66](../RESULTS.md#result-66) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

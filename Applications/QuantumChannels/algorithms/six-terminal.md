@@ -17,7 +17,9 @@ graph on $6+57=63$ sites has the required induced certificates, the
 independent-noise conjecture follows for every subgraph of
 $K_{6,n}$. Delete unused types, use unions to restore arbitrary
 multiplicities and attach leaves and isolates by the block rule.
-The hypothesis on this particular graph is open. Unconditionally
+The [pair argument](pair-cover.md) certifies this graph itself
+and all deletions of the 42 sites of degree above two.
+The full induced hypothesis remains open. Unconditionally
 the theorem applies to all six-terminal graphs in which the
 right sites have at most six distinct neighbourhoods of size
 at least two, since
@@ -367,7 +369,6 @@ for 6,715 incidence patterns and exponent choices with two selected
 sites in $U$ and up to four contacts. We also compare (10)
 with direct extraction in (8) on 20,474 assignments to up to
 four sites, including all contact exponents one and two.
-These checks do not certify
-the graph on 63 sites. The [joint argument](joint-substitution.md)
+These checks address the reduction alone. The [joint argument](joint-substitution.md)
 extends substitution to degree seven and to ten left terminals.
 The reference sampler now covers the six-terminal case by degree alone.

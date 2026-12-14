@@ -27,6 +27,11 @@ The whole simplex on a graph with repetitions is a stronger question.
 The [two-copy reduction](squarefree-twins.md) for it still has a
 57-site target. The independent-noise theorem does not require that step.
 
+For arbitrarily many terminals the [pair construction](pair-cover.md)
+handles every family retaining all neighbourhoods of size two,
+with any other sites present. The calculation here includes the
+deletions of those pairs too.
+
 ## A basis adapted to the terminals
 
 Write $L$ for the five terminals and $R$ for the opposite sites with
