@@ -117,6 +117,10 @@ the mark. At a degree-four mark a Pauli preparation of a single
 oriented edge then supplies [one preparation for every split](diagonal-weights.md)
 of the contacts, with factor two.
 
+The [three-row calculation](edge-copy.md) restores arbitrarily
+many copies of other sites of degree at most five, with the
+two endpoints still formal.
+
 ## Formalization
 
 Written proof without Lean formalization. With SciPy installed, run

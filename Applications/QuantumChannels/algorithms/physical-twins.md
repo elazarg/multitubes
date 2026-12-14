@@ -27,6 +27,10 @@ The [opposite orientation](opposite-twins.md) gives the same
 necessary condition when the degree-two site is on the other
 side of the six-terminal graph.
 
+The [oriented edge reduction](edge-copy.md) gives a finite
+sufficient test for the remaining private counts of two and
+two or two and three.
+
 ## A physical comparison
 
 Write $N=A\triangle D$ for masks in one colour of a bipartite

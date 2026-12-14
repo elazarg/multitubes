@@ -1365,3 +1365,17 @@ least two contacts missing from the other, on either side.
 
 *Written proof* with exact checks on 9,330 words and 14,520 scalar choices.
 [Proof and checks](Applications/QuantumChannels/algorithms/opposite-twins.md)
+
+### <a id="result-110"></a>110. Restoring repeated sites around an oriented edge
+
+Given Pauli preparations of the [oriented operator](#result-89)
+on all restrictions retaining the edge and ordinary preparations
+away from its head, any independent set of other sites of degree
+at most five can be replaced by arbitrarily many copies at fixed
+coherences. Both endpoints remain formal. This gives a sufficient
+test on five terminals and 26 distinct neighbourhoods for the
+remaining degree-two terminal cases of [Result 108](#result-108).
+The oriented preparations on that family remain open.
+
+*Written proof* with 5,518 exact coordinate checks.
+[Proof and verifier](Applications/QuantumChannels/algorithms/edge-copy.md)

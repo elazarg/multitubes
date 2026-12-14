@@ -254,6 +254,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Keeping formal copies at a fixed noise level](RESULTS.md#result-107) |
 | Thermal graph states | [A sixth terminal with no restriction on repetitions](RESULTS.md#result-108) |
 | Thermal graph states | [Adding common neighbours to two of six terminals](RESULTS.md#result-109) |
+| Thermal graph states | [Restoring repeated sites around an oriented edge](RESULTS.md#result-110) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
