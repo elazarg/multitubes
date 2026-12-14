@@ -1081,3 +1081,16 @@ cuts in polynomial time, even when there are exponentially many.
 All 318 marks with exactly two singular cuts have rational Pauli
 certificates in that range.
 [Proof and checks](Applications/QuantumChannels/algorithms/mark-choice.md#exactly-which-transposes-are-singular)
+
+### <a id="result-89"></a>89. Reducing at an oriented edge
+
+Keep the diagonal at all but one neighbour in the marked induction.
+On any prescribed edge of a two-connected bipartite graph one
+orientation leaves just the colour cut singular, with a simple
+kernel. The only exception is the direct edge between parallel
+three-edge paths, a family already solved. Product preparations
+in the single-cut case would settle the unrestricted conjecture.
+
+*Conditional reduction + spectral proof*. Checked 35,890 orientations
+through ten vertices. All 1,234 through eight have exact Pauli certificates.
+[Proof and checks](Applications/QuantumChannels/algorithms/oriented-edge.md)
