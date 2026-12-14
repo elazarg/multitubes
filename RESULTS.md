@@ -1205,10 +1205,24 @@ this range, with arbitrary coherences elsewhere, if connected exterior
 sets touching each piece at most once have interior squarefree operators
 on the colour face. This includes all attachments for which every
 exterior cycle touches some piece at two or more sites.
-If each exterior coherence stays above a fixed positive fraction
-of its individual PPT bound from the selected pieces, it suffices
-to know the independent-noise and local results on those smaller sets.
+The [nested argument](#result-98) removes the need for squarefree
+operators here.
 
 *Written proof* with integer checks of the limiting expansion. The
 distances to the thresholds can vary independently.
 [Proof and checks](Applications/QuantumChannels/algorithms/multiple-thresholds.md)
+
+### <a id="result-98"></a>98. A smallest failure stays away from zero coherence
+
+Consider the colour test for full separability together with its
+local validity at positive singular passes. If this joint assertion
+holds on every proper connected induced subgraph, it holds whenever
+any coherence is sufficiently small. Hence a smallest failure must
+occur in a compact region of the positive singular boundary.
+If the assertion holds on the graph too, one finite list of rational
+product directions suffices at all passing settings. On the support
+of the transpose the separable radius is comparable to its spectral gap.
+
+*Written proof* with exact checks of nested changes of coordinates.
+The unrestricted assertion remains open.
+[Proof and checks](Applications/QuantumChannels/algorithms/nested-thresholds.md)

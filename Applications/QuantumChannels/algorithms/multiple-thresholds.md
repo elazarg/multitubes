@@ -283,7 +283,9 @@ while retaining strictness. The separable cone is closed.
 ## A reduction using only independent noise
 
 The same limit also gives a route around the squarefree hypothesis.
-It costs a lower bound on the rescaled activities. Recall that
+First impose a lower bound on the rescaled activities. The
+[nested argument](nested-thresholds.md) removes it by repeating
+the reduction. Recall that
 $a_j$ is the largest coherence at $j$ permitted by the old sites
 alone when their colour transposes are strictly positive. Indeed
 the induced all-minus eigenvalue is proportional to $1-t_j/a_j$,
