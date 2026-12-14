@@ -248,6 +248,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Shortening paths using only independent noise](RESULTS.md#result-101) |
 | Thermal graph states | [Five independent cycles](RESULTS.md#result-102) |
 | Thermal graph states | [Removing a degree-two site between nested neighbourhoods](RESULTS.md#result-103) |
+| Thermal graph states | [Using polynomial certificates at physical noise levels](RESULTS.md#result-104) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

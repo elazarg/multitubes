@@ -243,6 +243,10 @@ Substitute $u\le y(1-x)/(1+z)$ and $v\le x(1-y)/(1+z)$
 and use $(1-x)(1-y)=(1+\kappa)xy$. In particular equal
 upper bounds strictly below $2+2\sqrt{1+\kappa}$ suffice.
 
+The [averaging lemma](physical-transfer.md#a-bound-on-any-oriented-edge)
+gives a sufficient coefficient test for an upper bound on either
+cost, with any subset of the background coherences fixed.
+
 ## Formalization
 
 Written proof without Lean verification. The functional is

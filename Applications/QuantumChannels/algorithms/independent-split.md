@@ -27,6 +27,10 @@ The global and local conclusions hold for this
 graph and all its induced subgraphs. Both colour classes can grow
 and the new degree-two sites need not be adjacent to one another.
 
+A [coefficient averaging argument](physical-transfer.md) handles
+some incomparable neighbourhoods and permits different choices
+on different components.
+
 ## Paying for a change of signs
 
 On a strictly passing background $B$ with positive coherences

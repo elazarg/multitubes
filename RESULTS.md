@@ -1291,3 +1291,16 @@ neighbours to each of several disjoint nested pairs on the $n$-site side.
 *Written proof* with exact checks of the preparation and a four-leaf
 obstruction to extending the interpolation argument.
 [Proof and checks](Applications/QuantumChannels/algorithms/independent-split.md)
+
+### <a id="result-104"></a>104. Using polynomial certificates at physical noise levels
+
+In any subgraph of $K_{5,n}$ choose two sites on the $n$-site side.
+Suppose one has at most one neighbour missing from the other, and
+their symmetric difference occurs as no other neighbourhood on
+that side. Add any number of terminals adjacent just to these two sites.
+The global and local colour tests hold on all induced subgraphs.
+The averaging argument also gives a finite sufficient test for
+a bound on the [cost of an oriented edge](#result-99) at any degree.
+
+*Written proof* with exact checks of the averaging and sign identities.
+[Proof and checks](Applications/QuantumChannels/algorithms/physical-transfer.md)
