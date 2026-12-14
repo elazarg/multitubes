@@ -1,4 +1,4 @@
-"""Replay the product decompositions for a matching of missing pairs."""
+"""Replay the product decompositions for triangle-free components of missing pairs."""
 
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -11,6 +11,24 @@ from squarefree import _bits
 def check(n, extra, powers=None, gaps=(3,)):
     pairs = [i | j for i, j in combinations(_bits((1 << n)-1), 2) if (i | j) not in gaps]
     l, r, p, x, direct, adj, values, target, result, add = instance(n, pairs, extra, powers)
+    groups = []
+    unseen = l
+    while unseen:
+        group = unseen & -unseen
+        while any(group & e and e & ~group for e in gaps):
+            for e in gaps:
+                if e & group:
+                    group |= e
+        groups.append(group)
+        unseen ^= group
+        if group.bit_count() >= 3:
+            from initial_block_check import reserve
+            for t in subsets(group):
+                if t.bit_count() >= 3:
+                    reserve(t, group, l, p, x, direct, adj, powers, values, result)
+            for t in subsets(group):
+                if t.bit_count() >= 3:
+                    assert all(values[t | u] == 0 for u in subsets(r))
     residual = Counter({m: values[m] for m in subsets(r)})
     singleton = {(i, m, o): values[i | m | o]
                  for i in _bits(l) for m in subsets(r ^ adj[i]) for o in subsets(adj[i])}
@@ -31,6 +49,8 @@ def check(n, extra, powers=None, gaps=(3,)):
                 add(amount, m, *factors)
 
     for gap, other in combinations(gaps, 2):
+        if any(gap & group and other & group for group in groups):
+            continue
         # Write a,b and c,d for the two opposite pairs.
         a, b = _bits(gap)
         c, d = _bits(other)
@@ -151,6 +171,9 @@ def check(n, extra, powers=None, gaps=(3,)):
         # pair of extras into a product with these sites that misses the terminals.
         for k in _bits(l ^ omitted):
             a = k | omitted
+            if (k | first) in gaps or (k | last) in gaps:
+                assert not any(values[a | u] for u in subsets(r))
+                continue
             d = direct[k | first]
             e = direct[k | last]
             both = adj[first] & adj[last] & adj[k]
@@ -268,13 +291,11 @@ def check(n, extra, powers=None, gaps=(3,)):
         add(amount, m, (i | o, 1))
         residual[m] -= amount
     for a in subsets(l):
-        keep = a
-        for gap in gaps:
-            if (gap & a) == gap:
-                keep ^= gap & -gap
-        if keep.bit_count() < 3:
+        first = next((t for t in combinations(_bits(a), 3)
+                      if all((i | j) in direct for i, j in combinations(t, 2))
+                      and not any(sum(t) & ~group == 0 for group in groups)), None)
+        if not first:
             continue
-        first = list(_bits(keep))[:3]
         triangle = sum(direct[i | j] for i, j in combinations(first, 2))
         pivot = triangle & -triangle
         for m in subsets(r ^ adj[a]):

@@ -14,7 +14,9 @@ has a Pauli product preparation, including $Q_G$.
 
 For example, on six terminals there are $1+15+45+15=76$ ways to
 omit a matching. Each allows any of the $2^{42}$ choices of larger
-neighbourhoods. The certificate need not apply after further deletions.
+neighbourhoods. The [component argument](initial-blocks.md) allows some gaps
+to share endpoints. Further deletions can take the graph outside
+both hypotheses.
 
 Continue the notation and equation numbers of the [one-missing-pair proof](missing-pair.md).
 A set containing no triangle meets at most two parts of the complete multipartite
@@ -138,8 +140,7 @@ A receiving triple determines the fourth vertex uniquely.
 Any given leaf occurs at most once per even representative.
 Thus each of the two triple products costs at most $8B(F)/9$
 by (9) and (15), summing over all four representatives. A receiving pair with a designated edge determines
-the
-other two vertices uniquely, as their respective mates. It
+the other two vertices uniquely, as their respective mates. It
 pays at most $8B(F)/(4\cdot 9)$ by prescribing the two new
 vertices first in an acyclic orientation, in a fixed order.
 In (10) the two possible additional terminals are also mates

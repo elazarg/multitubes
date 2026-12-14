@@ -841,3 +841,17 @@ operators. Arbitrary further deletions may destroy the matching condition.
 and 179,200 additional coefficients with varying powers. A three-gap
 test covers another 262,144 coefficients.
 [Proof and checks](Applications/QuantumChannels/algorithms/matching-pairs.md)
+
+### <a id="result-70"></a>70. Separating the components of the missing pairs
+
+Draw a graph on one colour joining pairs that have no dedicated
+neighbour on the other side. If this graph is triangle-free, induced
+squarefree certificates on its separate components suffice for the
+full squarefree operator. In particular all components of size at most
+four qualify. On six terminals this covers $976\cdot 2^{42}$ labelled
+choices. On either side of a smallest squarefree counterexample the
+missing pairs must be connected or contain a triangle.
+
+*Proof + check* with 1,615,616 stabilizer coefficients on 474 graphs
+and 65,536 additional coefficients with varying powers.
+[Proof and checks](Applications/QuantumChannels/algorithms/initial-blocks.md)
