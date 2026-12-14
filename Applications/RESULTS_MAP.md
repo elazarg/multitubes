@@ -130,6 +130,8 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Restoring repeated sites around an oriented edge | [Result 110](../RESULTS.md#result-110) |
 | Thermal graph states | Matching the flips at one end of an edge | [Result 111](../RESULTS.md#result-111) |
 | Thermal graph states | How much can one colour pay? | [Result 112](../RESULTS.md#result-112) |
+| Thermal graph states | Three sign words at one temperature | [Result 113](../RESULTS.md#result-113) |
+| Thermal graph states | Full-separability thresholds multiply at a shared qubit | [Result 114](../RESULTS.md#result-114) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

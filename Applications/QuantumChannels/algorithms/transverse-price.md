@@ -202,6 +202,10 @@ A [connection through long chains](chain-limit.md) shows that
 even a uniform bound restricted to individual two-connected
 blocks of large minimum degree would suffice.
 
+The [physical threshold rule](marked-capacity.md) gives an exact
+multiplication law for the full-separability threshold itself,
+including arbitrary product axes.
+
 ## Formalization
 
 Written proof without Lean formalization. With SciPy installed run

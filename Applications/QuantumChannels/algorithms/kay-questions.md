@@ -90,6 +90,10 @@ coherence $\tanh(ms)$ in its most coherent conditional state.
 Approximating each desired coherence from below gives
 [the equivalences and the single-graph reduction at each cut rank](cut-ppt.md#one-graph-per-rank-even-for-the-thermal-conjecture).
 The graph size and degree can grow in this argument.
+An [alternative reduction](marked-capacity.md) to one temperature
+attaches a single tree at each vertex and preserves every cycle.
+For a fixed lower bound on the input coherences the same sufficiently
+small common coherence works at every accuracy.
 
 The [ring proof](ring-dephasing.md) handles arbitrary even lengths.
 [Parallel paths](theta-dephasing.md), [complete bipartite graphs](complete-bipartite.md),

@@ -1408,3 +1408,29 @@ has competing demands with no simultaneous maximum.
 *Written proof* with exact certificates for the six-cycle tradeoff.
 The general allocation of coefficients among groups remains open.
 [Proof and checks](Applications/QuantumChannels/algorithms/colour-reserve.md)
+
+### <a id="result-113"></a>113. Three sign words can be indispensable at one temperature
+
+A failed [one-colour allocation](#result-112) can be witnessed on
+a linearly independent collection of parity vectors. At a uniform
+eight-qubit threshold, demanding the same fraction of the available
+increase at every word gives an exact optimum of about 0.89543.
+Exempting any one of three particular words raises it to 0.89719.
+The original state has a Pauli preparation.
+
+*Written proof* with exact certificates at the algebraic threshold.
+[Proof and checks](Applications/QuantumChannels/algorithms/thermal-budget.md)
+
+### <a id="result-114"></a>114. Full-separability thresholds multiply at a shared qubit
+
+Joining two operators at one qubit multiplies their exact
+full-separability thresholds for the coherence at that site.
+Consequently any failure of the unrestricted global conjecture
+would imply an exponentially large ratio between the colour-PPT
+and full-separability thresholds on two-connected graphs with
+bounded pieces after deleting two sites. An independent-noise
+instance can also be approximated at one common temperature
+by attaching trees without changing any cycle.
+
+*Written proof* with 898 rational checks. The unrestricted implication remains open.
+[Proof and algorithm](Applications/QuantumChannels/algorithms/marked-capacity.md)

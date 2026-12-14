@@ -315,6 +315,10 @@ remaining inequalities. $\square$
 This tradeoff concerns Pauli preparations of a remainder.
 It gives no entanglement witness for the original thermal state.
 
+The [thermal budget test](thermal-budget.md) bounds the number
+of words needed to exhibit a conflict. Three words can be
+indispensable even at uniform coherence.
+
 ## Formalization
 
 Written proof with exact integer certificates, without Lean verification.
