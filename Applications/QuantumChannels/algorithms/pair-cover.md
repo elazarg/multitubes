@@ -27,12 +27,12 @@ neighbourhoods. This proves all $2^{42}$ labelled choices at once.
 It also certifies the full graph used in the
 [ten-terminal reduction](joint-substitution.md).
 In fact deleting terminals is allowed if
-all pairs of surviving terminals remain represented. The theorem
-leaves open deletions that remove the last dedicated site of some
-surviving pair. The thermal implication needs all induced subgraphs
+all pairs of surviving terminals remain represented. The [orientation argument](missing-pair.md)
+allows one surviving pair to lose its last dedicated site.
+The thermal implication needs all induced subgraphs
 in that reduction. In particular a smallest counterexample to
-squarefree Pauli certification has a pair without a dedicated
-neighbour on each side, by interchanging the colours.
+squarefree Pauli certification has at least two pairs without dedicated
+neighbours on each side, by interchanging the colours.
 
 There is an immediate consequence for correlated phase noise.
 Take any mixture of the normalized simplex vertices whose supports

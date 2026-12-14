@@ -58,6 +58,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Is the neighbourhood inequality universal? | No. A union of four-cycles gives an entangled remainder even at positive physical rates. Can a decomposition use the other linear terms in (4)? | [Result 64](RESULTS.md#result-64) |
 | Can the other linear terms overcome this obstruction? | Yes for branches meeting at most three neighbours each, with one allowed up to seven. Can the terms with two selected neighbours be used together? | [Result 65](RESULTS.md#result-65) |
 | Can the 63-site operator itself be certified? | Yes, and so can every restriction retaining a dedicated neighbour for each pair. Can the two-terminal decomposition absorb the loss of one such neighbour? | [Result 66](RESULTS.md#result-66) |
+| Can one pair lose its dedicated site? | Yes. Source sets control simultaneous charges. Can the orientation formula also handle several missing pairs? | [Result 67](RESULTS.md#result-67) |
 
 ## Manuscripts
 
@@ -77,7 +78,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56), [one free site](RESULTS.md#result-57) and [exactness from many shared neighbours](RESULTS.md#result-58) |
 | Separability on finite covers of a graph | `thermal-covers.tex` | [Directed inequalities, strict gaps and cycle corrections](RESULTS.md#result-59) |
 | One partial transpose decides separability across any cut of a thermal graph state | `thermal-cut.tex` | [Kay’s fixed-cut conjecture, arbitrary controls and the fast rank test](RESULTS.md#result-60) |
-| Full separability under nested bipartite joins | `thermal-rank-one.tex` | [Rank-width one](RESULTS.md#result-61), [simultaneous substitution](RESULTS.md#result-62), [six terminals](RESULTS.md#result-63), [limits of substitution](RESULTS.md#result-64), [joint substitution](RESULTS.md#result-65) and [dedicated pairs](RESULTS.md#result-66) |
+| Full separability under nested bipartite joins | `thermal-rank-one.tex` | [Rank-width one](RESULTS.md#result-61), [simultaneous substitution](RESULTS.md#result-62), [six terminals](RESULTS.md#result-63), [limits of substitution](RESULTS.md#result-64), [joint substitution](RESULTS.md#result-65), [dedicated pairs](RESULTS.md#result-66) and [one missing pair](RESULTS.md#result-67) |
 
 ### Full separability of thermal graph states beyond trees
 

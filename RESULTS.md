@@ -800,3 +800,18 @@ determines the minimum singleton coefficients for a local decomposition.
 *Proof + check* with 376,120 stabilizer coefficients on 154 graphs and
 19,200 additional coefficients with varying powers.
 [Proof and checks](Applications/QuantumChannels/algorithms/pair-cover.md)
+
+### <a id="result-67"></a>67. One pair can lose its dedicated neighbour
+
+The [dedicated-pair certificate](#result-66) still works if one pair
+has no site adjacent to exactly its two ends. On six terminals this
+certifies $2^{46}$ labelled choices of the right neighbourhoods.
+For an arbitrary set of missing pairs the scalar coefficients count
+weighted acyclic orientations after contracting independent blocks.
+This lets us charge several terms to the same coefficient by checking
+which vertices can be sources together. Allocating the terms for
+general missing pairs remains open.
+
+*Proof + check* with 1,359,392 stabilizer coefficients on 435 graphs
+and 12,800 additional coefficients with varying powers.
+[Proof and checks](Applications/QuantumChannels/algorithms/missing-pair.md)

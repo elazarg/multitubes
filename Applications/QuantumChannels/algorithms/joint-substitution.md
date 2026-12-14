@@ -35,7 +35,8 @@ site for each subset of size at least two, giving $2^m-1$ sites
 in total. Restore multiplicities by unions, then attach leaves
 and isolates. For $6\le m\le10$ the [pair argument](pair-cover.md)
 certifies the full graph and every restriction retaining a
-dedicated site for each surviving pair. Other restrictions
+dedicated site for each surviving pair. The [orientation argument](missing-pair.md)
+allows one pair to be missing. Other restrictions
 remain open. The reduction does not require the full graph if
 only certain neighbourhoods occur.
 

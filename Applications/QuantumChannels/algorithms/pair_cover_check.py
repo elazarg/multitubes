@@ -56,9 +56,8 @@ def powers_target(l, core, extra, powers, signs, full):
     return [entry(s) for s in range(full+1)]
 
 
-def check(n, extra, powers=None):
+def instance(n, pairs, extra, powers):
     l = (1 << n)-1
-    pairs = [i | j for i, j in combinations(_bits(l), 2)]
     cols = pairs + list(extra)
     full = (1 << (n+len(cols)))-1
     r = full ^ l
@@ -96,6 +95,13 @@ def check(n, extra, powers=None):
         for u, c in terms.items():
             result[u] += c
 
+    return l, r, p, x, direct, neighbours, values, target, result, add
+
+
+def check(n, extra, powers=None):
+    pairs = [i | j for i, j in combinations(_bits((1 << n)-1), 2)]
+    l, r, p, x, direct, neighbours, values, target, result, add = instance(
+        n, pairs, extra, powers)
     # Pair payments consume only singleton entries. Work before summing over o.
     singleton = Counter()
     for i in _bits(l):

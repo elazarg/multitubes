@@ -18,7 +18,9 @@ independent-noise conjecture follows for every subgraph of
 $K_{6,n}$. Delete unused types, use unions to restore arbitrary
 multiplicities and attach leaves and isolates by the block rule.
 The [pair argument](pair-cover.md) certifies this graph itself
-and all deletions of the 42 sites of degree above two.
+and all deletions of the 42 sites of degree above two. The
+[orientation argument](missing-pair.md) also allows the deletion
+of any one pair site.
 The full induced hypothesis remains open. Unconditionally
 the theorem applies to all six-terminal graphs in which the
 right sites have at most six distinct neighbourhoods of size
