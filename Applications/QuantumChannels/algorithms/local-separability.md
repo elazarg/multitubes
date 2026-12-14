@@ -23,7 +23,7 @@ $A=\rho_0^\Gamma$ is positive semidefinite and singular.
 Allow any combination of the following blocks joined at single vertices.
 
 * Blocks of order at most twelve, including bridges.
-* Blocks of [cycle rank at most three](squarefree-rank3.md), of arbitrary order.
+* Blocks of [cycle rank at most four](path-reduction.md), of arbitrary order.
 * [Up to three terminals](squarefree-bundles.md) with internally disjoint
   paths between pairs and any number of additional common neighbours
   of all three, including every subgraph of $K_{3,n}$.

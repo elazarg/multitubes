@@ -869,3 +869,17 @@ to every other terminal.
 *Proof + check* with rational bounds, 6,692,864 stabilizer coefficients
 in 392 reconstructions and 589,824 additional coefficients with varying powers.
 [Proof and checks](Applications/QuantumChannels/algorithms/universal-terminals.md)
+
+### <a id="result-72"></a>72. Two adjacent degree-two sites and four independent cycles
+
+Remove two consecutive degree-two sites from a bipartite graph.
+Squarefree Pauli certificates on the remaining graph and on the
+graph with the edge between the ends toggled suffice, provided
+both include induced subgraphs. A smallest squarefree counterexample
+of cycle rank $r$ has at most $5(r-1)$ sites. The colour partial
+transpose decides full separability under independent phase flips
+when every block has at most four independent cycles.
+
+*Proof + check* with 32,768 stabilizer coefficients and direct
+integer certificates on the eight remaining blocks.
+[Proof and checks](Applications/QuantumChannels/algorithms/path-reduction.md)

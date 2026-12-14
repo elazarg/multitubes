@@ -6,8 +6,8 @@ We can remove the noise parameters from the certificate search altogether.
 
 **Theorem.** Prepare a controlled-Z graph state on a bipartite graph.
 At each vertex independently apply Z dephasing, retaining any fraction
-$t_i\in[0,1]$ of the coherence. If every block has at most **three independent
-cycles**, has at most **twelve vertices**, is complete bipartite, has
+$t_i\in[0,1]$ of the coherence. If every block has [at most four independent
+cycles](path-reduction.md), has at most **twelve vertices**, is complete bipartite, has
 the [three-terminal construction](squarefree-bundles.md), has
 [at most four sites in one colour](squarefree-four.md), or has
 [five sites in one colour with every opposite site of degree two](squarefree-pairs.md)
@@ -483,7 +483,9 @@ The unbounded conclusions use the proofs above.
 
 ## Sampling on a tree of blocks
 
-**Algorithm.** Throughout the four block classes the test and, on
+**Algorithm.** Here the cycle-rank case stops at three.
+The path reduction at rank four proves existence separately.
+Throughout these block classes the test and, on
 acceptance, an exact draw of a product of Pauli eigenstates with
 mean projector $\rho(t)$ take linear arithmetic time and space in
 the number of vertices and edges. We count comparisons and exact

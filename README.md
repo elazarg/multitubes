@@ -216,6 +216,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Squarefree graph-state certificates | [A matching of missing pairs](RESULTS.md#result-69) |
 | Squarefree graph-state certificates | [Separating the components of the missing pairs](RESULTS.md#result-70) |
 | Squarefree graph-state certificates | [A triangle of missing pairs and a clique reduction](RESULTS.md#result-71) |
+| Thermal graph states | [Shortening paths and four independent cycles](RESULTS.md#result-72) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
