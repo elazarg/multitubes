@@ -280,6 +280,9 @@ distinguish $i$. Split the other representatives as before.
 Apply (3) and (4) to finish. This proof needs only the global
 hypotheses if only the global conclusion is desired.
 
+The [copy calculation after merging](opposite-twins.md) removes
+the uniqueness condition on $i$ at every degree.
+
 ## A bound on any oriented edge
 
 The same averaging map applies on graphs with no low degrees.

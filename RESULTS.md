@@ -1352,3 +1352,16 @@ multiplicity and arbitrary noise levels.
 
 *Written proof* with exact checks of the product weights and 16,416 scalar examples.
 [Proof and checks](Applications/QuantumChannels/algorithms/physical-twins.md)
+
+### <a id="result-109"></a>109. Adding common neighbours to two of six terminals
+
+On at most six terminals, suppose the global and local results hold
+on all induced subgraphs. If one terminal has at most one neighbour
+missing from another, attaching any number of sites adjacent just
+to the pair preserves both conclusions. Together with
+[Result 108](#result-108), this forces each neighbour of any
+degree-two site in a smallest six-terminal failure to have at
+least two contacts missing from the other, on either side.
+
+*Written proof* with exact checks on 9,330 words and 14,520 scalar choices.
+[Proof and checks](Applications/QuantumChannels/algorithms/opposite-twins.md)

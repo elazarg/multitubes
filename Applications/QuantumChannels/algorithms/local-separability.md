@@ -45,6 +45,8 @@ Allow any combination of the following blocks joined at single vertices.
   added to disjoint pairs with nested neighbourhoods on the $n$-site side.
 * [A sixth terminal or a marked expression](physical-twins.md)
   joining two sites when one has at most one private contact.
+* [Adding common neighbours to two of six terminals](opposite-twins.md)
+  under the same contact condition, assuming the result before attachment.
 * [Incidence graphs with up to three extra sites](three-extra.md) of arbitrary order.
 * Complete bipartite graphs of any order.
 

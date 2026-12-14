@@ -23,6 +23,10 @@ actual threshold. The key is to count just the part of the
 preparation carrying a flip of the logical bit. We will bound it
 by a multiple of the corresponding part before restoring the copies.
 
+The [opposite orientation](opposite-twins.md) gives the same
+necessary condition when the degree-two site is on the other
+side of the six-terminal graph.
+
 ## A physical comparison
 
 Write $N=A\triangle D$ for masks in one colour of a bipartite
