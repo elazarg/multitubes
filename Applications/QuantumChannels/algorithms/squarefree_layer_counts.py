@@ -52,3 +52,4 @@ if __name__ == "__main__":
         for s in range(6, k+1):
             print(k, s, values[k, s])
     print("All capped families with terminal degree >= 2:", sum(values.values()))
+    print("Distinct types above ten:", sum(values[k, k] for k in range(11, 27)))

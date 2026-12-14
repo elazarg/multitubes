@@ -92,7 +92,7 @@ The [ring proof](ring-dephasing.md) handles arbitrary even lengths.
 [three terminals including all subgraphs of $K_{3,n}$](squarefree-bundles.md),
 [all subgraphs of $K_{4,n}$](squarefree-four.md),
 [arbitrary pairs on five terminals](squarefree-pairs.md),
-[any five neighbourhoods on five terminals](squarefree-twins.md),
+[any ten neighbourhoods on five terminals](squarefree-split.md),
 [all subgraphs of $K_{5,10}$](squarefree-layers.md)
 and [all bipartite blocks through twelve vertices](squarefree.md) give
 further cases, including nonuniform noise. For question 2 these size

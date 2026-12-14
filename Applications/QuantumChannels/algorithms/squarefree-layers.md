@@ -9,16 +9,19 @@ $$
 Leaves and isolates are handled by the block argument. In particular
 the right side may be much larger than $k$.
 
-**Theorem.** If $k\le10$, PPT on the five terminals is equivalent
-to full separability for arbitrary independent dephasing. In particular
-this covers every subgraph of $K_{5,10}$. For instance one can take a
-pentagon of pairs, one of its edges repeated arbitrarily often,
-and four distinct four-element sets. The capped count is ten.
+**Theorem.** For up to ten distinct types, PPT on the five terminals
+is equivalent to full separability under independent dephasing.
+Multiplicities are arbitrary. For instance, take the edges of a
+pentagon and their five complements, each repeated a thousand times.
+
+The calculation below proves squarefree certification for $k\le9$
+and for ten distinct sites. By [successive splitting](squarefree-split.md)
+the distinct-site cases alone suffice for the theorem. Certificates
+with repetitions also give the stronger simplex and local results.
 
 For $k\le7$ use the twelve-site theorem after capping. With at
 most five types use the [earlier computation](squarefree-twins.md#formalization).
-At ten take just the families with ten distinct types. The other
-cases at ten follow from the [one-site split](squarefree-split.md).
+At ten take just the families with ten distinct types.
 The remaining representatives for the certificate test are counted below. Every one has
 a verified integer decomposition of its squarefree operator into
 locally commuting Pauli columns.
@@ -29,20 +32,11 @@ locally commuting Pauli columns.
 | 9 | 39,579 | 119,521 | 110,714 | 28,963 | | 298,777 |
 | 10 | | | | | 48,469 | 48,469 |
 
-Deleting a right site cannot increase $k$. Deleting a terminal
-leaves at most four. Thus we have all induced certificates and
-can restore repetitions up to capped count nine. Use the
-[simplex](squarefree.md) to pass to all noise levels. When $k=10$
-and some type repeats, reduce that one type to one representative.
-Now $k=9$, so this graph is certified. Split the chosen representative
-last, which proves the independent-noise assertion. This covers
-854,939 orbits with six to nine types at $k=10$ in a single step,
-using the same degree filter as the table. This last step
-also covers $k=11$ with ten types, by splitting from ten distinct
-types. A failure must have capped count at least eleven.
-A failure of the [fixed-cut implication](cut-ppt.md) with five
-sites on one side needs **eleven distinct** nontrivial neighbourhoods,
-since for that question we can keep one representative per type.
+Deleting a right site preserves the conditions, and deleting a
+terminal leaves at most four. Thus all induced graphs are covered.
+Restoring arbitrary multiplicities now proves the theorem. A
+counterexample needs at least eleven distinct nontrivial types,
+both here and for the [fixed-cut implication](cut-ppt.md).
 
 ## The search space
 
@@ -53,6 +47,11 @@ graph, and we can restore its possible bridge. There are **21,284,415,873**
 remaining capped families up to terminal permutations. This counts
 families before other reductions such as splitting at articulation
 sites. It includes all sizes, even those already settled.
+
+For independent dephasing we only need the diagonal $s=k$,
+one site per type. Taking $11\le s=k\le26$ leaves **508,924**
+representatives up to terminal permutations. This count again
+precedes further block reductions.
 
 Here are two independent ways to count a layer of fixed $k$ and
 number $s$ of distinct types.

@@ -22,8 +22,9 @@ For example, this covers the three-by-three square lattice with open
 boundary, the cube, every subgraph of $K_{4,n}$ or
 [$K_{5,9}$](squarefree-layers.md) and any number of
 these joined at single vertices.
-For independent noise [splitting one site last](squarefree-split.md)
-extends the global conclusion to every subgraph of $K_{5,10}$.
+For independent noise [successive splitting](squarefree-split.md)
+extends the global conclusion to any ten neighbourhoods on five
+terminals with arbitrary multiplicities, including every subgraph of $K_{5,10}$.
 This extra step gives no conclusion about the whole simplex.
 The proof uses an exhaustive integer check on 73,723 two-connected graphs
 of orders four through twelve. A [separate finite calculation](squarefree-rank3.md)

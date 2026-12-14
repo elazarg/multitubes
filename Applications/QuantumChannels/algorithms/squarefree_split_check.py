@@ -1,8 +1,10 @@
-"""Exact checks of the ordinary power series and the last-type splitting argument."""
+"""Exact checks of the ordinary power series and successive splitting."""
 
 from fractions import Fraction
 from itertools import combinations_with_replacement, product
 from math import prod
+
+from squarefree_twins_check import multiply
 
 from squarefree import _subsets, _tables
 
@@ -84,6 +86,65 @@ def words(rates):
     return mask+1
 
 
+def inverse(a):
+    """Reciprocal in a squarefree algebra with rational coefficients."""
+    out = [1/a[0]]
+    for s in range(1, len(a)):
+        out.append(-sum(a[u]*out[s ^ u] for u in _subsets(s))/a[0])
+    return out
+
+
+def signed(free, fixed):
+    """Five formal terminals, formal right sites and previously evaluated right sites."""
+    result = []
+    for mask in range(32 << len(free)):
+        left, right = mask & 31, mask >> 5
+        parity = mask.bit_count() + sum((left & m).bit_count()
+                                        for i, m in enumerate(free) if right >> i & 1)
+        val = Fraction((-1)**parity)
+        for m, t in fixed:
+            val *= 1-(-1)**(m & left).bit_count()*t
+        result.append(val)
+    return result
+
+
+def successive(types, rates):
+    """Verify the mixed quotient after each split by direct division on the new graph."""
+    fixed = []
+    checked = 0
+    for i, neighbors in enumerate(types):
+        free = types[i+1:]
+        den = signed(free, fixed)
+        old = inverse(signed(free + (neighbors,), fixed))
+        n = len(den)
+        flipped = [a*(-1)**(s & neighbors).bit_count() for s, a in enumerate(den)]
+        ratio = multiply(old[:n], flipped)
+        assert ratio[0] == 1 and min(ratio) >= 0
+        assert multiply(old[:n], ratio) == old[n:]
+        weights = [prod(t for j, t in enumerate(rates[i]) if s >> j & 1)
+                   for s in range(1 << len(rates[i]))]
+        even, odd = (sum(a for s, a in enumerate(weights) if s.bit_count() % 2 == p)
+                     for p in range(2))
+        tau = odd/even
+        g = inverse([int(s == 0)-tau*a for s, a in enumerate(ratio)])
+        assert min(g) >= 0
+        # These are the multipliers of F_0 in the diagonal identity.
+        assert [a-int(s == 0) for s, a in enumerate(g)] == [
+            tau*a for a in multiply(g, ratio)]
+        fixed.extend((neighbors, t) for t in rates[i])
+        new = inverse(signed(free, fixed))
+        assert [a*even for a in new] == multiply(g, old[:n])
+        # Check every new copy mask, distinguishing even and odd selections.
+        # The unselected factor of the old numerator uses the two old coefficients.
+        z = [a+tau*b for a, b in zip(old[:n], multiply(g, old[n:]))]
+        y = [tau*b for b in multiply(g, old[:n])]
+        for s, weight in enumerate(weights):
+            base, scale = (y, odd) if s.bit_count() % 2 else (z, even)
+            assert [a*weight for a in new] == [a*weight/scale for a in base]
+            checked += n
+    return checked
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled.")
@@ -93,3 +154,9 @@ if __name__ == "__main__":
     print(sum(words(rates) for n in range(2, 7)
               for rates in combinations_with_replacement(grid, n) if any(rates)),
           "diagonal words checked")
+
+    rates = ((grid[1], grid[3]), (grid[0], grid[4], grid[2]), (grid[1], grid[2]))
+    print(sum(successive((pair, triple, end), rates)
+              for pair in range(32) if pair.bit_count() == 2
+              for triple in (7, 25)
+              for end in (15, 31)), "successive split coefficients checked")

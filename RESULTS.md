@@ -524,14 +524,14 @@ three independent cycles, has at most twelve vertices, is complete
 bipartite or is built on up to three terminals. The last construction
 allows internally disjoint paths between pairs of terminals and any
 number of additional sites joined to all three. Also allow any block with
-at most four vertices in one colour, or five with every opposite site
-of degree two. On five terminals one can also use any neighbourhoods
-with total count at most ten after capping each multiplicity at two.
+at most four vertices in one colour, or five with up to ten distinct
+opposite neighbourhoods and arbitrary multiplicities.
 Two representatives per neighbourhood suffice for Pauli product certificates on all
 induced subgraphs when one colour has at most five sites, or for
 any repeated neighbourhood of size at most three. Thus the full
 five-terminal certificate problem reduces to one 57-site graph.
-For independent noise a final split makes a 56-site test sufficient.
+For independent noise one representative per neighbourhood suffices,
+reducing the target to 31 sites.
 Independent site-dependent Z dephasing leaves a fully separable state exactly
 when the partial transpose on one color is positive. This includes the cube, the
 open three-by-three lattice and every subgraph of $K_{4,n}$ or $K_{5,10}$.
@@ -542,7 +542,7 @@ On any bipartite graph every passing input lies in a simplex of states
 positive under every partial transpose. For the blocks with squarefree
 certificates every point of this simplex is fully separable and testing
 and sampling take linear arithmetic time with exact biased coins.
-At capped count ten with repetitions the final split gives only the
+Restoring repeated neighbourhoods by successive splitting gives only the
 independent-noise equivalence unless another certificate applies.
 
 *Proof + check* with integer proofs for 73,723 graphs, arbitrary subdivisions
@@ -556,8 +556,8 @@ leading sign. The sampler has a written proof.
 [Four terminals](Applications/QuantumChannels/algorithms/squarefree-four.md) ·
 [Five terminals with arbitrary pairs](Applications/QuantumChannels/algorithms/squarefree-pairs.md) ·
 [Repeated neighbourhoods and triples](Applications/QuantumChannels/algorithms/squarefree-twins.md) ·
-[All types through ten capped sites](Applications/QuantumChannels/algorithms/squarefree-layers.md) ·
-[Splitting one site last](Applications/QuantumChannels/algorithms/squarefree-split.md)
+[Ten distinct types](Applications/QuantumChannels/algorithms/squarefree-layers.md) ·
+[Successive splitting](Applications/QuantumChannels/algorithms/squarefree-split.md)
 
 ### <a id="result-50"></a>50. The precision cost of learning a boundary
 
