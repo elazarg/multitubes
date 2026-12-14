@@ -13,6 +13,9 @@ a bound on degree, size, number of cycles or binary rank.
   strict product bound and a connected graph on at least two sites,
   the test stays exact even for arbitrary small perturbations.
 
+The [two-endpoint theorem](free-edge.md) now allows both ends
+of any one edge to be free in the second estimate.
+
 The first estimate concerns **relative** error as a whole colour
 approaches perfect coherence. The admissible coherences on the
 other side can then be extremely small. The second gives an exact

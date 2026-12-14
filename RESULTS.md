@@ -1463,3 +1463,17 @@ of these tables is entangled at every sufficiently large scale.
 *Written proof* with a rational seven-table example. General
 separability of the surrounding tables remains open.
 [Proof and check](Applications/QuantumChannels/algorithms/threshold-window.md)
+
+### <a id="result-117"></a>117. Two free endpoints and descent on an oriented edge
+
+Leave both endpoints of any edge free. If the product of $1+t_j$
+on the remaining sites is at most $\sqrt2$, the colour test decides
+full separability under independent dephasing. A strict bound gives
+the local conclusion at positive connected thresholds. On every
+graph a positive entry in the [component test](#result-111) can
+reach a smaller negative entry. For physical paired coefficients
+the product bound two suffices for completion with unspecified cost.
+
+*Written proof* with 112,158 rational inequalities and 272,796
+descent cases. The unrestricted weight comparison remains open.
+[Proof and checks](Applications/QuantumChannels/algorithms/free-edge.md)

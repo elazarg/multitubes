@@ -134,6 +134,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Full-separability thresholds multiply at a shared qubit | [Result 114](../RESULTS.md#result-114) |
 | Thermal graph states | Recovering a thermal threshold from integer tables | [Result 115](../RESULTS.md#result-115) |
 | Thermal graph states | A finite simplex around each threshold | [Result 116](../RESULTS.md#result-116) |
+| Thermal graph states | Two free endpoints and descent on an oriented edge | [Result 117](../RESULTS.md#result-117) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

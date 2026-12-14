@@ -126,6 +126,11 @@ simply discard the zero entries of (6) before forming the graph.
 On a square the positive entry at the full set has a single
 neighbour, of weight zero.
 
+The [descent lemma](free-edge.md#descent-for-the-oriented-edge)
+gives every positive entry a path to a smaller negative entry
+at all orders. It also proves completion for physical paired
+coefficients under a product bound on the background.
+
 The uniform reserve theorem now gives finite prices through order
 twelve. These are prices for the squarefree coefficient with Pauli axes.
 The [stationary test](stationary-edges.md) concerns the physical
