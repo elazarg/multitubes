@@ -241,6 +241,11 @@ It excludes the sufficiency of the two singular cuts. It leaves
 open the existence of some successful mark in each block and
 the full-separability question for $Q_G$ itself.
 
+With just [two shared vertices](two-hub-rate.md) the exponential
+rate can be computed exactly from two linear programs on the
+repeated component. A single extra path suffices for the
+unrestricted test if the connectivity conditions are relaxed.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

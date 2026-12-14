@@ -238,6 +238,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [An unbounded gap in the diagonal comparison](RESULTS.md#result-91) |
 | Thermal graph states | [The exact cost of a simultaneous split](RESULTS.md#result-92) |
 | Thermal graph states | [Entanglement with only two singular cuts](RESULTS.md#result-93) |
+| Thermal graph states | [The exact growth rate with two shared vertices](RESULTS.md#result-94) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

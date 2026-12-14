@@ -70,6 +70,12 @@ def check(g, n):
             continue
         values = times(times(ratio(t), ratio(t ^ n)), inv)
         diag.append([sign(t & s)*x for s, x in enumerate(reversed(values))])
+    return certify(g, n, inv[::-1], diag)
+
+
+def certify(g, n, target, diag):
+    """Prove a specified flip and simultaneous allowances in the Pauli cone."""
+    size = len(target)
     k = len(diag)
     pairs = list(columns(g, n))
     single = [a for a, _ in columns(g, 0)]
@@ -78,7 +84,7 @@ def check(g, n):
     aa = vstack([a]*k)
     matrix = vstack([hstack([b, -b, csc_matrix((size, k*len(single)))]),
                      hstack([aa, aa, kron(eye(k), e)])], format='csc')
-    rhs = inv[::-1]+[x for row in diag for x in row]
+    rhs = list(target)+[x for row in diag for x in row]
     p = linprog(np.zeros(matrix.shape[1]), A_eq=matrix, b_eq=rhs)
     assert p.success
     active = np.flatnonzero(p.x > 1e-8).tolist()
@@ -113,7 +119,7 @@ def check(g, n):
             if x:
                 for row in rows:
                     row[s] += w*x
-    assert flip == inv[::-1] and paid == diag
+    assert flip == list(target) and paid == diag
     return k, len(active)
 
 

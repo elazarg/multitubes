@@ -1152,3 +1152,17 @@ cost even though removing three vertices leaves bounded components.
 gives an exact parameter $1-1/m$. The existence proof gives
 no numerical chain length for entanglement.
 [Proof and checks](Applications/QuantumChannels/algorithms/chain-limit.md)
+
+### <a id="result-94"></a>94. The exact growth rate with two shared vertices
+
+Repeat a connected branch between two shared vertices. Assuming
+induced Pauli preparations on the branch with the second vertex,
+two linear programs on one branch give the exact exponential rate
+of the first vertex's transverse price. The price is at most
+$267/2$ for arbitrary mixtures of branches through six vertices.
+For the unrestricted conjecture it suffices to solve the first
+program with the second vertex attached by a single even path.
+
+*Proof + exact checks* of 1,914 branch types, including 767
+opposite-colour types with both colours at the merged mark.
+[Proof and checks](Applications/QuantumChannels/algorithms/two-hub-rate.md)
