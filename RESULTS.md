@@ -1393,3 +1393,18 @@ the uniform reserve alone requires an exponentially large price.
 *Written proof* with exact checks on 3,035,928 orientations.
 The unrestricted price bound remains open.
 [Proof and checks](Applications/QuantumChannels/algorithms/flip-components.md)
+
+### <a id="result-112"></a>112. How much can one colour pay?
+
+On any bipartite graph a group of locally compatible stabilizers
+has an exact cost at every sign word on the opposite colour.
+On complete bipartite graphs this gives a closed test for Pauli
+preparations of arbitrary graph-diagonal operators. The squarefree
+operator with additional private leaves can pay four times the
+exponential charge of [Result 111](#result-111) in that example,
+and no more even with arbitrary product axes. A six-cycle already
+has competing demands with no simultaneous maximum.
+
+*Written proof* with exact certificates for the six-cycle tradeoff.
+The general allocation of coefficients among groups remains open.
+[Proof and checks](Applications/QuantumChannels/algorithms/colour-reserve.md)

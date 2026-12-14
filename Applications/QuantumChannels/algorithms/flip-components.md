@@ -362,6 +362,11 @@ the column (3) from $S$ to its unique neighbour. Thus the large
 charge is unavoidable. A sharper estimate must
 use more of the remaining operator than the uniform reserve.
 
+The [one-colour calculation](colour-reserve.md) gives the exact
+amount available from the full term for this difference alone.
+It also shows on a six-cycle why different demands need to be
+tested simultaneously.
+
 ## Formalization
 
 Written proof with an integer computation, without Lean verification.
