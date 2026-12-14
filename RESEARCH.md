@@ -52,11 +52,12 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can arbitrarily weak common neighbours suffice together? | Seven common neighbours at coherence one third suffice at any size when every pair overlaps. Can the dependence on disjoint stars be removed? | [Result 58](RESULTS.md#result-58) |
 | What persists on all finite covers? | The two physical infima agree. Can cycle corrections reach the colour threshold on the base? | [Result 59](RESULTS.md#result-59) |
 | Does PPT decide separability across one cut? | Yes for independent phase flips at arbitrary rates. Can the separate preparations over the two choices of controls be combined? | [Result 60](RESULTS.md#result-60) |
+| Can a tree of dense joins still permit full separability? | Yes at rank-width one. Can a second independent parity be carried at a separator? | [Result 61](RESULTS.md#result-61) |
 
 ## Manuscripts
 
 Open `00-index.tex` in the separate Overleaf checkout for the manuscript index.
-All ten documents compile from the project root. Only `closed-walks.tex` uses
+All eleven documents compile from the project root. Only `closed-walks.tex` uses
 support files, in `closed-walks/`. Keep local build output outside the checkout.
 
 | Manuscript | Source | Verification and next question |
@@ -71,6 +72,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56), [one free site](RESULTS.md#result-57) and [exactness from many shared neighbours](RESULTS.md#result-58) |
 | Separability on finite covers of a graph | `thermal-covers.tex` | [Directed inequalities, strict gaps and cycle corrections](RESULTS.md#result-59) |
 | One partial transpose decides separability across any cut of a thermal graph state | `thermal-cut.tex` | [Kay’s fixed-cut conjecture, arbitrary controls and the fast rank test](RESULTS.md#result-60) |
+| Full separability at rank-width one | `thermal-rank-one.tex` | [Product preparation and local stability](RESULTS.md#result-61) |
 
 ### Full separability of thermal graph states beyond trees
 

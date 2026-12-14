@@ -22,7 +22,9 @@ a full separability test and a product-state sampler.
 When the matrix of the specified crossing edges itself has small
 binary rank, the [single-cut algorithm](cut-ppt.md) can be used
 instead. It uses no decomposition tree and decides separability
-across the cut through rank three.
+across the cut at [every rank](cut-preparation.md). At decomposition
+width one the [product construction](rank-one.md) proves full
+separability of the crossing graph itself.
 
 ## Why prefixes suffice
 

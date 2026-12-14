@@ -703,3 +703,16 @@ Full separability over all individual qubits remains open in general.
 *Proof + check* with 25,200 matrix entries, 36 compressions, 35 rank
 comparisons, 1,131 full spectra and 205 singular inputs.
 [Proof, algorithm and local geometry](Applications/QuantumChannels/algorithms/cut-preparation.md)
+
+### <a id="result-61"></a>61. Full separability at rank-width one
+
+On every bipartite distance-hereditary graph, the colour partial
+transpose decides full separability under arbitrary independent
+dephasing. A rank decomposition of width one gives a linear-size
+circuit for sampling a product state. The equivalence persists under
+arbitrary small perturbations at connected positive singular thresholds.
+Both the colour cut rank and the number of independent cycles can
+be arbitrarily large.
+
+*Proof + check* with 277 exact singular preparations and 275 additional
+decisions. [Construction and local geometry](Applications/QuantumChannels/algorithms/rank-one.md)
