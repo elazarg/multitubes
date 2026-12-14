@@ -990,6 +990,8 @@ other side grouped. For a connected bipartite graph the local
 colour test and distance formula hold at the full vertex and its
 singular mixtures of positive full weight, keeping the qubits
 of either colour separate. The two preparations may differ.
+On every connected bipartite graph, even the remainder after
+the uniform subtraction of Result 80 is separable across each cut.
 
 *Proof + check* with 3,060,740 exact mixed differences and reconstructed eigenvalues.
 [Proof and checks](Applications/QuantumChannels/algorithms/mixed-cut.md)

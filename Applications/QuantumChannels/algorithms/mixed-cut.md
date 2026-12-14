@@ -13,6 +13,11 @@ separability over $A$ and the individual sites of $B$, with the
 [local distance formula](cut-preparation.md). This includes the
 full vertex itself. The roles of the colours can be exchanged.
 
+In fact, for every connected bipartite graph, the same cut
+separability conclusion holds for the remainder $D_G=Q_G-U_G$
+after removing the [uniform part](uniform-reserve.md). This
+strengthens the all-cut PPT bound on the remainder.
+
 A vertex need not have independent noise on either side. We replace
 independence by positivity of all mixed differences under deletion
 of controls. This gives one preparation using a single auxiliary
@@ -141,45 +146,86 @@ side of the cut. By [edge deletion](odd-parity.md) this puts the
 state in the simplex of the bipartite crossing graph. Restore the
 internal gates separately in $A$ and in each component of $G[B]$.
 
-## A spanning preparation at every full vertex
+## Removing the uniform part
 
-For connected $G$ we prove that $Q_G^{\Gamma_B}$ has a positive
-decomposition into separable diagonal operators spanning the
-diagonal hyperplane omitting the all-minus vector. Here the
-parties are $A$ and the individual controls. Use induction,
-starting with a singleton. Its transposed vertex is $I+X$.
+On a connected bipartite graph first take the colour cut.
+As in the [spectral argument](uniform-reserve.md), write
+$$
+ U_G=\sum_{S\ne\varnothing}(I-h_SK_S),\qquad D_G=Q_G-U_G .
+$$
+We prove by induction that $D_G$ is separable over the terminals
+as one party and the individual controls. It vanishes on a
+singleton. At a cut vertex use the joining identity for $U$.
+The joining map acts inside one party and the additional term
+in that identity is fully separable.
 
-At a cut vertex join two smaller preparations by identifying the
-bits there, using the [joining identity](squarefree.md). The real
-joining map commutes with transposing both copies when the site
-is a control. Graph projector labels combine by adding the two
-minus bits at the join modulo two. Every label except all minus
-can be obtained from two allowed labels. If a piece has no plus
-elsewhere, give it a plus at the join. If both pieces require
-this, the target also has a plus there. Otherwise one bit is free.
-This proves the spanning assertion under joining.
+Otherwise choose a control $j$ with $H=G-j$ connected. Put
+$N=N_G(j)$ and $d_H=2^{|V(H)|}$. Work after colour transpose.
+In (5) the terms with $j\notin S$ are precisely the image of
+$Q_H^{\Gamma}/d_H$ on attaching one auxiliary edge of the
+first kind. Indeed $m_S$ depends only on $G_S$ and the auxiliary
+bits may be substituted in either order. The terms with
+$j\in S$ already have a separable preparation.
 
-Otherwise choose a control $j$ with $G-j$ connected. In (5) the
-terms with $j\notin S$ are exactly the smaller transposed vertex
-divided by its dimension, with one new auxiliary edge attached
-by the map above. Indeed $m_S$ depends only on $G_S$, and
-substituting the auxiliary bits can be done in either order.
-Use the inductive preparation for this smaller vertex. The three
-transposed Pauli columns of the edge span its three allowed graph
-projectors. The terms containing $j$ in $S$ already have a
-separable preparation.
+On a diagonal input with eigenvalue function $g$ the attachment
+map gives $g(t)+v g(t\triangle N)$, where $t$ is the old plus
+set and $v$ the new plus bit. By induction we may attach the
+edge to $D_H^{\Gamma}/d_H$. For $U_H^{\Gamma}/d_H$ the input
+function is $\mathbf1_{t\ne0}$. After subtracting
+$U_G^{\Gamma}/(2d_H)$ the excess is
+$$
+ v(1-\mathbf1_{t=0}-\mathbf1_{t=N}).
+$$
+Here $N\ne\varnothing$. By character orthogonality this is
+the spectrum of
+$$
+ \frac{I+K_j}{d_H}
+ \sum_{S\subseteq V(H):\ |S\cap N|\ {\rm even}}
+                   (I-(-1)^{|S|}K_S).                          \tag{6}
+$$
+Indeed the even masks form a hyperplane whose annihilator is
+$\{0,N\}$. Each product in (6) uses compatible axes at every
+control, and the two factors commute on the grouped terminals
+by even parity. Hence each product is separable over these
+parties. Transposing back completes the induction.
 
-For a target label with some plus outside $j$, use $u=0$ on
-the new edge and retain the old label. If the only plus is at
-$j$, use $u=1$ and take the neighbours of $j$ as the old plus
-set. It is nonempty. Thus the span again contains every required
-projector. All operators in the preparation vanish at the missing
-label by positivity.
+## Other cuts of the remainder
 
-A simplex point with $w_V>0$ contains the full term and
-$w_\varnothing=0$ forces the same kernel. The stabilizer twirl
-and [moving hyperplane argument](cut-preparation.md#arbitrary-perturbations-of-a-singular-threshold)
-now give local equivalence and the nearest-state formula.
+Fix any cut. Start with all crossing edges and add just enough
+internal edges to connect their components in a tree. On the
+resulting graph the assertion follows from the colour case on
+the components and joining across bridges. Keep one party per
+component on the chosen side and merge parties when restoring
+internal edges.
+
+Now add a remaining internal edge $ij$ to a connected bipartite graph $H$,
+giving the bipartite graph $G$. Put $C=V-\{i,j\}$, $N=(N_H(i)\cup N_H(j))\cap C$
+and $r_S=[z_S]R_N^{H[C]}$. Undo the new gate on $D_G$. In the
+generators of $H$ the resulting operator is
+$$
+ D_H+2\sum_{S\subseteq C}r_S\widehat Q_{C-S}
+       -2\sum_{T\subseteq C}h^H_{T\cup\{i,j\}}K_{T\cup\{i,j\}}. \tag{7}
+$$
+The first change follows from $Z_H/Z_G=1+2z_i z_j R_N^{H[C]}$.
+The second follows by reversing the sign in $U$ on precisely the
+selections containing both endpoints. All $r_S$ are nonnegative.
+Since every component of $H[C]$ meets $N$, the
+[integer spectrum](uniform-reserve.md) gives $r_C\ge2^{|C|}$.
+Thus the identity term $2r_C I$ pays for the entire last sum
+using fully separable columns $I\pm K_{T\cup\{i,j\}}$. All
+remaining induced terms are separable by the simplex theorem
+above. Restoring the gate acts within a single party of the
+final partition. This proves the assertion for every cut.
+
+## Local geometry
+
+The full term of weight $w_V>0$ now supplies every column
+$I-h_SK_S$ for $S\ne\varnothing$ with positive weight.
+Their colour transposes span the diagonal hyperplane omitting
+the all-minus label. The remaining terms are separable over the
+chosen parties and $w_\varnothing=0$ forces the same kernel.
+The stabilizer twirl and [moving hyperplane argument](cut-preparation.md#arbitrary-perturbations-of-a-singular-threshold)
+give local equivalence and the nearest-state formula.
 
 ## Formalization
 
@@ -188,5 +234,7 @@ Written proof without Lean formalization. Run
 directory. The [check](mixed_cut_check.py) computes (1) by direct
 division on all restrictions, checks nonnegativity and reconstructs
 all 3,060,740 eigenvalues by (5). It covers 12,945 graphs through
-eight vertices
-with nonempty control neighbourhoods, up to permutation of the controls.
+eight vertices with nonempty control neighbourhoods, up to permutation of the controls.
+It also checks (6) at 43,180 labels for all nonempty neighbourhoods
+through seven old sites and (7) on 18,240 coefficients for all
+non-bridge edges of the connected cases through six vertices.
