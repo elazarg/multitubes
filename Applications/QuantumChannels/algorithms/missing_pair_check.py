@@ -1,4 +1,4 @@
-"""Replay the product decompositions for triangle-free components of missing pairs."""
+"""Replay the product decompositions after reserving initial sets of terminals."""
 
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -8,27 +8,48 @@ from pair_cover_check import instance, subsets, walsh
 from squarefree import _bits
 
 
-def check(n, extra, powers=None, gaps=(3,)):
+def check(n, extra, powers=None, gaps=(3,), quota=None, clique=None):
     pairs = [i | j for i, j in combinations(_bits((1 << n)-1), 2) if (i | j) not in gaps]
     l, r, p, x, direct, adj, values, target, result, add = instance(n, pairs, extra, powers)
-    groups = []
-    unseen = l
-    while unseen:
-        group = unseen & -unseen
-        while any(group & e and e & ~group for e in gaps):
-            for e in gaps:
-                if e & group:
-                    group |= e
-        groups.append(group)
-        unseen ^= group
-        if group.bit_count() >= 3:
-            from initial_block_check import reserve
-            for t in subsets(group):
-                if t.bit_count() >= 3:
-                    reserve(t, group, l, p, x, direct, adj, powers, values, result)
-            for t in subsets(group):
-                if t.bit_count() >= 3:
-                    assert all(values[t | u] == 0 for u in subsets(r))
+    if quota is not None:
+        from initial_block_check import reserve
+        universal = l
+        for gap in gaps:
+            universal &= ~gap
+        if clique is None:
+            clique = universal
+        assert all(e & ~clique for e in gaps)
+        exceptional = l ^ clique
+        if quota >= 3:
+            assert (clique & ~universal).bit_count() <= quota
+            assert clique & universal and quota < clique.bit_count()
+        else:
+            assert not (clique & ~universal)
+        for t in subsets(l):
+            if t & exceptional and t.bit_count() >= 3 and (t & clique).bit_count() <= quota:
+                reserve(t, exceptional, l, p, x, direct, adj, powers, values, result, quota)
+        for t in subsets(l):
+            if t & exceptional and t.bit_count() >= 3 and (t & clique).bit_count() <= quota:
+                assert all(values[t | u] == 0 for u in subsets(r))
+    else:
+        groups = []
+        unseen = l
+        while unseen:
+            group = unseen & -unseen
+            while any(group & e and e & ~group for e in gaps):
+                for e in gaps:
+                    if e & group:
+                        group |= e
+            groups.append(group)
+            unseen ^= group
+            if group.bit_count() >= 3:
+                from initial_block_check import reserve
+                for t in subsets(group):
+                    if t.bit_count() >= 3:
+                        reserve(t, group, l, p, x, direct, adj, powers, values, result)
+                for t in subsets(group):
+                    if t.bit_count() >= 3:
+                        assert all(values[t | u] == 0 for u in subsets(r))
     residual = Counter({m: values[m] for m in subsets(r)})
     singleton = {(i, m, o): values[i | m | o]
                  for i in _bits(l) for m in subsets(r ^ adj[i]) for o in subsets(adj[i])}
@@ -49,7 +70,7 @@ def check(n, extra, powers=None, gaps=(3,)):
                 add(amount, m, *factors)
 
     for gap, other in combinations(gaps, 2):
-        if any(gap & group and other & group for group in groups):
+        if quota is not None or any(gap & group and other & group for group in groups):
             continue
         # Write a,b and c,d for the two opposite pairs.
         a, b = _bits(gap)
@@ -165,7 +186,7 @@ def check(n, extra, powers=None, gaps=(3,)):
                         gapcost.subtract(joint)
                         emit(m, gapcost, (h, 1))
 
-    for omitted in gaps:
+    for omitted in gaps if quota is None else ():
         first, last = _bits(omitted)
         # Special triples have two internal designated sites. Fold every projected
         # pair of extras into a product with these sites that misses the terminals.
@@ -291,11 +312,21 @@ def check(n, extra, powers=None, gaps=(3,)):
         add(amount, m, (i | o, 1))
         residual[m] -= amount
     for a in subsets(l):
-        first = next((t for t in combinations(_bits(a), 3)
-                      if all((i | j) in direct for i, j in combinations(t, 2))
-                      and not any(sum(t) & ~group == 0 for group in groups)), None)
-        if not first:
-            continue
+        if quota is not None:
+            if a.bit_count() < 3 or (a & exceptional and (a & clique).bit_count() <= quota):
+                continue
+            choices = a & clique
+            if quota >= 3 and choices.bit_count() > quota:
+                last = choices & universal
+                assert last
+                choices ^= last & -last
+            first = (list(_bits(choices)) + list(_bits(a & exceptional)))[:3]
+        else:
+            first = next((t for t in combinations(_bits(a), 3)
+                          if all((i | j) in direct for i, j in combinations(t, 2))
+                          and not any(sum(t) & ~group == 0 for group in groups)), None)
+            if not first:
+                continue
         triangle = sum(direct[i | j] for i, j in combinations(first, 2))
         pivot = triangle & -triangle
         for m in subsets(r ^ adj[a]):

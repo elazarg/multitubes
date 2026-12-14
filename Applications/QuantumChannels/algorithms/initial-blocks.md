@@ -41,6 +41,8 @@ squarefree Pauli certification, the missing pairs are connected
 or contain a triangle. Take a dedicated site whenever one exists.
 If there were two or more parts, each local graph would have fewer
 vertices. This is a restriction on the stronger squarefree question.
+The [clique reduction](universal-terminals.md) also excludes
+a single triangle of missing pairs.
 The thermal implication still needs certificates after deletions.
 
 ## Local powers

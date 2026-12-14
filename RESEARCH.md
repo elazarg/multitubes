@@ -62,6 +62,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does the missing-pair argument give a thermal result? | Yes on six terminals with pairs and one larger type. Does every incidence graph admit a squarefree certificate? | [Result 68](RESULTS.md#result-68) |
 | Can disjoint gaps be treated simultaneously? | Yes. Recursive even cuts handle arbitrary extra sites. Can two missing pairs share an endpoint? | [Result 69](RESULTS.md#result-69) |
 | Can missing pairs share endpoints? | Yes when their graph is triangle-free and its components have induced certificates. Can a whole triangle be omitted? | [Result 70](RESULTS.md#result-70) |
+| Can all three pairs on a triple be missing? | Yes, by reserving one extra terminal along a clique. What can replace the clique in a graph with few pair sites? | [Result 71](RESULTS.md#result-71) |
 
 ## Manuscripts
 
@@ -81,7 +82,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | How close is the colour test to full separability? | `thermal-overlap.tex` | [Relative error and shared neighbours](RESULTS.md#result-56), [one free site](RESULTS.md#result-57) and [exactness from many shared neighbours](RESULTS.md#result-58) |
 | Separability on finite covers of a graph | `thermal-covers.tex` | [Directed inequalities, strict gaps and cycle corrections](RESULTS.md#result-59) |
 | One partial transpose decides separability across any cut of a thermal graph state | `thermal-cut.tex` | [Kay’s fixed-cut conjecture, arbitrary controls and the fast rank test](RESULTS.md#result-60) |
-| Full separability under nested bipartite joins | `thermal-rank-one.tex` | [Rank-width one](RESULTS.md#result-61), [simultaneous substitution](RESULTS.md#result-62), [six terminals](RESULTS.md#result-63), [limits of substitution](RESULTS.md#result-64), [joint substitution](RESULTS.md#result-65), [dedicated pairs](RESULTS.md#result-66), [one missing pair](RESULTS.md#result-67), [six-terminal pair families](RESULTS.md#result-68), [a matching of gaps](RESULTS.md#result-69) and [components of gaps](RESULTS.md#result-70) |
+| Full separability under nested bipartite joins | `thermal-rank-one.tex` | [Rank-width one](RESULTS.md#result-61), [simultaneous substitution](RESULTS.md#result-62), [six terminals](RESULTS.md#result-63), [limits of substitution](RESULTS.md#result-64), [joint substitution](RESULTS.md#result-65), [dedicated pairs](RESULTS.md#result-66), [one missing pair](RESULTS.md#result-67), [six-terminal pair families](RESULTS.md#result-68), [a matching of gaps](RESULTS.md#result-69), [components of gaps](RESULTS.md#result-70) and [the clique reduction](RESULTS.md#result-71) |
 
 ### Full separability of thermal graph states beyond trees
 

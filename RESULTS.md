@@ -855,3 +855,17 @@ missing pairs must be connected or contain a triangle.
 *Proof + check* with 1,615,616 stabilizer coefficients on 474 graphs
 and 65,536 additional coefficients with varying powers.
 [Proof and checks](Applications/QuantumChannels/algorithms/initial-blocks.md)
+
+### <a id="result-71"></a>71. A triangle of missing pairs
+
+The squarefree certificate still works if all missing pairs lie among
+three terminals. Extra sites are unrestricted. More generally a clique
+of designated pairs reduces the proof to local operators meeting a
+bounded number of its vertices, under an explicit counting bound.
+On a side of at most fourteen terminals a smallest squarefree
+counterexample has at most two terminals with a dedicated pair site
+to every other terminal.
+
+*Proof + check* with rational bounds, 6,692,864 stabilizer coefficients
+in 392 reconstructions and 589,824 additional coefficients with varying powers.
+[Proof and checks](Applications/QuantumChannels/algorithms/universal-terminals.md)

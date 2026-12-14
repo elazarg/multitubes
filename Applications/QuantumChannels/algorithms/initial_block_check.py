@@ -8,7 +8,7 @@ from squarefree import _bits, certificate
 from squarefree_check import verify
 
 
-def reserve(t, group, l, p, x, direct, adj, powers, values, result):
+def reserve(t, group, l, p, x, direct, adj, powers, values, result, quota=None):
     """Multiply the local operator by the exterior right-only row."""
     outside = l ^ t
     crossing = p & adj[t] & adj[outside]
@@ -40,10 +40,12 @@ def reserve(t, group, l, p, x, direct, adj, powers, values, result):
 
     @cache
     def exterior(side, m, exponents):
-        # Subtract every nonempty maximal initial set in the same group.
+        # Subtract each nonempty maximal extension of the reserved set.
         designated = p & ~adj[l ^ side]
         weight = project(side, designated, x, exponents)[0].get(m, 0)
-        for prefix in subsets(side & group):
+        for prefix in subsets(side & group if quota is None else side):
+            if quota is not None and (((l ^ side) | prefix) & ~group).bit_count() > quota:
+                continue
             if not prefix:
                 continue
             rest = side ^ prefix
