@@ -1556,3 +1556,17 @@ given the all-minus sum, which is zero at the threshold.
 *Written proof* with rational bounds and exact checks of the
 inversion and parity estimates on 682 small graphs.
 [Proof and checks](Applications/QuantumChannels/algorithms/dense-parity.md)
+
+### <a id="result-124"></a>124. Exceptional sites in a random background
+
+On a balanced random bipartite graph with independent fair edges
+and $n$ sites per colour, with high probability the colour test
+decides full separability for all coherences above the common
+floor $\log(7/4)/n$. For any fixed $c>0$ it also works at
+coherence $c/n$ with arbitrary changes at any two sites.
+With five exceptions every choice of cuts in the triangular
+expansion can fail even on a fully separable input.
+
+*Written proof* with rational bounds and exact checks on 900
+pattern sums and 682 small graphs.
+[Proof and checks](Applications/QuantumChannels/algorithms/dense-exceptions.md)

@@ -248,6 +248,10 @@ basis recovers the entangled input up to local signs.
 Thus even a fixed number of exceptional sites would suffice
 to transfer a counterexample to the random model.
 
+The [exceptional site theorem](dense-exceptions.md) proves
+this implication for two exceptions and separately for any
+number of increases above the floor $\log(7/4)/n$.
+
 ## Formalization
 
 Written proof without Lean formalization. The [checker](dense_parity_check.py)
