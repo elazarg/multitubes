@@ -2119,3 +2119,16 @@ coefficient test.
 
 *Written proof* with 5,628 exact expansions.
 [Proof and checks](Applications/QuantumChannels/algorithms/component-box.md)
+
+### <a id="result-165"></a>165. Packing even cuts before preparing the state
+
+On any simple bipartite graph of cycle rank $r$, the colour test
+decides full separability under independent dephasing if each edge
+is replaced by an odd path of length at least $2k+1$ with
+$4^k\ge3\sqrt r$. Lengthening just the edges off a spanning
+forest suffices for $4^k\ge 2r/\log 2$. The sharper graph-specific
+test sums the products of shortcut weights over nonempty even
+edge sets, with no extra factor for the remaining graph.
+
+*Written proof* with 1,708,890 exact Pauli columns checked.
+[Proof and checks](Applications/QuantumChannels/algorithms/cycle-packing.md)

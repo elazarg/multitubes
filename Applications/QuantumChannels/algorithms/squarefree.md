@@ -43,11 +43,11 @@ sampling and local geometry to **every subgraph of $K_{5,n}$**.
 The [independent path rule](independent-paths.md) allows arbitrary
 odd subdivisions and parallel odd paths on these graphs.
 For [long odd paths](attenuated-paths.md) the original bipartite
-graph can be arbitrary. The [optimal shortcut](sharp-path.md) shows that length at least
-$2k+1$ with $4^k\ge6\sqrt r$
+graph can be arbitrary. The [packing bound](cycle-packing.md) shows that length at least
+$2k+1$ with $4^k\ge3\sqrt r$
 suffices on a block with $r$ independent cycles.
 One can [keep a spanning forest intact](feedback-paths.md)
-if $4^k\ge5r$ on just the remaining $r$ edges.
+if $4^k\ge 2r/\log 2$ on just the remaining $r$ edges.
 At suitable internal coherences one can even [keep every edge](physical-paths.md)
 and add one three-edge path in parallel on each edge outside the forest.
 One may also [add private common neighbours](independent-split.md)

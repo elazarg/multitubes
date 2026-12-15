@@ -156,6 +156,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can the charge comparison on one colour be lifted to a product decomposition of the difference? | Even one common contact defeats paying the entire diagonal from the merge allowance. Every right label passes with the actual charge. | [Result 162](RESULTS.md#result-162) |
 | Which sign correlations permit keeping a positive component without paying for both signs? | Independent symmetric intervals have an exact test. Forbidding singletons allows arbitrary cycle signs at maximum degree three, with a seven-site obstruction at degree four. | [Result 163](RESULTS.md#result-163) |
 | How can one keep the sign needed on a cycle and still vary the other components? | A single worst assignment decides the entire symmetric box. Already on a square, the original threshold lies beyond the all-free box. | [Result 164](RESULTS.md#result-164) |
+| Which overlapping unions of the same negative pieces can be prepared together? | Packing disjoint unions removes the loss outside an even set. Already the six squares of $K_{2,4}$ exceed the disjoint allowance. | [Result 165](RESULTS.md#result-165) |
 
 ## Manuscripts
 

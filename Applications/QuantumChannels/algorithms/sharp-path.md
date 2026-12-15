@@ -35,6 +35,9 @@ At fixed internal coherences the [physical path rule](physical-paths.md)
 also allows a direct edge and gives a strict gain from coordinating
 parallel paths.
 
+The [packing argument](cycle-packing.md) improves these two
+sufficient bounds to $4^k\ge3\sqrt r$ and $4^k\ge 2r/\log 2$.
+
 ## The local calculation
 
 Use stabilizer products $K_S$, signs $h_S=(-1)^{|S|+e(S)}$

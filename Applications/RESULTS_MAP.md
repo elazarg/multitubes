@@ -182,6 +182,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | The cost of a common contact | [Result 162](../RESULTS.md#result-162) |
 | Thermal graph states | Changing one connected component at a time | [Result 163](../RESULTS.md#result-163) |
 | Thermal graph states | One worst choice of signs for many components | [Result 164](../RESULTS.md#result-164) |
+| Thermal graph states | Packing even cuts before preparing the state | [Result 165](../RESULTS.md#result-165) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |
