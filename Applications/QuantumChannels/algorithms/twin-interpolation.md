@@ -325,8 +325,71 @@ other two diagonal blocks and zero elsewhere. The arithmetic
 mean bound used in necessity proves nonnegativity on every
 product. Its expectation is precisely (6) in the units of (1).
 
+## Where can entanglement appear after a split?
+
+**Theorem.** Suppose $W$ is fully separable and split the site
+in any proportions. The resulting state has a preparation by
+pure terms with all sites outside the old neighbourhood $N$
+individual, including every new copy. Within $N$ each term is
+a product or one projection of a product onto an eigenspace of
+$T=\prod_{i\in N} Z_i$. In particular the same preparation
+has Schmidt rank at most two on every cut, term by term.
+
+To see the restriction this puts on (6), write
+$P_\sigma=(I+\sigma T)/2$ for $\sigma=\pm1$. A violating $M$
+must be negative on some $P_\sigma R P_\sigma$ with $R$ product.
+This holds for some term of **every** preparation of $W$ after
+averaging it with its conjugate by $X_v T$. In particular a
+positive semidefinite $M$ cannot suffice, nor can a functional
+nonnegative on states allowing arbitrary joint inputs on $N$
+with individual factors elsewhere. This statement concerns the
+second table in the witness pair. It does not restrict $J$ alone.
+
+**Proof.** Averaging preserves $W$ and $a,b$ while replacing
+$R$ in diagonal averages by $(R+TRT)/2$. In particular the
+geometric average $F(s)=\int g_s R\,d\mu$ commutes with $T$,
+where $g_s=a^\alpha b^{1-\alpha}$ and $s=(2\alpha-1)L$.
+On each parity space $A(s)$ is obtained from $A(L)$ or $A(-L)$
+by a scalar rescaling. Taking those two expressions with weights
+$\alpha,1-\alpha$ gives the identity
+$$
+ A(s)-F(s)=\sum_{\sigma=\pm1}\int
+ \left(\alpha a e^{\sigma(s-L)}
+ +(1-\alpha)b e^{\sigma(s+L)}-g_s\right) P_\sigma R P_\sigma\,d\mu .
+                                                               \tag{7}
+$$
+All coefficients are nonnegative by weighted arithmetic-geometric
+mean. At the midpoint they are
+$(\sqrt a e^{-\sigma L/2}-\sqrt b e^{\sigma L/2})^2/2$.
+Use (7) to fill the diagonals in the phase construction.
+A projected product vector is a sum of two products differing
+only at $N$, proving the preparation claim. For the dual,
+(5) implies $\operatorname{tr}(JW)+\operatorname{tr}(MF(0))\ge0$.
+Violation of (6) forces negative pairing with (7) at zero.
+
+The restriction on $M$ is genuine even among invariant graph
+diagonals. On the path $i,j,k$ take $N=\{i,k\}$ and
+$M=I-K_iK_k-K_j$. On products its expectation is
+$1-x_i x_k-z_i x_j z_k\ge0$ by Cauchy. Projecting the three
+positive $X$ eigenstates onto even parity on $i,k$ leaves a
+Bell pair there with both displayed stabilizers positive, giving
+normalized expectation $-1$. This is a test of the necessary
+condition alone. The graph after splitting belongs to the
+complete bipartite family and has no such counterexample.
+
+For several split sites in the same colour, the argument iterates.
+Every term on the opposite colour is a product subjected to some
+of the commuting parity projections on the split neighbourhoods.
+Indeed the next logical qubit stays individual, conjugation by
+its generator preserves the form, and (7) adds at most one new
+projection. If these neighbourhood vectors have binary rank $b$,
+a consistent list of outcomes reduces to at most $b$ independent
+projections. Thus one preparation uses at most $2^b$ product
+vectors in superposition per term across the entire graph.
+
 ## Formalization
 
 Written proof without Lean formalization. The [checks](twin_interpolation_check.py)
 reconstruct all matrix blocks and the random phase identities on
 unequal splits, and check the grid argument and the witness lift on product terms.
+They also verify the parity identity on up to five neighbours.

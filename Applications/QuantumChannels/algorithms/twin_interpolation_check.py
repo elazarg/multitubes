@@ -115,6 +115,36 @@ def simultaneous(k):
     assert sum(abs(np.linalg.eigvalsh(actual-rho)))/2 <= bound <= 1/(np.e*k)**2
 
 
+def parity(rng, n):
+    # On each T eigenspace, the interpolated diagonal is a weighted sum
+    # of the endpoints. Compare against its two positive parity terms.
+    length = rng.uniform(.1, 2)
+    alpha = rng.choice([.5, rng.uniform(.01, .99)])
+    s = (2*alpha-1)*length
+    t = tensor([np.diag([1., -1.])]*n)
+    identity = np.eye(2**n)
+    a = rng.uniform(.01, .99)
+    b = 1-a
+    v = tensor([rng.normal(size=(2, 1))+1j*rng.normal(size=(2, 1)) for _ in range(n)])
+    r = v@v.conj().T/(v.conj().T@v)[0, 0]
+    even = (r+t@r@t)/2
+    g = a**alpha*b**(1-alpha)
+
+    def shift(x):
+        return cosh(x)*identity+sinh(x)*t
+
+    actual = (alpha*a*shift(s-length)+(1-alpha)*b*shift(s+length)-g*identity)@even
+    expected = np.zeros_like(actual)
+    for sign in [1, -1]:
+        p = (identity+sign*t)/2
+        weight = alpha*a*np.exp(sign*(s-length))+(1-alpha)*b*np.exp(sign*(s+length))-g
+        assert weight >= -1e-12
+        if alpha == .5:
+            close(weight, (sqrt(a)*np.exp(-sign*length/2)-sqrt(b)*np.exp(sign*length/2))**2/2)
+        expected += weight*p@r@p
+    close(actual, expected)
+
+
 def witness(rng):
     # Test the lifted functional on physical blocks and on product vectors.
     def hermitian():
@@ -162,4 +192,5 @@ if __name__ == "__main__":
         for _ in range(10):
             grid(rng, k)
             witness(rng)
-    print("15 block matrices, 15 phase lifts, 10 splits, 100 grid and witness checks passed")
+            parity(rng, (k-1)%5+1)
+    print("15 block matrices, 15 phase lifts, 10 splits, 100 grid, parity and witness checks passed")

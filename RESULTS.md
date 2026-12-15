@@ -2560,7 +2560,9 @@ Thus convex mixing of other admissible tests cannot solve this case.
 
 One product preparation and a family of geometric interpolation
 inequalities characterize separability under every splitting of
-a vertex. For $m$ left sites, replace each right neighbourhood
+a vertex. If the original is separable, any split has a
+preparation with entanglement confined to a parity projection
+on the neighbours. For $m$ left sites, replace each right neighbourhood
 by $k$ equal copies preserving its total hyperbolic angle. If the
 original state passes the colour test and the replacement is
 fully separable, the original is within $m/(3e^2 k^2)$ of full
