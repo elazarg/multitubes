@@ -344,7 +344,10 @@ graph. The [rank-three construction](squarefree-rank3.md) repairs the
 whole family by using eight terms on the two cycles sharing a site.
 A [smaller simplex](weighted-simplex.md) makes even the original
 triangular construction work for thermal inputs on the eight-site
-example. The general squarefree conjecture remains open.
+example. However, [adding leaves at one site](rooted-weights.md)
+forces every admissible edge weight on the original graph back
+toward one at the uniform threshold. The general squarefree
+conjecture remains open.
 
 ## Exhaustion and scope
 

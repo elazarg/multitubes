@@ -160,7 +160,10 @@ was already known to have a different preparation. The gain
 is that the very rule giving $-1$ on the original simplex
 now works unchanged on a smaller one. On a general graph
 the open step is to find admissible weights for which every
-induced table admits a product preparation.
+induced table admits a product preparation. A
+[limit at a single root](rooted-weights.md) shows why this
+would imply the full squarefree conjecture even if one only
+needed to treat uniform noise.
 
 ## Formalization
 

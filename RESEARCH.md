@@ -132,6 +132,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How long must odd subdivisions be if nothing is known about the core? | Length $2k+1$ suffices for cycle rank $r$ when $4^k\ge9r$. | [Result 138](RESULTS.md#result-138) |
 | Which edges must be lengthened? | Only the $r$ edges outside any spanning forest need odd lengths at least $2k+1$ with $2^k\ge5r/2$. | [Result 139](RESULTS.md#result-139) |
 | Can the auxiliary weights change without lengthening physical paths? | Yes. The feasible logarithmic weights form a convex set. One edge repairs the triangular rule on the eight-site thermal example. | [Result 140](RESULTS.md#result-140) |
+| Does choosing weights at each thermal threshold avoid the full squarefree conjecture? | Preparing each used vertex separately implies that conjecture. Can one prepare groups of vertices instead? | [Result 141](RESULTS.md#result-141) |
 
 ## Manuscripts
 

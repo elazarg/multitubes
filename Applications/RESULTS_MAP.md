@@ -158,6 +158,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Long paths on an arbitrary bipartite graph | [Result 138](../RESULTS.md#result-138) |
 | Thermal graph states | Keeping a spanning forest intact | [Result 139](../RESULTS.md#result-139) |
 | Thermal graph states | Changing the simplex on the original graph | [Result 140](../RESULTS.md#result-140) |
+| Thermal graph states | When all the weights must return to one | [Result 141](../RESULTS.md#result-141) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

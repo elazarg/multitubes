@@ -1807,3 +1807,18 @@ of $3/4$ repairs the triangular construction for the thermal family.
 
 *Written proof* with exact verification of the eight-site example.
 [Proof and checks](Applications/QuantumChannels/algorithms/weighted-simplex.md)
+
+### <a id="result-141"></a>141. When all the weights must return to one
+
+Preparing the positive-mass vertices of one freely chosen weighted
+simplex at every uniform colour threshold is equivalent to full
+separability of every bipartite squarefree operator. Adding leaves
+at a single root forces every weight on the original graph toward
+one while keeping the original vertex in use. The first-order
+freedom in the weights is a polytope given by shortest path counts.
+The equivalence concerns this proof method. The unrestricted
+physical conjecture remains open.
+
+*Written proof* with 4,561 exact expansion checks and an eight-site
+obstruction to repairing the triangular construction by weights alone.
+[Proof and checks](Applications/QuantumChannels/algorithms/rooted-weights.md)
