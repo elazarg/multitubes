@@ -321,6 +321,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Preserving the cost at a shared vertex](RESULTS.md#result-174) |
 | Thermal graph states | [One preparation for overlapping cycles](RESULTS.md#result-175) |
 | Thermal graph states | [From a triangular expansion to all root comparisons](RESULTS.md#result-176) |
+| Thermal graph states | [Separating two sets of contacts](RESULTS.md#result-177) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

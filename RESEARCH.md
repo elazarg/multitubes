@@ -168,6 +168,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does the stronger comparison extend to two-connected graphs with intersecting cycles? | The specified-root bound for shifts in either colour passes through cut vertices. Cycles and hence cacti satisfy it. | [Result 174](RESULTS.md#result-174) |
 | Can the common comparison handle a cycle with a marked branch? | For maximum degree three, a common preparation works whenever every positive component is an unmarked cycle. | [Result 175](RESULTS.md#result-175) |
 | Does the sign condition alone imply the triangular expansion? | The transfer gives simultaneous shifted and projected comparisons. Complete bipartite graphs satisfy the hypotheses. | [Result 176](RESULTS.md#result-176) |
+| Can the two sets of contacts interact through longer paths? | Complete adjacency suffices with the stated parity conditions. Chain graphs meet them on every restriction. | [Result 177](RESULTS.md#result-177) |
 
 ## Manuscripts
 

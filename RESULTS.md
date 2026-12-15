@@ -2271,3 +2271,15 @@ can be combined arbitrarily with cycles.
 *Written proof* of the transfer and *computer-assisted proof*
 for small blocks.
 [Proof and checks](Applications/QuantumChannels/algorithms/common-blocks.md)
+
+### <a id="result-177"></a>177. Separating two sets of contacts
+
+On chain graphs, where neighbourhoods on each side are
+nested, one zero-replica preparation meets the shifted
+and projected bounds at every root. Disjoint unions of
+chain graphs are exactly the bipartite graphs whose
+connected even selections of size at least two keep
+positive sign under arbitrary duplication of vertices.
+
+*Written proof* with exact coefficient and column checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/chain-contacts.md)

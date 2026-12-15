@@ -160,6 +160,10 @@ and a restriction of a complete bipartite graph remains
 complete bipartite or edgeless. Edges and isolated sites
 use the elementary preparations of the vertex join.
 
+The [contact comparison](chain-contacts.md) verifies the
+transfer hypotheses on all chain graphs and characterizes
+when the sign hypothesis survives arbitrary duplication.
+
 ## Formalization
 
 Written transfer and corollary, with a computer-assisted
