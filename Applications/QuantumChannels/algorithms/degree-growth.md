@@ -147,6 +147,10 @@ $2/4$, just fitting the available unit. This proves (4).
 The artificial array has $a_{24}=3$ and $a_{28}=1$,
 violating the required $a_{24}\ge4a_{28}$.
 
+The [joint comparison](singleton-coins.md) shows why these
+degree comparisons alone cannot settle the mixed problem,
+even using higher-dimensional spaces.
+
 ## Formalization
 
 Written proof and integer or rational checks, without Lean

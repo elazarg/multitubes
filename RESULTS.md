@@ -2002,3 +2002,17 @@ mixed columns for a whole family of coefficient arrays.
 *Written proof* with exact checks of the uniform test on
 two-connected bipartite graphs through eight vertices.
 [Proof and checks](Applications/QuantumChannels/algorithms/degree-growth.md)
+
+### <a id="result-156"></a>156. Independent coins for singleton parts
+
+On an independent set of nonisolated unmarked vertices, first
+exclude a random subset. Among the remaining vertices, singleton
+parts in the reciprocal partition law are chosen independently
+with probability $1/3$ for the squarefree table and $1/2$ for
+the marked tables. Both probabilities are sharp. This gives
+mixed columns on three terminals with arbitrary multiplicities
+of all pair and triple types. Separate degree bounds cannot
+guarantee mixed columns even on nine sites.
+
+*Written proof* with 571,448 transform checks and 1,117 Fourier weights.
+[Proof and checks](Applications/QuantumChannels/algorithms/singleton-coins.md)

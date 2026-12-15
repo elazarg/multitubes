@@ -146,7 +146,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does every zero pattern satisfy the mixed-colour criterion? | The one-colour weights are nonnegative at all orders. The mixed coefficients allow characters on both kernels simultaneously. Restricting one factor to a single generator can fail. | [Result 152](RESULTS.md#result-152) |
 | Can the nonnegative mixed spectral differences be covered by compatible rectangles? | Single entries would suffice without local commutation. Each compatible rectangle must share its weight uniformly over two affine spaces of labels. | [Result 153](RESULTS.md#result-153) |
 | When is the mixed remainder separable for arbitrary local axes? | The eight-qubit example passes every cut with correlated errors. Test whether the reduction to Pauli axes extends to larger sets of unfixed sites. | [Result 154](RESULTS.md#result-154) |
-| Can degree comparisons certify all mixed arrays of zero replicas? | The single-split test uses only one- and two-dimensional spaces. Higher-dimensional kernels allow many mixed terms to be supplied together. | [Result 155](RESULTS.md#result-155) |
+| Can degree comparisons certify all mixed arrays of zero replicas? | Separate growth gives uniform certificates at small orders. The nine-site obstruction in [Result 156](RESULTS.md#result-156) requires joint information. | [Result 155](RESULTS.md#result-155) |
+| How much can one mixed row supply at once? | Independent coins give simultaneous bounds for a full binary space of sites missing the opposite selection. Extend these bounds to parity kernels. | [Result 156](RESULTS.md#result-156) |
 
 ## Manuscripts
 
