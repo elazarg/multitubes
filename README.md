@@ -291,6 +291,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Keeping every edge of the core](RESULTS.md#result-144) |
 | Thermal graph states | [Comparing two attachments in every exterior](RESULTS.md#result-145) |
 | Thermal graph states | [Why a product basis has to adapt](RESULTS.md#result-146) |
+| Thermal graph states | [Two vertices that never meet](RESULTS.md#result-147) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

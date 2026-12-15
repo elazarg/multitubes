@@ -1488,7 +1488,8 @@ nonzero pieces whose colour transpose on a two-connected graph has exactly
 the two prescribed zeros, coincident for difference zero.
 
 *Written proof* and 43,448 integer product certificates. Every
-piece has a preparation on cycles and blocks through nine sites.
+piece has a preparation on cycles and blocks through ten sites
+by [the partition reduction](#result-147).
 Full separability in general remains open.
 [Proof and check](Applications/QuantumChannels/algorithms/replica.md)
 
@@ -1893,3 +1894,16 @@ have at least $(3/2)^k$ entries.
 *Written proof* with exact certificates on 300 connected restrictions
 and a 34-term separating functional for a stronger sign condition.
 [Proof and checks](Applications/QuantumChannels/algorithms/saturated-columns.md)
+
+### <a id="result-147"></a>147. Two vertices that never meet
+
+Group set partitions by merging and splitting along cuts of even
+crossing degrees. The resulting pieces of the squarefree operator
+refine the two-copy decomposition. If a pair never occurs in one
+part, its class reduces to smaller graphs. Acyclic orientations
+handle any class with at most one connected part of positive sign.
+Every class has a Pauli preparation for blocks through ten vertices.
+
+*Written proof* with 497,442 exact terms on the 7,543 classes
+covering every pair among 5,592,541 classes.
+[Proof and checks](Applications/QuantumChannels/algorithms/partition-classes.md)

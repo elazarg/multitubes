@@ -199,7 +199,8 @@ representative. The check inverts (3), independently evaluates
 (4), sums the pieces, and verifies signed subgroups, local
 commutation and the exact kernel for each piece. Thus cycles
 and these small blocks can also be joined in any pattern.
-This tests the stronger decomposition. The unrefined $Q_G$
+This tests the stronger decomposition. The [partition reduction](partition-classes.md) extends the
+product conclusion for every piece through ten vertices. The unrefined $Q_G$
 already has certificates through twelve vertices.
 
 ## Formalization
