@@ -335,6 +335,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [When do Pauli axes suffice for a separable graph state?](RESULTS.md#result-188) |
 | Thermal graph states | [Every bipartite graph through thirteen sites](RESULTS.md#result-189) |
 | Thermal graph states | [Keeping both ends of every edge in a matching separate](RESULTS.md#result-190) |
+| Thermal graph states | [When does the extension from an arbitrary slice work?](RESULTS.md#result-191) |
+| Thermal graph states | [Compressing a joint party and separating three arbitrary sites](RESULTS.md#result-192) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

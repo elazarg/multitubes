@@ -182,6 +182,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How hard is it to avoid tilted axes? | One or two opposite vertices give a linear Pauli test. Three already encode partition on fully separable remainders. | [Result 188](RESULTS.md#result-188) |
 | How small could a counterexample be? | All six-by-seven graphs pass. A smallest failure needs at least fourteen sites. | [Result 189](RESULTS.md#result-189) |
 | How much can a witness group after colour transpose? | Two sign choices per edge suffice. A detecting witness must leave incident edges outside the joint party. | [Result 190](RESULTS.md#result-190) |
+| Can the matching extension handle overlapping edges? | On a path the extension can be entangled while passing every partial transpose of its parties. | [Result 191](RESULTS.md#result-191) |
+| What does independent noise restore? | A finite reduction keeps any three physical controls separate after colour transpose, even on a path. | [Result 192](RESULTS.md#result-192) |
 
 ## Manuscripts
 

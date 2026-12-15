@@ -2480,3 +2480,29 @@ allowing an arbitrary joint law of the signs.
 
 *Written proof* with exact table checks and a nonzero minor for the path.
 [Proof and checks](Applications/QuantumChannels/algorithms/matching-controls.md)
+
+### <a id="result-191"></a>191. When does the extension from an arbitrary slice work?
+
+The operator extending arbitrary nonnegative spectral data is
+positive under every partial transpose of its parties. For a
+bipartite control graph it admits product mixtures at all strict
+passes exactly when the graph consists of disjoint edges and
+isolates. Three controls on a path at coherence $1/5$ already
+give entanglement. Physical data obey an additional bound that
+excludes this example.
+
+*Computer-assisted proof* with a witness verified by two positive definite integer matrices.
+[Proof and certificate](Applications/QuantumChannels/algorithms/path-transfer.md)
+
+### <a id="result-192"></a>192. Compressing a joint party and separating three arbitrary sites
+
+For a bipartite graph under independent phase noise, a positive
+colour transpose is separable over any three chosen qubits and
+the rest jointly. A disjoint matching and isolates can also stay
+separate. For any fixed induced graph on $m$ chosen sites, a
+single signed graph with $2^m-1$ auxiliary sites suffices to test
+the assertion in arbitrary surroundings. The signed graph can
+have triangles even when the original graph is bipartite.
+
+*Computer-assisted proof* with 29 exact tables on at most seven sites and an explicit tilted product.
+[Proof and certificates](Applications/QuantumChannels/algorithms/three-controls.md)

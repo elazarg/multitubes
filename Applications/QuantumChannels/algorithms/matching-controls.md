@@ -171,7 +171,10 @@ may still admit Pauli products.
 On the three-site path with all coherences $1/5$, no probability
 law on the three signs in $p_i^2=\pm\mathrm i A_i$ works in (3).
 Even the linear span misses (1). This rules out a direct iteration
-of the sign rule. It leaves the extension with other amplitudes open.
+of the sign rule. The [path witness](path-transfer.md) rules out every product
+preparation for this extension operator. The [compression
+theorem](three-controls.md) recovers the desired conclusion
+for all physical inputs on the path.
 
 Here is a small exact certificate. With $\sigma=\pm1$ the proposed
 amplitudes are
