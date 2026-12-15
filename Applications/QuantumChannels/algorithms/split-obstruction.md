@@ -9,6 +9,10 @@ to defeat this approach. The obstruction occurs in the full
 coefficient, with no consistency assumption across different
 input graphs.
 
+Keeping the [whole partition class](branch-packets.md) gives a
+Pauli preparation for the class itself and works with arbitrarily
+many stars.
+
 ## What may vary
 
 For each connected set choose a tree of splits by cuts with

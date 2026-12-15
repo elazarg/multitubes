@@ -2143,3 +2143,14 @@ The full squarefree operator has one.
 
 *Written proof* with an integer witness checked on 1,223 characters.
 [Proof and checks](Applications/QuantumChannels/algorithms/split-obstruction.md)
+
+### <a id="result-167"></a>167. Three ways to finish the split
+
+The class containing the two conflicting partitions on eleven
+sites has a third finest partition and a Pauli product preparation.
+The construction handles arbitrary numbers of parallel stars
+and links. One star alone fails the local test, while pairs
+and triples pass.
+
+*Written proof* with four finite integer certificates.
+[Proof and checks](Applications/QuantumChannels/algorithms/branch-packets.md)
