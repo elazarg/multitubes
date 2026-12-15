@@ -1954,3 +1954,15 @@ each partition class has a Pauli product preparation.
 *Written proof* with integer certificates of 76 and 41
 terms and inversion checks on 246 graphs with three hubs.
 [Proof and checks](Applications/QuantumChannels/algorithms/three-hubs.md)
+
+### <a id="result-152"></a>152. Removing one-colour terms from the zero pattern
+
+For the zero pattern on a bipartite graph, one can prescribe
+the one-colour weights and reduce a Pauli preparation to
+a cone of products of characters on two binary kernels.
+An alternative construction that joins columns over the
+blocks of each selection fails on a 97-vertex graph.
+
+*Written proof* with exact checks of the mixed criterion
+through ten vertices and the repeated segment calculation.
+[Proof and checks](Applications/QuantumChannels/algorithms/mixed-colours.md)

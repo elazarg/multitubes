@@ -143,6 +143,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | What first changes at four marks on graphs of maximum degree three? | A cycle can have two distinct attachment sites with paths leading to the other marks. Can one compare the resulting path pairings together? | [Result 149](RESULTS.md#result-149) |
 | Can one impose restrictions on whole families of links for any number of indices? | Auxiliary vertices already handle restrictions on individual pure paths at every order. The next case has four indices and can represent three pairs of marks. | [Result 150](RESULTS.md#result-150) |
 | Can the three-hub column work on paths between six marked sites? | The four-index comparison allows arbitrary tests of odd triangles. A new complication is a pair of paths ending at different vertices of the same connected set. | [Result 151](RESULTS.md#result-151) |
+| Does every zero pattern satisfy the mixed-colour criterion? | The one-colour weights are nonnegative at all orders. The mixed coefficients allow characters on both kernels simultaneously. Restricting one factor to a single generator can fail. | [Result 152](RESULTS.md#result-152) |
 
 ## Manuscripts
 
