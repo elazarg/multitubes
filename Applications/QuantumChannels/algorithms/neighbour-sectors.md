@@ -155,6 +155,11 @@ each exact neighbour set separately from its prescribed
 share fails, and a proof for arbitrary marks must allow
 a different allocation or combinations of sets.
 
+The [grouped neighbour identity](grouped-neighbours.md)
+gives nonnegative totals when the marks lie in the closed
+neighbourhood of the root. Even these groups can contain
+an entangled joint operator.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

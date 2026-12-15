@@ -220,6 +220,12 @@ is the sharp difference plus the interior zero replica.
 At degree zero the marked replica vanishes. This proves
 the last assertion.
 
+An [eight-cycle obstruction](grouped-neighbours.md)
+rules out a general extension of the first conclusion to
+independent sets meeting both colours. The joint operator
+can then be entangled even though every partial transpose
+fixes it.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

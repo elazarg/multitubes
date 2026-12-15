@@ -2323,3 +2323,17 @@ fail for general patterns.
 
 *Written proof* with exact column and scalar checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/neighbour-sectors.md)
+
+### <a id="result-181"></a>181. Positive grouped weights can still require entanglement
+
+Grouping by selected marked neighbours gives nonnegative
+totals when all marks lie in a closed neighbourhood. The
+associated joint operator for three independent sites on
+an eight-cycle is entangled and fixed by every partial
+transpose. A sharp product inequality on its kernel face
+rules out arbitrary local axes. This disproves the mixed-colour
+extension of the joint preparation rule. The obstruction
+concerns a summand of the independent-noise construction.
+
+*Written proof* with exact operator and spectrum checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/grouped-neighbours.md)
