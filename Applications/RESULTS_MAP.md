@@ -151,6 +151,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Keeping the price when replacing other edges | [Result 131](../RESULTS.md#result-131) |
 | Thermal graph states | Replacing a two-edge path by a graph | [Result 132](../RESULTS.md#result-132) |
 | Thermal graph states | Forgetting the order at a boundary | [Result 133](../RESULTS.md#result-133) |
+| Thermal graph states | Which edges did the selection miss? | [Result 134](../RESULTS.md#result-134) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

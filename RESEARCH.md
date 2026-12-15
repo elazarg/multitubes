@@ -125,6 +125,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can replacing a different edge increase the required price? | The same prices work if both edge choices were available and the branch passes the five-table test. | [Result 131](RESULTS.md#result-131) |
 | Can a piece be replaced across two sites of the same colour? | A single auxiliary qubit represents any connected piece through six internal sites. The prices on outside edges survive. | [Result 132](RESULTS.md#result-132) |
 | Can we eliminate a piece across three shared sites? | Averaging over orders gives a rule for a square and restricts degree-three twins in a smallest failure. | [Result 133](RESULTS.md#result-133) |
+| Can all vertex-cover terms be prepared together? | Yes, even within each replica. The remaining difficulty is controlling what these choices spend on other terms. | [Result 134](RESULTS.md#result-134) |
 
 ## Manuscripts
 

@@ -123,6 +123,11 @@ survive since none contained the first edge by shortestness.
 This contradicts minimality. The two sides of the resulting
 $01$ edge supply the required partition. $\square$
 
+At every order one can [match all vertex covers](missed-edges.md)
+simultaneously in each replica. More generally the same works
+for any prescribed set of missed edges, allowing changes only
+on selections missing additional edges.
+
 ## A product criterion
 
 **Proposition.** Suppose $G$ is connected. Consider the nonempty

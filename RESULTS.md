@@ -1708,3 +1708,18 @@ degree-three twins can have at most one degree-three neighbour.
 *Written proof* with 587 rationally weighted columns and
 480 exact boundary equations.
 [Proof and certificates](Applications/QuantumChannels/algorithms/three-ports.md)
+
+### <a id="result-134"></a>134. Which edges did the selection miss?
+
+On every connected bipartite graph with an edge, Pauli columns
+with at most two generators can match all vertex-cover coefficients
+of the squarefree operator on the singular face. The same holds for
+each replica and for any fixed set of missed edges short of the
+whole graph, with changes only on selections missing more edges.
+There is an exact test for the remaining coefficients at each
+later step. Matching all layers together on even cycles requires
+some columns with linearly many generators.
+
+*Written proof* with 90,746 columns checked on 219 graphs and
+direct cycle sums through length twelve.
+[Proof and algorithm](Applications/QuantumChannels/algorithms/missed-edges.md)
