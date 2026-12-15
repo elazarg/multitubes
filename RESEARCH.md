@@ -160,6 +160,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How much freedom to recombine final partitions is needed? | Two conflicting stars can give a PPT sum with no Pauli preparation. The original eleven-site table has a direct certificate. | [Result 166](RESULTS.md#result-166) |
 | Can grouping several branches also prepare classes with interacting interiors? | For two common terminals the three finest partitions together admit a construction that works for arbitrarily many branches. | [Result 167](RESULTS.md#result-167) |
 | Does the sharp factor-two comparison hold in the Pauli product cone? | Its spectral form holds for all even masks. For a pair it measures exactly the negative of the joint partition contribution up to scale. | [Result 168](RESULTS.md#result-168) |
+| Does the factor-one comparison at a merged vertex extend to arbitrary degrees? | It works for every right mask with one exceptional right site and yields the sharp product bound for even left sets. | [Result 169](RESULTS.md#result-169) |
 
 ## Manuscripts
 

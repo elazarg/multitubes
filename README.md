@@ -313,6 +313,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Two incompatible ways to split a seven-site selection](RESULTS.md#result-166) |
 | Thermal graph states | [Three ways to finish the split](RESULTS.md#result-167) |
 | Thermal graph states | [Two marked twins in an arbitrary graph](RESULTS.md#result-168) |
+| Thermal graph states | [One merge for a whole set of sites](RESULTS.md#result-169) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

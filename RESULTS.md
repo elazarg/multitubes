@@ -2167,3 +2167,16 @@ spectral inequality controls every nonempty even set of sign changes.
 *Written proofs* with exact checks of the reduction and 1,507
 Pauli certificates for the stronger operator comparison.
 [Proof and checks](Applications/QuantumChannels/algorithms/twin-filter.md)
+
+### <a id="result-169"></a>169. One merge for a whole set of sites
+
+With at most one right degree above two, the sharp factor-two
+inequality for every nonempty even left set holds in the Pauli
+product cone. Adding two right sites with any common neighbourhood
+gives a preparation of the replica with precisely the twins marked.
+The proof reduces the inequality to signed contributions from
+putting several sites in one part.
+
+*Written proof* with 514 joint operators and 232 sharp differences
+reconstructed exactly.
+[Proof and checks](Applications/QuantumChannels/algorithms/joint-merge.md)

@@ -171,6 +171,16 @@ def joint_sums(graph):
             assert projected == len(sets)*joint[t]
             b[t] = sum(joint[x]*inv[t ^ x] for x in (0, *_subsets(t)))
             price[t] = sum(b[x]*inv[t ^ x] for x in (0, *_subsets(t)))
+        # Independently invert with all partial intersections with s deleted.
+        active = sorted((*masks, *(s | x for x in masks)))
+        grouped = {t: h[t] if not t & neighbours[t] else 0 for t in active}
+        direct = {}
+        for t in active:
+            direct[t] = -sum(grouped[x]*direct[t ^ x] for x in active
+                             if x and x & t == x) if t else 1
+        for t in masks:
+            assert -h[s]*direct[s | t] == price[t]
+            assert -h[s]*bool(grouped[s | t])*direct[u ^ t] == -h[s]*abs(joint[t])*inv[u ^ t]
         for x in masks:
             left = sum((-1)**parity(t, x)*den[t]*price[u ^ t] for t in masks)
             right = sum((-1)**parity(t, x)*joint[t]*inv[u ^ t] for t in masks)

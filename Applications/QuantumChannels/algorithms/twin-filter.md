@@ -233,7 +233,7 @@ $H_U$ and numerator $\sum_T z_T K_T$ over $T\subseteq U$
 for which $S\cup T$ induces even degrees. The claimed
 operator is
 $$
-                      [U](b F_U-K_S G).                       \tag{6}
+                      [U](b F_U-h_S K_S G).                       \tag{6}
 $$
 Indeed treating $S$ as one variable gives joint denominator
 coefficient $h_S b H_U$. To see this, the selected sites
@@ -263,7 +263,7 @@ When $P$ is empty, $G$ is the average of $\tau_{P_D} F_U$,
 where $\tau_B$ conjugates by $Z_B$. Before dressing,
 this is an average of interior preparations. The surviving
 words need no dressing on $S$, and $K_S$ is supported
-entirely on $S$. Thus $(I-K_S)G$ has a preparation.
+entirely on $S$. Thus $(I-h_S K_S)G$ has a preparation.
 The remaining term $b F_U-G$ is an average of
 $$
      r_B^2 F_U-\tau_B F_U
@@ -271,6 +271,11 @@ $$
 $$
 with $B=P_D$. Each difference retains twice the odd
 coefficients, completing the proof.
+
+The [joint merge](joint-merge.md) proves the Pauli version
+of (4) for any left set of positive even size when at most
+one right degree exceeds two. For (6) with $S$ on the left
+the same degree test suffices after merging $S$.
 
 ## Formalization
 
@@ -291,7 +296,7 @@ all nonempty even sets. At order eight it takes the
 independent ones. The counts from order four are
 7, 15, 155, 504 and 826. It verifies all character
 signs, local commutations and coefficients exactly.
-The checker also tests the projection and both
-spectral bounds in the proof of (6) for all 2,706 eligible sets on
+The checker also tests the signed joint formula, the projection
+and both spectral bounds in the proof of (6) for all 2,706 eligible sets on
 the same graphs through order eight. This finite evidence
 leaves the general product question open.
