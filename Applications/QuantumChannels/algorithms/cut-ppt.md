@@ -97,8 +97,8 @@ neighbourhoods on at most five left sites, a
 [separate argument](squarefree-twins.md) reduces the Pauli
 certificate problem to two representatives per class.
 
-The [simultaneous substitution argument](dot-extension.md)
-now restores all the individual qubits through rank three.
+The [double contact theorem and finite calculation](dot-four.md)
+restore all the individual qubits through rank four.
 A [relative estimate](copy-accuracy.md) handles all ranks
 at prescribed accuracy.
 

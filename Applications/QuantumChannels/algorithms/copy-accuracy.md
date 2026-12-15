@@ -34,8 +34,8 @@ These estimates have no dependence on rank, graph size or noise.
 For example, $k=8$ loses less than $0.8$ percent of the effective
 coherence, even if both colours have arbitrarily many sites per
 class. A failure surviving that loss forces a passing entangled
-example with just eight copies per type. At rank three and below
-a [separate argument](dot-extension.md) removes the loss entirely.
+example with just eight copies per type. At rank four and below
+a [separate argument](dot-four.md) removes the loss entirely.
 
 ## Sharpening the grid estimate
 

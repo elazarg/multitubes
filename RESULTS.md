@@ -2623,3 +2623,16 @@ at binary rank four reduces to a finite squarefree certificate search.
 
 *Written proof* with 93 exact rational weights and 32,768 local sign checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/double-contacts.md)
+
+### <a id="result-202"></a>202. Full separability through binary rank four
+
+For bipartite graphs whose matrix between the colours has rank
+at most four over $\mathbb F_2$, positivity after transposing one
+colour decides full separability at arbitrary independent noise
+levels. In particular any rectangle of edges may be toggled
+in a rank-three graph. Neither the number of qubits nor the
+number of changed edges is bounded.
+
+*Computer-assisted proof* with 22,653 induced graphs and
+5,090,388,777 exact orbit totals on the thirty-site core and its
+restrictions. [Theorem and verifier](Applications/QuantumChannels/algorithms/dot-four.md)

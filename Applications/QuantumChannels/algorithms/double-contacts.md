@@ -34,7 +34,8 @@ $XY^{\mathsf T}$ with four columns in each factor over $\mathbb F_2$.
 Zero labels give isolates. The other labels give an induced subgraph
 of $D_4$ with arbitrary multiplicities, which the theorem restores
 on both sides. This is a sufficient finite test. Failure to find a
-certificate would not imply entanglement.
+certificate would not imply entanglement. The [finite
+calculation](dot-four.md) supplies all the certificates.
 
 ## Where overlap enters
 
@@ -202,6 +203,32 @@ labellings. Therefore summing the expansions by sorted partition
 shape verifies the identity. This proves (4), hence (1).
 The [finite identity and fixed-support argument](substitution.md)
 give the state and neighbourhood assertions.
+
+## Why selections of size six matter
+
+One cannot simply start applying (2) at size eight. Even on
+$K_{41,8}$, choose $v$ on the larger side and let $B$ be its
+forty companions. Put $t=\sum_{i\in N}z_i$ and
+$f=\prod_{j\in B}(1+z_j)/(1-z_j)$. Modulo squares on $N$,
+$$
+ c(t)=1/(\cosh t-f\sinh t),\qquad
+ R=c(t)(\cosh t+f\sinh t),\qquad l=ft .
+$$
+Indeed every even subset of $N$ has sign quotient one and
+every odd subset has sign quotient $f$. Use the old bound
+through size six and (2) at size eight. Writing $c_j=[t^j]c(t)$,
+the difference at full neighbour support would be
+$$
+ 8![t^8]\left(R(1+ft)-c(t)
+ \big(1+c_2t^2+c_4t^4+c_6t^6+f^8 t^8/8!\big)\right)
+ =-f^8+87360 f^6-147504 f^4+67848 f^2-6551.
+$$
+At full squarefree exterior support $[z_B]f^k=(2k)^{40}$.
+The resulting coefficient is strictly negative, since even
+$87360(3/4)^{40}+67848(1/4)^{40}<1$.
+Thus an extension of this particular scalar argument has to
+save something already on smaller selections. The graph itself
+is covered by the [complete bipartite theorem](complete-bipartite.md).
 
 ## Formalization
 

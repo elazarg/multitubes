@@ -193,6 +193,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can bounded multiplicities approximate the full-separability threshold at every rank? | An arithmetic-geometric mean bound permits independent noise on the copies with a uniform relative guarantee. | [Result 199](RESULTS.md#result-199) |
 | Can all qubits be restored after compression at binary rank three? | A two-sided substitution argument and extended dot product certificates include arbitrary changes to one edge. | [Result 200](RESULTS.md#result-200) |
 | Can overlaps allow simultaneous copying beyond degree seven? | Counting contacts twice in the signed logarithm pays for inserting large selections on either colour. | [Result 201](RESULTS.md#result-201) |
+| How far can a finite calculation settle full separability at unbounded size? | Symmetry reduces the thirty-site dot product calculation to integer sums over stabilizer orbits. | [Result 202](RESULTS.md#result-202) |
 
 ## Manuscripts
 

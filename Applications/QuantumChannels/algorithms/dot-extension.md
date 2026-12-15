@@ -31,6 +31,11 @@ can appear as an endpoint too. Remaining isolates are harmless.
 One may even toggle the whole rectangle on any chosen subset of
 one row class and any chosen subset of one column class.
 
+The [rank-four theorem](dot-four.md) also permits toggling a
+rectangle on arbitrary subsets of the two colours. The two extra
+vertices here can attain rank five by adding two rows independent
+modulo the old row space.
+
 ## Why rank three suffices
 
 In $D_3$ the two sides are copies of the seven nonzero binary
