@@ -127,6 +127,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can we eliminate a piece across three shared sites? | Averaging over orders gives a rule for a square and restricts degree-three twins in a smallest failure. | [Result 133](RESULTS.md#result-133) |
 | Can all vertex-cover terms be prepared together? | Yes, even within each replica. The remaining difficulty is controlling what these choices spend on other terms. | [Result 134](RESULTS.md#result-134) |
 | Could the vertex covers and all selections missing one edge reveal a counterexample? | A single fully separable state reproduces those measurements and the colour test’s all-minus expectation. | [Result 135](RESULTS.md#result-135) |
+| What if the missed edges form a matching? | All such expectations agree simultaneously with a fully separable state. A witness must probe two incident missed edges in a block. | [Result 136](RESULTS.md#result-136) |
 
 ## Manuscripts
 

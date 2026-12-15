@@ -18,6 +18,11 @@ In fact this matches all computational matrix entries between
 words differing on such a set $S$. Only $K_S$ flips exactly
 those bits. Both states have uniform diagonal.
 
+The [matching construction](matching-projection.md) matches any
+number of disjoint missed edges per block. It works directly
+on the squarefree operator. The result below treats each
+replica separately and can start at any missed-edge layer.
+
 ## The joint construction
 
 Use the notation of the [missed-edge construction](missed-edges.md).

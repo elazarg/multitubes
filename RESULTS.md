@@ -1738,3 +1738,17 @@ when the trace is left free on a two-connected graph.
 *Written proof* with 517,075 simultaneous coefficient comparisons
 through eight vertices and a separate twelve-cycle construction.
 [Proof and algorithm](Applications/QuantumChannels/algorithms/next-layer.md)
+
+### <a id="result-136"></a>136. Any number of disjoint missed edges
+
+For every independent input passing the colour test, a single
+fully separable state matches the all-minus expectation and all
+stabilizer products whose missed edges form a matching in each
+block. This holds on the entire squarefree simplex. At minimum
+degree two one can supply a coefficient missing disjoint edges
+without changing any other such coefficient, using linearly
+many Pauli columns with at most two generators each.
+
+*Written proof* with 235,594 individual constructions through
+ten vertices, three additional branch checks and a twelve-cycle.
+[Proof and algorithm](Applications/QuantumChannels/algorithms/matching-projection.md)
