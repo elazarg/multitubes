@@ -8,7 +8,7 @@ from squarefree import _subsets, _tables
 from squarefree_check import blocks
 
 
-def check(graph, left):
+def check(graph, left, certificates=None):
     odd, sign, reciprocal = _tables(graph)
     full = len(odd) - 1
     degree = sum(1 << i for i, row in enumerate(graph) if row.bit_count() % 2)
@@ -144,6 +144,8 @@ def check(graph, left):
                 if missed(t) == b:
                     total[t] += sign[t] * value
         assert total == Counter(group)
+        if certificates is not None:
+            certificates[b, a] = tuple(columns)
         for t in total:
             assert not total[t] or reciprocal[full ^ t] == reciprocal[b]
         for t in group:

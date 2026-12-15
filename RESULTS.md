@@ -1723,3 +1723,18 @@ some columns with linearly many generators.
 *Written proof* with 90,746 columns checked on 219 graphs and
 direct cycle sums through length twelve.
 [Proof and algorithm](Applications/QuantumChannels/algorithms/missed-edges.md)
+
+### <a id="result-135"></a>135. What a counterexample must reveal
+
+For every independent input passing the colour test on any
+bipartite graph, a fully separable state reproduces every
+stabilizer expectation whose selection misses at most one edge
+per block, and the all-minus expectation after colour transpose.
+The construction preserves the trace and works on the entire
+squarefree simplex. In each replica one can match any layer
+of missed edges and all its immediate successors together
+when the trace is left free on a two-connected graph.
+
+*Written proof* with 517,075 simultaneous coefficient comparisons
+through eight vertices and a separate twelve-cycle construction.
+[Proof and algorithm](Applications/QuantumChannels/algorithms/next-layer.md)

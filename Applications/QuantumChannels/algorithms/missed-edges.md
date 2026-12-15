@@ -229,8 +229,9 @@ the full subset gives the claimed numerator.
 Thus even though the residual test can use two generators
 at any one step, a successful construction needs to exploit
 the contributions of larger subgroups to several layers at
-once. The first question is which later inequalities can be
-satisfied simultaneously when preparing the cover coefficients.
+once. The [joint construction](next-layer.md) matches the cover
+coefficients and all the one-edge layers together while
+preserving the trace.
 
 ## Formalization
 
