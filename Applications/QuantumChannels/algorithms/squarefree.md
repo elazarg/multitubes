@@ -346,8 +346,11 @@ A [smaller simplex](weighted-simplex.md) makes even the original
 triangular construction work for thermal inputs on the eight-site
 example. However, [adding leaves at one site](rooted-weights.md)
 forces every admissible edge weight on the original graph back
-toward one at the uniform threshold. The general squarefree
-conjecture remains open.
+toward one at the uniform threshold. On three-connected
+[graphs of maximum degree five](simplex-groups.md) the triangular
+construction can need exponentially many simplex vertices in
+a single group even when it prepares the whole state directly.
+The general squarefree conjecture remains open.
 
 ## Exhaustion and scope
 

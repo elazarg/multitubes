@@ -20,7 +20,9 @@ The first assertion implies the second by taking all weights one.
 The converse will follow by adding leaves at a single site.
 It concerns this particular way of proving the physical conjecture.
 A product mixture for the physical state need not prepare the
-vertices of any one simplex.
+vertices of any one simplex. Even allowing
+[groups of subexponential size](simplex-groups.md) at positive
+independent thresholds would force the squarefree conjecture.
 
 ## The freedom left at a single root
 

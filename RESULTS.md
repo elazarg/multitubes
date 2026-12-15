@@ -1822,3 +1822,20 @@ physical conjecture remains open.
 *Written proof* with 4,561 exact expansion checks and an eight-site
 obstruction to repairing the triangular construction by weights alone.
 [Proof and checks](Applications/QuantumChannels/algorithms/rooted-weights.md)
+
+### <a id="result-142"></a>142. How many simplex vertices must be prepared together?
+
+On three-connected bipartite graphs of maximum degree five, a
+physical threshold state can have a direct triangular product
+preparation while that same rule requires at least $2^{3n/32}$
+simplex vertices in one group. This holds for infinitely many
+orders $n$, allowing adaptive edge weights and splitting terms
+among groups. With arbitrary product preparations, a subexponential
+group size bound at every fixed degree, even restricted to these
+directly preparable inputs on three-connected graphs, would imply
+full separability of every bipartite squarefree operator.
+
+*Written proof* with exact tests of all 262 local columns, 14,704
+double deletions, 40,631 distance estimates and four connected thresholds
+through eighteen sites.
+[Proof and checks](Applications/QuantumChannels/algorithms/simplex-groups.md)
