@@ -33,6 +33,52 @@ def paired_signs():
     return checked
 
 
+def rank(rows):
+    """Rank of a binary matrix represented by row masks."""
+    pivots = {}
+    for x in rows:
+        while x:
+            i = x.bit_length()
+            if i not in pivots:
+                pivots[i] = x
+                break
+            x ^= pivots[i]
+    return len(pivots)
+
+
+def cut_ranks():
+    """Compare the two reductions to local commutation of actual Pauli words."""
+    count = 0
+    for graph in range(64):
+        adj = [0]*5
+        for i in range(2):
+            for j in range(3):
+                if graph >> (3*i+j) & 1:
+                    adj[i] |= 4 << j
+                    adj[2+j] |= 1 << i
+        for n in range(4, 32, 4):
+            pivot = n & -n
+            words = []
+            for i in range(5):
+                a = 1 << i
+                if a == pivot:
+                    continue
+                x = a ^ (pivot if a & n else 0)
+                z = adj[i] ^ (adj[pivot.bit_length()-1] if a & n else 0)
+                words.append((x, z))
+            for cut in range(32):
+                left = [v & cut for i, v in enumerate(adj) if not (cut >> i & 1)]
+                right = [v & ~cut for i, v in enumerate(adj) if cut >> i & 1]
+                r = rank(left)
+                k = rank(left + [n & cut]) + rank(right + [n & ~cut]) - 2*r
+                for group, expected in ((words, r-(k == 0)), (words+[(0, n)], r+k-1)):
+                    form = [sum(((((x & b) ^ (z & a)) & cut).bit_count() % 2) << i
+                                for i, (a, b) in enumerate(group)) for x, z in group]
+                    assert rank(form) == 2*expected
+                count += 1
+    return count
+
+
 def scalar():
     """Generate rational n and sqrt(1-n^2), testing both signs of the kernel."""
     rng = Random(203)
@@ -105,3 +151,4 @@ if __name__ == '__main__':
     beta_substitution()
     star()
     print('Verified the star, graph-label quadruples and scalar tests:', paired_signs(), scalar())
+    print('Verified both local rank formulas:', cut_ranks())

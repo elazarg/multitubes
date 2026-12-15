@@ -2644,8 +2644,12 @@ product preparation, averaging over the stabilizers makes every
 copy interpolation remainder positive under every partial transpose.
 One preparation works for all sites and split ratios in this
 relaxation. Without averaging, three sites suffice for failure.
+At the midpoint the averaged remainder is separable across
+each cut of binary rank at most one. Two linear tests extend
+this to some rank-two cuts at all ratios.
 
-*Written proof* with 458,752 exact graph-label checks and 1,792 scalar tests.
+*Written proof* with 458,752 graph-label checks, 1,792 scalar
+tests and 14,336 checks of both rank formulas.
 [Proof and checks](Applications/QuantumChannels/algorithms/twirled-interpolation.md)
 
 ### <a id="result-204"></a>204. A bad preparation of a good state

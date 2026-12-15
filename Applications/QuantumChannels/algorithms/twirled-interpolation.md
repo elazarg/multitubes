@@ -207,6 +207,77 @@ The full stabilizer average removes it. This example concerns
 a particular preparation and has no bearing on separability
 of the split star itself.
 
+## When positivity already gives separability on a cut
+
+Fix a cut $A|B$ of $H$. Let $L_{AB}$ be the binary adjacency
+matrix from $A$ to $B$, of rank $r$, and let $n=(n_A,n_B)$
+indicate the nonempty neighbourhood $N$. Count the failed tests
+$$
+ n_A\in\operatorname{im}L_{AB},\qquad
+ n_B\in\operatorname{im}L_{AB}^{\,t}
+$$
+and call that count $k$. The number of effective qubits on
+**each** side of the cut is bounded as follows.
+$$
+\begin{array}{c|ccc}
+ & k=0 & k=1 & k=2\\ \hline
+ s=0 & r-1 & r & r\\
+ \text{any }s & r-1 & r & r+1
+\end{array}
+$$
+
+**Corollary.** Whenever the corresponding entry is at most one,
+the averaged remainder is separable across $A|B$. In particular
+the midpoint remainder is separable across every cut of binary
+rank at most one, including each single qubit against the rest.
+Even at rank two all ratios work if both tests pass. These
+conclusions concern each cut separately. At the midpoint this
+also rules out a second witness table that is a sum of terms
+nonnegative on separable operators across these cuts and partial
+transposes of positive operators on arbitrary cuts.
+
+**Proof.** The midpoint remainder is graph diagonal and commutes
+with $T$. Thus it is in the span of $K_z=\prod_i(K_i^H)^{z_i}$
+for $z\in n^\perp$. For any ratio the pair structure allows in
+addition $TK_z$ for the same $z$. Indeed multiplying an odd
+moment by $T$ makes it graph diagonal and it still commutes
+with $T$. All these Pauli strings commute globally.
+
+For a commuting family of Pauli strings let the binary form of
+local anticommutations have rank $2b$ on $A$. It is identical
+on $B$ since the global signs cancel. Choose a symplectic basis
+modulo its radical. On each party the $b$ anticommuting pairs
+can be put on $b$ qubits as $X_j,Z_j$. To see this, diagonalize
+the first $Z$ and use its partner to identify the two eigenspaces.
+Every other generator commutes with both and hence acts on the
+remaining factor. Iterate, then simultaneously diagonalize the
+commuting radical there. This is a local change of basis on each
+party. Conditioning on the remaining local basis labels leaves
+blocks on $b$ qubits a side. Each block is PPT by the theorem
+and local projection. For $b\le1$ it is separable by the
+[two-qubit PPT criterion](https://arxiv.org/abs/quant-ph/9605038).
+
+For the $K_z$ the form is the restriction to $n^\perp$ of
+$$
+ X=\begin{pmatrix}0&L_{AB}\\L_{AB}^t&0\end{pmatrix}.
+$$
+Internal edges contribute twice. Restricting drops the rank
+from $2r$ to $2r-2$ exactly when $n\in\operatorname{im}X$,
+that is, $k=0$. Indeed in that case $Xh=n$ implies $h\perp n$
+by alternation, and $h$ adds one radical direction on the
+hyperplane. Otherwise the restriction loses one radical direction
+and the rank stays fixed. This proves the first row.
+
+Adding $T$ appends the functional $(n_A,0)$ on this hyperplane.
+The rank increases by two precisely if it is nonzero on the
+restricted radical. For $k=0$ choose $h$ supported on the colour
+opposite $N$, possible because $X$ connects opposite colours.
+Then $(n_A,0)$ annihilates $h$ and the original radical. For
+$k>0$ the restricted radical is $\ker X\cap n^\perp$. Its
+annihilator is $\operatorname{im}X+\langle n\rangle$, which
+contains $(n_A,0)$ precisely when one of the two tests passes.
+This proves the second row.
+
 ## Formalization
 
 Written proof without Lean formalization. Run
@@ -214,5 +285,7 @@ Written proof without Lean formalization. Run
 The [exact checker](twirled_interpolation_check.py) verifies the
 three-site construction, 458,752 graph-label quadruples over all
 two-by-three backgrounds at fixed rational rates, and 1,792
-rational instances of the scalar kernel inequality. The beta
+rational instances of the scalar kernel inequality. It also compares
+both rank formulas with direct local anticommutation on 14,336
+choices of graph, neighbourhood and cut. The beta
 integral and the general inequalities are proved above.
