@@ -168,6 +168,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Reconnecting paths after deleting a cycle vertex | [Result 148](../RESULTS.md#result-148) |
 | Thermal graph states | Two marked vertices and a hub of arbitrary degree | [Result 149](../RESULTS.md#result-149) |
 | Thermal graph states | Four marks, two hubs and three families of paths | [Result 150](../RESULTS.md#result-150) |
+| Thermal graph states | A fourth index and three hubs | [Result 151](../RESULTS.md#result-151) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

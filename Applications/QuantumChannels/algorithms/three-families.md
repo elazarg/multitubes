@@ -27,6 +27,9 @@ A smallest failing class among graphs of maximum degree three
 would require at least six marks. For the zero pattern alone
 one needs at least three vertices of degree above three.
 
+The [four-index comparison](three-hubs.md) extends the
+second assertion to three exceptional vertices.
+
 ## The three families
 
 Use squarefree variables. On an exterior graph of maximum

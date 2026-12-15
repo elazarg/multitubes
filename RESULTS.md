@@ -1943,3 +1943,14 @@ other marked vertices have degree at most two.
 *Written proof* with exact integer checks on 1,218 choices
 of four marks and 273 graphs with two hubs.
 [Proof and checks](Applications/QuantumChannels/algorithms/three-families.md)
+
+### <a id="result-151"></a>151. A fourth index and three hubs
+
+In a bipartite graph three vertices may have arbitrary
+degree and marks. If all remaining degrees are at most
+three and all remaining marks have degree at most two,
+each partition class has a Pauli product preparation.
+
+*Written proof* with integer certificates of 76 and 41
+terms and inversion checks on 246 graphs with three hubs.
+[Proof and checks](Applications/QuantumChannels/algorithms/three-hubs.md)

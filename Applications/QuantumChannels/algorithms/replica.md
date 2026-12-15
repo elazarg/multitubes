@@ -208,7 +208,8 @@ marked cubic sites on a graph of maximum degree three. It
 also handles the zero pattern with one hub of arbitrary degree.
 The [three-family comparison](three-families.md) extends
 these bounds to five marked cubic sites and two arbitrary hubs,
-respectively. The unrefined $Q_G$
+respectively. The [four-index comparison](three-hubs.md)
+allows three arbitrary hubs. The unrefined $Q_G$
 already has certificates through twelve vertices.
 
 ## Formalization
