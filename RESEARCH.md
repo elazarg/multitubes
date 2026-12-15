@@ -159,6 +159,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Which overlapping unions of the same negative pieces can be prepared together? | Packing disjoint unions removes the loss outside an even set. Already the six squares of $K_{2,4}$ exceed the disjoint allowance. | [Result 165](RESULTS.md#result-165) |
 | How much freedom to recombine final partitions is needed? | Two conflicting stars can give a PPT sum with no Pauli preparation. The original eleven-site table has a direct certificate. | [Result 166](RESULTS.md#result-166) |
 | Can grouping several branches also prepare classes with interacting interiors? | For two common terminals the three finest partitions together admit a construction that works for arbitrarily many branches. | [Result 167](RESULTS.md#result-167) |
+| Does the sharp factor-two comparison hold in the Pauli product cone? | Its spectral form holds for all even masks. For a pair it measures exactly the negative of the joint partition contribution up to scale. | [Result 168](RESULTS.md#result-168) |
 
 ## Manuscripts
 

@@ -2155,3 +2155,15 @@ marked admits a preparation.
 
 *Written proof* with four finite integer certificates.
 [Proof and checks](Applications/QuantumChannels/algorithms/branch-packets.md)
+
+### <a id="result-168"></a>168. Two marked twins in an arbitrary graph
+
+For two marked sites with identical neighbourhoods, their replica
+reduces to smaller ones at every odd common degree and whenever
+four disjoint connected sets cannot each meet the other marks evenly
+and the neighbourhood oddly. For the zero replica a sharp factor-two
+spectral inequality controls every nonempty even set of sign changes.
+
+*Written proofs* with exact checks of the reduction and 1,507
+Pauli certificates for the stronger operator comparison.
+[Proof and checks](Applications/QuantumChannels/algorithms/twin-filter.md)

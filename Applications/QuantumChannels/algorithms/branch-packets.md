@@ -377,6 +377,11 @@ connected parts have negative sign. The sink formula
 for partition classes gives a preparation immediately.
 This completes both terminal cases.
 
+When the two terminals have identical neighbourhoods,
+a [parity reduction](twin-filter.md) allows arbitrary
+interactions in the interior at every odd common degree
+if both terminals are marked.
+
 ## Formalization
 
 Written proof and finite integer certificates without Lean
