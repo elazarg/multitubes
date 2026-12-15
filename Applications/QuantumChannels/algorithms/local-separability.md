@@ -49,6 +49,8 @@ Allow any combination of the following blocks joined at single vertices.
   under the same contact condition, assuming the result before attachment.
 * [Incidence graphs with up to three extra sites](three-extra.md) of arbitrary order.
 * [Complete bipartite graphs minus any matching](crowns.md).
+* [Parallel three-edge paths](physical-paths.md) on arbitrary cores
+  at the stated internal coherences and core weights.
 * [Dense graphs of small discrepancy](dense-parity.md) at positive
   singular inputs in the stated box.
 

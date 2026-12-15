@@ -135,6 +135,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does choosing weights at each thermal threshold avoid the full squarefree conjecture? | Preparing each used vertex separately implies that conjecture. Can one prepare groups of vertices instead? | [Result 141](RESULTS.md#result-141) |
 | Can small groups bypass the squarefree question? | A subexponential bound would imply the squarefree conjecture even on directly preparable inputs of bounded degree. Can one use the full physical expansion at once? | [Result 142](RESULTS.md#result-142) |
 | Can simultaneous reductions improve the bound? | Determine which interacting paths allow smaller weights than the sharp individual rule. | [Result 143](RESULTS.md#result-143) |
+| Can parallel paths improve on independent reductions? | At fixed coherences they can. Can the same coordination handle paths with further contacts on the core? | [Result 144](RESULTS.md#result-144) |
 
 ## Manuscripts
 

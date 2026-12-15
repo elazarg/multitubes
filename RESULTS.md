@@ -1852,3 +1852,17 @@ seventeen to eleven if a spanning forest stays intact.
 
 *Written proof* with 87,820 exact table entries on 401 paths.
 [Proof and checks](Applications/QuantumChannels/algorithms/sharp-path.md)
+
+### <a id="result-144"></a>144. Keeping every edge of the core
+
+On any bipartite graph, add one parallel three-edge path to
+each edge outside a spanning forest. With new coherences sufficiently
+close to $\sqrt2-1$ from below, the colour test decides full
+separability for all original coherences. The local equivalence
+holds at connected positive singular thresholds. With two added
+paths per such edge at coherence $2/5$, coordinating the paths
+raises the cycle rank covered by the forest sum test from 59 to 73.
+
+*Written proof* with an exact one-path tradeoff, 2,896 rational
+one-path cases and 148 bundle checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/physical-paths.md)

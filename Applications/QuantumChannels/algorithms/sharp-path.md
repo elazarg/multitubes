@@ -31,6 +31,10 @@ These claims follow by substituting $d=2/4^k$ into the
 [forest bound](feedback-paths.md). For example, at rank $100$
 the two sufficient lengths fall from $11,17$ to $7,11$.
 
+At fixed internal coherences the [physical path rule](physical-paths.md)
+also allows a direct edge and gives a strict gain from coordinating
+parallel paths.
+
 ## The local calculation
 
 Use stabilizer products $K_S$, signs $h_S=(-1)^{|S|+e(S)}$

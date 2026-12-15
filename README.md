@@ -288,6 +288,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [When all the weights must return to one](RESULTS.md#result-141) |
 | Thermal graph states | [How many simplex vertices must be prepared together?](RESULTS.md#result-142) |
 | Thermal graph states | [The optimal shortcut for a whole path](RESULTS.md#result-143) |
+| Thermal graph states | [Keeping every edge of the core](RESULTS.md#result-144) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

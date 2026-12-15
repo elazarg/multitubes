@@ -48,6 +48,8 @@ $2k+1$ with $4^k\ge6\sqrt r$
 suffices on a block with $r$ independent cycles.
 One can [keep a spanning forest intact](feedback-paths.md)
 if $4^k\ge5r$ on just the remaining $r$ edges.
+At suitable internal coherences one can even [keep every edge](physical-paths.md)
+and add one three-edge path in parallel on each edge outside the forest.
 One may also [add private common neighbours](independent-split.md)
 to disjoint pairs with nested neighbourhoods on the $n$-site side
 of a subgraph of $K_{5,n}$ under independent noise.

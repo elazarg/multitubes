@@ -161,6 +161,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | When all the weights must return to one | [Result 141](../RESULTS.md#result-141) |
 | Thermal graph states | How many simplex vertices must be prepared together? | [Result 142](../RESULTS.md#result-142) |
 | Thermal graph states | The optimal shortcut for a whole path | [Result 143](../RESULTS.md#result-143) |
+| Thermal graph states | Keeping every edge of the core | [Result 144](../RESULTS.md#result-144) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |
