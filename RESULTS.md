@@ -2041,3 +2041,17 @@ rule. A single overlapping split repairs it.
 *Written proof* with exact reconstruction of 117,741 columns
 on 1,426 graphs and a five-terminal certificate.
 [Proof and checks](Applications/QuantumChannels/algorithms/mixed-four.md)
+
+### <a id="result-159"></a>159. A stabilizer retains its bias after distant measurements
+
+In the normalized squarefree and zero-pattern tables, a
+degree-$d$ generator has conditional mean between $(1+k)^{-d}$
+and $(1+kd)^{-1}$, with $k=2,1$ respectively. The sharp bounds
+survive every partial transpose and conditioning outside the
+closed neighbourhood. On long even cycles almost all weight in
+any mixed preparation needs linearly many individual generators
+on both sides simultaneously.
+
+*Written proof* with 74,104 exact marginal tests and 14,968
+coefficient comparisons.
+[Proof and checks](Applications/QuantumChannels/algorithms/conditional-bias.md)

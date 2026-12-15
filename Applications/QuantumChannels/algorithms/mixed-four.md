@@ -355,6 +355,10 @@ calculation below gives all remaining transfers with
 disjoint children. This rules out the directed rule using
 only disjoint children. The mixed criterion itself survives.
 
+The [conditional bias bound](conditional-bias.md) shows
+that larger spaces on both sides are necessary in general,
+even allowing overlapping children.
+
 ## Formalization
 
 Written proof with exact checks, without Lean formalization.
