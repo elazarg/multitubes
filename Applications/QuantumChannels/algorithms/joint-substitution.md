@@ -57,6 +57,10 @@ The [binary rank application](dot-extension.md) also permits
 simultaneous substitutions on both colours of a certified core
 with at most eight sites per colour.
 
+The [double contact argument](double-contacts.md) covers degrees
+eight through ten on both sides when every other site sharing a
+neighbour misses at most four of the neighbours of the site in question.
+
 ## The additional terms
 
 Continue the induction in (4). Take $v$ ordinary when preparing

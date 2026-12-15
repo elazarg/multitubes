@@ -2610,3 +2610,16 @@ simultaneous substitutions at every site.
 *Computer-assisted proof* with 5,533 integer certificates for the
 larger family. The rank-three case alone uses existing certificates.
 [Theorem and verifier](Applications/QuantumChannels/algorithms/dot-extension.md)
+
+### <a id="result-201"></a>201. Simultaneous substitution with overlapping neighbourhoods
+
+In a bipartite core with induced squarefree Pauli certificates,
+sites of degree eight through ten also allow simultaneous substitution
+if each other site sharing a neighbour misses at most four of their
+neighbours. This includes every site of the eleven-by-eleven crown.
+For the binary dot product graph on two sets of fifteen sites the
+overlap is exactly sufficient. Thus the full-separability conjecture
+at binary rank four reduces to a finite squarefree certificate search.
+
+*Written proof* with 93 exact rational weights and 32,768 local sign checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/double-contacts.md)
