@@ -178,20 +178,28 @@ bool repair(int target) {
     } while (extra);
     return false;
 }
-// Five left vertices. Each partition of a left subset contributes one
-// product over the right subset, by expanding the reciprocal in left sites.
-// Only the five by (n-5) case uses this path.
+// Expand the reciprocal by partitions of the first colour. The largest
+// absolute partition sums are 541 and 4683 for five and six sites.
+// The respective intermediate bounds are 541*11^10 and 4683*13^7.
+#ifdef SIX_TERMINALS
+constexpr int left_count = 6, max_layered = 13;
+const string fast_option = "--six", audit_option = "--audit-six";
+#else
+constexpr int left_count = 5, max_layered = 15;
+const string fast_option = "--five", audit_option = "--audit-five";
+#endif
+constexpr int width = 1 << left_count;
 bool layered = false, audit = false, reserve = false;
 struct Term {
     int coefficient;
-    int factor[32];
+    int factor[width];
 };
-vector<Term> terms[32];
+vector<Term> terms[width];
 void make_terms(int mask, int free, vector<int> &blocks, int scale) {
     if (!free) {
         Term t;
         t.coefficient = scale * sign(mask);
-        for (int r = 0; r < 32; ++r) {
+        for (int r = 0; r < width; ++r) {
             t.factor[r] = 1;
             for (int a : blocks)
                 t.factor[r] += 2 * __builtin_parity(a & r);
@@ -207,26 +215,26 @@ void make_terms(int mask, int free, vector<int> &blocks, int scale) {
     }
 }
 void partition_coefficients() {
-    assert(n >= 5 && n <= 15);
+    assert(n >= left_count && n <= max_layered);
     for (int i = 0; i < n; ++i)
-        assert(!(adj[i] & (i < 5 ? 31 : full ^ 31)));
+        assert(!(adj[i] & (i < left_count ? (width - 1) : full ^ (width - 1))));
     static bool initialized = false;
     if (!initialized) {
         vector<int> blocks;
-        for (int a = 0; a < 32; ++a)
+        for (int a = 0; a < width; ++a)
             make_terms(a, a, blocks, 1);
         initialized = true;
     }
-    Z product[1 << (N-5)];
+    Z product[1 << (N-left_count)];
     fill(b, b + full + 1, 0);
-    for (int a = 0; a < 32; ++a) {
+    for (int a = 0; a < width; ++a) {
         for (const auto &t : terms[a]) {
             b[a] += product[0] = t.coefficient;
-            for (int i = 5; i < n; ++i) {
+            for (int i = left_count; i < n; ++i) {
                 Z k = t.factor[adj[i]];
-                int len = 1 << (i - 5);
+                int len = 1 << (i - left_count);
                 for (int j = 0; j < len; ++j)
-                    b[a + 32*(len+j)] += product[len+j] = product[j] * k;
+                    b[a + width*(len+j)] += product[len+j] = product[j] * k;
             }
         }
     }
@@ -238,14 +246,14 @@ bool validated[K];
 int previous[N], last_order;
 void layered_basis() {
     partition_coefficients();
-    int changed[32] = {};
-    for (int a = 1; a < 32; ++a)
+    int changed[width] = {};
+    for (int a = 1; a < width; ++a)
         changed[a] = changed[a & (a-1)] | (adj[bit(a)] ^ previous[bit(a)]);
     for (int s = 1; s <= full; ++s) {
         int t = s & (s - 1);
         odd[s] = odd[t] ^ adj[bit(s)];
         h[s] = (odd[t] & s & -s) ? h[t] : -h[t];
-        if (n != last_order || (s & changed[s & 31])) {
+        if (n != last_order || (s & changed[s & (width - 1)])) {
             basis(s);
             inverse_column[s].clear();
             validated[s] = false;
@@ -358,9 +366,9 @@ void check() {
     }
 }
 int main(int argc, char **argv) {
-    audit = argc == 2 && string(argv[1]) == "--audit-five";
+    audit = argc == 2 && string(argv[1]) == audit_option;
     reserve = argc == 2 && string(argv[1]) == "--reserve";
-    assert(argc == 1 || audit || reserve || (argc == 2 && string(argv[1]) == "--five"));
+    assert(argc == 1 || audit || reserve || (argc == 2 && string(argv[1]) == fast_option));
     bool fast = argc == 2 && !reserve;
     string row;
     int total = 0, changes = 0, needed = 0;

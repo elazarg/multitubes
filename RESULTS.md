@@ -2454,3 +2454,29 @@ approximation.
 
 *Written proof* with exact rational reduction and reconstruction checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/pauli-partition.md)
+
+### <a id="result-189"></a>189. Every bipartite graph through thirteen sites
+
+Every bipartite graph of order at most thirteen has a squarefree
+Pauli certificate, including all induced subgraphs. On graphs
+assembled from these blocks the colour transpose decides full
+separability under independent dephasing at arbitrary rates.
+With six terminals and up to seven distinct opposite neighbourhoods
+of size at least two the independent-noise equivalence also holds
+with arbitrary repetitions.
+
+*Computer-assisted proof* with 706,201 integer certificates and independent orbit counts.
+[Proof and checks](Applications/QuantumChannels/algorithms/thirteen-sites.md)
+
+### <a id="result-190"></a>190. Keeping both ends of every edge in a matching separate
+
+Take a positive colour transpose under independent dephasing.
+Group any set of sites into one party, leaving a matching and
+isolates outside it. The transposed state admits a mixture of
+products over that party and each remaining qubit. An extension
+from a single slice of the spectrum gives the preparation. Its
+two-sign formula for an edge fails on a three-site path even
+allowing an arbitrary joint law of the signs.
+
+*Written proof* with exact table checks and a nonzero minor for the path.
+[Proof and checks](Applications/QuantumChannels/algorithms/matching-controls.md)
