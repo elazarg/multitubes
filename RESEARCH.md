@@ -162,6 +162,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does the sharp factor-two comparison hold in the Pauli product cone? | Its spectral form holds for all even masks. For a pair it measures exactly the negative of the joint partition contribution up to scale. | [Result 168](RESULTS.md#result-168) |
 | Does the factor-one comparison at a merged vertex extend to arbitrary degrees? | It works for every right mask with one exceptional right site and yields the sharp product bound for even left sets. | [Result 169](RESULTS.md#result-169) |
 | Can all replica comparisons be proved at a site with only high-degree neighbours? | They sum to the full comparison, and a smallest failure at a degree-two root requires an unmarked root with both neighbours of degree at least three. | [Result 170](RESULTS.md#result-170) |
+| Can the simultaneous bound handle an unmarked root between unmarked twins? | The marked-twin argument works at arbitrary degrees under the smaller comparisons. When the twins are unmarked a flip survives even on the empty support. | [Result 171](RESULTS.md#result-171) |
 
 ## Manuscripts
 

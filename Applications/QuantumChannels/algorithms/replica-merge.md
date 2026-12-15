@@ -337,6 +337,9 @@ $\epsilon x^2(c-d)^*/2$ relative to the same
 denominator. This proves (7). Its right side is nonnegative
 since $d\ge c$ by the signed logarithm.
 
+The [sharp sign comparison](marked-joint.md) treats the
+case of an unmarked root with two marked twin neighbours.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

@@ -2193,3 +2193,16 @@ needs only smaller replica preparations at arbitrary neighbour degrees.
 *Written proof* with exact checks of the preparations, shifted
 costs and summation over patterns.
 [Proof and checks](Applications/QuantumChannels/algorithms/replica-merge.md)
+
+### <a id="result-171"></a>171. A sharp sign comparison for every pattern
+
+For every replica on a bipartite graph, a squared sign ratio
+pays for the sign reversal on a nonempty independent set and
+two or four copies of the original operator in every partial
+transpose. The constants are sharp. With at most one right
+degree above two, all left sets admit the corresponding
+product preparation. This also gives a reduction at an
+unmarked root with two marked twin neighbours.
+
+*Written proofs* with exact product and spectral checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/marked-joint.md)
