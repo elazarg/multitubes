@@ -2081,3 +2081,16 @@ keeps both active characters nontrivial at the next merge.
 *Written proof* with exact reconstruction of 15,961 weighted
 columns and 2,680 comparisons.
 [Proof and construction](Applications/QuantumChannels/algorithms/mixed-incidence.md)
+
+### <a id="result-162"></a>162. The cost of a common contact
+
+The charged diagonal of a zero-replica preparation has the
+same value in every preparation at every right label. It
+passes all these split comparisons with factor one. For a
+degree-two mark the full diagonal instead needs sharp factor
+$11/3$ with one common contact and four with unrestricted
+overlap, even allowing mixtures of the two shifts.
+
+*Written proof* with 39,168 exact scalar comparisons and
+160 direct charge evaluations.
+[Proof and checks](Applications/QuantumChannels/algorithms/mixed-diagonal.md)

@@ -294,6 +294,10 @@ Even a solution of this stronger comparison everywhere
 would settle just the zero replica. Other patterns still
 enter the unrestricted independent-noise conjecture.
 
+The [common contact comparison](mixed-diagonal.md) shows
+why the full diagonal can cost more than three at such a
+split and computes the charged cost on every right label.
+
 ## Formalization
 
 Written proof without Lean formalization. The
