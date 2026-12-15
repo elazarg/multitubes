@@ -2372,3 +2372,18 @@ standard two-term additions omitting the long cycle words.
 
 *Written proofs* with integer quotient and product column checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/paired-centres.md)
+
+### <a id="result-184"></a>184. Which first layers can be prepared separately?
+
+In the alternating expansion of the colour transpose, a first
+right set with disjoint neighbourhoods has a Pauli preparation.
+Yet on a connected graph every fixed partition into groups
+that pass all partial transposes at all positive thermal thresholds
+must keep all nonempty sets together. Even if the partition depends
+on the noise, generically one group contains every singleton and
+every nonempty subset of a left neighbourhood. A five-site path
+allows an extra group on an open set of thresholds. On stars a
+sharp factor of two controls fractional sharing.
+
+*Written proofs* with integer and rational checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/first-layer.md)

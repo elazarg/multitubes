@@ -75,6 +75,10 @@ of this kind. The [strict logarithm](signed-log.md) and
 exponentiation give a positive coefficient. On a disconnected
 graph the same lower bound $d$ holds if $T$ meets each component.
 
+The [first right set](first-layer.md) gives a product preparation
+when its vertices have disjoint neighbourhoods. A star test shows
+why grouping these sets separately fails in general.
+
 ## Removing the reserve on trees
 
 Write $J$ for the [joining map](squarefree.md#what-holds-at-every-size)

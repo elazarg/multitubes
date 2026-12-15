@@ -175,6 +175,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How much of the unassigned diagonal restores separability of an entangled joint term? | Grouping gives nonnegative weights for marks in a closed neighbourhood. A sharp product inequality rules out preparing every group separately. | [Result 181](RESULTS.md#result-181) |
 | Can different partitions pay for one another when the scalar criterion fails? | One eigenvalue per restriction suffices for fixed splits. On the eight-cycle the full replica supplies a repair of optimal weight among standard two-term additions for Pauli preparations. | [Result 182](RESULTS.md#result-182) |
 | Can several old vertices follow the same centre when contacts are unmarked? | The paired extension covers arbitrarily many marked contacts and one unmarked contact with three neighbours, for arbitrary old marks if one centre is unmarked. | [Result 183](RESULTS.md#result-183) |
+| Can fractional sharing of first right sets give a product construction beyond stars? | The sharp star test forces every fixed partition to keep all nonempty sets together on connected graphs. | [Result 184](RESULTS.md#result-184) |
 
 ## Manuscripts
 
