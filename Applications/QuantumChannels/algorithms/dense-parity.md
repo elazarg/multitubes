@@ -221,6 +221,33 @@ by monotonicity. The deterministic theorem also allows arbitrary
 reductions of the individual coherences from $q/n$ and all
 perturbations in some neighbourhood of the singular state.
 
+### Why the box matters
+
+Allowing all coherences on a typical graph would settle the
+unrestricted conjecture. Even the following statement would
+suffice. For each fixed integer $k$ and each fixed $0<c<q$,
+with probability tending to one the implication holds when
+all but at most $k$ sites have coherence $c/n$, with arbitrary
+values on the exceptional sites.
+
+Indeed suppose a finite graph on $k$ sites has a passing
+entangled input. Scale down slightly to keep entanglement and
+make the colour transpose strictly positive. Local dephasing
+mixes in the uniform state with positive weight, and the
+separable set is closed. Write $\mu>0$ for the minimum
+transposed eigenvalue times $2^k$. With high probability the
+random graph contains this graph as an induced subgraph,
+by trying disjoint groups of sites independently. Set all
+exterior coherences to $c/n$. The signed sums
+with the exterior selections omitted are at least $\mu$ at
+every label. The sum of absolute values of terms using an
+exterior site is at most $2^k(e^{2c}-1)$. Choose a fixed
+$c>0$ small enough that this is below $\mu$. The enlarged
+state passes, yet measuring the exterior in the computational
+basis recovers the entangled input up to local signs.
+Thus even a fixed number of exceptional sites would suffice
+to transfer a counterexample to the random model.
+
 ## Formalization
 
 Written proof without Lean formalization. The [checker](dense_parity_check.py)
