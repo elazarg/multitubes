@@ -1765,3 +1765,17 @@ With free trace one can drop connectedness at minimum degree two.
 *Written proof* with computer-assisted trace estimates and
 444,453 individual constructions through ten vertices.
 [Proof and checks](Applications/QuantumChannels/algorithms/star-projection.md)
+
+### <a id="result-138"></a>138. Long paths on an arbitrary bipartite graph
+
+Replace every edge of a simple bipartite graph of cycle rank
+$r$ by an internally disjoint odd path of length at least
+$2k+1$, with $4^k\ge9r$. On every subgraph of the result the
+colour partial transpose decides full separability at every
+independent noise level. There is a sharper cycle-space test.
+Each pair of extra edges can halve a weight on the original
+edge, without requiring separability on the original graph.
+
+*Written proof* with exact checks of 192 contractions, all 203
+bipartite blocks of orders four through nine, and the Heawood graph.
+[Proof and checks](Applications/QuantumChannels/algorithms/attenuated-paths.md)

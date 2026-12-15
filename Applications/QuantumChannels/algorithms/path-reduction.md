@@ -35,6 +35,10 @@ The [cycle rank five proof](cycle-five.md) extends this bound to five.
 A [direct reduction](independent-paths.md) shortens odd paths
 even when only independent inputs on the smaller graphs are known.
 
+The [weighted contraction](attenuated-paths.md) avoids any
+assumption on the original bipartite graph when each edge
+becomes an odd path of sufficient length.
+
 ## A more general local rule
 
 Let $v$ have precisely two neighbours $a,b$. Write

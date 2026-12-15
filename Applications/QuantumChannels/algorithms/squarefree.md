@@ -42,6 +42,9 @@ and [successive splitting](squarefree-split.md) extend the theorem,
 sampling and local geometry to **every subgraph of $K_{5,n}$**.
 The [independent path rule](independent-paths.md) allows arbitrary
 odd subdivisions and parallel odd paths on these graphs.
+For [long odd paths](attenuated-paths.md) the original bipartite
+graph can be arbitrary. Length at least $2k+1$ with $4^k\ge9r$
+suffices on a block with $r$ independent cycles.
 One may also [add private common neighbours](independent-split.md)
 to disjoint pairs with nested neighbourhoods on the $n$-site side
 of a subgraph of $K_{5,n}$ under independent noise.
