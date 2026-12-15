@@ -323,6 +323,10 @@ merging. The common preparation assertion applies to
 the background. On the graph with twins the preparation
 may depend on the root.
 
+The [vertex join](vertex-join.md) treats cycles meeting
+at a vertex and gives a stronger comparison that passes
+through arbitrary cut vertices for a specified root.
+
 ## Formalization
 
 Written proofs without Lean formalization. Run

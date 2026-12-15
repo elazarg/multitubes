@@ -2232,3 +2232,16 @@ theorem now allows one cycle per component before subdivision.
 
 *Written proofs* with exact product and parity checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/common-roots.md)
+
+### <a id="result-174"></a>174. Preserving the cost at a shared vertex
+
+Allow the shift to lie in either colour. For a specified
+root the replica comparison passes through a shared vertex,
+reducing this stronger bound to two-connected graphs. It
+holds on all bipartite cacti. On cycles sharing one vertex,
+a single preparation meets the original comparison at
+every root. The twin construction extends to subdivisions
+of cactus multigraphs.
+
+*Written proofs* with exact product and projection checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/vertex-join.md)
