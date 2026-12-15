@@ -2016,3 +2016,15 @@ guarantee mixed columns even on nine sites.
 
 *Written proof* with 571,448 transform checks and 1,117 Fourier weights.
 [Proof and checks](Applications/QuantumChannels/algorithms/singleton-coins.md)
+
+### <a id="result-157"></a>157. Removing odd groups from a parity kernel
+
+On any odd left row of the mixed array, eliminate right sites
+missing the left selection, or disjoint odd groups that can
+only be toggled as units. Arbitrary parity constraints may
+remain on the other sites. The remaining weights exclude
+specified singleton events. A Fourier bound allows simultaneous
+changes to all eliminated entries.
+
+*Written proof* with 85,384 integer inequalities on 29,790 row choices.
+[Proof and checks](Applications/QuantumChannels/algorithms/kernel-row.md)

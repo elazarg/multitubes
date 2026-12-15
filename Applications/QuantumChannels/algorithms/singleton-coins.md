@@ -199,6 +199,10 @@ mixed cone cannot be certified from the separate bounds
 alone. The actual zero pattern on this graph is covered
 by the preceding construction.
 
+The [parity kernel extension](kernel-row.md) allows other
+right sites to participate in the same columns, even with
+constraints coupling their bits.
+
 ## Formalization
 
 Written proofs and exact checks without Lean formalization.

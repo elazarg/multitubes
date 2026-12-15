@@ -147,7 +147,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can the nonnegative mixed spectral differences be covered by compatible rectangles? | Single entries would suffice without local commutation. Each compatible rectangle must share its weight uniformly over two affine spaces of labels. | [Result 153](RESULTS.md#result-153) |
 | When is the mixed remainder separable for arbitrary local axes? | The eight-qubit example passes every cut with correlated errors. Test whether the reduction to Pauli axes extends to larger sets of unfixed sites. | [Result 154](RESULTS.md#result-154) |
 | Can degree comparisons certify all mixed arrays of zero replicas? | Separate growth gives uniform certificates at small orders. The nine-site obstruction in [Result 156](RESULTS.md#result-156) requires joint information. | [Result 155](RESULTS.md#result-155) |
-| How much can one mixed row supply at once? | Independent coins give simultaneous bounds for a full binary space of sites missing the opposite selection. Extend these bounds to parity kernels. | [Result 156](RESULTS.md#result-156) |
+| How much can one mixed row supply at once? | Independent coins give simultaneous bounds for a full binary space of sites missing the opposite selection. The [extension](RESULTS.md#result-157) allows a parity kernel on the remaining sites. | [Result 156](RESULTS.md#result-156) |
+| Can elimination proceed from both colours? | Odd rows in one orientation can be treated simultaneously. The two orientations compete for positive entries with both sides odd. | [Result 157](RESULTS.md#result-157) |
 
 ## Manuscripts
 
