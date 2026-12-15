@@ -23,6 +23,10 @@ of each indicated pattern. In particular a smallest failing
 class among graphs of maximum degree three would need at
 least four marked vertices, all of degree three.
 
+The [three-family comparison](three-families.md) allows
+four marks of degree three and treats two exceptional
+vertices of arbitrary degree.
+
 ## Comparing two sets of ends
 
 Work on a graph of maximum degree three in squarefree variables.

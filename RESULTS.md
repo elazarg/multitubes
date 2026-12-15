@@ -1931,3 +1931,15 @@ all other degrees are at most three.
 *Written proof* with exact coefficient checks for 96 graphs
 with one hub and 719 choices of two marked vertices.
 [Proof and checks](Applications/QuantumChannels/algorithms/hub-bouquets.md)
+
+### <a id="result-150"></a>150. Four marks, two hubs and three families of paths
+
+On bipartite graphs of maximum degree three, a smallest
+failure of the partition-class construction needs at least
+six marked vertices. Two vertices can have arbitrary degree
+and marks if all other degrees are at most three and all
+other marked vertices have degree at most two.
+
+*Written proof* with exact integer checks on 1,218 choices
+of four marks and 273 graphs with two hubs.
+[Proof and checks](Applications/QuantumChannels/algorithms/three-families.md)

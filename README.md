@@ -294,6 +294,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Two vertices that never meet](RESULTS.md#result-147) |
 | Thermal graph states | [Reconnecting paths after deleting a cycle vertex](RESULTS.md#result-148) |
 | Thermal graph states | [Two marked vertices and a hub of arbitrary degree](RESULTS.md#result-149) |
+| Thermal graph states | [Four marks, two hubs and three families of paths](RESULTS.md#result-150) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
