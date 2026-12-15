@@ -2094,3 +2094,16 @@ overlap, even allowing mixtures of the two shifts.
 *Written proof* with 39,168 exact scalar comparisons and
 160 direct charge evaluations.
 [Proof and checks](Applications/QuantumChannels/algorithms/mixed-diagonal.md)
+
+### <a id="result-163"></a>163. Changing one connected component at a time
+
+For the squarefree operator or any replica, one spectral test on
+each induced support characterizes independent symmetric changes
+to the selected component at one site, given Pauli preparations
+on its deletion. In the zero replica at maximum degree three,
+forbidding singleton selections at designated sites permits any
+independent cycle multipliers in $[-1,1]$ there. Degree four
+already fails on seven sites.
+
+*Written proof* with 9,407 rooted tests and 229,608 reconstructed tables.
+[Proof and checks](Applications/QuantumChannels/algorithms/component-price.md)

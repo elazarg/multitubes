@@ -33,6 +33,10 @@ The [two-set comparison](hub-bouquets.md) extends this
 construction to two marked vertices of degree three and
 to the zero pattern with one vertex of arbitrary degree.
 
+The [component cost formula](component-price.md) permits
+independent changes to the cycle coefficients after removing
+specified singleton selections.
+
 ## The class of singletons
 
 This class is exactly the zero pattern. Indeed, each part
