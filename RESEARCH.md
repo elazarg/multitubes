@@ -197,6 +197,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can partial transpose detect a failure to interpolate a product preparation? | After stabilizer averaging, two moments and a beta integral certify every split ratio on all cuts. | [Result 203](RESULTS.md#result-203) |
 | Does every averaged Pauli preparation allow copying? | Four commuting Pauli words separate a bad remainder from all individual products despite cut separability. | [Result 204](RESULTS.md#result-204) |
 | Can one copy a high-degree vertex in a certified core? | It suffices that every site sharing a neighbour misses at most four of them. Without overlap, the same argument excludes witnesses using at most five transverse neighbours per word. | [Result 205](RESULTS.md#result-205) |
+| Which signs must an incidence reduction control? | The original row space suffices throughout. Its projection can be larger than the span after merging. | [Result 206](RESULTS.md#result-206) |
+| Can two adjacent high-degree sites both be copied? | Yes for the added site and an original terminal of a subdivided multigraph. For trees we can copy every vertex and certify the whole simplex. | [Result 207](RESULTS.md#result-207) |
 
 ## Manuscripts
 

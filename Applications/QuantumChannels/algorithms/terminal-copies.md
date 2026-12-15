@@ -31,6 +31,10 @@ does not suffice.
 We prove the incidence statements in the slightly more general form
 where right vertices of degree zero or one are also allowed.
 
+The [two-sided extension](copy-branches.md) permits copying both
+the added site and the chosen terminal under independent noise.
+It also gives a recursion for the two inequalities below.
+
 ## Two sufficient inequalities
 
 Use the [copy notation](squarefree-twins.md#separating-the-copies).

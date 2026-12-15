@@ -22,6 +22,10 @@ specifies exactly which one-site inputs admit product preparations
 after every expansion and preserves the corresponding restrictions
 on all output qubits.
 
+For trees with every vertex replaced by an independent set the
+[copying recursion](copy-branches.md) also certifies the full
+squarefree simplex.
+
 ## Expressions
 
 Start with a single marked vertex. Combine disjoint expressions in

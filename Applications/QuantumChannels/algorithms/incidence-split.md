@@ -25,6 +25,10 @@ theorem. For independent noise [joint substitution](joint-substitution.md)
 restores any number of copies of it if its degree is at most
 seven or there are at most ten terminals.
 
+The [restricted sign argument](incidence-masks.md) permits an
+arbitrary multiplicity of the extra site and two further sites whose
+neighbourhoods have that symmetric difference.
+
 ## One preparation for all splits
 
 The problem in the [transverse test](hub-reduction.md#how-much-of-the-diagonal-must-be-copied)

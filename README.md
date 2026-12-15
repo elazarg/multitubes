@@ -350,6 +350,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [After averaging, all interpolation remainders pass every partial transpose](RESULTS.md#result-203) |
 | Thermal graph states | [A bad preparation of a good state](RESULTS.md#result-204) |
 | Thermal graph states | [Copying a vertex of unbounded degree](RESULTS.md#result-205) |
+| Thermal graph states | [Incidence graphs with repeated exceptional neighbourhoods](RESULTS.md#result-206) |
+| Thermal graph states | [Copying both ends of an edge](RESULTS.md#result-207) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

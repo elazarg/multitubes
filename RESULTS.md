@@ -2677,3 +2677,30 @@ use X or Y on at most five neighbours each.
 
 *Written proof* with rational polynomial checks and 1,030 graph examples.
 [Theorem and checks](Applications/QuantumChannels/algorithms/contact-moments.md)
+
+### <a id="result-206"></a>206. Incidence graphs with repeated exceptional neighbourhoods
+
+Subdivide every edge of a loopless multigraph. Add two sites with
+arbitrary neighbourhoods among the original vertices and as many
+sites as desired with their symmetric difference. Alternatively
+add four sites, three of whose neighbourhoods sum to zero modulo
+two. Every induced subgraph has a squarefree Pauli certificate.
+The colour partial transpose decides full separability under
+independent dephasing.
+
+*Written proof* with checks on 4,760 binary matrices and 120,849
+triples of projected masks.
+[Classification and proof](Applications/QuantumChannels/algorithms/incidence-masks.md)
+
+### <a id="result-207"></a>207. Copying both ends of an edge
+
+In either family of Result 206 one original terminal may also be
+replaced by arbitrarily many copies, even if joined to the repeated
+sites. The colour test still decides full separability for independent
+noise. Separately, replacing every vertex of a tree by an independent
+set and every edge by a complete join preserves squarefree Pauli
+certificates on all induced subgraphs.
+
+*Written proof* with 65,536 scalar coefficients and 11,520 Pauli
+matrix entries checked.
+[Proof and checks](Applications/QuantumChannels/algorithms/copy-branches.md)
