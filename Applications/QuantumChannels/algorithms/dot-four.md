@@ -28,6 +28,9 @@ expressions in place of the labels, which can give larger ranks.
 **Finite statement.** Every induced subgraph of $D_4$ has a
 squarefree Pauli certificate.
 
+At binary rank three the [doubled graph calculation](double-triples.md)
+certifies the entire squarefree simplex, including correlated errors.
+
 ## Which coefficients are checked?
 
 Use subsets also as binary indicator vectors, adding by symmetric

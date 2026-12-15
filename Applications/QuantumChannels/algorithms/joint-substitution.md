@@ -61,6 +61,10 @@ The [double contact argument](double-contacts.md) covers degrees
 eight through ten on both sides when every other site sharing a
 neighbour misses at most four of the neighbours of the site in question.
 
+The [neighbour type bound](neighbour-types.md) also permits sites
+with at most five distinct neighbourhoods among their neighbours,
+of arbitrary multiplicities.
+
 ## The additional terms
 
 Continue the induction in (4). Take $v$ ordinary when preparing

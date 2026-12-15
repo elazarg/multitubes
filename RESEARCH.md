@@ -199,6 +199,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can one copy a high-degree vertex in a certified core? | It suffices that every site sharing a neighbour misses at most four of them. Without overlap, the same argument excludes witnesses using at most five transverse neighbours per word. | [Result 205](RESULTS.md#result-205) |
 | Which signs must an incidence reduction control? | The original row space suffices throughout. Its projection can be larger than the span after merging. | [Result 206](RESULTS.md#result-206) |
 | Can two adjacent high-degree sites both be copied? | Yes for the added site and an original terminal of a subdivided multigraph. For trees we can copy every vertex and certify the whole simplex. | [Result 207](RESULTS.md#result-207) |
+| Can many different neighbours be treated as one? | Group neighbours with identical contacts. Five groups suffice for simultaneous substitution and for reducing copies to two representatives. | [Result 208](RESULTS.md#result-208) |
+| Does the rank theorem cover correlated errors? | At binary rank three the whole squarefree simplex is separable. The finite calculation doubles each nonzero label on both sides. | [Result 209](RESULTS.md#result-209) |
 
 ## Manuscripts
 

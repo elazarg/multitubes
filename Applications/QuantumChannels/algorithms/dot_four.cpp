@@ -1,4 +1,5 @@
 // Orbit tables for subgraphs of the binary dot product graph on 15+15 vertices.
+// With DOUBLE_TRIPLES check the 14+14 graph with two copies of every binary triple.
 #ifdef NDEBUG
 #error Assertions required
 #endif
@@ -14,7 +15,11 @@
 using namespace std;
 // Build with signed overflow traps, including on the 128-bit coefficients.
 using Z = __int128_t;
+#ifdef DOUBLE_TRIPLES
+constexpr int K = 1 << 14, M = K - 1, Full = M | (M << 15);
+#else
 constexpr int K = 1 << 15, M = K - 1, Full = (1 << 30) - 1;
+#endif
 int bit(int x) {
     return __builtin_ctz(x);
 }
@@ -30,7 +35,7 @@ string show(Z x) {
 #define EACH(a, s) for (int a = (s); a; a = (a - 1) & (s))
 #define BITS(a, s) for (int a = (s); a; a &= a - 1)
 
-// Bit i-1 represents the nonzero binary vector i on one side.
+// In the default mode bit i-1 represents the nonzero binary vector i on one side.
 // Tabulate the action on two chunks of each mask.
 struct Side {
     int v[16] = {}, lo[256] = {}, hi[128] = {};
@@ -56,6 +61,69 @@ int odd(int x) {
 int h(int s) {
     return sign(s) * sign((s >> 15) & nbr[label[s & M]]);
 }
+#ifdef DOUBLE_TRIPLES
+// Binary triples in bits 0..6, their second copies in bits 7..13.
+// Use the low copy at every singleton of a canonical mask.
+int canonical(int s) {
+    int high = s >> 7;
+    return (s & 127) | high | (((s & 127) & high) << 7);
+}
+// Each singleton in a retained pair of twins has two labelled realizations.
+int ways(int x, int pool) {
+    return 1 << pc((x ^ (x >> 7)) & pool & (pool >> 7));
+}
+void init() {
+    for (int s = 1; s < K; s++)
+        label[s] = label[s & (s - 1)] ^ (bit(s) % 7 + 1);
+    for (int i = 1; i <= 7; i++)
+        for (int j = 0; j < 14; j++)
+            if (sign(i & (j % 7 + 1)) == -1)
+                nbr[i] |= 1 << j;
+    for (int m = 0; m < 512; m++) {
+        Map g;
+        int mask = 0;
+        for (int j = 1; j <= 7; j++) {
+            int y = g.a.v[j & (j - 1)] ^ ((m >> (3 * bit(j))) & 7);
+            g.a.v[j] = y;
+            mask |= 1 << y;
+        }
+        if (mask != 254)
+            continue;
+        for (int j = 1; j <= 7; j++) {
+            for (int k = 1; k <= 7; k++) {
+                int x = 1;
+                while (x <= 7 && sign(g.a.v[x] & k) == sign(x & j))
+                    x++;
+                if (x > 7)
+                    g.b.v[j] = k;
+            }
+            assert(g.b.v[j]);
+            g.a.v[j + 7] = g.a.v[j] + 7;
+            g.b.v[j + 7] = g.b.v[j] + 7;
+        }
+        g.a.v[15] = g.b.v[15] = 15;
+        g.a.init();
+        g.b.init();
+        G.push_back(g);
+    }
+    assert(G.size() == 168);
+    for (int i = 0; i < 168; i++) {
+        backward[i] = -1;
+        for (int j = 0; j < 168; j++) {
+            int x = 1;
+            while (x <= 14 && G[j].a.v[G[i].a.v[x]] == x && G[j].b.v[G[i].b.v[x]] == x)
+                x++;
+            if (x == 15)
+                backward[i] = j;
+        }
+        assert(backward[i] >= 0);
+        for (int x = 0; x < 14; x++)
+            assert(odd(G[i](1 << x)) == G[i](odd(1 << x)));
+    }
+}
+#else
+int canonical(int s) { return s; }
+int ways(int, int) { return 1; }
 void init() {
     for (int s = 1; s < K; s++)
         label[s] = label[s & (s - 1)] ^ (bit(s) + 1);
@@ -114,7 +182,9 @@ void init() {
     }
 }
 
-// Orbits of subsets of V under its setwise stabilizer in GL(4,2).
+#endif
+
+// Orbits of subsets of V under its setwise stabilizer.
 // First reduce the left mask. For each representative l reduce the right
 // mask by the subgroup fixing l. The product of orbit sizes gives count.
 struct Row {
@@ -140,13 +210,15 @@ struct Catalog {
             if (G[j](s) == s && (!direct || is_identity(G[j])))
                 group.push_back(j);
         for (int x = L;; x = (x - 1) & L) {
-            ls.push_back(x);
+            if (direct || canonical(x) == x)
+                ls.push_back(x);
             if (!x)
                 break;
         }
         reverse(ls.begin(), ls.end());
         for (int x = R;; x = (x - 1) & R) {
-            rs.push_back(x);
+            if (direct || canonical(x) == x)
+                rs.push_back(x);
             if (!x)
                 break;
         }
@@ -185,9 +257,23 @@ struct Catalog {
                             assert(row.id[rank[w]] == int(row.rep.size()));
                         }
                         row.rep.push_back(y);
-                        row.count.push_back(cnt * row.mult);
+                        int copies = direct ? 1 : ways(x, L) * ways(y, R);
+                        row.count.push_back(cnt * row.mult * copies);
                     }
             }
+#ifdef DOUBLE_TRIPLES
+        if (!direct) {
+            for (int a = L;; a = (a - 1) & L) {
+                to[a] = to[canonical(a)];
+                index[a] = index[canonical(a)];
+                if (!a) break;
+            }
+            for (int b = R;; b = (b - 1) & R) {
+                rank[b] = rank[canonical(b)];
+                if (!b) break;
+            }
+        }
+#endif
     }
 };
 
@@ -220,7 +306,7 @@ struct Coeff {
                         v[y] -= b[p.b(y)];
             }
             for (int y = 0; y < K; y++) {
-                v[y] = v[row.rep[row.id[y]]];
+                v[y] = v[row.rep[row.id[cat.rank[y]]]];
                 assert(v[y] > 0);
             }
             for (int x = 0; x < 16; x++) {
@@ -520,8 +606,13 @@ struct Solver {
     bool ok = false;
     Solver(int s, const Coeff &b, const Library &library, bool extend, bool plain)
         : cat(s, plain), direct(plain), lib(library), extended(extend) {
-        for (auto &row : cat.rows)
+        long long mass = 0;
+        for (auto &row : cat.rows) {
             size += row.rep.size();
+            for (int count : row.count)
+                mass += count;
+        }
+        assert(mass == (1LL << pc(s)));
         rep.reserve(size);
         res.reserve(size);
         for (auto &row : cat.rows) {
@@ -594,6 +685,20 @@ long long burnside(const Row &row, int y) {
     for (int j : row.stab)
         if (G[j].b(y) == y) {
             st++;
+#ifdef DOUBLE_TRIPLES
+            // A fixed selection has constant selected count on each cycle of labels.
+            long long fixed = 1;
+            int u = s & (127 | (127 << 15));
+            while (u) {
+                int a = u & -u;
+                fixed *= (s & (a << 7)) ? 3 : 2;
+                while (u & a) {
+                    u ^= a;
+                    a = G[j](a);
+                }
+            }
+            x += fixed;
+#else
             int c = 0, u = s;
             while (u) {
                 c++;
@@ -604,6 +709,7 @@ long long burnside(const Row &row, int y) {
                 }
             }
             x += 1LL << c;
+#endif
         }
     assert(st > 0 && x % st == 0);
     return x / st;
@@ -644,12 +750,17 @@ int main(int argc, char **argv) {
         for (int k = 0; k < int(row.rep.size()); k++) {
             int y = row.rep[k], s = row.l | (y << 15);
             mass[pc(s)] += row.count[k];
+#ifdef DOUBLE_TRIPLES
+            if (!s)
+                continue;
+#else
             if (pc(s) < 14)
                 continue;
+#endif
             // Exchange the two colours and reduce once more.
             int i = cat.index[y];
             auto &r = cat.rows[i];
-            int t = r.l | (r.rep[r.id[G[cat.to[y]].b(row.l)]] << 15);
+            int t = r.l | (r.rep[r.id[cat.rank[G[cat.to[y]].b(row.l)]]] << 15);
             bool ok = s <= t;
             BITS(i, s) if (pc(odd(i & -i) & s) < 2) ok = false;
             if (ok) {
@@ -660,12 +771,17 @@ int main(int argc, char **argv) {
             }
         }
     long long choose = 1;
-    for (int k = 0; k <= 30; k++) {
+    for (int k = 0; k <= pc(Full); k++) {
         assert(mass[k] == choose);
-        choose = choose * (30 - k) / (k + 1);
+        choose = choose * (pc(Full) - k) / (k + 1);
     }
+#ifdef DOUBLE_TRIPLES
+    assert(total == 226294168LL);
+    assert(work.size() == (subset.empty() ? 11511 : subset.size()));
+#else
     assert(total == 5090388777LL);
     assert(work.size() == (subset.empty() ? 22653 : subset.size()));
+#endif
     if (list) {
         for (auto [s, n] : work)
             cout << s << " " << pc(s) << " " << n << '\n';

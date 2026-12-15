@@ -265,6 +265,10 @@ three sites. Apply the estimate just proved or the
 [three-neighbour bound](terminal-copies.md#how-the-inequalities-propagate).
 The argument works after every deletion. This proves the extension.
 
+The [five-type theorem](neighbour-types.md) removes the singleton
+restriction from the last estimate and allows up to five arbitrary
+groups of twins for the even inequality.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

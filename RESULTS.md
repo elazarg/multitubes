@@ -2704,3 +2704,27 @@ certificates on all induced subgraphs.
 *Written proof* with 65,536 scalar coefficients and 11,520 Pauli
 matrix entries checked.
 [Proof and checks](Applications/QuantumChannels/algorithms/copy-branches.md)
+
+### <a id="result-208"></a>208. Five neighbour types suffice for copying
+
+In a bipartite graph with induced squarefree certificates one may
+simultaneously substitute marked expressions at vertices whose
+neighbours fall into at most five classes of identical neighbourhoods.
+Each class may be arbitrarily large. For the stronger squarefree
+problem, keeping two copies of any such vertex suffices.
+
+*Written proof* with seven rational identities, 64,000 reciprocal
+products and 32,768 Pauli phase checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/neighbour-types.md)
+
+### <a id="result-209"></a>209. The squarefree simplex through binary rank three
+
+If the matrix between the colours has binary rank at most three,
+every induced subgraph has a squarefree Pauli certificate. The whole
+simplex of correlated phase errors specified by these certificates
+is fully separable. Two copies of each nonzero binary triple per
+colour give a single 28-site test.
+
+*Computer-assisted proof* with exact verification on 11,511 graph
+representatives and 226,294,168 orbits of stabilizer words.
+[Theorem and verifier](Applications/QuantumChannels/algorithms/double-triples.md)
