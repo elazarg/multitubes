@@ -42,6 +42,26 @@ start with all eight affine labels described below, duplicate them
 arbitrarily and attach a matching of new columns to arbitrarily many
 other rows, all missing $v$. Those columns do not affect the test at $v$.
 
+### Size of a direct verification
+
+There is a substantial gap between a finite reduction and a
+feasible enumeration here. Even after exchanging twins, changing
+basis and exchanging the colours, the rank-three verifier's approach
+would encounter more than $5\cdot 10^{18}$ orbits of pairs
+(restriction, stabilizer word) on the doubled rank-four graph.
+
+Indeed each of the 30 labels has six choices of retained count
+and selected count, $0\le s\le n\le 2$. Require at least two
+retained neighbours for every label, even absent ones. Among its
+eight opposite neighbours there are only $1+8\cdot 2=17$ patterns
+violating that requirement. Thus a union bound leaves at least
+$6^{30}-510\cdot 6^{22}$ pairs passing this stronger minimum-degree
+test. Divide by $2|\mathrm{GL}(4,2)|=40320$ to get the bound.
+For restrictions alone replace six by three and seventeen by
+nine, still giving more than 4.8 billion orbits. These bounds
+concern this symmetry reduction only. A proof covering many
+restrictions together would avoid this count.
+
 ## Why the affine planes matter
 
 When the local rank is at most four, extend the all-ones row to
