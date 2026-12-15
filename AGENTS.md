@@ -39,7 +39,7 @@ subhomogeneous), a second player, dynamics, or strategies.
 
 ## Conventions
 
-- Toolchain: `leanprover/lean4:v4.36.0`, mathlib pinned to `v4.36.0`.
+- Toolchain: `leanprover/lean4:v4.37.0`, mathlib pinned to `v4.37.0`.
 - Root namespace is `Maths`, and namespaces stay shallow: the directory path carries the
   taxonomy, so `Maths/Graph/EdgeGraph.lean` declares `Maths.EdgeGraph`, not
   `Maths.Graph.EdgeGraph`. Only `Maths.LinearProgramming` and `Maths.FiniteInequality` repeat a

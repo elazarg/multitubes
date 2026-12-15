@@ -93,7 +93,7 @@ theorem allows_iff (pieces : List P) (f : ℝ → ℝ) (hm : Monotone f)
     · exact False.elim ((not_lt_of_ge (hl l h)) (Rat.cast_lt.mpr hlt))
     · exact hline
     · have hxu : x ≤ u := Rat.cast_le.mp (hu u h)
-      exact (add_le_add (mul_le_mul_of_nonneg_left hxu (slope p).property)
+      exact (add_le_add (mul_le_mul_of_nonneg_left hxu (slope p).2)
         (le_refl (shift p))).trans hcap
   · intro h p ⟨hp, hn⟩
     by_cases hl : ∀ l ∈ lo p, (l : ℝ) ≤ x

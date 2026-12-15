@@ -9,6 +9,7 @@ public import Maths.Networks.ConcaveDynamics
 public import Maths.Networks.ConcaveGenerators
 import Maths.Multitubes.MaxAffine.ContractiveGauge
 import Maths.Recursion.UnitIntervalChart
+import Mathlib.Data.Fintype.Order
 
 /-!
 # Top values of max-coupled Möbius networks

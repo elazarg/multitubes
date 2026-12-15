@@ -6,6 +6,7 @@ Authors: Elazar Gershuni
 module
 
 public import Maths.Multitubes.MaxAffine.FixedPoint
+import Mathlib.Data.Fintype.Order
 
 /-!
 # Max-plus synchronization networks

@@ -188,6 +188,7 @@ theorem innerLeftLeast_copySystem (value : L) :
 theorem leastGreatestSolution_copySystem :
     (copySystem : BinaryMonotoneSystem L L).leastGreatestSolution = (⊥, ⊥) := by
   rw [BinaryMonotoneSystem.leastGreatestSolution]
+  dsimp only
   have houter :
       (copySystem : BinaryMonotoneSystem L L).outerAfterGreatest = OrderHom.id := by
     ext value
@@ -198,6 +199,7 @@ theorem leastGreatestSolution_copySystem :
 theorem greatestLeastSolution_copySystem :
     (copySystem : BinaryMonotoneSystem L L).greatestLeastSolution = (⊤, ⊤) := by
   rw [BinaryMonotoneSystem.greatestLeastSolution]
+  dsimp only
   have houter :
       (copySystem : BinaryMonotoneSystem L L).outerAfterLeftLeast = OrderHom.id := by
     ext value

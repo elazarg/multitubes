@@ -346,12 +346,12 @@ theorem exists_mem_stdSimplex_coneOperator_eq [Nonempty V] (G : EdgeGraph V E) (
     coneScale_pos G label hout y.2
   have hcontScale : Continuous fun y : s => coneScale G label (y : V → ℝ) :=
     continuous_finsetSum _ fun vertex _ =>
-      (continuous_coneOperator G label hslope vertex).comp continuous_subtype_val
+      (continuous_coneOperator G label hslope vertex).comp continuous_subtypeVal
   have hcont : Continuous fun y : s => (⟨coneMap G label (y : V → ℝ),
       coneMap_mem_stdSimplex G label hout y.2⟩ : s) := by
     refine Continuous.subtype_mk (continuous_pi fun vertex => ?_) _
     exact Continuous.div
-      ((continuous_coneOperator G label hslope vertex).comp continuous_subtype_val) hcontScale
+      ((continuous_coneOperator G label hslope vertex).comp continuous_subtypeVal) hcontScale
       fun y => (hscale y).ne'
   have hconvex : Convex ℝ s := by
     intro f hf g hg a b ha hb hab

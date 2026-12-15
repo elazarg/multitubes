@@ -1,5 +1,5 @@
 name = "maths"
-version = "4.36.0"
+version = "4.37.0"
 keywords = ["math"]
 defaultTargets = ["Maths", "Paper"]
 
@@ -44,12 +44,12 @@ weak.linter.style.maxHeartbeats = true
 [[require]]
 name = "fixed-point-theorems"
 git = "https://github.com/elazarg/fixed-point-theorems-lean4"
-rev = "29c7c8a0494b297561150c04e7263376351ce609"
+rev = "94866af245a7ed7a11d04ffdc11dda993e653755"
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0"
+rev = "v4.37.0"
 
 # One target per group, each buildable alone. Separate targets do not restrict imports
 # between groups: `scripts/check-layering.py` checks that Graph, Recursion,

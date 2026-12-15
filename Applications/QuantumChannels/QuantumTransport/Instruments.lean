@@ -61,7 +61,7 @@ noncomputable def krausOperation (k : A) : A →CP A where
 /-- Evaluating the operation conjugates the observable by the Kraus operator. -/
 @[simp] theorem krausOperation_apply (k x : A) : krausOperation k x = star k * x * k := rfl
 
-open scoped MatrixOrder Matrix.Norms.L2Operator in
+open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator in
 /-- For square matrices the Heisenberg operation is the singleton Kraus map labelled by the
 conjugate transpose. -/
 theorem krausOperation_eq_krausMap {N : Type*} [Fintype N] [DecidableEq N]

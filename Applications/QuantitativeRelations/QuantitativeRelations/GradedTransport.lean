@@ -213,20 +213,20 @@ theorem walkMap_nndist_le
     [∀ vertex : V, PseudoMetricSpace (Fiber vertex)]
     {edgeCost : E → ℝ≥0}
     (hfamily : IsGradedMixedSectionFor T
-      (fun _vertex ε x y => nndist x y ≤ ε) edgeCost mode family)
+      (fun _vertex ε x y => nnDist x y ≤ ε) edgeCost mode family)
     (hnonexpansive : ∀ edge : E, ∀ x y : Fiber (G.source edge),
-      nndist (T.edgeMap edge x) (T.edgeMap edge y) ≤ nndist x y)
+      nnDist (T.edgeMap edge x) (T.edgeMap edge y) ≤ nnDist x y)
     (walk : G.Walk start finish) :
-    nndist (T.walkMap walk (family start)) (family finish) ≤ walkSum edgeCost walk := by
+    nnDist (T.walkMap walk (family start)) (family finish) ≤ walkSum edgeCost walk := by
   apply IsGradedMixedSectionFor.walkMap_rel_of_symmetric hfamily
   · intro vertex
     simp
   · intro vertex ε δ x y hεδ hxy
     exact hxy.trans hεδ
   · intro vertex ε δ x y z hxy hyz
-    exact (nndist_triangle x y z).trans (add_le_add hxy hyz)
+    exact (nnDist_triangle x y z).trans (add_le_add hxy hyz)
   · intro _vertex ε x y hxy
-    simpa [nndist_comm] using hxy
+    simpa [nnDist_comm] using hxy
   · intro edge ε x y hxy
     exact (hnonexpansive edge x y).trans hxy
 
@@ -235,11 +235,11 @@ theorem closedWalk_nndist_le
     [∀ vertex : V, PseudoMetricSpace (Fiber vertex)]
     {edgeCost : E → ℝ≥0}
     (hfamily : IsGradedMixedSectionFor T
-      (fun _vertex ε x y => nndist x y ≤ ε) edgeCost mode family)
+      (fun _vertex ε x y => nnDist x y ≤ ε) edgeCost mode family)
     (hnonexpansive : ∀ edge : E, ∀ x y : Fiber (G.source edge),
-      nndist (T.edgeMap edge x) (T.edgeMap edge y) ≤ nndist x y)
+      nnDist (T.edgeMap edge x) (T.edgeMap edge y) ≤ nnDist x y)
     {vertex : V} (cycle : G.Walk vertex vertex) :
-    nndist (T.walkMap cycle (family vertex)) (family vertex) ≤ walkSum edgeCost cycle :=
+    nnDist (T.walkMap cycle (family vertex)) (family vertex) ≤ walkSum edgeCost cycle :=
   walkMap_nndist_le hfamily hnonexpansive cycle
 
 end QuantitativeRelations

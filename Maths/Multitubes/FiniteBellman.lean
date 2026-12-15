@@ -9,6 +9,7 @@ public import Maths.Multitubes.Closure
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Order.Iterate
 
 /-!
 # The finite Bellman operator on join-semilattices

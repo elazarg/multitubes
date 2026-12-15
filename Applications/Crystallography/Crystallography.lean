@@ -135,7 +135,7 @@ theorem fourierTerm_screwPosition (m : MillerIndex) (p : ℝ × ℝ × ℝ) :
 /-- The phase of the half-translation is the parity sign of the second Miller index. -/
 theorem phase_screwTurns (m : MillerIndex) : phase (screwTurns m) = (-1 : ℂ) ^ m.2.1 := by
   unfold phase screwTurns
-  rw [← Complex.exp_pi_mul_I, ← Complex.exp_int_mul]
+  rw [← Complex.exp_pi_mul_I, ← Complex.exp_intCast_mul]
   congr 1
   push_cast
   ring
