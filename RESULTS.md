@@ -1504,3 +1504,15 @@ each cut and only the inherited colour transpose is singular.
 *Written proof* with numerical checks. A full product preparation
 of the reduced operator suffices and remains open in general.
 [Proof and checks](Applications/QuantumChannels/algorithms/bloch-caps.md)
+
+### <a id="result-120"></a>120. A lower bound for independent filters
+
+On $K_{2,k}$ at a threshold with fixed total right hyperbolic
+angle, preparing independent groups of right controls by the
+[Bloch cap construction](#result-119) requires a group of size
+linear in $k$. The bound permits arbitrary pure product
+preparations of the individual stars.
+
+*Written proof.* This restricts the grouping rule. A single
+joint group always succeeds on this family.
+[Proof](Applications/QuantumChannels/algorithms/independent-filters.md)

@@ -273,6 +273,10 @@ from a threshold. The operator generally has entries outside
 the graph-diagonal basis, so induction on the original
 conjecture alone does not apply.
 
+An [obstruction to independent filtering](independent-filters.md)
+shows that on two equally coherent marks the groups of controls
+handled jointly can have to grow linearly in size.
+
 ## Formalization
 
 Written proof without Lean formalization. The [numerical checks](cap_check.py)

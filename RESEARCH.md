@@ -111,6 +111,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can both ends of an edge have arbitrary coherence? | The first path bound holds with both ends free. A separate binary Laplacian argument gives descent to a negative flip at all orders. | [Result 117](RESULTS.md#result-117) |
 | Can we fix the transverse Pauli axis at every site? | Pairing two labels fixes all axes and preserves every partial transpose test. A tree exchange gives the exact kernel on each two-connected block. | [Result 118](RESULTS.md#result-118) |
 | Which one-qubit inputs survive all nested joins? | Two equal copies force a sharp bound on the Bloch vector. The same map removes any one site at a threshold and preserves separability across each cut. | [Result 119](RESULTS.md#result-119) |
+| Can we always choose the parity filters independently in small groups? | Even with just two sites left, some group must have linear size at fixed total hyperbolic angle. | [Result 120](RESULTS.md#result-120) |
 
 ## Manuscripts
 
