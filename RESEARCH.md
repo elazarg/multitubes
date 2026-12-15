@@ -190,6 +190,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can varying the control noise simplify the one-mask problem? | Four Bell entries force every nondegenerate summand to retain the control settings. A full character excludes degenerate terms. | [Result 196](RESULTS.md#result-196) |
 | Can equal copies detect every failure at a prescribed distance? | Geometric interpolation gives a uniform quadratic error bound for replacing all neighbourhoods at once. | [Result 197](RESULTS.md#result-197) |
 | Can correlated signs suffice with fixed local magnitudes? | An exact coupling criterion gives a sharp four-site cutoff on the right of a complete bipartite graph with two equally coherent left sites. | [Result 198](RESULTS.md#result-198) |
+| Can bounded multiplicities approximate the full-separability threshold at every rank? | An arithmetic-geometric mean bound permits independent noise on the copies with a uniform relative guarantee. | [Result 199](RESULTS.md#result-199) |
+| Can all qubits be restored after compression at binary rank three? | A two-sided substitution argument and extended dot product certificates include arbitrary changes to one edge. | [Result 200](RESULTS.md#result-200) |
 
 ## Manuscripts
 

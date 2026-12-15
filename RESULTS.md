@@ -2582,3 +2582,29 @@ For common right coherence a single inequality decides every size.
 *Written proof* with numerical checks of nine states, 888 conditional
 operators and 3,423 feasible assignments.
 [Theorem and checks](Applications/QuantumChannels/algorithms/axis-coupling.md)
+
+### <a id="result-199"></a>199. Relative accuracy for full separability at fixed binary rank
+
+At binary colour rank at most $r$, one graph on $2k(2^r-1)$
+sites suffices to approximate the worst retained fraction of
+effective coherence guaranteeing full separability on a colour
+pass. The relative factor is $\sqrt{1-1/k^2}$ uniformly over
+all sizes and noise levels. With $m$ left sites the earlier
+trace distance estimate improves to $m/(4e^2 k^2)$.
+
+*Written proof* with 5,000 numerical interpolation checks,
+85 phase ensembles and 17 two-sided projections.
+[Theorem and checks](Applications/QuantumChannels/algorithms/copy-accuracy.md)
+
+### <a id="result-200"></a>200. Full separability at binary rank three and beyond
+
+When the matrix between the colours has binary rank at most
+three, the colour transpose decides full separability under
+independent phase noise. The same holds after changing any one
+edge. More generally, the binary dot product graph on two sides
+of seven sites allows two arbitrary extra vertices followed by
+simultaneous substitutions at every site.
+
+*Computer-assisted proof* with 5,533 integer certificates for the
+larger family. The rank-three case alone uses existing certificates.
+[Theorem and verifier](Applications/QuantumChannels/algorithms/dot-extension.md)

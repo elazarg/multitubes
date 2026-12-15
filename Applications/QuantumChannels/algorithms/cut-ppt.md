@@ -97,6 +97,11 @@ neighbourhoods on at most five left sites, a
 [separate argument](squarefree-twins.md) reduces the Pauli
 certificate problem to two representatives per class.
 
+The [simultaneous substitution argument](dot-extension.md)
+now restores all the individual qubits through rank three.
+A [relative estimate](copy-accuracy.md) handles all ranks
+at prescribed accuracy.
+
 ## One graph per rank, even for the thermal conjecture
 
 For every $r\ge1$ the following statements are equivalent.

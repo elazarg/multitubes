@@ -186,6 +186,10 @@ In the unrestricted problem the smaller graph preparation alone
 does not yet supply (2). The theorem specifies exactly which
 extra inequalities are needed for one class of copies.
 
+A [sharper interpolation](copy-accuracy.md) replaces the retained
+fraction by $1/\cosh(L/k)$. It also yields a relative guarantee
+within the independent noise family on both colours.
+
 ## A finite reduction at any prescribed distance
 
 Fix $m$ sites on the left. Group the right sites by their

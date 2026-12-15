@@ -343,6 +343,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [One neighbourhood forces the entire Bell table](RESULTS.md#result-196) |
 | Thermal graph states | [How many copies can detect a failure of full separability?](RESULTS.md#result-197) |
 | Thermal graph states | [Which local Bloch magnitudes can stay fixed?](RESULTS.md#result-198) |
+| Thermal graph states | [Relative accuracy for full separability at fixed binary rank](RESULTS.md#result-199) |
+| Thermal graph states | [Full separability at binary rank three and beyond](RESULTS.md#result-200) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

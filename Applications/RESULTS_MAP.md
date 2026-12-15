@@ -216,6 +216,8 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | One neighbourhood forces the entire Bell table | [Result 196](../RESULTS.md#result-196) |
 | Thermal graph states | How many copies can detect a failure of full separability? | [Result 197](../RESULTS.md#result-197) |
 | Thermal graph states | Which local Bloch magnitudes can stay fixed? | [Result 198](../RESULTS.md#result-198) |
+| Thermal graph states | Relative accuracy for full separability at fixed binary rank | [Result 199](../RESULTS.md#result-199) |
+| Thermal graph states | Full separability at binary rank three and beyond | [Result 200](../RESULTS.md#result-200) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

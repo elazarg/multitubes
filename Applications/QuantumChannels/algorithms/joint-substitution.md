@@ -53,6 +53,10 @@ The [terminal calculation](terminal-copies.md) gives another way
 to handle a site of unbounded degree, even when all its neighbours
 remain in a single component after deletion.
 
+The [binary rank application](dot-extension.md) also permits
+simultaneous substitutions on both colours of a certified core
+with at most eight sites per colour.
+
 ## The additional terms
 
 Continue the induction in (4). Take $v$ ordinary when preparing
