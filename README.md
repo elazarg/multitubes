@@ -310,6 +310,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Changing one connected component at a time](RESULTS.md#result-163) |
 | Thermal graph states | [One worst choice of signs for many components](RESULTS.md#result-164) |
 | Thermal graph states | [Packing even cuts before preparing the state](RESULTS.md#result-165) |
+| Thermal graph states | [Two incompatible ways to split a seven-site selection](RESULTS.md#result-166) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

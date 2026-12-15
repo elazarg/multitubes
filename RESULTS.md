@@ -2132,3 +2132,14 @@ edge sets, with no extra factor for the remaining graph.
 
 *Written proof* with 1,708,890 exact Pauli columns checked.
 [Proof and checks](Applications/QuantumChannels/algorithms/cycle-packing.md)
+
+### <a id="result-166"></a>166. Two incompatible ways to split a seven-site selection
+
+On eleven sites no random choice of even cuts can make every
+group indexed by a final partition pass the colour transpose.
+Two particular groups together can pass every partial transpose,
+yet no choice gives their sum a Pauli product preparation.
+The full squarefree operator has one.
+
+*Written proof* with an integer witness checked on 1,223 characters.
+[Proof and checks](Applications/QuantumChannels/algorithms/split-obstruction.md)

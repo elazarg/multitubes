@@ -215,6 +215,11 @@ $\sum_{i\in b\subseteq U}q_b I(U-b)$ from $I(U-i)$ to
 obtain $I(U)$. This proves (3) is nonnegative and finishes
 the weighted assertion.
 
+An [eleven-site example](split-obstruction.md) shows that
+even allowing arbitrary preparations within each partition
+and randomizing all the splitting trees cannot suffice in
+general at unit weights.
+
 ## Bounds depending only on the cycle rank
 
 An even edge set is determined by its edges outside a
