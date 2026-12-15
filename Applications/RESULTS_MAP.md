@@ -192,6 +192,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Charging a parity of sites | [Result 172](../RESULTS.md#result-172) |
 | Thermal graph states | One preparation for every root | [Result 173](../RESULTS.md#result-173) |
 | Thermal graph states | Preserving the cost at a shared vertex | [Result 174](../RESULTS.md#result-174) |
+| Thermal graph states | One preparation for overlapping cycles | [Result 175](../RESULTS.md#result-175) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

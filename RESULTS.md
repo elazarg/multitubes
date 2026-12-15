@@ -2245,3 +2245,15 @@ of cactus multigraphs.
 
 *Written proofs* with exact product and projection checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/vertex-join.md)
+
+### <a id="result-175"></a>175. One preparation for overlapping cycles
+
+On any bipartite graph of maximum degree three, the
+zero replica has a single product preparation meeting the
+cost comparison at every root for shifts in either colour.
+This extends to all patterns whose positive connected
+allowed sets are unmarked cycles, including all patterns
+with marks confined to vertices of degree at most two.
+
+*Written proof* with exact column and scalar checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/common-cycles.md)

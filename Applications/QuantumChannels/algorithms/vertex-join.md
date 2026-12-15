@@ -354,6 +354,10 @@ binary merging leaves the mate's subdivision site isolated.
 The conclusion with the two new sites allows the preparation
 to depend on the specified root.
 
+The [overlapping cycle construction](common-cycles.md)
+gives a common preparation on graphs of maximum degree
+three whenever all positive components are unmarked cycles.
+
 ## Formalization
 
 Written proofs without Lean formalization. Run
