@@ -2220,3 +2220,15 @@ with two extra sites sharing an arbitrary neighbourhood.
 
 *Written proofs* with exact product checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/parity-cost.md)
+
+### <a id="result-173"></a>173. One preparation for every root
+
+For every replica of a bipartite graph with vertex-disjoint
+cycles, one product preparation meets all the single-site
+bounds at every root on both sides. The property passes
+through bridges. For a specified root the bound holds
+whenever deleting it leaves a forest. The two-extra-twin
+theorem now allows one cycle per component before subdivision.
+
+*Written proofs* with exact product and parity checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/common-roots.md)

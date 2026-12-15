@@ -12,7 +12,7 @@ from squarefree import _subsets
 class MarkedJoint(Replicas):
     """Use the replica merge for all the required smaller comparisons."""
 
-    def merged(self, g, u, m, s):
+    def merged(self, g, u, m, s, j=0):
         f = s & -s
         b = u ^ s
         n = self.odd(g, s)
@@ -27,12 +27,13 @@ class MarkedJoint(Replicas):
                 z = abs(word)
                 if (self.odd(g, z & b) ^ (m if z & f else 0)) & s:
                     continue
+                zsign = parity(z & j)
                 if z & f:
                     z = -parity(s)*(z ^ f ^ s)
-                kept.append(z if word > 0 else -z)
+                kept.append(zsign*(z if word > 0 else -z))
             out[tuple(sorted(kept))] += w
         for d in both(s):
-            add(out, self.slack(q, b | f, marks, f, self.odd(g, d)), Fraction(1, 1 << s.bit_count()))
+            add(out, self.slack(q, b | f, marks, f, j ^ self.odd(g, d)), Fraction(1, 1 << s.bit_count()))
         return out
 
     def sharp(self, g, u, m, a):

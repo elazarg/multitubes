@@ -164,6 +164,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can all replica comparisons be proved at a site with only high-degree neighbours? | They sum to the full comparison, and a smallest failure at a degree-two root requires an unmarked root with both neighbours of degree at least three. | [Result 170](RESULTS.md#result-170) |
 | Can the simultaneous bound handle an unmarked root between unmarked twins? | The marked-twin argument works at arbitrary degrees under the smaller comparisons. When the twins are unmarked a flip survives even on the empty support. | [Result 171](RESULTS.md#result-171) |
 | Can one preparation meet the comparison at every left root of a graph with cycles? | The forest construction meets all parity comparisons. Common single-site preparations and the smaller merged comparisons would extend the parity bound and the unmarked twin argument. | [Result 172](RESULTS.md#result-172) |
+| Can the common preparation handle cycles sharing a vertex or an edge? | It works when all cycles are vertex disjoint. Any smallest failure of the specified-root bound is bridgeless, and deleting the root must leave a cycle. | [Result 173](RESULTS.md#result-173) |
 
 ## Manuscripts
 

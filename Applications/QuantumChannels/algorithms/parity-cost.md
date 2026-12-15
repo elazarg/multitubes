@@ -293,6 +293,10 @@ scalar coefficient $X(d+l-\epsilon l^*)$ in the target.
 Isolated roots use the ordinary isolated-site rule.
 This proves the theorem.
 
+The [common preparation](common-roots.md) extends the
+twin conclusion to subdivisions of multigraphs with at
+most one cycle per component.
+
 ## Formalization
 
 Written proofs without Lean formalization. Run
