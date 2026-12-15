@@ -2309,3 +2309,17 @@ unmarked positive connected allowed sets.
 
 *Written proof* with exact column, charge and projection checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/colour-split.md)
+
+### <a id="result-180"></a>180. Splitting a root by its selected neighbours
+
+Each set of selected neighbours has an exact share of the
+root diagonal. If toggling the neighbours leaves at most
+one mark per component after deleting the root, zero-pattern
+merges and smaller preparations suffice for every shift
+and every projection on the neighbours. This applies
+unconditionally when deleting the root and one neighbour
+leaves a forest. A square shows why separate payments can
+fail for general patterns.
+
+*Written proof* with exact column and scalar checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/neighbour-sectors.md)

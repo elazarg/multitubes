@@ -171,6 +171,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can the two sets of contacts interact through longer paths? | Complete adjacency suffices with the stated parity conditions. Chain graphs meet them on every restriction. | [Result 177](RESULTS.md#result-177) |
 | Can the terms for several forbidden sets be combined to remove the size bound? | A minimal failure under the sign hypothesis needs three tags and four contacts per colour. Individual restricted terms can be negative. | [Result 178](RESULTS.md#result-178) |
 | Can the split handle connected even sets of negative sign? | Under the sign condition a split on just one colour removes the size bound and keeps all opposite-colour comparisons. | [Result 179](RESULTS.md#result-179) |
+| Can joint payments cover negative shares of the root diagonal? | The neighbour split proves all shifted comparisons with at most one residual mark per component given smaller comparisons. Individual shares can already be negative on a square. | [Result 180](RESULTS.md#result-180) |
 
 ## Manuscripts
 

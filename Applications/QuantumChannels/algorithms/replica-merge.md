@@ -340,6 +340,11 @@ since $d\ge c$ by the signed logarithm.
 The [sharp sign comparison](marked-joint.md) treats the
 case of an unmarked root with two marked twin neighbours.
 
+The [neighbour split](neighbour-sectors.md) reduces
+a root of arbitrary degree to smaller comparisons on
+the zero pattern when toggling its neighbours leaves at
+most one mark per component of the deletion.
+
 ## Formalization
 
 Written proof without Lean formalization. Run
