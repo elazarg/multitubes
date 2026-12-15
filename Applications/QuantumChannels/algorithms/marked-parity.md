@@ -328,6 +328,10 @@ Even marking an entire colour can fail on a fixed graph for
 [both choices of colour](colour-choice.md), although marking
 an independent set across the colours succeeds there.
 
+For [interacting exceptional sites](uniform-extension.md)
+the test extends uniformly to sufficiently small total background
+coherence when the connected core satisfies the local hypothesis.
+
 ## Formalization
 
 Written proof without Lean formalization. Run the

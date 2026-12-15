@@ -1192,8 +1192,8 @@ independent rates. The local property holds at the resulting
 positive thresholds too.
 
 *Written proof* using general product states, with exact checks
-of the path cancellation. The neighbourhood size depends on the
-graph and the starting point.
+of the path cancellation. For a bound independent of the
+surrounding graph see [Result 128](#result-128).
 [Proof and checks](Applications/QuantumChannels/algorithms/weak-extension.md)
 
 ### <a id="result-97"></a>97. Several components near their separability thresholds
@@ -1609,3 +1609,19 @@ success for independent markings on arbitrary bipartite graphs.
 *Written proof* with all local splits and 65,536 preparation
 weights checked exactly.
 [Proof and checks](Applications/QuantumChannels/algorithms/colour-choice.md)
+
+### <a id="result-128"></a>128. A coherence budget independent of the surrounding graph
+
+Fix a connected core at a positive singular colour-PPT threshold
+with the local interior property of [Result 96](#result-96).
+One neighbourhood of its settings and one positive budget on
+total added coherence work for every connected bipartite extension.
+There is no bound on the size, degrees or distances of the added
+sites. Three free qubits suffice to lift arbitrary top coefficients
+when the number of new sites exceeds the binary attachment rank
+by at least three. Two can fail. The sharp cost for a signed
+unit entry is eight, tending uniformly to one as this excess grows.
+
+*Written proof* with exact checks on three-qubit projections,
+linear systems and path cancellations.
+[Proof and checks](Applications/QuantumChannels/algorithms/uniform-extension.md)

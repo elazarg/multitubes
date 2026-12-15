@@ -50,6 +50,10 @@ qubit at coherence one. That special case already has an explicit
 that a connected core has a whole space of stabilizer coefficients
 in place of one adjustable number.
 
+The [uniform extension theorem](uniform-extension.md) gives
+a common neighbourhood over all finite extensions when the
+total new coherence is small.
+
 ## The core and the new sites
 
 Use unnormalized operators. For any vertex set $J$ let
