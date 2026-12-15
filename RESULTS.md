@@ -2028,3 +2028,16 @@ changes to all eliminated entries.
 
 *Written proof* with 85,384 integer inequalities on 29,790 row choices.
 [Proof and checks](Applications/QuantumChannels/algorithms/kernel-row.md)
+
+### <a id="result-158"></a>158. Sharing mixed coefficients on four terminals
+
+Changing to character sums along each row makes a split charge
+both children equally. On every two-connected bipartite graph
+with four terminals and arbitrary opposite-site multiplicities,
+directed splits into disjoint children suffice for the mixed
+criterion. On five terminals a ten-site example defeats that
+rule. A single overlapping split repairs it.
+
+*Written proof* with exact reconstruction of 117,741 columns
+on 1,426 graphs and a five-terminal certificate.
+[Proof and checks](Applications/QuantumChannels/algorithms/mixed-four.md)

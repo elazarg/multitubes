@@ -175,6 +175,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | How restoring a vertex pays for a split | [Result 155](../RESULTS.md#result-155) |
 | Thermal graph states | Independent coins for singleton parts | [Result 156](../RESULTS.md#result-156) |
 | Thermal graph states | Removing odd groups from a parity kernel | [Result 157](../RESULTS.md#result-157) |
+| Thermal graph states | Sharing mixed coefficients on four terminals | [Result 158](../RESULTS.md#result-158) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

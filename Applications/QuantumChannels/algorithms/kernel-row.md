@@ -154,6 +154,10 @@ sites on opposite sides can be used by either rule. A
 general construction still has to allocate these shared
 entries and supply the residual terms on the smaller spaces.
 
+The [four-terminal construction](mixed-four.md) coordinates
+the rows by processing left sets in decreasing order. On
+five terminals a pair of overlapping children can be needed.
+
 ## Formalization
 
 Written proof and exact integer checks without Lean formalization.

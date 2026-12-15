@@ -149,6 +149,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can degree comparisons certify all mixed arrays of zero replicas? | Separate growth gives uniform certificates at small orders. The nine-site obstruction in [Result 156](RESULTS.md#result-156) requires joint information. | [Result 155](RESULTS.md#result-155) |
 | How much can one mixed row supply at once? | Independent coins give simultaneous bounds for a full binary space of sites missing the opposite selection. The [extension](RESULTS.md#result-157) allows a parity kernel on the remaining sites. | [Result 156](RESULTS.md#result-156) |
 | Can elimination proceed from both colours? | Odd rows in one orientation can be treated simultaneously. The two orientations compete for positive entries with both sides odd. | [Result 157](RESULTS.md#result-157) |
+| How many terminals can be handled with overlapping splits? | A shortfall of one on five terminals is repaired by a single split whose children overlap. Test whether higher-dimensional left spaces are essential at large order. | [Result 158](RESULTS.md#result-158) |
 
 ## Manuscripts
 

@@ -302,6 +302,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [How restoring a vertex pays for a split](RESULTS.md#result-155) |
 | Thermal graph states | [Independent coins for singleton parts](RESULTS.md#result-156) |
 | Thermal graph states | [Removing odd groups from a parity kernel](RESULTS.md#result-157) |
+| Thermal graph states | [Sharing mixed coefficients on four terminals](RESULTS.md#result-158) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
