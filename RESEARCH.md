@@ -176,6 +176,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can different partitions pay for one another when the scalar criterion fails? | One eigenvalue per restriction suffices for fixed splits. On the eight-cycle the full replica supplies a repair of optimal weight among standard two-term additions for Pauli preparations. | [Result 182](RESULTS.md#result-182) |
 | Can several old vertices follow the same centre when contacts are unmarked? | The paired extension covers arbitrarily many marked contacts and one unmarked contact with three neighbours, for arbitrary old marks if one centre is unmarked. | [Result 183](RESULTS.md#result-183) |
 | Can fractional sharing of first right sets give a product construction beyond stars? | The sharp star test forces every fixed partition to keep all nonempty sets together on connected graphs. | [Result 184](RESULTS.md#result-184) |
+| Can one prepare the half remainder or the even diagonal at one site per graph? | Both pass every partial transpose. The even diagonal has a sharp cost of at most two through degree five. | [Result 185](RESULTS.md#result-185) |
 
 ## Manuscripts
 

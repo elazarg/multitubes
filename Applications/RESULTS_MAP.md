@@ -202,6 +202,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | A single eigenvalue tests each restriction after splitting | [Result 182](../RESULTS.md#result-182) |
 | Thermal graph states | When two centres cancel at an old site | [Result 183](../RESULTS.md#result-183) |
 | Thermal graph states | Which first layers can be prepared separately? | [Result 184](../RESULTS.md#result-184) |
+| Thermal graph states | How much of the first layer can we remove? | [Result 185](../RESULTS.md#result-185) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

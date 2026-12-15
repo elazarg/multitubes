@@ -291,6 +291,10 @@ proper subset. Hence the columns form a basis of this hyperplane.
 The weights remain positive nearby by continuity. The general
 theorem rules out keeping this partition throughout the threshold.
 
+The [projection theorem](layer-projection.md) classifies fixed
+weights preserving the simplex cone and gives a sharp fraction
+that can be removed while keeping every partial transpose positive.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

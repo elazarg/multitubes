@@ -2387,3 +2387,20 @@ sharp factor of two controls fractional sharing.
 
 *Written proofs* with integer and rational checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/first-layer.md)
+
+### <a id="result-185"></a>185. How much of the first layer can we remove?
+
+Retaining first right sets avoiding a chosen vertex gives a
+nonnegative sum of smaller squarefree operators. Subtracting
+half this sum from the original always passes every partial
+transpose. For $k$ deleted vertices the sharp universal fraction
+is $2^{-k}$. Fixed weights preserving the whole simplex cone
+on every graph are characterized by
+nonnegative upper Möbius coefficients on nonempty sets and a
+nonnegative empty weight. A related test keeping even supports
+halves the sharp cost of copying the diagonal when both sides
+have private contacts. Full separability of the two remainders
+in general is open.
+
+*Written proofs* with exact spectral and product checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/layer-projection.md)
