@@ -131,6 +131,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can missed edges share endpoints? | Any number of stars can be missed by connected dominating selections, while retaining the matching data. | [Result 137](RESULTS.md#result-137) |
 | How long must odd subdivisions be if nothing is known about the core? | Length $2k+1$ suffices for cycle rank $r$ when $4^k\ge9r$. | [Result 138](RESULTS.md#result-138) |
 | Which edges must be lengthened? | Only the $r$ edges outside any spanning forest need odd lengths at least $2k+1$ with $2^k\ge5r/2$. | [Result 139](RESULTS.md#result-139) |
+| Can the auxiliary weights change without lengthening physical paths? | Yes. The feasible logarithmic weights form a convex set. One edge repairs the triangular rule on the eight-site thermal example. | [Result 140](RESULTS.md#result-140) |
 
 ## Manuscripts
 

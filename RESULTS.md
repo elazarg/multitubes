@@ -1793,3 +1793,17 @@ of length three throughout the Heawood graph.
 *Written proof* with 60,219 exact checks of the rooted inequality
 and 52,644 triangular coordinates.
 [Proof and checks](Applications/QuantumChannels/algorithms/feedback-paths.md)
+
+### <a id="result-140"></a>140. Changing the simplex on the original graph
+
+The squarefree simplex shrinks monotonically as auxiliary edge
+weights decrease. A physical state with positive coherences belongs
+to the smaller simplex exactly when deletion of every subset passes
+the colour test after dividing each remaining coherence by the
+product of the weights to the deleted sites. At a passing input it
+suffices that the product at each site $i$ is at least
+$(1-t_i)/(1+t_i)$. On the eight-site obstruction a single weight
+of $3/4$ repairs the triangular construction for the thermal family.
+
+*Written proof* with exact verification of the eight-site example.
+[Proof and checks](Applications/QuantumChannels/algorithms/weighted-simplex.md)

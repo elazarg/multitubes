@@ -233,6 +233,8 @@ internally disjoint paths between two vertices already give
 three nonempty even sets touching one endpoint. The test is
 then inconclusive. The original conjecture still requires
 a way to use cancellation or to change the preparation.
+One can also [change the weights](weighted-simplex.md) directly
+on the original graph while keeping a given physical input.
 
 ## Formalization
 
