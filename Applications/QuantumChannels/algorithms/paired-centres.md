@@ -381,6 +381,65 @@ with the remaining one. In particular the pair theorem
 can impose different tests at its two centres in an
 actual replica.
 
+## Why two exceptions need a different argument
+
+Take an even cycle of length at least six with a site $a$,
+and give $a$ a twin $b$. Use zero marks. Their common
+neighbours are the two unmarked contacts. The old graph
+is the path left after removing the centres and contacts.
+Call the two long cycles $C_a,C_b$, and the square $C_4$.
+Write $X_a,X_b$ for the centre sides of the long cycles
+and $Y$ for their common opposite side.
+
+Consider the groups in which at least one contact follows
+an old vertex. Since every selected site has even degree
+in its part, a contact following an old vertex forces the
+whole path into that part. Both contacts must then follow
+the same centre. This gives just the two partitions
+$C_a\mid b$ and $C_b\mid a$. Their contributions are
+$$
+       P_a=K_{C_a}-K_b-2I,\qquad P_b=K_{C_b}-K_a-2I .
+$$
+Indeed each cycle has positive sign and the remaining
+singleton negative sign. The identity has two orders of
+the denominator parts. Each group has negative trace.
+
+There is an exact price for repairing their sum. Write
+$D(S)=I-h_SK_S$. Allow additions of nonnegative multiples
+of $D(S)$ on nonempty sets other than the two long cycles.
+The least total weight making $P_a+P_b$ positive is six.
+This weight already suffices for a Pauli preparation, and
+the rest of the zero replica can supply it.
+
+For the lower bound, at total weight $w$ the identity
+coefficient is $w-4$. The two cycle coefficients are
+one and the coefficient at $K_{C_a}K_{C_b}=K_a K_b$
+is nonpositive since $h_{\{a,b\}}=1$. Pair with the
+positive operator $(I-K_{C_a})(I-K_{C_b})$ using normalized
+trace. The result is at most $w-6$.
+
+For the upper bound use
+$$
+ P_a+D(\{b\})+D(X_a)+D(Y)=D(X_a)D(Y)
+$$
+and its counterpart for $b$. These are compatible products
+by the even colour cuts. To see that the balance is
+available, apply the split criterion to the whole zero
+replica. Every connected nonsingleton with even degrees
+is a cycle since all degrees are at most three. Thus
+the only negative pieces are singletons and the sole
+partition has the ordinary zero-pattern denominator.
+Its negative logarithm is nonnegative. Choose the first
+cut of each long cycle to be its two colours. Each long
+cycle column occurs with coefficient one in the triangular
+expansion, since the cycle dominates the graph and has
+no larger allowed superset. In the telescoping preparation
+of that column the first product is precisely the one
+displayed above. Removing both products leaves a Pauli
+preparation of the remaining group after paying the six
+units. The example isolates a failure of the assignment
+argument even on graphs with a full preparation.
+
 ## Formalization
 
 Written proofs without Lean formalization.
@@ -401,5 +460,6 @@ checker verifies 38,803 weighted columns before combining
 duplicates. For one additional unmarked three-neighbour
 contact over an edge or a three-site path, a further 5,074
 columns are checked, using a separate search for the two
-old operators after absorption. The private-contact
+old operators after absorption. The cycle identities are
+checked at lengths six through twelve. The private-contact
 extension uses the written argument above.

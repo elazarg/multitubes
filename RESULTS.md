@@ -2366,6 +2366,9 @@ sites each joined to both centres and one old vertex.
 Every resulting replica with at least one unmarked centre
 has a Pauli product preparation, for arbitrary old marks.
 One of the new three-neighbour sites can also be unmarked.
+With two such exceptions on a cycle with a duplicated vertex,
+two negative groups need exactly six units of repair by
+standard two-term additions omitting the long cycle words.
 
 *Written proofs* with integer quotient and product column checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/paired-centres.md)

@@ -240,9 +240,40 @@ def solve(old, attachments, n_free, special=0):
     return groups
 
 
+def cycle(n):
+    """Check the two exceptional partitions and the six-term repair."""
+    a, b = 1, 1 << n
+    full = 2 * b - 1
+    contacts = 2 | (b >> 1)
+    g = tuple((1 << ((i - 1) % n)) | (1 << ((i + 1) % n)) | (b if 1 << i & contacts else 0)
+              for i in range(n)) + (contacts,)
+    odd = [0]
+    h = [1]
+    for s in range(1, full + 1):
+        i = s & -s
+        odd.append(odd[s ^ i] ^ g[i.bit_length() - 1])
+        h.append(h[s ^ i] if odd[s ^ i] & i else -h[s ^ i])
+    y = sum(1 << i for i in range(1, n, 2))
+    long = {full ^ a, full ^ b}
+    assert {s for s in both(full) if not s & odd[s] and s & contacts and
+            any(s & g[i] & ~(a | b) for i in (1, n - 1) if s >> i & 1)} == long
+    assert h[a | b] == 1
+    for omit in (a, b):
+        c = full ^ omit
+        x = c ^ y
+        assert h[c] == 1 and h[omit] == -1 and not (odd[x] & y or odd[y] & x)
+        out = Counter({0: -2, c: 1, omit: -1})
+        for w in (omit, x, y):
+            out[0] += 1
+            out[w] -= h[w]
+        assert out == Counter({0: 1, x: -h[x], y: -h[y], c: h[x] * h[y]})
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions.')
+    for n in range(6, 13, 2):
+        cycle(n)
     for graph in [(2, 1), (2, 5, 2), (10, 5, 10, 5)]:
         scalar_test(graph)
     for graph, side, k, extra in [((2, 1), (1,), 3, 0), ((2, 5, 2), (1, 4), 3, 1),
