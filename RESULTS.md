@@ -2404,3 +2404,20 @@ in general is open.
 
 *Written proofs* with exact spectral and product checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/layer-projection.md)
+
+### <a id="result-186"></a>186. Three exact thresholds on a tree
+
+Half of a single first-set contribution indexed by a right
+vertex can be subtracted from the squarefree operator of any
+bipartite graph while keeping all partial transposes positive.
+On a tree with a central vertex, a leaf and $k$ two-edge arms,
+subtract the contribution indexed by the centre. The maximum
+fraction is $1/2$ for partial transposes, $1/(k+1)$ for full
+separability and $2^{-k}$ for mixtures of Pauli eigenstates.
+A phase moment matrix gives the obstruction. At the middle
+threshold roots of unity are necessary and sufficient in the
+reduced block. The subtraction produces correlated
+states outside the independent-noise question.
+
+*Written proofs* with exact spectral and reconstruction checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/singleton-budget.md)

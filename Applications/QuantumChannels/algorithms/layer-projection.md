@@ -388,6 +388,10 @@ with five right sites and all left degrees at most three.
 The independent-noise theorem on five terminals alone does
 not supply this squarefree statement for repeated neighbourhoods.
 
+When a single right site survives, the [singleton theorem](singleton-budget.md)
+gives a uniform half for partial transposes. On a family of
+trees the exact separable fraction tends to zero.
+
 ## Formalization
 
 Written proofs without Lean formalization. Run
