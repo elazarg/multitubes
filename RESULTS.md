@@ -2296,3 +2296,16 @@ rules out imposing arbitrary exclusions separately.
 
 *Written proof* with exact coefficient and column checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/tag-removal.md)
+
+### <a id="result-179"></a>179. Keeping just one colour whole
+
+On bipartite graphs where every nontrivial connected induced
+set of even degrees has positive sign, the zero replica has one
+preparation meeting every opposite-colour root comparison,
+without size or degree bounds. The same preparation supports
+projections and shifts in either colour at every left root
+and one chosen right root. This extends to patterns with only
+unmarked positive connected allowed sets.
+
+*Written proof* with exact column, charge and projection checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/colour-split.md)

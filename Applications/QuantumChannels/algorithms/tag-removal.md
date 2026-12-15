@@ -196,6 +196,11 @@ proving (2) term by term for general contact sets.
 The example has just one colour of tags and satisfies
 the desired component expansion.
 
+The [one-colour split](colour-split.md) changes the
+basis to allow only one surviving right tag per component.
+This removes the size bound for all opposite-colour comparisons
+and for projected comparisons at all left roots.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

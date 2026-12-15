@@ -196,6 +196,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | From a triangular expansion to all root comparisons | [Result 176](../RESULTS.md#result-176) |
 | Thermal graph states | Separating two sets of contacts | [Result 177](../RESULTS.md#result-177) |
 | Thermal graph states | Removing tags across arbitrary paths | [Result 178](../RESULTS.md#result-178) |
+| Thermal graph states | Keeping just one colour whole | [Result 179](../RESULTS.md#result-179) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |
