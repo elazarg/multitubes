@@ -2206,3 +2206,17 @@ unmarked root with two marked twin neighbours.
 
 *Written proofs* with exact product and spectral checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/marked-joint.md)
+
+### <a id="result-172"></a>172. Charging a parity of sites
+
+On a forest a single Pauli preparation of each replica
+controls every parity of sites in one colour under every
+sign change in the other. Its price is a difference of
+two squared sign ratios. On arbitrary bipartite graphs
+the transverse term satisfies the corresponding spectral
+bound. The forest inequality gives the simultaneous
+comparison at any original vertex of a subdivided forest
+with two extra sites sharing an arbitrary neighbourhood.
+
+*Written proofs* with exact product checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/parity-cost.md)

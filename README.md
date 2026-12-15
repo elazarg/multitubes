@@ -316,6 +316,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [One merge for a whole set of sites](RESULTS.md#result-169) |
 | Thermal graph states | [Every pattern on an incidence graph with one extra site](RESULTS.md#result-170) |
 | Thermal graph states | [A sharp sign comparison for every pattern](RESULTS.md#result-171) |
+| Thermal graph states | [Charging a parity of sites](RESULTS.md#result-172) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

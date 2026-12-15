@@ -163,6 +163,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does the factor-one comparison at a merged vertex extend to arbitrary degrees? | It works for every right mask with one exceptional right site and yields the sharp product bound for even left sets. | [Result 169](RESULTS.md#result-169) |
 | Can all replica comparisons be proved at a site with only high-degree neighbours? | They sum to the full comparison, and a smallest failure at a degree-two root requires an unmarked root with both neighbours of degree at least three. | [Result 170](RESULTS.md#result-170) |
 | Can the simultaneous bound handle an unmarked root between unmarked twins? | The marked-twin argument works at arbitrary degrees under the smaller comparisons. When the twins are unmarked a flip survives even on the empty support. | [Result 171](RESULTS.md#result-171) |
+| Can one preparation meet the comparison at every left root of a graph with cycles? | The forest construction meets all parity comparisons. Common single-site preparations and the smaller merged comparisons would extend the parity bound and the unmarked twin argument. | [Result 172](RESULTS.md#result-172) |
 
 ## Manuscripts
 

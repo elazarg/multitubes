@@ -189,6 +189,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | One merge for a whole set of sites | [Result 169](../RESULTS.md#result-169) |
 | Thermal graph states | Every pattern on an incidence graph with one extra site | [Result 170](../RESULTS.md#result-170) |
 | Thermal graph states | A sharp sign comparison for every pattern | [Result 171](../RESULTS.md#result-171) |
+| Thermal graph states | Charging a parity of sites | [Result 172](../RESULTS.md#result-172) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

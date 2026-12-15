@@ -282,7 +282,8 @@ The marked-neighbour condition matters in this calculation.
 For two unmarked neighbours the term in place of $WO$
 is $WE$. On a support missing $R$ the proposed payment
 $lF-WE$ then has a nonzero flip with no diagonal even
-on the empty support. That case needs a different allocation.
+on the empty support. The [parity argument](parity-cost.md) handles this issue
+by omitting every column that never uses the root.
 
 ## Formalization
 
