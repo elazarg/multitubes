@@ -2149,8 +2149,9 @@ The full squarefree operator has one.
 The class containing the two conflicting partitions on eleven
 sites has a third finest partition and a Pauli product preparation.
 The construction handles arbitrary numbers of parallel stars
-and links. One star alone fails the local test, while pairs
-and triples pass.
+and links. Every class with the star centres and their private
+left neighbours marked and either both terminals or neither
+marked admits a preparation.
 
 *Written proof* with four finite integer certificates.
 [Proof and checks](Applications/QuantumChannels/algorithms/branch-packets.md)

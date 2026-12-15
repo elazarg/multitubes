@@ -10,13 +10,17 @@ whole [partition class](partition-classes.md) intact?
 $n$ of stars and $m$ of links, with $n+m\ge3$. Each star
 adds a left site $c$ and three right sites $r,u,v$ with
 neighbourhoods $abc,ac,bc$ respectively. Each link adds
-one right site $y$ with neighbourhood $ab$. Mark $a,b$
-and every $c,r$. The partitions with this pattern keeping
-$a,b$ together and each $c,r$ together form a single class.
-Its operator has a Pauli product preparation.
+one right site $y$ with neighbourhood $ab$. Mark every $c,r$,
+and either both terminals $a,b$ or neither. Every
+partition class with this pattern has a Pauli product
+preparation, hence so does the entire replica.
 
-For odd $m$ the class contains the one-part partition.
-The eleven-site example has $n=2,m=1$. Its class has
+In each pattern the partitions keeping all $cr$ pairs
+together form a single class. It contains the one-part
+partition when the terminal marks agree with the parity
+of $m$.
+The eleven-site example has $n=2,m=1$ and both terminals
+marked. Its class has
 325 partitions and three that admit no further split.
 Thus the conflict disappears within one class, without
 using any of the other classes in the squarefree operator.
@@ -25,6 +29,12 @@ prepares the total operator for this family.
 
 ## Which moves are possible?
 
+First mark both terminals and keep all $cr$ pairs together.
+The terminals must be together since neither can meet a
+right neighbour alone under these conditions. Indeed a
+selected $r$ would have degree two, and a selected $u$
+or $v$ next to its terminal would require $c$ and hence
+$r$. A selected $y$ requires both terminals or neither.
 Away from the part containing $a,b$, each $cr$ is an
 isolated edge within its part, and all other sites are
 isolated vertices. In the part containing $a,b$, each
@@ -222,12 +232,159 @@ Pauli axes and is positive. The [integer checker](branch_packets_check.py)
 performs these substitutions and checks the expansion
 of $C_+$ in the ordinary monomial basis.
 
+## When the terminals are unmarked
+
+Keep every $cr$ paired. Now the number of single
+contributions must be even if $a,b$ occur together.
+A full star forces $a,b$ to stay together in a split
+by parity at $u,v$. If no contribution or full star
+remains, we can split $a,b$ apart. With the terminals
+apart, $cr$ cannot meet either one by parity at $r$.
+Only isolated vertices can accompany either terminal.
+These observations give closure under the moves.
+To see connectivity, remove pairs of single contributions
+as before. With just full stars left, split off $u,v$
+from two stars at once, then remove the resulting two
+single contributions. If just one full star remains,
+bring in two single contributions on other branches
+and use the previous reduction. This reaches the partition
+with all $cr$ edges and all remaining vertices single.
+
+Write $O,P,Q$ for additional branch factors, and $B$ for
+a scalar.
+$$
+\begin{array}{c|cc}
+ &\text{star}&\text{link}\\ \hline
+ O&27+4X+9(U+V)+3UV&3+Y\\
+ P&12+4V&2\\
+ Q&12+4U&2\\
+ B&8&2
+\end{array}
+$$
+In this subsection a letter without index denotes the
+product over branches. The paired class operator is
+$$
+       2O-(M+N)/2+K_a P+K_b Q+T C,\qquad
+       C=(C_++C_-)/2.                                         \tag{4}
+$$
+Indeed use the even part instead of the odd part for
+the joint terminal selection. In the denominator the
+terms selecting $a$ alone and $b$ alone have factors
+$1-v$ and $1-u$ on a star, with a global minus for
+each terminal. In the numerator they have $1+vV$ and
+$1+uU$. All four factors are one on a link. Thus $O_i$
+is the full coefficient of $F(1-v)(1-u)/D^3$ on a star,
+and $P_i$ that of $(1+vV)(1-u)/D^2$, with $Q_i$ given
+by exchange. The two orders in the reciprocal give
+the factor two in (4).
+
+Use the three preparations
+$$
+ B(1+K_a)(1+K_b),\qquad
+ (1+K_a)(P-B),\qquad (1+K_b)(Q-B).
+$$
+For example $P_i-B_i=4(1+V)$ on a star and $K_a$
+commutes locally with $V$ there. We must now supply
+$T(C-B)$ with diagonal budget
+$$
+                2O-P-Q+B-(M+N)/2 .
+$$
+
+## Two steps to the empty selection
+
+Write $C$ as a sum of words $Z$ with positive weights,
+each choosing $1,X,S$ on a star and $1,Y$ on a link.
+The total number of $X,Y$ is even. The total
+weight is at most $6^n2^m\le B$. Write $C_0$ for its
+value at all $X,U,V,Y=-1$, so that $S=-1$ as well.
+
+For odd numbers of $S$ use the single column $1+TZ$.
+For even numbers, replace all $S$ by $X$ to get $R$.
+Use the two columns
+$$
+       (1+TZ)(1-ZR),\qquad (1+TR)(1-R).
+$$
+The first connects $TZ$ to $TR$ by deleting $UV$
+on the changed stars. The second connects $TR$ to
+$T$. All terminal parities in these differences are
+even. On the changed stars $TX$ cancels the computational
+letters at $u,v$, and $UV$ has identity at $c$. On
+the second step $T$ has identity at the sites selected
+by $R$. This verifies local compatibility. The terms
+involving $T$ sum to $TZ-T$.
+
+Use $1-T$ for the remaining weight $B$ less the weight
+of the even cases. The total constant cost of this last
+step and the odd cases is $B-C_0$. Thus we have left
+$$
+ 2(O-B)-(P-B)-(Q-B)-((M+N)/2-C_0)                            \tag{5}
+$$
+to pay the weighted costs $1-ZR$ and $1-R$.
+
+Here comparisons mean that the difference has a Pauli
+preparation with computational terminal axes. Set
+$H_i=O_i-B_i$. On a star,
+$$
+ H_i=4(1+X)+3(1+U)(1+V)+6(2+U+V),
+$$
+and on a link $H_i=1+Y$. Subscript zero on a factor
+indicates evaluation at the same minus signs as for
+$C_0$. The tables give
+$$
+ 0\le M_i-M_{i,0},\ N_i-N_{i,0}\le H_i,\qquad
+ 0\le M_{i,0},N_{i,0}\le B_i .
+$$
+Indeed on stars the coefficients in the displayed
+expansion for $H_i$ change from $(4,3,6)$ to $(4,3,5)$
+and $(4,1,3)$ respectively. Also $(M_0+N_0)/2=C_0$,
+since $M_{i,0},N_{i,0}$ are the two values of
+$C_{-,i},C_{+,i}$ in that order. Expanding over
+nonempty subsets gives $((M+N)/2-C_0)\le O-B$.
+Likewise the two increments $P_i-B_i,Q_i-B_i$ are
+nonnegative with sum at most $H_i$. Expanding again
+and keeping just the singleton differences bounds (5)
+below by
+$$
+ \sum_i \left(H_i-(P_i-B_i)-(Q_i-B_i)\right)
+                    \prod_{j\ne i} B_j .
+$$
+On a star the parentheses dominate $4(1+X)+(1-UV)$,
+since $2+U+V$ dominates $1-UV$. On a link they equal
+$1+Y$.
+
+Finally $1-ZR$ is bounded by the sum of $1-UV$ over
+changed stars. Since $R$ has even length, $1-R$ is
+bounded by the sum of $1+X,1+Y$ on its support.
+Both bounds follow by evaluation in common local bases.
+At a fixed star the weights using $X$ or $S$ sum to at
+most $2\cdot6^{n-1}2^m$, and at a link the bound is
+$6^n2^{m-1}$. The other branches supply $8^{n-1}2^m$
+and $8^n2^{m-1}$ respectively. For stars one must
+count the two costs separately. The $1-UV$ cost
+requires $S$, so has half the first bound. The
+$1+X$ cost can use the coefficient four of $1+X$
+in the parentheses. This pays both costs and proves (4).
+
+## All remaining classes
+
+If some $c,r$ are apart then $a,b$ must be apart,
+since $r$ needs exactly one terminal. Every connected
+component within a part is a tree. Indeed with at most
+one terminal present a cycle would require the two
+paths through $r$ and $u$ or through $r$ and $v$ on
+one star, making the degree at $r$ two. Hence all
+connected parts have negative sign. The sink formula
+for partition classes gives a preparation immediately.
+This completes both terminal cases.
+
 ## Formalization
 
 Written proof and finite integer certificates without Lean
 formalization. Run `python3 -B branch_packets_check.py` with
 assertions enabled. The checker also traverses the partition
-class of the eleven-site graph and compares the signed sum
-directly with (1). The rule requires a factorization and
+class of the eleven-site graph and compares the signed sums
+directly with (1) and (4). It checks all 533 partitions with
+both terminal marks and 1,344 with neither against the
+respective replica quotients. The rule requires a factorization and
 compatible local letters. Its applicability to general
 covering classes remains open.

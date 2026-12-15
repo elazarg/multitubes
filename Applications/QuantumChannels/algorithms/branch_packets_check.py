@@ -5,7 +5,7 @@ from functools import cache
 from itertools import combinations, product
 from math import factorial, prod
 
-from split_obstruction_check import ODD, SIGN, PARTS
+from split_obstruction_check import GRAPH, ODD, SIGN, PARTS
 from squarefree import _subsets
 
 # Each row is six times (a, e, d). Permute only the star positions.
@@ -120,9 +120,59 @@ def check_axes():
                         axes[i] = axis
 
 
-def check_example():
-    t = original_class()
-    t = Counter({s: 2*v for s, v in t.items()})
+def example_patterns(marked):
+    """Compare the whole replica with the two-terminal formula and the forest terms."""
+    pattern = 60 + 3*marked
+    allowed = {s for s in range(2048) if not s & (ODD[s] ^ pattern)}
+
+    @cache
+    def inverse(s):
+        if not s:
+            return 1
+        return -sum(SIGN[x]*inverse(s ^ x) for x in _subsets(s) if x in allowed)
+
+    reference = Counter({s: 2*inverse(2047 ^ s) for s in allowed})
+    together = Counter()
+    counts = [0, 0]
+
+    def visit(s, parts):
+        if s:
+            for x in _subsets(s):
+                if x in allowed and x & (s & -s):
+                    visit(s ^ x, parts + [x])
+            return
+        paired = all(not (x & e) or (x & e) == e for x in parts for e in (20, 40))
+        counts[paired] += 1
+        coefficient = 2*factorial(len(parts)-1)*prod(-SIGN[x] for x in parts)
+        for x in parts:
+            if not paired:
+                assert (x & 3) != 3
+                # Repeatedly peel leaves or isolates from the induced graph.
+                rest = x
+                while rest:
+                    leaf = next(i for i in range(11) if rest >> i & 1
+                                and (GRAPH[i] & rest).bit_count() <= 1)
+                    rest ^= 1 << leaf
+            for table in ([reference, together] if paired else [reference]):
+                table[0] -= coefficient
+                table[x] += SIGN[x]*coefficient
+    visit(2047, [])
+    assert not any(reference.values())
+    return Counter({x: -v for x, v in together.items()}), counts
+
+
+def check_example(marked):
+    t, counts = example_patterns(marked)
+    if marked:
+        assert all(t[x] == 2*original for x, original in original_class().items())
+    else:
+        for i, j, k in product(range(5), range(5), range(2)):
+            row = (27, 4, 9, 9, 3)
+            mask = (0, 20, 128, 256, 384)[i] + (0, 40, 512, 1024, 1536)[j] + 64*k
+            t[mask] -= 4*row[i]*row[j]*(3, 1)[k]
+        for x, first, second in ((1, 256, 1024), (2, 128, 512)):
+            for i, j in product(range(2), repeat=2):
+                t[x+i*first+j*second] -= 4*(12, 4)[i]*(12, 4)[j]
     for sign in (-1, 1):
         for inside in (False, True):
             branch = (4, sign, 0, 0, 1) if inside else (M if sign == -1 else N)
@@ -131,8 +181,9 @@ def check_example():
                 mask = ((0, 20, 128, 256, 404 if inside else 384)[i]
                         + (0, 40, 512, 1024, 1576 if inside else 1536)[j]
                         + 64*k + 3*inside)
-                t[mask] -= (sign if inside else -sign)*branch[i]*branch[j]*link[k]
+                t[mask] -= (1 if inside else -1)*sign**marked*branch[i]*branch[j]*link[k]
     assert not any(t.values())
+    print('terminal marks', marked, 'forest and paired counts', counts)
 
 
 if __name__ == '__main__':
@@ -141,5 +192,6 @@ if __name__ == '__main__':
     for size in ROWS:
         print(size, local(*size), 'diagonal coordinates')
     check_axes()
-    check_example()
+    check_example(True)
+    check_example(False)
     print('325 partitions, three finest, all coefficients agree')
