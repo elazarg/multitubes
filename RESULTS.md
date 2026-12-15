@@ -1490,3 +1490,17 @@ the two prescribed zeros, coincident for difference zero.
 piece has a preparation on cycles and blocks through nine sites.
 Full separability in general remains open.
 [Proof and check](Applications/QuantumChannels/algorithms/replica.md)
+
+### <a id="result-119"></a>119. Sharp Bloch caps and a one-qubit reduction
+
+A logical qubit of effective coherence $u$ expands into product
+mixtures under every nested union and join exactly for Bloch
+vectors with $y^2+z^2\le1-u^2$. The preparation preserves the
+corresponding bounds at every leaf. On any connected bipartite
+graph at a positive singular threshold, one can remove any site
+and test a single operator on the rest. It is separable across
+each cut and only the inherited colour transpose is singular.
+
+*Written proof* with numerical checks. A full product preparation
+of the reduced operator suffices and remains open in general.
+[Proof and checks](Applications/QuantumChannels/algorithms/bloch-caps.md)

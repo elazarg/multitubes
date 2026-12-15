@@ -17,6 +17,11 @@ the two colours can have arbitrarily high binary rank.
 The [substitution theorem](substitution.md) uses the same operators
 to replace adjacent sites of an even cycle or another certified core.
 
+An alternative [Bloch sphere construction](bloch-caps.md)
+specifies exactly which one-site inputs admit product preparations
+after every expansion and preserves the corresponding restrictions
+on all output qubits.
+
 ## Expressions
 
 Start with a single marked vertex. Combine disjoint expressions in

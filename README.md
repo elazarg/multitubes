@@ -263,6 +263,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [A finite simplex around each threshold](RESULTS.md#result-116) |
 | Thermal graph states | [Two free endpoints and descent on an oriented edge](RESULTS.md#result-117) |
 | Thermal graph states | [Pairing two copies of the spectrum](RESULTS.md#result-118) |
+| Thermal graph states | [Sharp Bloch caps and a one-qubit reduction](RESULTS.md#result-119) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

@@ -17,6 +17,10 @@ The existence of a **common** mixture over individual qubits remains open.
 A [mixed difference argument](mixed-cut.md) extends the preparation
 and local geometry to the squarefree simplex with correlated noise.
 
+The [one-qubit reduction](bloch-caps.md#removing-a-qubit-from-an-arbitrary-graph)
+uses the control theorem to prove separability across each cut
+after replacing the removed site by a single filter on its neighbours.
+
 ## One matrix block is sufficient
 
 Let a system $A$ start in an arbitrary density matrix $D$. Prepare $m$

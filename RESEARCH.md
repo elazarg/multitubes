@@ -110,6 +110,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can we certify an individual threshold by finitely many integer tables? | A simplex of the minimum size surrounds the point. Full separability of its vertices suffices. | [Result 116](RESULTS.md#result-116) |
 | Can both ends of an edge have arbitrary coherence? | The first path bound holds with both ends free. A separate binary Laplacian argument gives descent to a negative flip at all orders. | [Result 117](RESULTS.md#result-117) |
 | Can we fix the transverse Pauli axis at every site? | Pairing two labels fixes all axes and preserves every partial transpose test. A tree exchange gives the exact kernel on each two-connected block. | [Result 118](RESULTS.md#result-118) |
+| Which one-qubit inputs survive all nested joins? | Two equal copies force a sharp bound on the Bloch vector. The same map removes any one site at a threshold and preserves separability across each cut. | [Result 119](RESULTS.md#result-119) |
 
 ## Manuscripts
 
