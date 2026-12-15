@@ -626,6 +626,9 @@ Indeed the absolute sum for the whole state with constant
 one is $\prod_v(1+t_v)$. On the cycles the required rank
 grows at least linearly with the length.
 
+The [exact cycle prices](cycle-price.md) show how grouping
+the coefficients before making the moves changes the cost.
+
 ## Formalization
 
 Written proof without Lean formalization. The

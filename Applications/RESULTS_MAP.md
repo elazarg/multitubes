@@ -147,6 +147,8 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | When neither colour works as the marked set | [Result 127](../RESULTS.md#result-127) |
 | Thermal graph states | A coherence budget independent of the surrounding graph | [Result 128](../RESULTS.md#result-128) |
 | Thermal graph states | Matching both orientations with three tilted axes | [Result 129](../RESULTS.md#result-129) |
+| Thermal graph states | The exact price of closing a cycle | [Result 130](../RESULTS.md#result-130) |
+| Thermal graph states | Keeping the price when replacing other edges | [Result 131](../RESULTS.md#result-131) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

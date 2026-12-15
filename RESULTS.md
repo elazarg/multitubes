@@ -1645,3 +1645,35 @@ The full program allows larger groups.
 *Written proof* with exact checks of 1,252,268 moves and
 298,360 paths at a second singular cut.
 [Proof and checks](Applications/QuantumChannels/algorithms/tilted-columns.md)
+
+### <a id="result-130"></a>130. The exact price of closing a cycle
+
+On an even cycle of length $n\ge6$ the minimum one-way
+Pauli price for the squarefree table of [Result 111](#result-111)
+is $2/((n-1)2^{n-2}-3)$. On a square it is one. There is
+an exact linear-time test for both prices together, also
+at unequal physical coherences. Grouping coefficients by
+connected components overcomes the obstruction of
+[Result 129](#result-129). With arbitrary axes the paired
+physical term alone is fully separable on every even cycle.
+
+*Written proof* with 230 boundary preparations and 6,261
+columns checked against the lower bounds.
+[Proof and algorithm](Applications/QuantumChannels/algorithms/cycle-price.md)
+
+### <a id="result-131"></a>131. Keeping the price when replacing other edges
+
+The five-table replacement rule of [Result 95](#result-95)
+preserves both squarefree prices at any other edge, including
+one sharing an endpoint. Thus the bound of [Result 130](#result-130)
+survives repeated attachment of pieces through order eight
+along other edges and arbitrary deletions retaining the
+priced edge. Imposing any number of strict
+comparisons on the layers gives a nonnegative combination of
+tables on subsets of the sources. Two weak orderings can violate positivity
+under partial transpose on four sites.
+
+*Written proof* with 12,288 ordered cases and 104,448
+coefficients after attachment checked exactly. The expansion
+on sources was checked on 18,496 tables.
+[Proof and checks](Applications/QuantumChannels/algorithms/price-replacement.md)

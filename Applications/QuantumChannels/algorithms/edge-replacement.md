@@ -189,6 +189,9 @@ opposite-colour pair and some component for which the test
 passes? A negative answer would still leave other product
 preparations available.
 
+The [ordered partition argument](price-replacement.md)
+extends this rule to the priced tables of any other edge.
+
 ## Formalization
 
 Written proof with a computer-assisted finite step. No Lean

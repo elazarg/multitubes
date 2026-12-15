@@ -274,6 +274,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [When neither colour works as the marked set](RESULTS.md#result-127) |
 | Thermal graph states | [A coherence budget independent of the surrounding graph](RESULTS.md#result-128) |
 | Thermal graph states | [Matching both orientations with three tilted axes](RESULTS.md#result-129) |
+| Thermal graph states | [The exact price of closing a cycle](RESULTS.md#result-130) |
+| Thermal graph states | [Keeping the price when replacing other edges](RESULTS.md#result-131) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
