@@ -153,6 +153,11 @@ explains why arbitrary input weights on the all-minus slice
 are too permissive. The [path obstruction](path-transfer.md)
 applies to that larger class.
 
+At fixed control settings, [convex mixing](bell-extremes.md)
+removes many auxiliary neighbourhoods. It also has a limit.
+Some signed tables need quadratically many active masks even
+when the mixture may use arbitrary signs and neighbourhoods.
+
 ## A common product cone
 
 For a Bell table a product of Pauli eigenstates on the controls

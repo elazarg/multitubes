@@ -186,6 +186,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | What does independent noise restore? | A finite reduction keeps any three physical controls separate after colour transpose, even on a path. | [Result 192](RESULTS.md#result-192) |
 | Can we remove the dependence of each test on the environment size? | Each test uses one Bell pair per control. A polynomial condition handles arbitrary surroundings in the signed model. | [Result 193](RESULTS.md#result-193) |
 | How many physical sites can we keep separate at every size? | Any four sites stay separate after colour transpose. An integer correction certifies the larger Bell tables. | [Result 194](RESULTS.md#result-194) |
+| How far can convex mixing simplify Bell compression? | A sign test removes whole families of triples. Some signed tables still need quadratically many neighbourhoods at fixed control settings. | [Result 195](RESULTS.md#result-195) |
 
 ## Manuscripts
 

@@ -2531,3 +2531,16 @@ on the selected sites.
 *Computer-assisted proof* on 2,120 graphs with 92 stored certificates
 and 12,696 Bell tables checked by integer correction.
 [Theorem and verifier](Applications/QuantumChannels/algorithms/four-controls.md)
+
+### <a id="result-195"></a>195. Which auxiliary neighbourhoods can convex mixing remove?
+
+At fixed control graph and noise, every admissible Bell table is
+a mixture in which no term needs two disjoint neighbourhoods
+with no edge between them together with their union. A sign test
+removes further triples. Some signed tables on $m$ controls require
+all $m^2/4+m$ active neighbourhoods. This limits the reduction method
+and leaves the full separability question open.
+
+*Written proof* with rational checks of all eight triple sign patterns,
+1,536 mixed increments and 88 Fourier coefficients.
+[Reduction and exposed examples](Applications/QuantumChannels/algorithms/bell-extremes.md)
