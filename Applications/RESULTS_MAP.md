@@ -233,6 +233,8 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | What five stabilizer generators can see | [Result 213](../RESULTS.md#result-213) |
 | Thermal graph states | Full separability under repetition with several shared qubits | [Result 214](../RESULTS.md#result-214) |
 | Thermal graph states | Three sign changes allow thermal mixtures and four can fail | [Result 215](../RESULTS.md#result-215) |
+| Thermal graph states | Exponentially many local settings on a noisy tree | [Result 216](../RESULTS.md#result-216) |
+| Thermal graph states | Cancellation among the contacts of shared qubits | [Result 217](../RESULTS.md#result-217) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

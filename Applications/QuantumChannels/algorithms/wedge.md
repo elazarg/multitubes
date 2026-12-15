@@ -207,7 +207,52 @@ has cycle rank at most $18-14+1=5$, so the
 [five-cycle theorem](cycle-five.md) and the thirteen-site
 theorem cover the resulting graph.
 
-## Formalization
+## One colour can certify a long list
+
+Choose a spanning subgraph $H$ and any one of its bipartitions
+$U,V-U$. Suppose each pair of requested words incompatible on
+$G$ has a local conflict somewhere on $U$ in the generators of
+$H$. Then a Pauli product mixture on $G$ reproduces the entire
+requested list, regardless of its size. In particular for a
+pairwise incompatible list $C$ satisfying this condition,
+$$
+        \sum_{s\in C}|\operatorname{tr}(\rho K_s)|\le1 .
+$$
+Indeed in a Pauli product only one member of such a list can
+have nonzero expectation.
+
+Undo the deleted gates and apply the [mixed difference
+preparation](mixed-cut.md). Its individual controls on $U$
+can be taken to be Pauli eigenstates, since the auxiliary map
+acts only on the grouped side and the auxiliary edges use Pauli
+products. Inactive sites of a simplex vertex are computational
+bits, so the same statement holds after dressing. For each
+product term keep the requested words matching the local axes
+on $U$. The other expectations vanish on this term. The retained
+words commute locally on $U$, hence their restrictions to the
+grouped party commute as operators, since the whole stabilizers
+commute. Joint measurement on that party gives a random character
+on the span of the retained words, including the signs on $U$.
+No discarded word lies in this span, as every product in it
+still matches the local axes. By hypothesis all retained words
+commute locally on $G$. Each resulting signed subgroup therefore
+gives a Pauli preparation on $G$ as before.
+
+For independent noise there is also a simple bound when the
+selections on one colour are pairwise disjoint. Write the words
+as $(A,B)$ with the $B$ sets pairwise disjoint. Activate each
+site $j$ on that colour independently with probability $t_j$.
+Require all of $B$ active and all neighbours of $A$ outside $B$
+inactive. Its probability is at least $t_A t_B$, since by the
+star tests
+$$
+ t_A\le \prod_{i\in A}\prod_{j\sim i}\frac{1-t_j}{1+t_j}
+       \le \prod_{j\in N(A)-B}(1-t_j).
+$$
+Any incompatible pair has an edge from one $A$ to the other $B$.
+Its events are disjoint by the disjointness of the $B$ sets.
+This proves the clique bound in that case.
+\n## Formalization
 
 Written proof without Lean formalization. Run
 `python3 -B wedge_check.py` for exact binary checks of the reduction

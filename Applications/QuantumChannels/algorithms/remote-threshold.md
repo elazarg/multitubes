@@ -47,6 +47,10 @@ The degree is bounded independently of length. The discrepancy in the
 first theorem concerns a threshold. The third conclusion explains why
 a small additive error on states need not detect this effect.
 
+The [witness bound](probe-witness.md) makes the measurement
+cost quantitative on these chains. It also applies unconditionally
+to explicit entangled trees at common coherence.
+
 ## An equivalent continuity question
 
 On any bipartite graph with a probe, let $s(x)$ be its threshold

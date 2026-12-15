@@ -2776,6 +2776,9 @@ using all products of $r$ stabilizers reduces to graphs on at
 most $\max(2,\binom r2)$ vertices for Pauli preparations.
 Any detecting graph-diagonal witness needs at least seven
 nonidentity terms and nineteen locally incompatible pairs.
+One colour suffices to reproduce lists of any size when it
+retains a local conflict for every incompatible pair after
+suitable edge deletions.
 
 *Written proof* with 66,536 binary checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/wedge.md)
@@ -2804,3 +2807,30 @@ coherences to vary. The differences still have Pauli preparations.
 
 *Written proof* with 1,186 signed boundary checks and exact examples.
 [Proof and checks](Applications/QuantumChannels/algorithms/star-gap.md)
+
+### <a id="result-216"></a>216. Exponentially many local settings on a noisy tree
+
+At a single common coherence there are entangled trees of maximum
+degree three on $n+O(1)$ qubits whose exact outcome distributions
+in any $2^{\lfloor(n+1)/6\rfloor-1}$ local product bases agree
+with one fully separable state. For Pauli bases the bound improves
+to $2^{\lceil n/2\rceil-1}$. The comparison state may depend on
+the list of bases. The trees fail the colour test. Certification
+here makes no promise about the state being measured.
+
+*Written proof* with 10,200 path weights, 7,478 forced labels and
+69,904 Pauli matrix entries checked.
+[Proof and checks](Applications/QuantumChannels/algorithms/probe-witness.md)
+
+### <a id="result-217"></a>217. Cancellation among the contacts of shared qubits
+
+In the repeated-background problem, when the selected contact masks
+sum to zero over the binary field, the cost at every repetition
+is a power of a single separable-order comparison. With induced
+squarefree certificates the colour bound suffices whenever every
+selected mask is in the span of the others. A separate bound uses
+only the induced independent-noise implication when at most one
+contact per background component survives the sum.
+
+*Written proof* with 625 local rotations and 43,904 scalar checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/hubxor.md)

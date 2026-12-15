@@ -11,6 +11,10 @@ The main issue is to make all these choices work simultaneously.
 We use feedback from the preceding copies to choose the preparation
 of the next one.
 
+The [cancellation bounds](hubxor.md) give the exact cost when
+the contacts cancel, and a sufficient condition using linear
+dependencies when they do not.
+
 ## One pair of words
 
 Consider $m\ge1$ hubs. Label their computational basis by

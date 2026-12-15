@@ -207,6 +207,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How many stabilizer expectations must a witness use? | Any five generators and all their products admit one Pauli mixture. Any six individual expectations also admit one. | [Result 213](RESULTS.md#result-213) |
 | What rates of dephasing suffice on several shared qubits? | The closed region of exponential rates is given by one-copy optimization over balanced probability laws. | [Result 214](RESULTS.md#result-214) |
 | Can mixtures of independent inputs pay for every sign change? | Three independent sites always work. Four can fail even on stars when all signed noise parameters vary. | [Result 215](RESULTS.md#result-215) |
+| Can a few local bases always reveal entanglement on a tree? | Even exact joint probabilities in exponentially many bases can agree with a fully separable state on a family of degree-three trees. | [Result 216](RESULTS.md#result-216) |
+| When do repeated interactions cancel in the separability test? | A cancelling selection has an exact cost at every repetition. Binary dependencies give further bounds on certified backgrounds. | [Result 217](RESULTS.md#result-217) |
 
 ## Manuscripts
 

@@ -360,6 +360,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [What five stabilizer generators can see](RESULTS.md#result-213) |
 | Thermal graph states | [Full separability under repetition with several shared qubits](RESULTS.md#result-214) |
 | Thermal graph states | [Three sign changes allow thermal mixtures and four can fail](RESULTS.md#result-215) |
+| Thermal graph states | [Exponentially many local settings on a noisy tree](RESULTS.md#result-216) |
+| Thermal graph states | [Cancellation among the contacts of shared qubits](RESULTS.md#result-217) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
