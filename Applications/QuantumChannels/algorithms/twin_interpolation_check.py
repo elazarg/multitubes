@@ -115,6 +115,40 @@ def simultaneous(k):
     assert sum(abs(np.linalg.eigvalsh(actual-rho)))/2 <= bound <= 1/(np.e*k)**2
 
 
+def witness(rng):
+    # Test the lifted functional on physical blocks and on product vectors.
+    def hermitian():
+        a = rng.normal(size=(4, 4))+1j*rng.normal(size=(4, 4))
+        return a+a.conj().T
+
+    p, q, m = hermitian(), hermitian(), hermitian()
+    c = hermitian()+1j*hermitian()
+    j = np.block([[p, c], [c.conj().T, q]])
+    lifted = np.kron(np.diag([0, .5, .5, 0]), m)
+    ix = np.r_[0:4, 12:16]
+    lifted[np.ix_(ix, ix)] = j
+    length = rng.uniform(.1, 1)
+    rates = [.21, .17]
+    h = np.array([[1, 1], [1, -1]])/sqrt(2)
+
+    def physical(k):
+        u = tensor([h]*k+[np.eye(4)])
+        g = graph_state([tanh(length/k)]*k+rates, [(i, k) for i in range(k)]+[(k, k+1)])
+        return (u@g@u)*cosh(length/k)**k
+
+    state = physical(2)
+    logical = physical(1)
+    e = state[4:8, 4:8]
+    close(np.trace(lifted@state), np.trace(j@logical)+np.trace(m@e))
+    x, y, z, w = rng.normal(size=(4, 2))+1j*rng.normal(size=(4, 2))
+    v = np.kron(x, y)
+    r = np.kron(z, w)
+    a = np.kron(v, r)
+    b = np.kron(v[[0, 3]], r)
+    surplus = (abs(v[1])-abs(v[2]))**2/2
+    close(a.conj()@lifted@a, b.conj()@j@b+(abs(v[0]*v[3])+surplus)*(r.conj()@m@r))
+
+
 if __name__ == "__main__":
     rng = np.random.default_rng(197)
     for k in range(1, 6):
@@ -127,4 +161,5 @@ if __name__ == "__main__":
         simultaneous(k)
         for _ in range(10):
             grid(rng, k)
-    print("15 block matrices, 15 phase lifts, 10 simultaneous splits and 100 grid checks passed")
+            witness(rng)
+    print("15 block matrices, 15 phase lifts, 10 splits, 100 grid and witness checks passed")
