@@ -151,6 +151,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can elimination proceed from both colours? | Odd rows in one orientation can be treated simultaneously. The two orientations compete for positive entries with both sides odd. | [Result 157](RESULTS.md#result-157) |
 | How many terminals can be handled with overlapping splits? | A shortfall of one on five terminals is repaired by a single split whose children overlap. The [cycle bound](RESULTS.md#result-159) forces large spaces on both sides. | [Result 158](RESULTS.md#result-158) |
 | Can distant conditional bounds pay for restoring neighbouring selections? | Both differences are nonnegative mixtures of smaller tables. A joint construction still has to accommodate the terms selecting neighbours. | [Result 159](RESULTS.md#result-159) |
+| Can one generate compatible mixed columns directly from the partitions and binary equations? | A single forced weight can count circuit solutions even when the preparation exists. The assignment sum gives a way to retain those solutions implicitly. | [Result 160](RESULTS.md#result-160) |
 
 ## Manuscripts
 

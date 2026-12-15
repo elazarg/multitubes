@@ -124,6 +124,9 @@ A star attains the lower end without conditioning. The
 [complete bipartite limit](degree-growth.md) approaches the
 upper end in the same way.
 
+For the zero replica a [bound with observed neighbours](joint-bias.md)
+holds even when all other generators are measured.
+
 ## Most columns must be large on both sides
 
 For a decomposition into normalized states $\rho_j$ with

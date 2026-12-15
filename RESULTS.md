@@ -2055,3 +2055,17 @@ on both sides simultaneously.
 *Written proof* with 74,104 exact marginal tests and 14,968
 coefficient comparisons.
 [Proof and checks](Applications/QuantumChannels/algorithms/conditional-bias.md)
+
+### <a id="result-160"></a>160. One sign stays biased, several can count solutions
+
+In the zero replica a degree-$d$ generator retains conditional
+mean at least $3^{-d}$ after observing any other generators.
+For products on even selections a component test decides
+strict positivity given an auxiliary binary assignment.
+Already on two-connected subcubic graphs, positivity of one
+prescribed one-colour weight is NP-complete and exact evaluation
+is #P-complete under a single-query reduction. The mixed
+preparation exists on all these graphs.
+
+*Written proof* with 19,847,891 exact support checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/joint-bias.md)
