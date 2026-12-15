@@ -324,6 +324,10 @@ already change the all-minus sum at zero background, and the
 exterior signs used in (3) would no longer be freely preparable
 by local Pauli measurements.
 
+Even marking an entire colour can fail on a fixed graph for
+[both choices of colour](colour-choice.md), although marking
+an independent set across the colours succeeds there.
+
 ## Formalization
 
 Written proof without Lean formalization. Run the

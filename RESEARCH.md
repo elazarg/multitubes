@@ -118,6 +118,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How far may individual coherences depart from the random graph threshold? | All sites can increase from log(7/4) divided by the side size. Two arbitrary exceptions work at every fixed positive background scale. | [Result 124](RESULTS.md#result-124) |
 | Can the five-site obstruction be overcome at threshold? | Keeping the marked polynomial intact also handles any fixed number of marks on one colour when the product of their coherence deficits is small enough. | [Result 125](RESULTS.md#result-125) |
 | Can the exceptional rates on one colour be arbitrary? | Yes for any fixed number of sites and every common background. The reduction to general graphs still needs exceptions on both colours. | [Result 126](RESULTS.md#result-126) |
+| Does keeping a whole colour work on every fixed graph? | Both choices can fail on the same separable input. An independent set meeting both colours can do better. | [Result 127](RESULTS.md#result-127) |
 
 ## Manuscripts
 

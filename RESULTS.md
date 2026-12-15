@@ -1596,3 +1596,16 @@ which groups of marked sites survive elimination together.
 
 *Written proof* with 1,341,481 exact projection checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/marked-parity.md)
+
+### <a id="result-127"></a>127. When neither colour works as the marked set
+
+A two-connected sixteen-site graph has a fully separable
+input for which marking either whole colour fails, even
+allowing all split choices together for that colour. Marking
+the ten highly coherent sites across the colours gives
+strictly positive weights. A product inequality guarantees
+success for independent markings on arbitrary bipartite graphs.
+
+*Written proof* with all local splits and 65,536 preparation
+weights checked exactly.
+[Proof and checks](Applications/QuantumChannels/algorithms/colour-choice.md)
