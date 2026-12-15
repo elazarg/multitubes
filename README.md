@@ -270,6 +270,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Full separability on dense graphs of small discrepancy](RESULTS.md#result-123) |
 | Thermal graph states | [Exceptional sites in a random background](RESULTS.md#result-124) |
 | Thermal graph states | [Eliminating ordinary sites before the exceptions](RESULTS.md#result-125) |
+| Thermal graph states | [Arbitrary exceptions on one colour](RESULTS.md#result-126) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

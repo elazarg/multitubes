@@ -1584,3 +1584,15 @@ the expansion of [Result 124](#result-124), even at threshold.
 *Written proof* with exact checks on 5,037 marked instances
 and an independent calculation at the eight-site threshold.
 [Proof and checks](Applications/QuantumChannels/algorithms/independent-columns.md)
+
+### <a id="result-126"></a>126. Arbitrary exceptions on one colour
+
+On a balanced random bipartite graph with independent fair edges,
+with high probability the colour test decides full separability
+for every common background coherence and arbitrary rates at
+any fixed number of sites on one colour. This removes both
+rate conditions of [Result 125](#result-125). The proof counts
+which groups of marked sites survive elimination together.
+
+*Written proof* with 1,341,481 exact projection checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/marked-parity.md)

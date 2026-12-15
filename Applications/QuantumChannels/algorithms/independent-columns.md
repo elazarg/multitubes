@@ -24,6 +24,9 @@ the background range, including the threshold where the earlier
 expansion fails. For every fixed $\beta>0$ the product condition
 holds automatically for all sufficiently large fixed $k$.
 
+The [joint survival argument](marked-parity.md) removes both
+rate conditions by changing how the same inverse is estimated.
+
 ## Columns for a marked colour
 
 Let $H$ be any subset of the left colour in any bipartite

@@ -143,6 +143,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Full separability on dense graphs of small discrepancy | [Result 123](../RESULTS.md#result-123) |
 | Thermal graph states | Exceptional sites in a random background | [Result 124](../RESULTS.md#result-124) |
 | Thermal graph states | Eliminating ordinary sites before the exceptions | [Result 125](../RESULTS.md#result-125) |
+| Thermal graph states | Arbitrary exceptions on one colour | [Result 126](../RESULTS.md#result-126) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |
