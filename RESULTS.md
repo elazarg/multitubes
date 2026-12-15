@@ -2663,3 +2663,17 @@ on eight qubits.
 
 *Written proof* with integer matrix identities and exact threshold checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/parity-remainder.md)
+
+### <a id="result-205"></a>205. Copying a vertex of unbounded degree
+
+Suppose every induced subgraph has a squarefree Pauli certificate.
+One vertex may be replaced by arbitrarily many copies, or a marked
+expression, if every other vertex sharing a neighbour misses at most
+four of its neighbours. No degree bound is needed. Without any
+overlap condition the same construction works if the maximum
+passing coherence at that vertex is at least 0.088. At all rates
+a single preparation excludes midpoint witnesses whose Pauli words
+use X or Y on at most five neighbours each.
+
+*Written proof* with rational polynomial checks and 1,030 graph examples.
+[Theorem and checks](Applications/QuantumChannels/algorithms/contact-moments.md)

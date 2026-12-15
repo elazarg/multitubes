@@ -37,6 +37,10 @@ on both sides. This is a sufficient finite test. Failure to find a
 certificate would not imply entanglement. The [finite
 calculation](dot-four.md) supplies all the certificates.
 
+The [contact moment argument](contact-moments.md) removes the
+degree bound for substitution at one vertex under the same
+missed-neighbour condition. It works at the physical rates.
+
 ## Where overlap enters
 
 We use the [coefficient induction and local cone](substitution.md#a-coefficient-proof).

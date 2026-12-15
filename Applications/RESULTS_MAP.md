@@ -222,6 +222,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Full separability through binary rank four | [Result 202](../RESULTS.md#result-202) |
 | Thermal graph states | After averaging, all interpolation remainders pass every partial transpose | [Result 203](../RESULTS.md#result-203) |
 | Thermal graph states | A bad preparation of a good state | [Result 204](../RESULTS.md#result-204) |
+| Thermal graph states | Copying a vertex of unbounded degree | [Result 205](../RESULTS.md#result-205) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

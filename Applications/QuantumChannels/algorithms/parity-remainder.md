@@ -343,6 +343,11 @@ This proves full separability of every split directly. The two
 preparations can both be averaged over the graph stabilizers
 since the required cones are invariant under local Pauli actions.
 
+The [contact moment bound](contact-moments.md) supplies a
+preparation defeating the four-word witness even on certified
+cores of unbounded degree. Its Pauli words are transverse at
+at most two neighbours in these examples.
+
 ## Formalization
 
 Written proofs without Lean formalization. Run

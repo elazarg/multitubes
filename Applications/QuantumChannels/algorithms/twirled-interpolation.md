@@ -322,6 +322,11 @@ The [two preparations](parity-remainder.md) explain why a general
 $M$ needs separate attention. A failure of the sufficient moment
 bound alone need not violate (5).
 
+On a core with induced squarefree Pauli certificates, the
+[contact moment bound](contact-moments.md#what-this-excludes-in-the-dual)
+excludes all witnesses using at most five transverse neighbours
+per word, simultaneously for one chosen preparation.
+
 ## Formalization
 
 Written proof without Lean formalization. Run
