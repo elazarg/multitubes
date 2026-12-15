@@ -123,6 +123,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can we match the flips at both ends of every oriented edge? | Each orientation works at every order with three tilted sites per product. The other coefficients impose a joint cost. | [Result 129](RESULTS.md#result-129) |
 | How expensive is the paired table on a cycle? | With Pauli axes the squarefree price decays exponentially in length. At physical rates arbitrary axes give price zero. | [Result 130](RESULTS.md#result-130) |
 | Can replacing a different edge increase the required price? | The same prices work if both edge choices were available and the branch passes the five-table test. | [Result 131](RESULTS.md#result-131) |
+| Can a piece be replaced across two sites of the same colour? | A single auxiliary qubit represents any connected piece through six internal sites. The prices on outside edges survive. | [Result 132](RESULTS.md#result-132) |
 
 ## Manuscripts
 

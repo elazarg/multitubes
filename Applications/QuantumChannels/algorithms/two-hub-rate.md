@@ -261,6 +261,10 @@ certifies the squarefree operator itself for any number of
 branches through six vertices. It also lets a single such
 branch be removed in the presence of an arbitrary remainder.
 
+The [same-colour replacement rule](same-colour.md)
+allows any bipartite piece of order at most eight in place
+of a two-edge path with an internal site of degree two.
+
 ## Formalization
 
 Written proof without Lean formalization. With SciPy installed run

@@ -192,6 +192,10 @@ preparations available.
 The [ordered partition argument](price-replacement.md)
 extends this rule to the priced tables of any other edge.
 
+The [same-colour replacement rule](same-colour.md)
+allows any bipartite piece of order at most eight in place
+of a two-edge path with an internal site of degree two.
+
 ## Formalization
 
 Written proof with a computer-assisted finite step. No Lean

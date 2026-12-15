@@ -1677,3 +1677,21 @@ under partial transpose on four sites.
 coefficients after attachment checked exactly. The expansion
 on sources was checked on 18,496 tables.
 [Proof and checks](Applications/QuantumChannels/algorithms/price-replacement.md)
+
+### <a id="result-132"></a>132. Replacing a two-edge path by a graph
+
+In any bipartite graph certified on all subgraphs, replace
+an edge or a two-edge path with a degree-two interior by any
+bipartite graph of order at most eight respecting the endpoint
+colours. This can be repeated and preserves both prices on
+any untouched edge. For endpoints of the same colour a single
+auxiliary qubit suffices. Its Pauli axis selects one of three
+preparations agreeing on the identity sectors. One common
+preparation fails even for parallel paths. A smallest
+failure of squarefree Pauli preparation on at most fifteen
+vertices would have a simple three-connected graph after
+suppression of degree-two vertices.
+
+*Written proof* with exact rational certificates for 1,147
+branches and for doubling the auxiliary qubit.
+[Proof and checks](Applications/QuantumChannels/algorithms/same-colour.md)

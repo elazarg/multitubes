@@ -130,6 +130,10 @@ the merged graph. Keep it and one further representative of its
 type if needed. This is certified by the theorem or the leaf rule.
 Split the further representative and the remaining types as before.
 
+The [same-colour replacement rule](same-colour.md)
+allows any bipartite piece of order at most eight in place
+of a two-edge path with an internal site of degree two.
+
 ## Formalization
 
 Written proof without Lean verification. The [integer check](pair_doubling_check.py)
