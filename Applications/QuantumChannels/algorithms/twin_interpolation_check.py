@@ -1,0 +1,130 @@
+"""Finite checks of the copy interpolation formulas, using unnormalized matrices."""
+
+from itertools import product
+from math import cos, cosh, pi, prod, sin, sinh, sqrt, tanh
+
+import numpy as np
+
+
+def tensor(matrices):
+    out = np.array([[1.]])
+    for matrix in matrices:
+        out = np.kron(out, matrix)
+    return out
+
+
+def graph_state(rates, edges):
+    words = list(product((0, 1), repeat=len(rates)))
+    signs = np.array([(-1)**sum(w[i]*w[j] for i, j in edges) for w in words])
+    return tensor([[[1, t], [t, 1]] for t in rates])*np.outer(signs, signs)
+
+
+def close(a, b):
+    np.testing.assert_allclose(a, b, atol=2e-12, rtol=2e-12)
+
+
+def phase_mean(phi, s, total):
+    return cos(phi)*cosh(s)/cosh(total) + 1j*sin(phi)*sinh(s)/sinh(total)
+
+
+def lift(h, phi):
+    """Enumerate the branches of the recursive phase sampler before the even twirl."""
+    if len(h) == 1:
+        yield 1., [phi]
+        return
+    k = len(h)//2
+    z = phase_mean(phi, sum(h[:k])-sum(h[k:]), sum(h))
+    for sign in [1, -1]:
+        diff = np.angle(z) + (pi if sign == -1 else 0)
+        for p, x in lift(h[:k], (phi+diff)/2):
+            for q, y in lift(h[k:], (phi-diff)/2):
+                yield p*q*(1+sign*abs(z))/2, x+y
+
+
+def phases(h, a, phi):
+    total, b = sum(h), 1-a
+    words = np.array(list(product([1, -1], repeat=len(h))))
+    matrix = np.zeros((len(words), len(words)), dtype=complex)
+    for weight, angles in lift(h, phi):
+        for signs in words:
+            if prod(signs) == 1:
+                factors = []
+                for x, angle, sign in zip(h, angles, signs):
+                    z = (a*b)**(x/(2*total))*sign*np.exp(1j*angle)
+                    factors.append([[a**(x/total), z], [z.conjugate(), b**(x/total)]])
+                matrix += weight*tensor(factors)*2/len(words)
+    expected = np.zeros_like(matrix)
+    for i, s in enumerate(words @ h):
+        alpha = (1+s/total)/2
+        expected[i, i] = a**alpha*b**(1-alpha)
+        expected[i, ~i] = sqrt(a*b)*phase_mean(phi, s, total)
+    close(matrix, expected)
+
+
+def blocks(h, marks):
+    edges, rates = [(0, 1), (1, 2)], [.13, .28, .21]
+    k, dim = len(h), 8
+    v = graph_state(rates, edges)
+    t = tensor([np.diag([1, -1]) if i in marks else np.eye(2) for i in range(3)])
+    e, d = (v+t@v@t)/2, (v-t@v@t)/2
+    u = tensor([np.array([[1, 1], [1, -1]])/sqrt(2)]*k+[np.eye(dim)])
+    new = [(k+i, k+j) for i, j in edges]+[(i, k+j) for i in range(k) for j in marks]
+    actual = graph_state(list(map(tanh, h))+rates, new)*prod(map(cosh, h))
+    expected = np.zeros_like(actual)
+    for i, eps in enumerate(product([1, -1], repeat=k)):
+        s = np.dot(h, eps)
+        factor = cosh(s)*np.eye(dim)+sinh(s)*t
+        for j, block in [(i, e), (2**k-1-i, d)]:
+            expected[i*dim:(i+1)*dim, j*dim:(j+1)*dim] = factor@block
+    close(u@actual@u, expected)
+
+
+def grid(rng, k):
+    a = rng.uniform(.01, .99, k)
+    b = 1-a
+    values = np.array([prod(np.where(w, a, b)) for w in product([0, 1], repeat=k)])
+    for j in range(1, k):
+        mean = np.mean([v for i, v in enumerate(values) if i.bit_count() == j])
+        assert mean+1e-12 >= prod(a)**(j/k)*prod(b)**(1-j/k)
+    delta, q = rng.uniform(.0001, 10), rng.random()
+    assert sinh(q*delta) >= q*delta
+    assert 1-delta/sinh(delta) <= delta**2/6+1e-14
+
+
+def simultaneous(k):
+    # Two overlapping types. Compare X dephasing with the exact graph-basis mixture.
+    masks = [[0, 1], [1, 2]]
+    h = [[.11, .37], [.23, .4]]
+    totals = list(map(sum, h))
+    r = [.7*np.exp(-2*sum(x for x, n in zip(totals, masks) if j in n)) for j in range(3)]
+    edges = [(j, 3+2*i+b) for i, n in enumerate(masks) for j in n for b in range(2)]
+    rho = graph_state(r+list(map(tanh, h[0]+h[1])), edges)/128
+    actual, expected, bound = rho, rho, 0
+    for i, n in enumerate(masks):
+        delta = 2*totals[i]/k
+        p = 1-delta/sinh(delta)
+        dephased = actual
+        for j in [3+2*i, 4+2*i]:
+            flip = np.arange(128) ^ (1 << (6-j))
+            dephased = (dephased+dephased[np.ix_(flip, flip)])/2
+        actual = (1-p)*actual+p*dephased
+        t = tensor([np.diag([1, -1]) if j in n else np.eye(2) for j in range(7)])
+        expected = (1-p/2)*expected+(p/2)*t@expected@t
+        bound += p*sum(r[j] for j in n)/2
+    close(actual, expected)
+    assert sum(abs(np.linalg.eigvalsh(actual-rho)))/2 <= bound <= 1/(np.e*k)**2
+
+
+if __name__ == "__main__":
+    rng = np.random.default_rng(197)
+    for k in range(1, 6):
+        h = list(rng.uniform(.01, .8, k))
+        for marks in [[], [1], [0, 2]]:
+            blocks(h, marks)
+        for a, phi in [(.03, .7), (.5, pi/2), (.87, -2.1)]:
+            phases(h, a, phi)
+    for k in range(1, 11):
+        simultaneous(k)
+        for _ in range(10):
+            grid(rng, k)
+    print("15 block matrices, 15 phase lifts, 10 simultaneous splits and 100 grid checks passed")

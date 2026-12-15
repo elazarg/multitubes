@@ -2555,3 +2555,30 @@ Thus convex mixing of other admissible tests cannot solve this case.
 
 *Written proof* with 1,728 rational checks.
 [Theorem and checks](Applications/QuantumChannels/algorithms/bell-rigidity.md)
+
+### <a id="result-197"></a>197. How many copies can detect a failure of full separability?
+
+One product preparation and a family of geometric interpolation
+inequalities characterize separability under every splitting of
+a vertex. For $m$ left sites, replace each right neighbourhood
+by $k$ equal copies preserving its total hyperbolic angle. If the
+original state passes the colour test and the replacement is
+fully separable, the original is within $m/(3e^2 k^2)$ of full
+separability in trace distance, uniformly in degree and noise.
+
+*Written proof* with numerical checks of the matrix blocks, phase
+construction, interpolation and simultaneous replacements.
+[Theorem and checks](Applications/QuantumChannels/algorithms/twin-interpolation.md)
+
+### <a id="result-198"></a>198. Which local Bloch magnitudes can stay fixed?
+
+At a positive threshold the kernel forces three weighted local
+moments. On a forest the corresponding magnitudes can be fixed
+on any independent set. On $K_{2,n}$ with equal left coherences
+a transportation test decides whether the right magnitudes can
+all be fixed. This works at all rates exactly through $n=4$.
+For common right coherence a single inequality decides every size.
+
+*Written proof* with numerical checks of nine states, 888 conditional
+operators and 3,423 feasible assignments.
+[Theorem and checks](Applications/QuantumChannels/algorithms/axis-coupling.md)

@@ -5,6 +5,10 @@ on a complete bipartite graph with only two sites on one side.
 Here is a quantitative obstruction that allows arbitrary axes
 within each group.
 
+A [sign coupling](axis-coupling.md) allows arbitrary correlations
+while fixing the magnitudes on the right. It yields an exact
+test for that restriction.
+
 Take $K_{2,k}$ with two equally coherent sites on the left.
 On the right use positive coherences $t_i<1$ and write
 $$

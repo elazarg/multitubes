@@ -188,6 +188,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How many physical sites can we keep separate at every size? | Any four sites stay separate after colour transpose. An integer correction certifies the larger Bell tables. | [Result 194](RESULTS.md#result-194) |
 | How far can convex mixing simplify Bell compression? | A sign test removes whole families of triples. Some signed tables still need quadratically many neighbourhoods at fixed control settings. | [Result 195](RESULTS.md#result-195) |
 | Can varying the control noise simplify the one-mask problem? | Four Bell entries force every nondegenerate summand to retain the control settings. A full character excludes degenerate terms. | [Result 196](RESULTS.md#result-196) |
+| Can equal copies detect every failure at a prescribed distance? | Geometric interpolation gives a uniform quadratic error bound for replacing all neighbourhoods at once. | [Result 197](RESULTS.md#result-197) |
+| Can correlated signs suffice with fixed local magnitudes? | An exact coupling criterion gives a sharp four-site cutoff on the right of a complete bipartite graph with two equally coherent left sites. | [Result 198](RESULTS.md#result-198) |
 
 ## Manuscripts
 

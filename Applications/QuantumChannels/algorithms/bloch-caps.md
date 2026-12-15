@@ -8,6 +8,10 @@ A second use of the same calculation removes one qubit from the
 unrestricted problem, at the price of leaving the graph-diagonal
 family.
 
+For independent copies, a [geometric interpolation test](twin-interpolation.md)
+allows different terms of a preparation to compensate one another.
+It gives a necessary and sufficient criterion for all splits.
+
 ## The input region
 
 Use unnormalized operators. Take a bipartite graph $H$ with

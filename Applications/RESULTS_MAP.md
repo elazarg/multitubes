@@ -214,6 +214,8 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Four individual qubits and one joint party | [Result 194](../RESULTS.md#result-194) |
 | Thermal graph states | Which auxiliary neighbourhoods can convex mixing remove? | [Result 195](../RESULTS.md#result-195) |
 | Thermal graph states | One neighbourhood forces the entire Bell table | [Result 196](../RESULTS.md#result-196) |
+| Thermal graph states | How many copies can detect a failure of full separability? | [Result 197](../RESULTS.md#result-197) |
+| Thermal graph states | Which local Bloch magnitudes can stay fixed? | [Result 198](../RESULTS.md#result-198) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |
