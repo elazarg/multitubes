@@ -229,6 +229,10 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | The squarefree simplex through binary rank three | [Result 209](../RESULTS.md#result-209) |
 | Thermal graph states | Copying with six neighbour types or local rank four | [Result 210](../RESULTS.md#result-210) |
 | Thermal graph states | Correlated errors after copying both ends of an edge | [Result 211](../RESULTS.md#result-211) |
+| Thermal graph states | Can a distant graph change a separability threshold? | [Result 212](../RESULTS.md#result-212) |
+| Thermal graph states | What five stabilizer generators can see | [Result 213](../RESULTS.md#result-213) |
+| Thermal graph states | Full separability under repetition with several shared qubits | [Result 214](../RESULTS.md#result-214) |
+| Thermal graph states | Three sign changes allow thermal mixtures and four can fail | [Result 215](../RESULTS.md#result-215) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

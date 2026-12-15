@@ -313,6 +313,11 @@ Thus no positive combination of these fixed-centre differences
 works, even allowing unrelated leaf settings in every summand.
 The sign comparison itself holds here by the squarefree argument.
 
+The [thermal mixture test](star-gap.md) removes the restriction
+that the centre stay fixed, even allowing signed coherences at
+every site. It gives examples at one common temperature for every
+number of sign changes above three.
+
 ## Formalization
 
 Written proof without Lean verification. The [rational

@@ -203,6 +203,10 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Does the rank theorem cover correlated errors? | At binary rank three the whole squarefree simplex is separable. The finite calculation doubles each nonzero label on both sides. | [Result 209](RESULTS.md#result-209) |
 | What is the finite test for the squarefree simplex at rank four? | Double all fifteen nonzero labels on both sides. Affine planes in each neighbourhood let two copies suffice. The resulting 60-site calculation is open. | [Result 210](RESULTS.md#result-210) |
 | Can both ends of an edge be copied for correlated noise? | In both incidence families the whole squarefree simplex survives copying a terminal, even when it meets the repeated class. | [Result 211](RESULTS.md#result-211) |
+| Does a small noise change have a small effect on every probe? | Uniform left continuity with a fixed colour-PPT margin is equivalent to the conjecture. A failure would give an almost unit change along pendant paths. | [Result 212](RESULTS.md#result-212) |
+| How many stabilizer expectations must a witness use? | Any five generators and all their products admit one Pauli mixture. Any six individual expectations also admit one. | [Result 213](RESULTS.md#result-213) |
+| What rates of dephasing suffice on several shared qubits? | The closed region of exponential rates is given by one-copy optimization over balanced probability laws. | [Result 214](RESULTS.md#result-214) |
+| Can mixtures of independent inputs pay for every sign change? | Three independent sites always work. Four can fail even on stars when all signed noise parameters vary. | [Result 215](RESULTS.md#result-215) |
 
 ## Manuscripts
 

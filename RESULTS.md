@@ -2753,3 +2753,54 @@ errors at unbounded binary rank.
 
 *Written proof* with 677,312 coefficient checks.
 [Proof and checker](Applications/QuantumChannels/algorithms/terminal-reserve.md)
+
+### <a id="result-212"></a>212. Can a distant graph change a separability threshold?
+
+The unrestricted conjecture is equivalent to uniform left continuity
+of a probe’s full-separability threshold as all other coherences
+vary together, given a fixed margin in the colour test. A failure
+would allow exponentially small changes to shift this threshold
+by almost one. At a single common coherence it would also give
+arbitrarily long graphs on which every proper induced subgraph
+is fully separable and the whole graph is entangled.
+
+*Written proof* with 5,280 rational path checks. The construction
+is conditional on a counterexample.
+[Proof and checks](Applications/QuantumChannels/algorithms/remote-threshold.md)
+
+### <a id="result-213"></a>213. What five stabilizer generators can see
+
+For any state in a bipartite graph’s squarefree simplex, a single Pauli
+mixture matches all products of any five stabilizers. A test
+using all products of $r$ stabilizers reduces to graphs on at
+most $\max(2,\binom r2)$ vertices for Pauli preparations.
+Any detecting graph-diagonal witness needs at least seven
+nonidentity terms and nineteen locally incompatible pairs.
+
+*Written proof* with 66,536 binary checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/wedge.md)
+
+### <a id="result-214"></a>214. Full separability under repetition with several shared qubits
+
+Repeat a fixed background whose state is interior to the fully
+separable cone, retaining a fixed set of shared qubits. The
+closure of the exponential dephasing rates giving full separability
+is described by one inequality per nonempty subset of shared
+qubits. Each cost uses one copy, arbitrary product axes and a
+probability law on complementary pairs of binary words.
+
+*Written proof* with 21,844 phase checks, 672 star laws and
+66,066 paths. Membership at limiting rates remains open in general.
+[Proof and checks](Applications/QuantumChannels/algorithms/hubcost.md)
+
+### <a id="result-215"></a>215. Three sign changes allow thermal mixtures and four can fail
+
+At a strict positive colour pass, the normalized difference
+obtained by subtracting a sign reversal at the sharp multiplier
+is a mixture of passing independent inputs for up to three
+independent sites. For each larger number of changes there are
+uniform stars where this fails even allowing all signed
+coherences to vary. The differences still have Pauli preparations.
+
+*Written proof* with 1,186 signed boundary checks and exact examples.
+[Proof and checks](Applications/QuantumChannels/algorithms/star-gap.md)

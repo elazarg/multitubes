@@ -10,6 +10,11 @@ The key is an exact rule for the full-separability threshold itself.
 It applies to arbitrary Hermitian operators, including ones with
 correlations and without graph symmetry.
 
+A [long path](remote-threshold.md) converts any failure into
+an additive threshold gap arbitrarily close to one, with bounded
+degree along each sequence. With [several shared qubits](hubcost.md)
+a variational formula gives the exponential rates of full separability.
+
 ## Joining two operators
 
 Mark one qubit in each of two disjoint systems. Let $A_{pq}$ and

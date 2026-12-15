@@ -356,6 +356,10 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [The squarefree simplex through binary rank three](RESULTS.md#result-209) |
 | Thermal graph states | [Copying with six neighbour types or local rank four](RESULTS.md#result-210) |
 | Thermal graph states | [Correlated errors after copying both ends of an edge](RESULTS.md#result-211) |
+| Thermal graph states | [Can a distant graph change a separability threshold?](RESULTS.md#result-212) |
+| Thermal graph states | [What five stabilizer generators can see](RESULTS.md#result-213) |
+| Thermal graph states | [Full separability under repetition with several shared qubits](RESULTS.md#result-214) |
+| Thermal graph states | [Three sign changes allow thermal mixtures and four can fail](RESULTS.md#result-215) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

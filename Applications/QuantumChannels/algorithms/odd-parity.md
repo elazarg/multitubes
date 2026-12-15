@@ -19,6 +19,10 @@ state at passing noise levels has a full product preparation.
 Even the odd operator itself is fully separable, as we show by
 using one additional product orbit outside the Pauli axes.
 
+By keeping just enough edges to preserve local incompatibility,
+one can [reproduce every product of five stabilizer generators](wedge.md)
+with a single fully separable state throughout the simplex.
+
 ## Monotonicity under edge deletion
 
 Work modulo the squares of the variables. Write $g_G=-\log Z_G$.
