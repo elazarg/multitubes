@@ -2337,3 +2337,19 @@ concerns a summand of the independent-noise construction.
 
 *Written proof* with exact operator and spectrum checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/grouped-neighbours.md)
+
+### <a id="result-182"></a>182. A single eigenvalue tests each restriction after splitting
+
+Fix a partition after splitting positive selections into
+negative pieces. The operators on all unions of pieces have
+Pauli product preparations exactly when one eigenvalue of
+the colour transpose per union is nonnegative. A local
+parity test suffices for this criterion. Combining partitions
+gives a preparation for arbitrary binary constraints checked
+independently by centres sharing leaves. On the eight-cycle
+two standard two-term columns from the same replica repair
+the entangled joint term, with optimal total weight for
+Pauli preparations among such additions.
+
+*Written proofs* with exact spectrum and preparation checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/piece-log.md)

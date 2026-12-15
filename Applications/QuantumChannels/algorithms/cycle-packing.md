@@ -291,6 +291,10 @@ spanning forest calculation with the selection consisting
 only of left vertex zero gives $1131149/1048576$, already
 above one. The new test certifies every subgraph.
 
+For fixed trees a [scalar criterion](piece-log.md) accounts for
+all overlaps. On every union of pieces it tests just one
+eigenvalue of the colour transpose.
+
 ## Formalization
 
 Written proof without Lean formalization. The

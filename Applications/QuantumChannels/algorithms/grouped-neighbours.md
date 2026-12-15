@@ -251,6 +251,11 @@ kill every word with a Pauli $Y$ letter. Thus this product
 is on the required face. In (7) it gives $1-y^2$, while
 $W=yb^2$. The ratio is $12+8\sqrt2$.
 
+The [exact repair](piece-log.md) supplies two missing stabilizer
+words from the same marked replica. It also gives a matching
+lower bound for additions of standard two-term columns when
+the repaired operator must have a Pauli preparation.
+
 ## Formalization
 
 Written proof without Lean formalization. Run
