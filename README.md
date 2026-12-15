@@ -277,6 +277,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [The exact price of closing a cycle](RESULTS.md#result-130) |
 | Thermal graph states | [Keeping the price when replacing other edges](RESULTS.md#result-131) |
 | Thermal graph states | [Replacing a two-edge path by a graph](RESULTS.md#result-132) |
+| Thermal graph states | [Forgetting the order at a boundary](RESULTS.md#result-133) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

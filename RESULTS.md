@@ -1695,3 +1695,16 @@ suppression of degree-two vertices.
 *Written proof* with exact rational certificates for 1,147
 branches and for doubling the auxiliary qubit.
 [Proof and checks](Applications/QuantumChannels/algorithms/same-colour.md)
+
+### <a id="result-133"></a>133. Forgetting the order at a boundary
+
+For ordinary squarefree replacement, a single table per
+partition of the boundary with one extra element suffices.
+A three-site rule removes a square with three attachment
+sites, including the case of four degree-three vertices.
+In a smallest failure of squarefree Pauli preparation,
+degree-three twins can have at most one degree-three neighbour.
+
+*Written proof* with 587 rationally weighted columns and
+480 exact boundary equations.
+[Proof and certificates](Applications/QuantumChannels/algorithms/three-ports.md)

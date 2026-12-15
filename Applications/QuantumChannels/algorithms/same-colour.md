@@ -227,6 +227,10 @@ the result independent of all choices of axes. This also
 works with prices on any retained exterior edge untouched
 by the toggles, under the corresponding priced hypotheses.
 
+For the ordinary squarefree operator one can [average over
+the orders](three-ports.md) of the positive layers. This
+gives a three-site replacement rule.
+
 ## Induction and the finite step
 
 One extra instance of the test matters. Take two isolated
