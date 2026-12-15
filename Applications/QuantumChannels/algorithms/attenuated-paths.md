@@ -2,15 +2,15 @@
 
 The usual [path reduction](path-reduction.md) shortens a path by
 two edges. Eventually it asks for a separability proof on the
-original graph. We can avoid that last assumption. Every two
-extra edges can halve a weight on the original edge. We will
+original graph. We can avoid that last assumption. A [single contraction](sharp-path.md)
+gives an edge of weight $2^{2-l}$ for odd length $l\ge3$. We will
 prepare the entire resulting table once these weights are small.
 
 **Theorem.** Let $G$ be any simple bipartite graph of cycle rank
 $r\ge1$. Replace each edge by an internally disjoint odd path of
 length at least $2k+1$, where
 $$
-                       4^k\ge 9r .
+                       4^k\ge 6\sqrt r .
 $$
 On every subgraph of the result the colour partial transpose
 decides full separability at all independent coherences. All
@@ -24,6 +24,10 @@ independent cycles. There is a sharper test using its actual
 cycle space. For the Heawood graph it suffices to replace every
 edge by a path of odd length at least five. Summing over its 255
 nonzero even edge sets gives $E<0.025$ in the test below.
+
+At rank 100 the bound asks for length seven. Contracting
+two sites at a time with the rule below would require eleven
+for the same estimate.
 
 ## Attenuating the internal edges of a selection
 
@@ -167,6 +171,10 @@ endpoint leaves no constraint from that path. Thus we need only
 prepare all subgraphs of the core with the surviving weights
 $2^{-(l_e-1)/2}$ for original lengths $l_e$. Simplicity ensures
 that no other edge already joins the ends at a contraction.
+
+Instead the [optimal shortcut](sharp-path.md) gives $2/4^k$
+for length $2k+1$ with $k\ge1$. The same induction applies.
+We use this stronger weight below.
 
 ## A test on the cycle space
 
@@ -341,7 +349,8 @@ $$
 $$
 The middle expression increases with $y$. At $7/9$ use
 $e^{7/18}\ge1+7/18$. Also $L^r\le e^{2r/(9r-1)}\le
-e^{1/4}<4/3$. Hence $E<1$. The three-edge identity and the
+e^{1/4}<4/3$. Hence $E<1$. Use $q=2/4^k$, so $q^2\le 1/(9r)$ under the
+stated hypothesis. The whole-path contraction and the
 [squarefree simplex](squarefree.md) now prove the theorem.
 
 This argument does not remove the need for subdivision.

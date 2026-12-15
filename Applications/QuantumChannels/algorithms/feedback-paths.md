@@ -9,14 +9,14 @@ $G$ and write $C$ for the edges outside it. Replace each edge
 $e$ by an internally disjoint path of length $2k_e+1$, allowing
 $k_e=0$. Suppose
 $$
-        \sum_{e\in C} 2^{-k_e}\le \log\frac{1+\sqrt5}{2}.
+        \sum_{e\in C} \min(1,2/4^{k_e})\le \log\frac{1+\sqrt5}{2}.
 $$
 On every subgraph of the result, the colour partial transpose
 decides full separability for all independent coherences. All
 induced squarefree operators admit Pauli product preparations.
 
 The bound can be used separately on each block. For example,
-if $r=|C|>0$, it suffices to take $2^k\ge5r/2$ on the $r$
+if $r=|C|>0$, it suffices to take $4^k\ge5r$ on the $r$
 edges outside the forest. There is no degree restriction.
 The [uniform estimate](attenuated-paths.md) permits shorter
 paths when every edge is lengthened. We will give a third
@@ -28,7 +28,7 @@ on all edges.
 
 Use the weighted table $Q_G(p)$ and the ratios $R_Y(u)$ of
 the [path calculation](attenuated-paths.md), now allowing
-every $p_e\in[0,1]$. A path gives $p_e=2^{-k_e}$.
+every $p_e\in[0,1]$. The [optimal shortcut](sharp-path.md) gives $p_e=\min(1,2/4^{k_e})$.
 For any weighted graph $L$ put
 $$
        \Lambda(L)=\prod_{e\in E(L)\setminus T_L}(1+p_e)
@@ -75,7 +75,7 @@ $\Lambda(G-A)\le\prod_{e\in C-A}(1+p_e)$, proving the product
 bound by expansion. The coefficient on each squarefree
 monomial of degree $j$ in the difference is $2^j-1$.
 The sum of such monomials is at most $s^j/j!$.
-Hence (4) implies the theorem by the three-edge identity
+Hence (4) implies the theorem by the whole-path contraction
 and the [simplex](squarefree.md), since $e^{2s}-e^s\le1$
 in the stated range.
 

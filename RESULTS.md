@@ -1770,7 +1770,7 @@ With free trace one can drop connectedness at minimum degree two.
 
 Replace every edge of a simple bipartite graph of cycle rank
 $r$ by an internally disjoint odd path of length at least
-$2k+1$, with $4^k\ge9r$. On every subgraph of the result the
+$2k+1$, with $4^k\ge6\sqrt r$ by [Result 143](#result-143). On every subgraph of the result the
 colour partial transpose decides full separability at every
 independent noise level. There is a sharper cycle-space test.
 Each pair of extra edges can halve a weight on the original
@@ -1784,7 +1784,7 @@ bipartite blocks of orders four through nine, and the Heawood graph.
 
 In any simple bipartite graph choose a spanning forest.
 Replace just the $r$ edges outside it by internally disjoint
-odd paths of length at least $2k+1$, with $2^k\ge5r/2$.
+odd paths of length at least $2k+1$, with $4^k\ge5r$ by [Result 143](#result-143).
 The colour partial transpose decides full separability
 on every subgraph at all independent coherences.
 A sharper test on individual edge lengths allows paths
@@ -1839,3 +1839,16 @@ full separability of every bipartite squarefree operator.
 double deletions, 40,631 distance estimates and four connected thresholds
 through eighteen sites.
 [Proof and checks](Applications/QuantumChannels/algorithms/simplex-groups.md)
+
+### <a id="result-143"></a>143. The optimal shortcut for a whole path
+
+The five-table Pauli rule replaces a path of odd length $l\ge3$
+by an edge of weight $2^{2-l}$. No smaller weight works in
+that rule. The exact optimum with unequal edge weights is the
+product of the weights divided by the smallest internal singleton
+coefficient in the path preparation. At cycle rank 100 this reduces
+the sufficient length from eleven to seven on all edges, or from
+seventeen to eleven if a spanning forest stays intact.
+
+*Written proof* with 87,820 exact table entries on 401 paths.
+[Proof and checks](Applications/QuantumChannels/algorithms/sharp-path.md)
