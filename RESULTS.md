@@ -1966,3 +1966,15 @@ blocks of each selection fails on a 98-vertex graph.
 *Written proof* with exact checks of the mixed criterion
 through ten vertices and the repeated segment calculation.
 [Proof and checks](Applications/QuantumChannels/algorithms/mixed-colours.md)
+
+### <a id="result-153"></a>153. Superadditivity of squared eigenvalue gains
+
+For a bipartite graph state passing the colour test,
+changing two disjoint sets of signs from all minus raises
+the squared eigenvalue by at least the sum of the two
+separate gains. Power two is sharp. The proof gives a
+coefficientwise inequality on every simple graph.
+
+*Written proof* with integer checks on all labelled graphs
+through six vertices.
+[Proof and checks](Applications/QuantumChannels/algorithms/spectral-difference.md)
