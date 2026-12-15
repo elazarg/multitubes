@@ -2636,3 +2636,26 @@ number of changed edges is bounded.
 *Computer-assisted proof* with 22,653 induced graphs and
 5,090,388,777 exact orbit totals on the thirty-site core and its
 restrictions. [Theorem and verifier](Applications/QuantumChannels/algorithms/dot-four.md)
+
+### <a id="result-203"></a>203. After averaging, all interpolation remainders pass every partial transpose
+
+For an independently dephased bipartite graph state with any
+product preparation, averaging over the stabilizers makes every
+copy interpolation remainder positive under every partial transpose.
+One preparation works for all sites and split ratios in this
+relaxation. Without averaging, three sites suffice for failure.
+
+*Written proof* with 458,752 exact graph-label checks and 1,792 scalar tests.
+[Proof and checks](Applications/QuantumChannels/algorithms/twirled-interpolation.md)
+
+### <a id="result-204"></a>204. A bad preparation of a good state
+
+Two averaged Pauli preparations of the same six-qubit state
+give opposite answers to the midpoint test for copying a vertex.
+One works for every split. For the other, every remainder is
+separable across each cut, yet the midpoint remainder fails full
+separability. The same holds at a connected singular threshold
+on eight qubits.
+
+*Written proof* with integer matrix identities and exact threshold checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/parity-remainder.md)

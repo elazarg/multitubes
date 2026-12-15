@@ -347,6 +347,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Full separability at binary rank three and beyond](RESULTS.md#result-200) |
 | Thermal graph states | [Simultaneous substitution with overlapping neighbourhoods](RESULTS.md#result-201) |
 | Thermal graph states | [Full separability through binary rank four](RESULTS.md#result-202) |
+| Thermal graph states | [After averaging, all interpolation remainders pass every partial transpose](RESULTS.md#result-203) |
+| Thermal graph states | [A bad preparation of a good state](RESULTS.md#result-204) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

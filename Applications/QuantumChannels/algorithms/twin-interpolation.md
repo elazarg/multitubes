@@ -387,6 +387,13 @@ a consistent list of outcomes reduces to at most $b$ independent
 projections. Thus one preparation uses at most $2^b$ product
 vectors in superposition per term across the entire graph.
 
+For [arbitrary product preparations](twirled-interpolation.md),
+stabilizer averaging guarantees that the remainders pass every
+partial transpose, even for unequal splits. A [six-qubit
+example](parity-remainder.md) shows that the remainder can still
+be separable on every cut and fail full separability. Thus the
+choice of preparation matters even after averaging.
+
 ## Formalization
 
 Written proof without Lean formalization. The [checks](twin_interpolation_check.py)
