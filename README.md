@@ -283,6 +283,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Any number of disjoint missed edges](RESULTS.md#result-136) |
 | Thermal graph states | [When the missed edges share endpoints](RESULTS.md#result-137) |
 | Thermal graph states | [Long paths on an arbitrary bipartite graph](RESULTS.md#result-138) |
+| Thermal graph states | [Keeping a spanning forest intact](RESULTS.md#result-139) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

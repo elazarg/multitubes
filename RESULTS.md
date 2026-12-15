@@ -1779,3 +1779,17 @@ edge, without requiring separability on the original graph.
 *Written proof* with exact checks of 192 contractions, all 203
 bipartite blocks of orders four through nine, and the Heawood graph.
 [Proof and checks](Applications/QuantumChannels/algorithms/attenuated-paths.md)
+
+### <a id="result-139"></a>139. Keeping a spanning forest intact
+
+In any simple bipartite graph choose a spanning forest.
+Replace just the $r$ edges outside it by internally disjoint
+odd paths of length at least $2k+1$, with $2^k\ge5r/2$.
+The colour partial transpose decides full separability
+on every subgraph at all independent coherences.
+A sharper test on individual edge lengths allows paths
+of length three throughout the Heawood graph.
+
+*Written proof* with 60,219 exact checks of the rooted inequality
+and 52,644 triangular coordinates.
+[Proof and checks](Applications/QuantumChannels/algorithms/feedback-paths.md)

@@ -348,7 +348,10 @@ This argument does not remove the need for subdivision.
 On the original graph $p_e=1$. A positive even number of
 arrivals can then give $u_i=1$, so $D_0-D_1$ need not
 control $D_0+D_1$. The loss is at a specific step where
-the signs of two continuations are discarded.
+the signs of two continuations are discarded. A
+[separate ratio per root](feedback-paths.md) allows unit
+weights throughout a spanning forest and gives a finite
+bound even when every weight is one.
 
 ## Formalization
 
