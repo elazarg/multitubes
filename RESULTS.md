@@ -2506,3 +2506,28 @@ have triangles even when the original graph is bipartite.
 
 *Computer-assisted proof* with 29 exact tables on at most seven sites and an explicit tilted product.
 [Proof and certificates](Applications/QuantumChannels/algorithms/three-controls.md)
+
+### <a id="result-193"></a>193. Compressing the joint party to one qubit per control
+
+Select $m$ qubits of any graph-diagonal state and group the rest.
+Separability over these parties is equivalent to independent
+Bell-diagonal tests on $m$ pairs, even for correlated inputs.
+For independent phase noise, one polynomial of degree at most $m$
+describes each admissible ray in a test for all surroundings.
+This test is exact for the signed extension to arbitrary graphs
+and sufficient for the physical bipartite problem.
+
+*Written proof* with 512 attachment matrices and 32,768 rational spectral comparisons.
+[Reduction and checks](Applications/QuantumChannels/algorithms/bell-compression.md)
+
+### <a id="result-194"></a>194. Four individual qubits and one joint party
+
+On a bipartite graph of any size under independent dephasing,
+a positive colour transpose is separable over any four selected
+qubits individually and the rest jointly. A disjoint matching
+and isolates may also remain separate. The mixture can depend
+on the selected sites.
+
+*Computer-assisted proof* on 2,120 graphs with 92 stored certificates
+and 12,696 Bell tables checked by integer correction.
+[Theorem and verifier](Applications/QuantumChannels/algorithms/four-controls.md)

@@ -184,6 +184,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How much can a witness group after colour transpose? | Two sign choices per edge suffice. A detecting witness must leave incident edges outside the joint party. | [Result 190](RESULTS.md#result-190) |
 | Can the matching extension handle overlapping edges? | On a path the extension can be entangled while passing every partial transpose of its parties. | [Result 191](RESULTS.md#result-191) |
 | What does independent noise restore? | A finite reduction keeps any three physical controls separate after colour transpose, even on a path. | [Result 192](RESULTS.md#result-192) |
+| Can we remove the dependence of each test on the environment size? | Each test uses one Bell pair per control. A polynomial condition handles arbitrary surroundings in the signed model. | [Result 193](RESULTS.md#result-193) |
+| How many physical sites can we keep separate at every size? | Any four sites stay separate after colour transpose. An integer correction certifies the larger Bell tables. | [Result 194](RESULTS.md#result-194) |
 
 ## Manuscripts
 

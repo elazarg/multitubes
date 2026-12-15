@@ -101,6 +101,15 @@ extends the separability test to a [neighborhood](algorithms/local-separability.
 in the full state space. [Result 52](../../RESULTS.md#result-52)
 computes how the threshold responds to [coherent gate errors](algorithms/phase-response.md).
 
+## Compressing the rest of a graph
+
+To study selected qubits individually with the rest as one party,
+start with [Bell compression](../../RESULTS.md#result-193).
+The [four-qubit application](../../RESULTS.md#result-194) and
+the [obstruction for arbitrary weights](../../RESULTS.md#result-191)
+explain where independent noise enters. For the full-separability
+question see the [thirteen-site theorem](../../RESULTS.md#result-189).
+
 ## Related open problems
 
 [Quantum information questions from Left to Solve](algorithms/quantum-open-problems.md)

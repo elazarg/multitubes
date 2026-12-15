@@ -15,6 +15,11 @@ $2^m-1$ auxiliary sites, regardless of how those sites interact.
 The compression can introduce triangles. It is useful to state
 the result for a signed operator on arbitrary simple graphs.
 
+The [Bell formulation](bell-compression.md) gives an exact
+test on $m$ pairs and a polynomial condition for all surroundings.
+The [four-control calculation](four-controls.md) uses it to
+separate four arbitrary qubits on the transposed side.
+
 ## One test graph for each induced graph
 
 Write $K_S$ for the stabilizer product on $S$, and put
