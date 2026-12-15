@@ -124,6 +124,9 @@ proves that the mixed array has a nonnegative character
 expansion if one drops the constraints on the two kernels.
 The [degree comparison](degree-growth.md) gives a sufficient
 test independent of the values of the reciprocals.
+The [merge construction](mixed-incidence.md) covers two
+exceptional sites of arbitrary degree on one side with
+all other degrees on that side at most two.
 The general mixed cone membership question remains open.
 
 The criterion uses more than separate row and column tests.

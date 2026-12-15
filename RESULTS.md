@@ -2069,3 +2069,15 @@ preparation exists on all these graphs.
 
 *Written proof* with 19,847,891 exact support checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/joint-bias.md)
+
+### <a id="result-161"></a>161. Splitting one generator into two in the zero replica
+
+The mixed criterion holds on arbitrary incidence graphs with
+two additional sites of arbitrary neighbourhood on the edge
+side. A merge at a degree-two site lifts the two colour spaces
+simultaneously. Including all left-only columns in the cost
+keeps both active characters nontrivial at the next merge.
+
+*Written proof* with exact reconstruction of 15,961 weighted
+columns and 2,680 comparisons.
+[Proof and construction](Applications/QuantumChannels/algorithms/mixed-incidence.md)

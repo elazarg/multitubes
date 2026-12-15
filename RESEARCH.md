@@ -152,6 +152,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | How many terminals can be handled with overlapping splits? | A shortfall of one on five terminals is repaired by a single split whose children overlap. The [cycle bound](RESULTS.md#result-159) forces large spaces on both sides. | [Result 158](RESULTS.md#result-158) |
 | Can distant conditional bounds pay for restoring neighbouring selections? | Both differences are nonnegative mixtures of smaller tables. A joint construction still has to accommodate the terms selecting neighbours. | [Result 159](RESULTS.md#result-159) |
 | Can one generate compatible mixed columns directly from the partitions and binary equations? | A single forced weight can count circuit solutions even when the preparation exists. The assignment sum gives a way to retain those solutions implicitly. | [Result 160](RESULTS.md#result-160) |
+| Can the zero-replica split bound handle every common contact? | The recursion works at a neighbour of degree two without further degree restrictions. Even for marks of degree two or three one must still control common contacts of positive remaining degree. | [Result 161](RESULTS.md#result-161) |
 
 ## Manuscripts
 
