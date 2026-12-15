@@ -2544,3 +2544,14 @@ and leaves the full separability question open.
 *Written proof* with rational checks of all eight triple sign patterns,
 1,536 mixed increments and 88 Fourier coefficients.
 [Reduction and exposed examples](Applications/QuantumChannels/algorithms/bell-extremes.md)
+
+### <a id="result-196"></a>196. One neighbourhood forces the entire Bell table
+
+At a positive threshold, set aside one qubit leaving a connected
+control graph. The compressed Bell table is extreme even among
+mixtures allowing arbitrary control noise, signed environments,
+Bell label translations and limits on the same control graph.
+Thus convex mixing of other admissible tests cannot solve this case.
+
+*Written proof* with 1,728 rational checks.
+[Theorem and checks](Applications/QuantumChannels/algorithms/bell-rigidity.md)

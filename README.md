@@ -340,6 +340,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Compressing the joint party to one qubit per control](RESULTS.md#result-193) |
 | Thermal graph states | [Four individual qubits and one joint party](RESULTS.md#result-194) |
 | Thermal graph states | [Which auxiliary neighbourhoods can convex mixing remove?](RESULTS.md#result-195) |
+| Thermal graph states | [One neighbourhood forces the entire Bell table](RESULTS.md#result-196) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

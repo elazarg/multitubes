@@ -213,6 +213,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Compressing the joint party to one qubit per control | [Result 193](../RESULTS.md#result-193) |
 | Thermal graph states | Four individual qubits and one joint party | [Result 194](../RESULTS.md#result-194) |
 | Thermal graph states | Which auxiliary neighbourhoods can convex mixing remove? | [Result 195](../RESULTS.md#result-195) |
+| Thermal graph states | One neighbourhood forces the entire Bell table | [Result 196](../RESULTS.md#result-196) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

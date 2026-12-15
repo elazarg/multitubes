@@ -34,6 +34,10 @@ linear lower bound by the same proof. These are exposed points
 among the admissible tables at fixed $F,t$. This does not test
 whether the corresponding states are separable.
 
+For the physical question, a [separate rigidity argument](bell-rigidity.md)
+shows that a single neighbourhood can force the entire table
+even if the control noise levels are allowed to vary.
+
 ## The feasible set
 
 Use the closed pass condition on the auxiliary graph of Bell
