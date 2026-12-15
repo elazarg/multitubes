@@ -63,7 +63,8 @@ neighbour misses at most four of the neighbours of the site in question.
 
 The [neighbour type bound](neighbour-types.md) also permits sites
 with at most five distinct neighbourhoods among their neighbours,
-of arbitrary multiplicities.
+of arbitrary multiplicities. [Sharing the cost](type-payments.md)
+extends this to six types or local rank at most four.
 
 ## The additional terms
 

@@ -32,6 +32,10 @@ of independent inputs passing the colour test. The
 gives both the extremality and the equivalence of the two
 statements in the theorem.
 
+At rank four [a local copying argument](type-payments.md) reduces
+the analogous assertion to one 60-site graph and its restrictions.
+That larger calculation remains open.
+
 ## The 28-site graph
 
 By a rank factorization assign to each vertex a binary triple.

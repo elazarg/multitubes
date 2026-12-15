@@ -35,6 +35,10 @@ with a separate estimate on the even groups. An elementary change
 of variables then reduces a comparison of infinite series to seven
 small rational identities.
 
+The [cost splitting argument](type-payments.md) reaches six types,
+three for the stronger bound, and eight when the columns at the
+vertex have binary rank at most four.
+
 ## The inequality
 
 Use the [coefficient induction](substitution.md#a-coefficient-proof).

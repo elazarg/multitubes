@@ -2728,3 +2728,16 @@ colour give a single 28-site test.
 *Computer-assisted proof* with exact verification on 11,511 graph
 representatives and 226,294,168 orbits of stabilizer words.
 [Theorem and verifier](Applications/QuantumChannels/algorithms/double-triples.md)
+
+### <a id="result-210"></a>210. Copying with six neighbour types or local rank four
+
+Given induced squarefree certificates, we can simultaneously copy
+vertices seeing at most six types of neighbours or whose neighbours'
+columns have binary rank at most four. For the squarefree simplex,
+two copies of each such vertex suffice. This reduces the rank-four
+correlated-noise question to all induced subgraphs of one 60-site
+graph. That verification remains open.
+
+*Written proof* with 138 rational weights checked on 6,463 labelled
+partition identities and 17,920 additional scalar coefficients.
+[Proof and checker](Applications/QuantumChannels/algorithms/type-payments.md)

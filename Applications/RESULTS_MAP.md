@@ -227,6 +227,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Copying both ends of an edge | [Result 207](../RESULTS.md#result-207) |
 | Thermal graph states | Five neighbour types suffice for copying | [Result 208](../RESULTS.md#result-208) |
 | Thermal graph states | The squarefree simplex through binary rank three | [Result 209](../RESULTS.md#result-209) |
+| Thermal graph states | Copying with six neighbour types or local rank four | [Result 210](../RESULTS.md#result-210) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |
