@@ -94,6 +94,9 @@ where $d_C(C)=1$. The unmodified target has a specific sign
 at every component, so failure for the whole box does not
 settle that target.
 
+The [simultaneous test](component-box.md) removes the common
+vertex requirement and applies directly to numerical coherences.
+
 ## Removing singleton selections
 
 **Theorem.** Take the zero replica on a bipartite graph of

@@ -2107,3 +2107,15 @@ already fails on seven sites.
 
 *Written proof* with 9,407 rooted tests and 229,608 reconstructed tables.
 [Proof and checks](Applications/QuantumChannels/algorithms/component-price.md)
+
+### <a id="result-164"></a>164. One worst choice of signs for many components
+
+Give any family of connected stabilizer selections independent
+symmetric intervals of multipliers. Multiply over the components
+of each selection. Given preparations of the fixed background,
+colour PPT at one choice of signs decides full separability for
+the entire box, both at numerical coherences and in the squarefree
+coefficient test.
+
+*Written proof* with 5,628 exact expansions.
+[Proof and checks](Applications/QuantumChannels/algorithms/component-box.md)
