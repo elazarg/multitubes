@@ -203,6 +203,9 @@ This tests the stronger decomposition. The [partition reduction](partition-class
 product conclusion for every piece through ten vertices. The [reconnection rule](reconnecting-paths.md)
 handles all patterns on complete bipartite graphs and every pattern
 with at most one marked cubic vertex per block on graphs of maximum degree three.
+The [two-set comparison](hub-bouquets.md) permits three
+marked cubic sites on a graph of maximum degree three. It
+also handles the zero pattern with one hub of arbitrary degree.
 The unrefined $Q_G$
 already has certificates through twelve vertices.
 

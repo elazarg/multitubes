@@ -140,6 +140,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can one saturated basis handle every passing input? | No. Does an input-dependent saturated basis always exist, allowing negative signs on separate components of its supports? | [Result 146](RESULTS.md#result-146) |
 | Which partition classes need a direct preparation? | Only classes covering every pair and containing at least two distinct connected parts of positive sign. Can one coordinate the sink products when several splits compete? | [Result 147](RESULTS.md#result-147) |
 | Can reconnection handle branching? | At maximum degree three only patterns with at least two marked cubic sites in one block remain. Allowing three available neighbours at a path endpoint can break the logarithm bound. Can one keep the branching terms? | [Result 148](RESULTS.md#result-148) |
+| What first changes at four marks on graphs of maximum degree three? | A cycle can have two distinct attachment sites with paths leading to the other marks. Can one compare the resulting path pairings together? | [Result 149](RESULTS.md#result-149) |
 
 ## Manuscripts
 

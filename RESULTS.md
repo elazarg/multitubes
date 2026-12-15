@@ -1919,3 +1919,15 @@ part of positive sign occurring in the class.
 
 *Written proof* with exact coefficient checks of the two constructions.
 [Proof and checks](Applications/QuantumChannels/algorithms/reconnecting-paths.md)
+
+### <a id="result-149"></a>149. Two marked vertices and a hub of arbitrary degree
+
+On bipartite graphs of maximum degree three, every partition
+class with at most three marked cubic vertices has a Pauli
+product preparation. One vertex can have arbitrary degree
+if all other marked vertices have degree at most two and
+all other degrees are at most three.
+
+*Written proof* with exact coefficient checks for 96 graphs
+with one hub and 719 choices of two marked vertices.
+[Proof and checks](Applications/QuantumChannels/algorithms/hub-bouquets.md)

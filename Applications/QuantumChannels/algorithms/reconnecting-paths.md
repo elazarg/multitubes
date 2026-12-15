@@ -29,6 +29,10 @@ certificate. The complete bipartite case was already known
 for the sum. A failure for a class would leave open the
 physical question about independent noise.
 
+The [two-set comparison](hub-bouquets.md) extends this
+construction to two marked vertices of degree three and
+to the zero pattern with one vertex of arbitrary degree.
+
 ## The class of singletons
 
 This class is exactly the zero pattern. Indeed, each part
