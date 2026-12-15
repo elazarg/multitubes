@@ -327,6 +327,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Splitting a root by its selected neighbours](RESULTS.md#result-180) |
 | Thermal graph states | [Positive grouped weights can still require entanglement](RESULTS.md#result-181) |
 | Thermal graph states | [A single eigenvalue tests each restriction after splitting](RESULTS.md#result-182) |
+| Thermal graph states | [When two centres cancel at an old site](RESULTS.md#result-183) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

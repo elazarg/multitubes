@@ -2353,3 +2353,19 @@ Pauli preparations among such additions.
 
 *Written proofs* with exact spectrum and preparation checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/piece-log.md)
+
+### <a id="result-183"></a>183. When two centres cancel at an old site
+
+Erasing variables and multiplying by the square of a
+denominator ratio preserves enough weight to prepare the
+original operator with a preparable remainder. This lets
+two new centres cancel at any number of old sites. Starting
+from a graph with preparations for all replicas on all
+restrictions, add two centres and arbitrarily many marked
+sites each joined to both centres and one old vertex.
+Every resulting replica with at least one unmarked centre
+has a Pauli product preparation, for arbitrary old marks.
+One of the new three-neighbour sites can also be unmarked.
+
+*Written proofs* with integer quotient and product column checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/paired-centres.md)

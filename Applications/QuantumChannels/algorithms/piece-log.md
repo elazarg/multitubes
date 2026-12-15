@@ -292,6 +292,11 @@ $E$, or with $D\triangle E$. Only the last case belongs
 to the coarser group, and in every case all other parts
 are arbitrary subsets of the remaining leaves.
 
+The [paired extension](paired-centres.md) permits the two
+centres to cancel at old sites. It works over an arbitrary
+old quotient with preparations and nonnegative coefficients
+in its negative logarithm.
+
 ## The exact price on the eight-cycle
 
 Use the eight-cycle with the edges $05,25$ restored, marks

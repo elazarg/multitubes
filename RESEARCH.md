@@ -174,6 +174,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can joint payments cover negative shares of the root diagonal? | The neighbour split proves all shifted comparisons with at most one residual mark per component given smaller comparisons. Individual shares can already be negative on a square. | [Result 180](RESULTS.md#result-180) |
 | How much of the unassigned diagonal restores separability of an entangled joint term? | Grouping gives nonnegative weights for marks in a closed neighbourhood. A sharp product inequality rules out preparing every group separately. | [Result 181](RESULTS.md#result-181) |
 | Can different partitions pay for one another when the scalar criterion fails? | One eigenvalue per restriction suffices for fixed splits. On the eight-cycle the full replica supplies a repair of optimal weight among standard two-term additions for Pauli preparations. | [Result 182](RESULTS.md#result-182) |
+| Can several old vertices follow the same centre when contacts are unmarked? | The paired extension covers arbitrarily many marked contacts and one unmarked contact with three neighbours, for arbitrary old marks if one centre is unmarked. | [Result 183](RESULTS.md#result-183) |
 
 ## Manuscripts
 
