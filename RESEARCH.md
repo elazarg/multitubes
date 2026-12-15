@@ -179,6 +179,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can one prepare the half remainder or the even diagonal at one site per graph? | Both pass every partial transpose. The even diagonal has a sharp cost of at most two through degree five. | [Result 185](RESULTS.md#result-185) |
 | Can phase averages coordinate the branches at a marked vertex? | A uniform singleton subtraction fails for full separability on trees. Roots of unity attain the sharp degree-dependent fraction on subdivided stars with a leaf. | [Result 186](RESULTS.md#result-186) |
 | How much of a perfectly coherent centre can a threshold preparation use? | The cut limit is exact on all graphs in the bipartite model. The product limit is exact on trees. A second centre hides a product obstruction from the grouped test. | [Result 187](RESULTS.md#result-187) |
+| How hard is it to avoid tilted axes? | One or two opposite vertices give a linear Pauli test. Three already encode partition on fully separable remainders. | [Result 188](RESULTS.md#result-188) |
 
 ## Manuscripts
 

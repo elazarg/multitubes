@@ -374,6 +374,11 @@ grouped test even when the obstruction persists physically.
 This example concerns $\lambda>0$. At $\lambda=0$ the graph
 is complete bipartite and has a known product preparation.
 
+The [Pauli decision problem](pauli-partition.md) for this
+subtraction is coNP-complete on complete bipartite graphs,
+even with a fully separable preparation using just three tilted
+sites.
+
 ## Formalization
 
 Written proofs without Lean formalization. Run

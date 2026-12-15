@@ -2439,3 +2439,18 @@ hide an obstruction to full separability of the correlated remainder.
 
 *Written proofs* with exact small graph tests and numerical phase checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/thermal-reserve.md)
+
+### <a id="result-188"></a>188. When do Pauli axes suffice for a separable graph state?
+
+Subtract a specified second dephased state from a thermal threshold
+on a complete bipartite graph. Deciding whether the remainder has
+a Pauli product preparation is coNP-complete even with three sites
+opposite the centre and a fully separable preparation using a
+fixed correction on three qubits. Two tilted sites per product
+cannot give that advantage. With at most two opposite vertices
+the Pauli test takes linear arithmetic time. At any size the
+maximum removable weight admits a polynomial-time additive
+approximation.
+
+*Written proof* with exact rational reduction and reconstruction checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/pauli-partition.md)
