@@ -199,6 +199,10 @@ weight nonnegative, including on induced subgraphs.
 Apply the transfer theorem and take products across
 connected components to conclude.
 
+The [tag removal argument](tag-removal.md) handles arbitrary
+connecting paths for small sets of tags or contacts on one
+side and identifies a limit of the exclusion method.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

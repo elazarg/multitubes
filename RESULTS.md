@@ -2283,3 +2283,16 @@ positive sign under arbitrary duplication of vertices.
 
 *Written proof* with exact coefficient and column checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/chain-contacts.md)
+
+### <a id="result-178"></a>178. Removing tags across arbitrary paths
+
+Assume every nontrivial connected induced set with even
+degrees has positive sign. On bipartite graphs with at
+most six sites on one side, the zero replica admits one
+preparation for every shifted and projected root comparison.
+Seven sites suffice if the graph excludes an induced six-cycle
+with one vertex duplicated. An example on nine vertices
+rules out imposing arbitrary exclusions separately.
+
+*Written proof* with exact coefficient and column checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/tag-removal.md)
