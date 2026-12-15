@@ -142,6 +142,10 @@ At a passing input (2) assigns this term probability $3t_1t_2$,
 the singleton terms probabilities $t_i(1-t_j)$, and the maximally
 mixed state the remaining $1-t_1-t_2-t_1t_2$.
 
+The [two-copy refinement](replica.md) splits each integer table
+further, prescribing whether the transverse Pauli at each site
+is X or Y. Its kernel is explicit on two-connected graphs.
+
 ## A simplex that also covers correlated noise
 
 There is a larger family implicit in (2). Write a graph-diagonal

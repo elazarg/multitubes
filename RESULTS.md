@@ -1477,3 +1477,16 @@ the product bound two suffices for completion with unspecified cost.
 *Written proof* with 112,158 rational inequalities and 272,796
 descent cases. The unrestricted weight comparison remains open.
 [Proof and checks](Applications/QuantumChannels/algorithms/free-edge.md)
+
+### <a id="result-118"></a>118. Pairing two copies of the spectrum
+
+Fix the difference of two graph labels after the colour transpose.
+This leaves just two Pauli axes per qubit and preserves PPT across
+every cut. The corresponding integer refinement splits $Q_G$ into
+nonzero pieces whose colour transpose on a two-connected graph has exactly
+the two prescribed zeros, coincident for difference zero.
+
+*Written proof* and 43,448 integer product certificates. Every
+piece has a preparation on cycles and blocks through nine sites.
+Full separability in general remains open.
+[Proof and check](Applications/QuantumChannels/algorithms/replica.md)
