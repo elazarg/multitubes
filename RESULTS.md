@@ -2421,3 +2421,21 @@ states outside the independent-noise question.
 
 *Written proofs* with exact spectral and reconstruction checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/singleton-budget.md)
+
+### <a id="result-187"></a>187. Three thresholds for isolating a thermal centre
+
+At a positive singular colour pass, raise the coherence of one
+site to one, turn off its neighbours and leave the rest unchanged.
+How much of that state can be removed? With $H$ the deletion of
+the centre and $F$ the deletion of its closed neighbourhood,
+measure the amount in units of $Z_H/Z_F$. On any connected
+bipartite graph with an edge the limit for separability across
+each cut is $(1+t_{\rm centre})/2$. On a tree the exact limits for
+full separability and Pauli products are $1/(1+\sum u_i)$ and
+$1/\prod(1+u_i)$, where $u_i$ is each neighbour's coherence
+relative to its isolated branch threshold. A unique extremal
+phase law attains the middle bound. Joining the branches can
+hide an obstruction to full separability of the correlated remainder.
+
+*Written proofs* with exact small graph tests and numerical phase checks.
+[Proof and checks](Applications/QuantumChannels/algorithms/thermal-reserve.md)

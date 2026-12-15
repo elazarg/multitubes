@@ -379,6 +379,10 @@ Both separability bounds are attained. The endpoint at
 $\lambda=0$ follows by restoring the separable singleton part.
 Convexity gives the intervening values.
 
+For a [thermal state at threshold](thermal-reserve.md) the
+corresponding phases come from a finite Blaschke product. The
+three limits depend continuously on the branch coherences.
+
 ## Formalization
 
 Written proofs without Lean formalization. Run

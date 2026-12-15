@@ -178,6 +178,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can fractional sharing of first right sets give a product construction beyond stars? | The sharp star test forces every fixed partition to keep all nonempty sets together on connected graphs. | [Result 184](RESULTS.md#result-184) |
 | Can one prepare the half remainder or the even diagonal at one site per graph? | Both pass every partial transpose. The even diagonal has a sharp cost of at most two through degree five. | [Result 185](RESULTS.md#result-185) |
 | Can phase averages coordinate the branches at a marked vertex? | A uniform singleton subtraction fails for full separability on trees. Roots of unity attain the sharp degree-dependent fraction on subdivided stars with a leaf. | [Result 186](RESULTS.md#result-186) |
+| How much of a perfectly coherent centre can a threshold preparation use? | The cut limit is exact on all graphs in the bipartite model. The product limit is exact on trees. A second centre hides a product obstruction from the grouped test. | [Result 187](RESULTS.md#result-187) |
 
 ## Manuscripts
 
