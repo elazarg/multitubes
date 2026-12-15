@@ -296,6 +296,47 @@ neighbours all have degree at least three. These are
 conditions on this method. Failure of a single comparison
 would leave open the separability of the sum.
 
+## Choosing the marked middle site itself
+
+There is one more way to use (4). Suppose the root of
+the requested comparison is the marked site $i$ itself.
+Exchange the colour names so that $a,b$ are now on the
+right. Their degrees can be arbitrary. Assuming only
+preparations of the smaller replicas, (4) gives a
+preparation satisfying (1) at $i$. Thus a degree-two
+root in a smallest failure of (1) must be unmarked.
+
+Only the terms involving $P$ in (4) can be charged.
+In the term with $PU$, the charge at $i$ is precisely
+the cost of the columns selecting $a$ in the preparation
+with its mark toggled, multiplied by $s$. That cost before
+multiplication is bounded by the entire diagonal $r'F$.
+The same argument with $PV$ gives $rs'F$. Neither cost
+selects $a$ or $b$ after erasing $i$. For any shift
+$T$ put $J=T\cap B$ and $x=r_J^B$. By (6) the shifted
+charge is at most
+$$
+           x^2(sr'+rs')F\le_P x^2 r_R r_S F .
+$$
+It suffices to cover this from the term using both $a,b$
+in the scalar part of the target on $H=G-i$. All other
+terms are already available by induction.
+
+Indeed put $d=r_R r_S$, $c=r_{R+S}$ on $B$ and let a
+star reverse the variable signs on $J$. Deletion
+of $a,b$ gives
+$$
+ [z_a z_b]r_T^H r_{T+\{a,b\}}^H-x^2 d
+   =\frac{x^2}{2}\big((d-c)-\epsilon(d-c)^*\big),
+ \qquad \epsilon=(-1)^{|T\cap\{a,b\}|}.                    \tag{7}
+$$
+The denominator relative to $Z_B(z/2)^2$ has inverse
+coefficient $(3d-c)/2$. The two numerator factors together
+have zero linear terms in $a,b$ and mixed coefficient
+$\epsilon x^2(c-d)^*/2$ relative to the same
+denominator. This proves (7). Its right side is nonnegative
+since $d\ge c$ by the signed logarithm.
+
 ## Formalization
 
 Written proof without Lean formalization. Run
@@ -313,3 +354,7 @@ qualifying labelled graphs with colour sizes $(2,2)$,
 $(2,3)$ and $(3,2)$ to exercise the leaf and isolated-site
 cases. Together these tests check
 6,560 preparations and 47,808 comparisons.
+The checker also verifies the scalar lower bound in (7)
+in 9,224 cases, taking all degree-two roots on the same
+block list through order eight and both split types with
+every background mask.

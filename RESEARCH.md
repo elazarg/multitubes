@@ -161,7 +161,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can grouping several branches also prepare classes with interacting interiors? | For two common terminals the three finest partitions together admit a construction that works for arbitrarily many branches. | [Result 167](RESULTS.md#result-167) |
 | Does the sharp factor-two comparison hold in the Pauli product cone? | Its spectral form holds for all even masks. For a pair it measures exactly the negative of the joint partition contribution up to scale. | [Result 168](RESULTS.md#result-168) |
 | Does the factor-one comparison at a merged vertex extend to arbitrary degrees? | It works for every right mask with one exceptional right site and yields the sharp product bound for even left sets. | [Result 169](RESULTS.md#result-169) |
-| Can all replica comparisons be proved at a site with only high-degree neighbours? | They sum to the full comparison, and the first case beyond the local proof has two neighbours of degree at least three. | [Result 170](RESULTS.md#result-170) |
+| Can all replica comparisons be proved at a site with only high-degree neighbours? | They sum to the full comparison, and a smallest failure at a degree-two root requires an unmarked root with both neighbours of degree at least three. | [Result 170](RESULTS.md#result-170) |
 
 ## Manuscripts
 

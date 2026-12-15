@@ -102,6 +102,31 @@ def check(g, left, masks=None):
     return stats
 
 
+def check_marked_root(g, i):
+    """Compare the two-site scalar allowance with its lower bound on the deletion."""
+    a, b = _bits(adjacent(g, i))
+    u = ((1 << len(g))-1) ^ i ^ a ^ b
+    _, h, inv = _tables(g)
+    r, s = adjacent(g, a) & u, adjacent(g, b) & u
+
+    @cache
+    def ratio(v, t):
+        return sum(parity(w & t)*h[w]*inv[v ^ w] for w in both(v))
+
+    @cache
+    def pair(v, t, d):
+        return sum(ratio(x, t)*ratio(v ^ x, d) for x in both(v))
+
+    count = 0
+    for j in both(u):
+        lo = 4*sum(pair(x, j, j)*pair(u ^ x, r, s) for x in both(u))
+        for t in (j, j | a):
+            val = pair(u | a | b, t, t ^ a ^ b)
+            assert val >= lo
+            count += 1
+    return count
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions.')
@@ -126,3 +151,5 @@ if __name__ == '__main__':
                              for b in _bits(left))
                 data.append(check(rows+cols, left))
     print("Labelled graphs", len(data), *map(sum, zip(*data)))
+    print("Marked roots", sum(check_marked_root(g, i) for n in range(4, 9) for g in blocks(n)
+                              for i in _bits((1 << n)-1) if adjacent(g, i).bit_count() == 2))

@@ -2187,7 +2187,8 @@ With at most one right degree above two, every replica has
 a Pauli product preparation. At any chosen left vertex the
 same preparation pays for every split of its neighbourhood
 with factor one. Summing the bounds gives the full
-squarefree comparison exactly.
+squarefree comparison exactly. A marked root of degree two
+needs only smaller replica preparations at arbitrary neighbour degrees.
 
 *Written proof* with exact checks of the preparations, shifted
 costs and summation over patterns.
