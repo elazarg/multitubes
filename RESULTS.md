@@ -1752,3 +1752,16 @@ many Pauli columns with at most two generators each.
 *Written proof* with 235,594 individual constructions through
 ten vertices, three additional branch checks and a twelve-cycle.
 [Proof and algorithm](Applications/QuantumChannels/algorithms/matching-projection.md)
+
+### <a id="result-137"></a>137. When the missed edges share endpoints
+
+On the entire squarefree simplex, a single fully separable
+state matches the all-minus evaluation and all stabilizer
+expectations for selections that, in each block, miss a
+matching or are connected and dominating and miss a star
+forest. There is no bound on the number or sizes of the stars.
+With free trace one can drop connectedness at minimum degree two.
+
+*Written proof* with computer-assisted trace estimates and
+444,453 individual constructions through ten vertices.
+[Proof and checks](Applications/QuantumChannels/algorithms/star-projection.md)

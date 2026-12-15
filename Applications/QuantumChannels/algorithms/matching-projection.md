@@ -26,6 +26,10 @@ this operation are confined to smaller selections. We work
 directly with the squarefree operator, allowing the transverse
 axes to vary between columns.
 
+The [star construction](star-projection.md) preserves all these
+expectations and also handles overlapping missed edges when they
+form stars and the selection is connected and dominating.
+
 ## One coefficient at a time
 
 Assume first that the minimum degree is at least two. Call

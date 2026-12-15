@@ -128,6 +128,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can all vertex-cover terms be prepared together? | Yes, even within each replica. The remaining difficulty is controlling what these choices spend on other terms. | [Result 134](RESULTS.md#result-134) |
 | Could the vertex covers and all selections missing one edge reveal a counterexample? | A single fully separable state reproduces those measurements and the colour test’s all-minus expectation. | [Result 135](RESULTS.md#result-135) |
 | What if the missed edges form a matching? | All such expectations agree simultaneously with a fully separable state. A witness must probe two incident missed edges in a block. | [Result 136](RESULTS.md#result-136) |
+| Can missed edges share endpoints? | Any number of stars can be missed by connected dominating selections, while retaining the matching data. | [Result 137](RESULTS.md#result-137) |
 
 ## Manuscripts
 
