@@ -200,7 +200,10 @@ representative. The check inverts (3), independently evaluates
 commutation and the exact kernel for each piece. Thus cycles
 and these small blocks can also be joined in any pattern.
 This tests the stronger decomposition. The [partition reduction](partition-classes.md) extends the
-product conclusion for every piece through ten vertices. The unrefined $Q_G$
+product conclusion for every piece through ten vertices. The [reconnection rule](reconnecting-paths.md)
+handles all patterns on complete bipartite graphs and every pattern
+with at most one marked cubic vertex per block on graphs of maximum degree three.
+The unrefined $Q_G$
 already has certificates through twelve vertices.
 
 ## Formalization

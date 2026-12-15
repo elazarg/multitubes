@@ -1907,3 +1907,15 @@ Every class has a Pauli preparation for blocks through ten vertices.
 *Written proof* with 497,442 exact terms on the 7,543 classes
 covering every pair among 5,592,541 classes.
 [Proof and checks](Applications/QuantumChannels/algorithms/partition-classes.md)
+
+### <a id="result-148"></a>148. Reconnecting paths after deleting a cycle vertex
+
+On bipartite graphs of maximum degree three, each partition
+class has a Pauli product preparation if no block contains two
+marks of degree three within that block. Every class on a
+complete bipartite graph has one.
+In a smallest failure every edge must belong to a connected
+part of positive sign occurring in the class.
+
+*Written proof* with exact coefficient checks of the two constructions.
+[Proof and checks](Applications/QuantumChannels/algorithms/reconnecting-paths.md)

@@ -37,8 +37,13 @@ Every class has a Pauli preparation if each block has order at
 most ten. Among the 5,592,541 classes on two-connected bipartite
 graphs of orders four to ten, only 7,543 cover every pair.
 
-This would settle the unrestricted physical conjecture if the
-covering classes could be handled in general. Failure for one
+The [path construction](reconnecting-paths.md) handles
+the singleton class on graphs of maximum degree three and
+every class on complete bipartite graphs. It also shows that
+a smallest failure needs a connected positive part on every edge.
+
+Handling all remaining covering classes would settle the
+unrestricted physical conjecture. Failure for one
 class would still leave open separability of their sum.
 
 ## What the partition labels retain
