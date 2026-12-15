@@ -278,6 +278,50 @@ annihilator is $\operatorname{im}X+\langle n\rangle$, which
 contains $(n_A,0)$ precisely when one of the two tests passes.
 This proves the second row.
 
+## Choosing the preparation after the witness
+
+For doubling we can change the order of the two choices.
+Fix a fully separable input $U$. For each Hermitian $M$ on $H$
+nonnegative on pure products write $M_R=\operatorname{tr}(MR)$
+and $M_E=\operatorname{tr}(ME)$. It suffices to consider graph
+diagonal $M$ commuting with $T$.
+
+**Criterion.** The equal double is fully separable if and only
+if for each such $M$ there exists a product preparation of $U$,
+allowed to depend on $M$, satisfying
+$$
+ \int (1-\sqrt{1-x^2})M_R\,d\mu
+       \ge (1-\sqrt{1-t^2})M_E .                            \tag{5}
+$$
+The preparation may always be averaged over the stabilizers.
+
+Indeed (5) is the test $\operatorname{tr}(MR_0)\ge0$ by (1).
+The attainable averaged remainders form a compact convex set.
+Take the convex hull of the simultaneous contributions to the
+state and the geometric average, with total mass fixed by trace,
+intersect with the prescribed state and project. Averaging is
+linear. If this set misses the closed fully separable cone, strict
+separation supplies one $M$ nonnegative on the cone and negative
+on every attainable remainder. Averaging $M$ preserves both
+properties. Conversely one successful preparation passes all
+the tests by the [equal-copy criterion](twin-interpolation.md).
+Thus exchanging the choices here loses nothing.
+
+A sufficient test for a given $M$ is
+$$
+                       \int x^2 M_R\,d\mu\ge t^2 M_E .
+$$
+Use Jensen for the concave function $\sqrt{1-u}$ with weights
+$M_R\,d\mu$, treating $M_E=0$ directly. The two-moment proof
+above already gives this stronger inequality for **every**
+averaged preparation whenever $M$ is a sum of partial transposes
+of positive operators. Indeed the even moment of $x^2$ is
+scalar on each pair with entry $e\,\mathbb E x^2\ge et^2$.
+For an isolate use ordinary Cauchy on each test vector.
+The [two preparations](parity-remainder.md) explain why a general
+$M$ needs separate attention. A failure of the sufficient moment
+bound alone need not violate (5).
+
 ## Formalization
 
 Written proof without Lean formalization. Run
