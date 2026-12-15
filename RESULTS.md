@@ -1570,3 +1570,17 @@ expansion can fail even on a fully separable input.
 *Written proof* with rational bounds and exact checks on 900
 pattern sums and 682 small graphs.
 [Proof and checks](Applications/QuantumChannels/algorithms/dense-exceptions.md)
+
+### <a id="result-125"></a>125. Eliminating ordinary sites before the exceptions
+
+On a balanced random bipartite graph with independent fair edges,
+mark any fixed number of sites on one colour. For fixed
+$\beta>0$ take their coherences $p_i\ge\beta$ with
+$\prod_i(1-p_i)\le\beta^2/36$. With high probability the colour
+test decides full separability for every common coherence on
+the remaining sites. This includes the five exceptions defeating
+the expansion of [Result 124](#result-124), even at threshold.
+
+*Written proof* with exact checks on 5,037 marked instances
+and an independent calculation at the eight-site threshold.
+[Proof and checks](Applications/QuantumChannels/algorithms/independent-columns.md)

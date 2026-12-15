@@ -116,6 +116,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can joint choices of auxiliary edges always separate the remaining sites? | Both orientations fail on large crowns and typical balanced graphs at threshold. | [Result 122](RESULTS.md#result-122) |
 | What happens on typical balanced graphs with independent fair edges? | With high probability the colour test is exact at every uniform coherence and the threshold is asymptotic to log two divided by the side size. | [Result 123](RESULTS.md#result-123) |
 | How far may individual coherences depart from the random graph threshold? | All sites can increase from log(7/4) divided by the side size. Two arbitrary exceptions work at every fixed positive background scale. | [Result 124](RESULTS.md#result-124) |
+| Can the five-site obstruction be overcome at threshold? | Keeping the marked polynomial intact also handles any fixed number of marks on one colour when the product of their coherence deficits is small enough. | [Result 125](RESULTS.md#result-125) |
 
 ## Manuscripts
 

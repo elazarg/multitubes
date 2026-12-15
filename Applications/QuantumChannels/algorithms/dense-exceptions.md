@@ -361,8 +361,8 @@ presence of an explicit alternative preparation.
 It persists up to the first singular pass as $c$ increases.
 Indeed (1) gives a negative all-minus sum at $c=10^{-6}$,
 since $e^c-1>(1-p)^5$. Throughout this interval the bound
-on the other terms is below $0.001$. The argument leaves
-the separability question at that singular pass open.
+on the other terms is below $0.001$. The [marked construction](independent-columns.md)
+gives a different product preparation at that singular pass.
 
 ## Formalization
 

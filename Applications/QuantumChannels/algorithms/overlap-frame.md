@@ -339,6 +339,11 @@ columns span the diagonal kernel face after transposition with
 positive weights. The [moving hyperplane argument](local-separability.md)
 gives the local equivalence.
 
+The [marked construction](independent-columns.md) allows
+edges among the sites being eliminated first and avoids introducing
+any new mark in a lower term. It gives an inverse estimate in
+terms of the number of ordinary sites discarded.
+
 ## Formalization
 
 Written proof and exact Python checks, without Lean formalization.
