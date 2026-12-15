@@ -222,6 +222,9 @@ the zero hyperplane on $G-j$, where $S_i$ is interior by
 minimality. Adding enough $S_i$ absorbs the difference. Closedness
 gives attainment.
 
+The [three-site construction](tilted-columns.md) gives
+the lift explicitly, with a list of charges for the core.
+
 At the stationary point apply $W$ to an optimal preparation.
 Equation (2) gives
 $$

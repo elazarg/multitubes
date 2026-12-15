@@ -136,6 +136,11 @@ twelve. These are prices for the squarefree coefficient with Pauli axes.
 The [stationary test](stationary-edges.md) concerns the physical
 table and allows arbitrary axes. Price one on all these blocks remains open.
 
+Allowing [three tilted sites](tilted-columns.md) solves
+matching for (6) at every order in both orientations. At
+a second singular cut the entire class with zero sum can
+be matched with Pauli moves alone.
+
 ## How much can an independent input pay?
 
 The prices need not be uniform over induced subgraphs. In fact

@@ -1391,6 +1391,7 @@ family admits price one while paying for each difference from
 the uniform reserve alone requires an exponentially large price.
 
 *Written proof* with exact checks on 3,035,928 orientations.
+[Result 129](#result-129) allows three tilted sites at every order.
 The unrestricted price bound remains open.
 [Proof and checks](Applications/QuantumChannels/algorithms/flip-components.md)
 
@@ -1625,3 +1626,22 @@ unit entry is eight, tending uniformly to one as this excess grows.
 *Written proof* with exact checks on three-qubit projections,
 linear systems and path cancellations.
 [Proof and checks](Applications/QuantumChannels/algorithms/uniform-extension.md)
+
+### <a id="result-129"></a>129. Matching both orientations with three tilted axes
+
+Allow each product to use arbitrary qubit axes at three sites
+of its choice and Pauli axes elsewhere. Two positive semidefinite
+matrices of order three per block give an exact test for the
+resulting graph-diagonal cone. With a connected deletion, two
+strict sign inequalities suffice to match the coefficients
+flipping the deleted bit. At equality there is an additional
+component test. Both orientations of every edge of every
+two-connected bipartite graph pass for the squarefree data
+of [Result 111](#result-111). An exact dual test decides whether
+the moves fit given capacities. Individual moves exceed the
+factor-four budget on every even cycle of length at least thirty.
+The full program allows larger groups.
+
+*Written proof* with exact checks of 1,252,268 moves and
+298,360 paths at a second singular cut.
+[Proof and checks](Applications/QuantumChannels/algorithms/tilted-columns.md)

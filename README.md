@@ -271,8 +271,9 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Exceptional sites in a random background](RESULTS.md#result-124) |
 | Thermal graph states | [Eliminating ordinary sites before the exceptions](RESULTS.md#result-125) |
 | Thermal graph states | [Arbitrary exceptions on one colour](RESULTS.md#result-126) |
-| Thermal graph states | [A coherence budget independent of the surrounding graph](RESULTS.md#result-128) |
 | Thermal graph states | [When neither colour works as the marked set](RESULTS.md#result-127) |
+| Thermal graph states | [A coherence budget independent of the surrounding graph](RESULTS.md#result-128) |
+| Thermal graph states | [Matching both orientations with three tilted axes](RESULTS.md#result-129) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
