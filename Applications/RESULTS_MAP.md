@@ -171,6 +171,8 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | A fourth index and three hubs | [Result 151](../RESULTS.md#result-151) |
 | Thermal graph states | Removing one-colour terms from the zero pattern | [Result 152](../RESULTS.md#result-152) |
 | Thermal graph states | Superadditivity of squared eigenvalue gains | [Result 153](../RESULTS.md#result-153) |
+| Thermal graph states | Eight qubits that separate across every cut | [Result 154](../RESULTS.md#result-154) |
+| Thermal graph states | How restoring a vertex pays for a split | [Result 155](../RESULTS.md#result-155) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

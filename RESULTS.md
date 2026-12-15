@@ -1978,3 +1978,27 @@ coefficientwise inequality on every simple graph.
 *Written proof* with integer checks on all labelled graphs
 through six vertices.
 [Proof and checks](Applications/QuantumChannels/algorithms/spectral-difference.md)
+
+### <a id="result-154"></a>154. Eight qubits that separate across every cut
+
+A graph-diagonal state with correlated phase errors admits
+a product mixture across every cut. Six qubits may even
+stay separate with either of two disjoint pairs grouped.
+Full separability fails. On the relevant face, a bound on
+the number of unfixed sites makes the Pauli test necessary
+even for arbitrary local axes.
+
+*Written proof* with exact certificates for all 127 cuts.
+[Proof and checks](Applications/QuantumChannels/algorithms/mixed-face.md)
+
+### <a id="result-155"></a>155. How restoring a vertex pays for a split
+
+Restoring a degree-$d$ site with independent neighbours
+multiplies the squarefree reciprocal by at least $1+2d$
+and the zero-pattern reciprocal by at least $1+d$.
+Both bounds are sharp. A test using these factors constructs
+mixed columns for a whole family of coefficient arrays.
+
+*Written proof* with exact checks of the uniform test on
+two-connected bipartite graphs through eight vertices.
+[Proof and checks](Applications/QuantumChannels/algorithms/degree-growth.md)

@@ -191,7 +191,9 @@ $|P||Q|$ times this indicator by character orthogonality,
 and one-colour terms cancel in the difference. Conversely
 Fourier inversion recovers the mixed array. The inequality
 gives $d\ge0$. It leaves open whether these particular
-rectangles suffice.
+rectangles suffice. The [mixed face](mixed-face.md) gives a
+case where rectangles are necessary even with arbitrary
+local axes and an example separating the two tests.
 
 ## Formalization
 

@@ -145,6 +145,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can the three-hub column work on paths between six marked sites? | The four-index comparison allows arbitrary tests of odd triangles. A new complication is a pair of paths ending at different vertices of the same connected set. | [Result 151](RESULTS.md#result-151) |
 | Does every zero pattern satisfy the mixed-colour criterion? | The one-colour weights are nonnegative at all orders. The mixed coefficients allow characters on both kernels simultaneously. Restricting one factor to a single generator can fail. | [Result 152](RESULTS.md#result-152) |
 | Can the nonnegative mixed spectral differences be covered by compatible rectangles? | Single entries would suffice without local commutation. Each compatible rectangle must share its weight uniformly over two affine spaces of labels. | [Result 153](RESULTS.md#result-153) |
+| When is the mixed remainder separable for arbitrary local axes? | The eight-qubit example passes every cut with correlated errors. Test whether the reduction to Pauli axes extends to larger sets of unfixed sites. | [Result 154](RESULTS.md#result-154) |
+| Can degree comparisons certify all mixed arrays of zero replicas? | The single-split test uses only one- and two-dimensional spaces. Higher-dimensional kernels allow many mixed terms to be supplied together. | [Result 155](RESULTS.md#result-155) |
 
 ## Manuscripts
 

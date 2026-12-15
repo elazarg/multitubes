@@ -298,6 +298,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [A fourth index and three hubs](RESULTS.md#result-151) |
 | Thermal graph states | [Removing one-colour terms from the zero pattern](RESULTS.md#result-152) |
 | Thermal graph states | [Superadditivity of squared eigenvalue gains](RESULTS.md#result-153) |
+| Thermal graph states | [Eight qubits that separate across every cut](RESULTS.md#result-154) |
+| Thermal graph states | [How restoring a vertex pays for a split](RESULTS.md#result-155) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |
