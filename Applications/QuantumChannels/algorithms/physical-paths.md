@@ -51,7 +51,9 @@ These examples have positive thresholds. At zero core coherence
 the fixed edges pass strictly. Increasing all core coherences
 together eventually violates even a two-site test. In the opposite
 limit $w\to0$ the weight tends to one, so this argument leaves
-the unrestricted question open.
+the unrestricted question open. In fact the [comparison theorem](terminal-comparison.md)
+forces every such weight back to one near a positive singular
+threshold of the original graph.
 
 ## Keeping the physical variables
 

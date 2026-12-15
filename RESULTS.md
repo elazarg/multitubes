@@ -1866,3 +1866,16 @@ raises the cycle rank covered by the forest sum test from 59 to 73.
 *Written proof* with an exact one-path tradeoff, 2,896 rational
 one-path cases and 148 bundle checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/physical-paths.md)
+
+### <a id="result-145"></a>145. Comparing two attachments in every exterior
+
+Replacing a piece meeting the rest at two terminals, with fixed
+multipliers on the terminal coherences, preserves every passing
+input in every exterior exactly when it does so in isolation.
+A failed comparison gives a rational witness at rational rates.
+The sharp bound forces all edge weights obtained by attaching
+and reducing separate pieces back to one near a positive singular
+threshold of the original graph.
+
+*Written proof* with 2,401 rational comparisons and 6,912 graph tests.
+[Proof and checks](Applications/QuantumChannels/algorithms/terminal-comparison.md)

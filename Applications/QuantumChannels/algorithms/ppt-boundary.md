@@ -15,6 +15,10 @@ number of terminals. Its counterpart for
 [assigning integer factors](../../Networks/algorithms/token-boundary.md)
 has the same number of entries and a different composition rule.
 
+For two terminals the [comparison theorem](terminal-comparison.md)
+also decides universal inclusion with prescribed changes to the
+two terminal rates. It suffices to check the empty exterior.
+
 ## The profile
 
 Take a bipartite controlled-Z graph state with independent local
