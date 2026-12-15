@@ -428,6 +428,9 @@ Thus both orientations fail with probability tending to one.
 The argument concerns the auxiliary construction alone. Crowns
 already show that a different product preparation can succeed.
 
+The [dense graph theorem](dense-parity.md) gives a direct
+preparation with high probability in the same random model.
+
 ## Formalization
 
 Written proof without Lean formalization. The [implementation](crown.py)

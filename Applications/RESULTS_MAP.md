@@ -140,6 +140,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | A lower bound for independent filters | [Result 120](../RESULTS.md#result-120) |
 | Thermal graph states | Complete bipartite graphs minus a matching | [Result 121](../RESULTS.md#result-121) |
 | Thermal graph states | A rank obstruction to adaptive auxiliary edges | [Result 122](../RESULTS.md#result-122) |
+| Thermal graph states | Full separability on dense graphs of small discrepancy | [Result 123](../RESULTS.md#result-123) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |

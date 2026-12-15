@@ -1542,3 +1542,17 @@ one, on balanced random bipartite graphs with fair edges.
 *Written proof.* This restricts the construction. [Result 121](#result-121)
 prepares the crowns by a different method.
 [Proof](Applications/QuantumChannels/algorithms/crowns.md#why-adaptive-auxiliary-edges-can-fail)
+
+### <a id="result-123"></a>123. Full separability on dense graphs of small discrepancy
+
+On a balanced random bipartite graph with independent fair edges
+and $n$ sites per colour, with probability tending to one the
+colour transpose decides full separability for every uniform
+coherence. The threshold is asymptotic to $(\log 2)/n$.
+A deterministic discrepancy bound allows unequal coherences and
+gives a product sampler in expected polynomial arithmetic time
+given the all-minus sum, which is zero at the threshold.
+
+*Written proof* with rational bounds and exact checks of the
+inversion and parity estimates on 682 small graphs.
+[Proof and checks](Applications/QuantumChannels/algorithms/dense-parity.md)

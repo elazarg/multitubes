@@ -267,6 +267,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [A lower bound for independent filters](RESULTS.md#result-120) |
 | Thermal graph states | [Complete bipartite graphs minus a matching](RESULTS.md#result-121) |
 | Thermal graph states | [A rank obstruction to adaptive auxiliary edges](RESULTS.md#result-122) |
+| Thermal graph states | [Full separability on dense graphs of small discrepancy](RESULTS.md#result-123) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

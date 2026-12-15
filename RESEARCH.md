@@ -114,6 +114,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can we always choose the parity filters independently in small groups? | Even with just two sites left, some group must have linear size at fixed total hyperbolic angle. | [Result 120](RESULTS.md#result-120) |
 | Which dense graphs of unbounded binary rank admit fast product sampling? | Deleting any matching from a biclique allows linear decision and product sampling. | [Result 121](RESULTS.md#result-121) |
 | Can joint choices of auxiliary edges always separate the remaining sites? | Both orientations fail on large crowns and typical balanced graphs at threshold. | [Result 122](RESULTS.md#result-122) |
+| What happens on typical balanced graphs with independent fair edges? | With high probability the colour test is exact at every uniform coherence and the threshold is asymptotic to log two divided by the side size. | [Result 123](RESULTS.md#result-123) |
 
 ## Manuscripts
 

@@ -48,7 +48,9 @@ Allow any combination of the following blocks joined at single vertices.
 * [Adding common neighbours to two of six terminals](opposite-twins.md)
   under the same contact condition, assuming the result before attachment.
 * [Incidence graphs with up to three extra sites](three-extra.md) of arbitrary order.
-* Complete bipartite graphs of any order.
+* [Complete bipartite graphs minus any matching](crowns.md).
+* [Dense graphs of small discrepancy](dense-parity.md) at positive
+  singular inputs in the stated box.
 
 **Theorem.** In an open neighborhood of $\rho_0$ in the trace-one
 Hermitian matrices, full separability is equivalent to
