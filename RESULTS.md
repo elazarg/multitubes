@@ -2180,3 +2180,15 @@ putting several sites in one part.
 *Written proof* with 514 joint operators and 232 sharp differences
 reconstructed exactly.
 [Proof and checks](Applications/QuantumChannels/algorithms/joint-merge.md)
+
+### <a id="result-170"></a>170. Every pattern on an incidence graph with one extra site
+
+With at most one right degree above two, every replica has
+a Pauli product preparation. At any chosen left vertex the
+same preparation pays for every split of its neighbourhood
+with factor one. Summing the bounds gives the full
+squarefree comparison exactly.
+
+*Written proof* with exact checks of the preparations, shifted
+costs and summation over patterns.
+[Proof and checks](Applications/QuantumChannels/algorithms/replica-merge.md)

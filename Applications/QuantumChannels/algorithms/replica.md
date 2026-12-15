@@ -211,7 +211,10 @@ these bounds to five marked cubic sites and two arbitrary hubs,
 respectively. The [four-index comparison](three-hubs.md)
 allows three arbitrary hubs. For the zero pattern the
 [mixed-colour criterion](mixed-colours.md) removes all
-one-colour terms at arbitrary degrees. The unrefined $Q_G$
+one-colour terms at arbitrary degrees. The [replica merge](replica-merge.md) gives product
+preparations for every pattern with at most one vertex of
+degree above two on one side, and a simultaneous cost bound
+at every vertex on the other side. The unrefined $Q_G$
 already has certificates through twelve vertices.
 
 ## Formalization
