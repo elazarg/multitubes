@@ -1961,7 +1961,7 @@ For the zero pattern on a bipartite graph, one can prescribe
 the one-colour weights and reduce a Pauli preparation to
 a cone of products of characters on two binary kernels.
 An alternative construction that joins columns over the
-blocks of each selection fails on a 97-vertex graph.
+blocks of each selection fails on a 98-vertex graph.
 
 *Written proof* with exact checks of the mixed criterion
 through ten vertices and the repeated segment calculation.

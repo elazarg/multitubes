@@ -184,13 +184,14 @@ $\{p,q\}$ and the last, $v$, has $\{p,u,q\}$. The ends
 are $u,v$. Join $k$ copies in a chain by identifying
 successive ends. For even $k$ add a vertex $i$ adjacent
 to the two remaining ends. This gives a two-connected
-bipartite graph on $8k+1$ vertices.
+bipartite graph on $9k-(k-1)+1=8k+2$ vertices.
 
 The weight of the singleton column at $i$ is
 $$
  40^k+56k\,40^{k-1}-\frac{40^k+54^k}{2}.                   \tag{3}
 $$
-It is negative for $k=12$ and all larger even $k$, since
+At $k=12$ the graph has 98 vertices and the weight is negative.
+It stays negative for every larger even $k$, since
 $(54/40)^{12}>1+2\cdot12\cdot56/40$ and the exponential
 then grows faster than the linear bound.
 
@@ -261,6 +262,10 @@ uses only integers.
 
     python3 -B mixed_colours_check.py
     python3 -B block_chain_check.py
+
+The segment check also constructs the closed chains for
+$k=2,12$ and independently computes the singleton weight
+$3{,}822$ on the 18-vertex graph by direct inversion.
 
 The mixed criterion succeeds on all 1,159 two-connected
 bipartite graphs through ten vertices. The check uses
