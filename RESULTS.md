@@ -2741,3 +2741,15 @@ graph. That verification remains open.
 *Written proof* with 138 rational weights checked on 6,463 labelled
 partition identities and 17,920 additional scalar coefficients.
 [Proof and checker](Applications/QuantumChannels/algorithms/type-payments.md)
+
+### <a id="result-211"></a>211. Correlated errors after copying both ends of an edge
+
+In either incidence family of [Result 206](#result-206), replace
+any original terminal by arbitrarily many copies. Every induced
+subgraph still has a squarefree Pauli certificate, even if the
+terminal meets the repeated exceptional sites. This gives full
+separability on the whole squarefree simplex of correlated phase
+errors at unbounded binary rank.
+
+*Written proof* with 677,312 coefficient checks.
+[Proof and checker](Applications/QuantumChannels/algorithms/terminal-reserve.md)

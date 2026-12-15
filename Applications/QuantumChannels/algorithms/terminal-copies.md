@@ -34,6 +34,9 @@ where right vertices of degree zero or one are also allowed.
 The [two-sided extension](copy-branches.md) permits copying both
 the added site and the chosen terminal under independent noise.
 It also gives a recursion for the two inequalities below.
+A [weaker computational bound](terminal-reserve.md) gives the
+squarefree conclusion for both incidence families with restricted
+masks, including the case of adjacent copied vertices.
 
 ## Two sufficient inequalities
 

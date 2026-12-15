@@ -30,6 +30,10 @@ substitution, holds for a chosen terminal in **either** family of
 repeated right site may coexist with two additional sites whose
 neighbourhoods have the repeated neighbourhood as symmetric difference.
 
+The [computational group argument](terminal-reserve.md) gives
+the entire squarefree simplex in both incidence families, including
+when the two copied vertices are adjacent.
+
 For instance the underlying graph can be a complete graph on $n$
 terminals and the added site can touch all $n$. The two multiplicities,
 the binary rank, and the number of neighbours of either copied site
@@ -215,8 +219,9 @@ class of twins. In the first case both conditions hold. In the
 second the first-condition proof above applies by certification.
 This gives the substitution claim and hence Theorem 2. In the
 adjacent case the proof supplies no general second condition at
-the original added site. The assertion there concerns physical
-independent noise. The unrestricted conjecture remains open.
+the original added site. The [paired construction](terminal-reserve.md) needs a weaker
+condition and gives the squarefree conclusion there as well.
+The unrestricted conjecture remains open.
 
 ## A twin class and one further neighbour
 

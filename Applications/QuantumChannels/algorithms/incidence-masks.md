@@ -21,6 +21,9 @@ full separability under independent phase flips. The
 [local theorem](local-separability.md) applies at a connected positive
 singular threshold. The proof works block by block.
 
+The [terminal copying theorem](terminal-reserve.md) permits
+arbitrarily many copies of one original terminal in either family.
+
 For example, take all pairs on $n$ terminals, add the whole terminal
 set $m$ times, and add two complementary subsets once each. Both
 colours, the binary rank and the number of high-degree sites on each

@@ -202,6 +202,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can many different neighbours be treated as one? | Group neighbours with identical contacts. Five groups suffice for simultaneous substitution and for reducing copies to two representatives. | [Result 208](RESULTS.md#result-208) |
 | Does the rank theorem cover correlated errors? | At binary rank three the whole squarefree simplex is separable. The finite calculation doubles each nonzero label on both sides. | [Result 209](RESULTS.md#result-209) |
 | What is the finite test for the squarefree simplex at rank four? | Double all fifteen nonzero labels on both sides. Affine planes in each neighbourhood let two copies suffice. The resulting 60-site calculation is open. | [Result 210](RESULTS.md#result-210) |
+| Can both ends of an edge be copied for correlated noise? | In both incidence families the whole squarefree simplex survives copying a terminal, even when it meets the repeated class. | [Result 211](RESULTS.md#result-211) |
 
 ## Manuscripts
 
