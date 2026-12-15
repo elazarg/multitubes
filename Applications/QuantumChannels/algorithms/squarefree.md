@@ -314,6 +314,11 @@ adds columns from arbitrary one-qubit axes. On a correlated
 four-cycle family it gives product preparations strictly beyond
 the reach of the Pauli search.
 
+Even when all compatible characters are available, a
+[saturated column](saturated-columns.md) on each support may
+need to depend on the input. A 15-site graph admits such bases
+at all passing inputs but has no common basis.
+
 ### A limitation at arbitrarily large girth
 
 Consider the rule using products on components, $I+K_T$ on every

@@ -1879,3 +1879,17 @@ threshold of the original graph.
 
 *Written proof* with 2,401 rational comparisons and 6,912 graph tests.
 [Proof and checks](Applications/QuantumChannels/algorithms/terminal-comparison.md)
+
+### <a id="result-146"></a>146. Why a product basis has to adapt
+
+Normalize each triangular column to have coefficient one at
+identity and at its full selection. On a 15-qubit graph every
+passing input admits such a product basis, but three positive
+singular inputs require incompatible choices on one support.
+This holds even with arbitrary product axes. With separate
+normalization on each of $k$ copies, a list at one support must
+have at least $(3/2)^k$ entries.
+
+*Written proof* with exact certificates on 300 connected restrictions
+and a 34-term separating functional for a stronger sign condition.
+[Proof and checks](Applications/QuantumChannels/algorithms/saturated-columns.md)

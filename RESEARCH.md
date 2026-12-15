@@ -137,6 +137,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can simultaneous reductions improve the bound? | Determine which interacting paths allow smaller weights than the sharp individual rule. | [Result 143](RESULTS.md#result-143) |
 | Can parallel paths improve on independent reductions? | At fixed coherences they can. Can the same coordination handle paths with further contacts on the core? | [Result 144](RESULTS.md#result-144) |
 | Can auxiliary pieces keep edge weights small up to a core threshold? | No for the five-table rule. Does inclusion in isolation also decide universal inclusion at three terminals? | [Result 145](RESULTS.md#result-145) |
+| Can one saturated basis handle every passing input? | No. Does an input-dependent saturated basis always exist, allowing negative signs on separate components of its supports? | [Result 146](RESULTS.md#result-146) |
 
 ## Manuscripts
 
