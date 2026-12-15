@@ -52,11 +52,11 @@ $H_m$ on $U$ and numerator $\sum_Y K_Y z_Y$ over words
 with $S\cup Y$ allowed on $B$. Then
 $$
  \begin{aligned}
- [B]L_J F&=\sum_{\varnothing\ne S\subseteq R}
+ {}[B]L_J F&=\sum_{\varnothing\ne S\subseteq R}
                2^{|S|-1}[U] b_S(J) F_U,\\
- [B]O&=\sum_{\varnothing\ne S\subseteq R}
-               (-2)^{|S|-1}[U] K_S G_S .                       \tag{2}
- \end{aligned}
+ {}[B]O&=\sum_{\varnothing\ne S\subseteq R}
+               (-2)^{|S|-1}[U] K_S G_S .
+ \end{aligned}\tag{2}
 $$
 Indeed reverse signs on $R$ in the numerator $Z_J(z/2)^2$.
 A term containing $S$ in that numerator has coefficient
@@ -220,8 +220,8 @@ identity of the replica merge gives
 $$
  \begin{aligned}
  Q&=(k-l_1)F+r_0(Q_a+Q_b-2r_0 F)+WE,\\
- [G]F_G&=[B]\left(2Q+(1-W)(E-PO)+(1+P)D\right).               \tag{6}
- \end{aligned}
+ {}[G]F_G&=[B]\left(2Q+(1-W)(E-PO)+(1+P)D\right).
+ \end{aligned}\tag{6}
 $$
 Take two copies on $H$. In each column of $F$ multiply
 every $R$-odd word by $-P$, then adjoin $-W$ as a generator.
@@ -244,7 +244,7 @@ Indeed before substituting (6) the expression inside is
 $Q+r(Q_a+Q_b)+(d+l-\epsilon l^*)F$.
 
 Keep the first three terms in (7) as positive contributions.
-For either sign the following difference is preparable:
+For either sign the following difference has a preparation.
 $$
           X(D+(l-l^*)F)-\tau_J D
           =(r_0^2+l-l^*)(XF-\tau_J F)+XD'-h(D')^*,             \tag{8}
