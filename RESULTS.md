@@ -1516,3 +1516,29 @@ preparations of the individual stars.
 *Written proof.* This restricts the grouping rule. A single
 joint group always succeeds on this family.
 [Proof](Applications/QuantumChannels/algorithms/independent-filters.md)
+
+### <a id="result-121"></a>121. Complete bipartite graphs minus a matching
+
+Delete any matching from a complete bipartite graph. Under
+independent dephasing, positivity after transposing one colour
+decides full separability. Given the missing pairs, the test
+and a draw of a product state on acceptance take linear arithmetic
+time and space. The whole squarefree simplex has a preparation
+in local Pauli bases.
+
+*Written proof* with exact checks on 154 integer decompositions
+through thirteen sites and 106 sampler mixtures through nine.
+[Proof and checks](Applications/QuantumChannels/algorithms/crowns.md)
+
+### <a id="result-122"></a>122. A rank obstruction to adaptive auxiliary edges
+
+For the fixed-cut preparation with one auxiliary edge per control,
+a binary rank test forces a branch with a negative partial transpose
+on the remaining qubits even if the edge decompositions are chosen
+jointly. At the uniform threshold both orientations fail on crowns
+with at least 200 sites per colour and, with probability tending to
+one, on balanced random bipartite graphs with fair edges.
+
+*Written proof.* This restricts the construction. [Result 121](#result-121)
+prepares the crowns by a different method.
+[Proof](Applications/QuantumChannels/algorithms/crowns.md#why-adaptive-auxiliary-edges-can-fail)

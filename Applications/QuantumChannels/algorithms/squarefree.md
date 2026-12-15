@@ -7,7 +7,8 @@ We can remove the noise parameters from the certificate search altogether.
 **Theorem.** Prepare a controlled-Z graph state on a bipartite graph.
 At each vertex independently apply Z dephasing, retaining any fraction
 $t_i\in[0,1]$ of the coherence. If every block has [at most five independent
-cycles](cycle-five.md), has at most **twelve vertices**, is complete bipartite, has
+cycles](cycle-five.md), has at most **twelve vertices**, is a
+[complete bipartite graph minus a matching](crowns.md), has
 the [three-terminal construction](squarefree-bundles.md), has
 [at most four sites in one colour](squarefree-four.md), or has
 [five sites in one colour with every opposite site of degree two](squarefree-pairs.md)

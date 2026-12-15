@@ -91,6 +91,11 @@ phase $\pi/2$, hence first Bloch coordinate zero, below $u=1/8$.
 This only tests that choice of axes. Inequality (F) applies
 regardless of the individual preparations.
 
+When every group is a single edge, a
+[rank condition](crowns.md#why-adaptive-auxiliary-edges-can-fail)
+can rule out even adaptive choices on other graphs. It applies
+to any joint decomposition of the tensor of those edges.
+
 ## Formalization
 
 Written proof without Lean formalization. Equations (1) and (4)

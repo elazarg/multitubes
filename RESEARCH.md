@@ -112,6 +112,8 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can we fix the transverse Pauli axis at every site? | Pairing two labels fixes all axes and preserves every partial transpose test. A tree exchange gives the exact kernel on each two-connected block. | [Result 118](RESULTS.md#result-118) |
 | Which one-qubit inputs survive all nested joins? | Two equal copies force a sharp bound on the Bloch vector. The same map removes any one site at a threshold and preserves separability across each cut. | [Result 119](RESULTS.md#result-119) |
 | Can we always choose the parity filters independently in small groups? | Even with just two sites left, some group must have linear size at fixed total hyperbolic angle. | [Result 120](RESULTS.md#result-120) |
+| Which dense graphs of unbounded binary rank admit fast product sampling? | Deleting any matching from a biclique allows linear decision and product sampling. | [Result 121](RESULTS.md#result-121) |
+| Can joint choices of auxiliary edges always separate the remaining sites? | Both orientations fail on large crowns and typical balanced graphs at threshold. | [Result 122](RESULTS.md#result-122) |
 
 ## Manuscripts
 
