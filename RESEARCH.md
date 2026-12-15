@@ -167,6 +167,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can the common preparation handle cycles sharing a vertex or an edge? | It works when all cycles are vertex disjoint. Any smallest failure of the specified-root bound is bridgeless, and deleting the root must leave a cycle. | [Result 173](RESULTS.md#result-173) |
 | Does the stronger comparison extend to two-connected graphs with intersecting cycles? | The specified-root bound for shifts in either colour passes through cut vertices. Cycles and hence cacti satisfy it. | [Result 174](RESULTS.md#result-174) |
 | Can the common comparison handle a cycle with a marked branch? | For maximum degree three, a common preparation works whenever every positive component is an unmarked cycle. | [Result 175](RESULTS.md#result-175) |
+| Does the sign condition alone imply the triangular expansion? | The transfer gives simultaneous shifted and projected comparisons. Complete bipartite graphs satisfy the hypotheses. | [Result 176](RESULTS.md#result-176) |
 
 ## Manuscripts
 

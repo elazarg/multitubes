@@ -2257,3 +2257,17 @@ with marks confined to vertices of degree at most two.
 
 *Written proof* with exact column and scalar checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/common-cycles.md)
+
+### <a id="result-176"></a>176. From a triangular expansion to all root comparisons
+
+A sign condition turns a component expansion of the zero
+replica into simultaneous shifted and projected bounds.
+This gives a common preparation for every pattern on complete
+bipartite graphs. A separate finite check gives the common
+shifted bound on two-connected bipartite graphs through
+eight vertices. For a specified root, blocks of both kinds
+can be combined arbitrarily with cycles.
+
+*Written proof* of the transfer and *computer-assisted proof*
+for small blocks.
+[Proof and checks](Applications/QuantumChannels/algorithms/common-blocks.md)

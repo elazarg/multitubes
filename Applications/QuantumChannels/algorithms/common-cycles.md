@@ -221,6 +221,10 @@ first square with that neighbour attached is a positive
 allowed component. Its two colour classes no longer give
 the two locally commuting words used in (2).
 
+The [transfer theorem](common-blocks.md) extends the proof
+to projections and complete bipartite graphs. The finite
+test there includes the marked example above.
+
 ## Formalization
 
 Written proof without Lean formalization. Run
