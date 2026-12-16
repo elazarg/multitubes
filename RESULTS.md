@@ -2957,3 +2957,29 @@ replaced by sufficiently many copies at fixed positive coherence.
 *Written proof* with exact checks of 8,190 Pauli selections and
 the even Fourier restrictions through degree twelve.
 [Proof and checks](Applications/QuantumChannels/algorithms/coherent-site.md)
+
+### <a id="result-226"></a>226. Full equatorial correlations at zero fidelity
+
+**Every sufficiently small vector of full $X/Y$ correlations**
+on at least three qubits has a fully separable realization of zero
+fidelity with any prescribed nonproduct pure state of full
+computational support. A classification covers sparse supports
+and arbitrary operator coefficients on the remaining qubits.
+For a connected graph state three or more measured sites always
+suffice. Two fail precisely when they form a bridge.
+
+*Written proof* with exact checks on 65,808 supports and
+19,363 connected graph and measured-set pairs.
+[Proof and checks](Applications/QuantumChannels/algorithms/equatorial-faces.md)
+
+### <a id="result-227"></a>227. A certified ball of correlations
+
+For $n\ge3$ and a forbidden vector with a nonsingular two-site
+amplitude face with at least three nonzero entries, $2^{n+1}$
+explicit product projectors orthogonal to that vector suffice.
+Their mixtures contain a computable ball about zero in the
+$2^n$ full equatorial correlations.
+
+*Written proof* with rational verification of 128 normalized
+products, every correlation and all signed radius points.
+[Proof and checks](Applications/QuantumChannels/algorithms/equatorial-construction.md)

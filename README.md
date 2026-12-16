@@ -379,6 +379,8 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Exactness after finitely many repetitions](RESULTS.md#result-223) |
 | Thermal graph states | [A coherent common neighbour](RESULTS.md#result-224) |
 | Thermal graph states | [A nearly noiseless site of arbitrary degree](RESULTS.md#result-225) |
+| Quantum correlations | [Full equatorial correlations at zero fidelity](RESULTS.md#result-226) |
+| Quantum correlations | [A certified ball of correlations](RESULTS.md#result-227) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

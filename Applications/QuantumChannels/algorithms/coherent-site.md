@@ -25,6 +25,12 @@ must prescribe the simultaneous flips of four, six or more
 neighbours in one parity sector, using only product states.
 In fact **every real direction** is available for those flips.
 
+The [general classification](equatorial-faces.md) explains why
+this happens. The conditional normal on an even set of size
+at least four has at least eight measured words. Its conditional
+support is a parity class, which cannot factor over disjoint
+blocks. The classification also treats arbitrary pure vectors.
+
 ## Three groups of selections
 
 Use [stabilizer tables](branch-slack.md#the-tables) and write
