@@ -83,4 +83,7 @@ on simplices of five columns over the rationals. The four
 fixtures use 128 products altogether, covering path graph
 states on three through five sites and a sparse complex example.
 For the three-site path the certified radius is
-$448160/2425099257$. These radii are lower bounds.
+$448160/2425099257$. These radii are lower bounds. The
+[sharp graph theorem](equatorial-graph.md) gives $1/8$ on that
+same example and uniformly on all connected graphs of order
+at least three.

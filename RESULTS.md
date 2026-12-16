@@ -2983,3 +2983,14 @@ $2^n$ full equatorial correlations.
 *Written proof* with rational verification of 128 normalized
 products, every correlation and all signed radius points.
 [Proof and checks](Applications/QuantumChannels/algorithms/equatorial-construction.md)
+
+### <a id="result-228"></a>228. The sharp equatorial radius for graph states
+
+For any connected graph state on at least three sites, every
+full $X/Y$ correlation vector of $\\ell_1$ norm at most $1/8$
+is attained by a fully separable density matrix orthogonal to it.
+The three-site path attains this bound.
+
+*Written proof* with exact checks on 23,936 words across
+770 connected labelled graphs through five sites.
+[Proof and checks](Applications/QuantumChannels/algorithms/equatorial-graph.md)

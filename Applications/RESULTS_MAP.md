@@ -245,6 +245,7 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | A nearly noiseless site of arbitrary degree | [Result 225](../RESULTS.md#result-225) |
 | Quantum correlations | Full equatorial correlations at zero fidelity | [Result 226](../RESULTS.md#result-226) |
 | Quantum correlations | A certified ball of correlations | [Result 227](../RESULTS.md#result-227) |
+| Quantum correlations | The sharp equatorial radius for graph states | [Result 228](../RESULTS.md#result-228) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |
