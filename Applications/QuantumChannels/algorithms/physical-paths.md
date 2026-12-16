@@ -55,6 +55,10 @@ the unrestricted question open. In fact the [comparison theorem](terminal-compar
 forces every such weight back to one near a positive singular
 threshold of the original graph.
 
+The [finite repetition argument](branch-slack.md) uses the same
+path coefficients for two ends on a fixed background. There it
+suffices to check the separate one-end interiors.
+
 ## Keeping the physical variables
 
 Use the [mixed quotient](squarefree-split.md) with squarefree

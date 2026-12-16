@@ -2914,3 +2914,46 @@ normalized coherences sum to at most one.
 *Written proof* with 8,337 polynomial comparisons and 66,544
 inclusion probabilities checked on all four-hub graphs.
 [Proof and checks](Applications/QuantumChannels/algorithms/hub-limit.md)
+
+### <a id="result-223"></a>223. Exactness after finitely many repetitions
+
+Share two opposite-colour ends among repeated branches.
+A strict one-copy bound on the cost of the joint flip in both
+one-end preparations, with finite signed correction cost, makes
+the colour test exact after finitely many repetitions. One fixed
+extra branch needs only the two separate one-end interior tests
+on a connected strictly passing background touching both ends.
+Three-edge paths suffice whenever the product of their explicit
+costs is sufficiently small.
+
+*Written proof* with five rational certificates of nonzero
+signed corrections and sufficient repetition counts, plus 218
+checks of the path construction.
+[Proof and checks](Applications/QuantumChannels/algorithms/branch-slack.md)
+
+### <a id="result-224"></a>224. A coherent common neighbour
+
+Fix a connected strictly passing background at positive coherences.
+Two same-colour ends touch it and have interior one-end thresholds.
+Adding one sufficiently coherent private common neighbour makes the
+colour test exact for every choice of end coherences. Repeated
+common neighbours suffice when the product of their noise ratios
+is small enough.
+
+*Written proof* with checks of 4,096 rational parameter pairs and
+the two parity embeddings.
+[Proof and checks](Applications/QuantumChannels/algorithms/strong-neighbour.md)
+
+### <a id="result-225"></a>225. A nearly noiseless site of arbitrary degree
+
+**Remove one site and its neighbours.** Fix a connected strictly
+passing remainder at positive coherences. Assume each neighbour
+touches it and has an interior one-site threshold there. At
+sufficiently high coherence of the removed site, colour PPT
+decides full separability for all neighbour coherences, with
+local equivalence at positive singular passes. The site may be
+replaced by sufficiently many copies at fixed positive coherence.
+
+*Written proof* with exact checks of 8,190 Pauli selections and
+the even Fourier restrictions through degree twelve.
+[Proof and checks](Applications/QuantumChannels/algorithms/coherent-site.md)

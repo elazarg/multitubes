@@ -182,6 +182,8 @@ $y_i(1+\eta) I_{U-N[i]}/I_{U-i}$. This proves (1).
 At the limiting boundary these estimates alone do not decide
 membership at a fixed finite $k$. They do decide eventual
 membership in the interior and eventual failure outside.
+For two opposite-colour hubs the [strict one-copy test](branch-slack.md)
+can remove the entire undecided strip at a finite repetition count.
 
 ## Formalization
 

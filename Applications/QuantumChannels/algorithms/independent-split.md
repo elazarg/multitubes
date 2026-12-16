@@ -31,6 +31,10 @@ A [coefficient averaging argument](physical-transfer.md) handles
 some incomparable neighbourhoods and permits different choices
 on different components.
 
+With fixed background coherences and a sufficiently coherent
+degree-two site, a [free logical diagonal](strong-neighbour.md)
+allows arbitrary contact sets under separate one-end interior tests.
+
 ## Paying for a change of signs
 
 On a strictly passing background $B$ with positive coherences

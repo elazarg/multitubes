@@ -225,6 +225,9 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Which joint flips of several shared qubits need extra dephasing? | Delete dependent contacts and test binary sums on connected sets. When the test succeeds, only one contact per component can give equality at positive rates. | [Result 220](RESULTS.md#result-220) |
 | Can a component search replace the test on connected sets? | Yes. One search per shared qubit exactly characterizes success of the scalar bound at all rates. | [Result 221](RESULTS.md#result-221) |
 | What fraction of their individual thresholds can several shared qubits retain? | For independent hubs with strict savings on connected joint flips, both regions approach the same independence polynomial region with exponentially small relative error. | [Result 222](RESULTS.md#result-222) |
+| Can a one-copy test settle the entire finite boundary? | For two opposite-colour ends a strict simultaneous bound suffices, even with one exceptional branch. Parallel three-edge paths satisfy it at every strict positive internal setting. | [Result 223](RESULTS.md#result-223) |
+| Can one common neighbour suffice with incomparable contact sets? | Yes, at sufficiently high coherence on a fixed strict connected background with interior one-end thresholds. The two-end graph and the merged graph need no prior solution. | [Result 224](RESULTS.md#result-224) |
+| What if only one site of arbitrary degree approaches perfect coherence? | On a fixed connected strict background touched by all its neighbours, interior thresholds for the neighbours individually suffice. All their joint rates are allowed. | [Result 225](RESULTS.md#result-225) |
 
 ## Manuscripts
 
@@ -239,6 +242,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 | How many hidden vertices does a max-network need? | `hidden-vertices.tex` | [Companion](Paper/Equilibria.lean). The duplicate-column test and optimization arguments remain written proofs. See [Result 27](RESULTS.md#result-27) for minimization with multiplicities. |
 | Exact least solutions of max-networks with fractional linear edges | `mobius.tex` | [Companion](Paper/Mobius.lean). The comparison-program theorem counts queries and the numeric theorem bounds intermediate heights. Formalize the compilation of the concrete relaxation into that program and the weighted schedule. |
 | Counting equilibria under feedback | `counting-equilibria.tex` | [Companion](Paper/Counting.lean). The connection matrix rank, network realization, completion theorem and limits of polynomial tests use written proofs. |
+| A nearly noiseless site in a thermal graph state | `thermal-branches.tex` | [Arbitrary degree](RESULTS.md#result-225), [a shared neighbour](RESULTS.md#result-224) and [finite repetition](RESULTS.md#result-223). How far can the coherence cutoff be lowered? |
 | What would a failure of the colour test look like? | `thermal-probe.tex` | [Threshold continuity](RESULTS.md#result-212) and [small witnesses](RESULTS.md#result-213) |
 | How many copies could reveal entanglement? | `thermal-copies.tex` | [Finite multiplicities](RESULTS.md#result-197), [correlated errors](RESULTS.md#result-209) and [rank four](RESULTS.md#result-210) |
 | Compressing the environment of a graph state | `thermal-compression.tex` | [Compression](RESULTS.md#result-193) and [four individual sites](RESULTS.md#result-194) |
