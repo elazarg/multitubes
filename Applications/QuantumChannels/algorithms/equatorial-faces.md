@@ -15,7 +15,9 @@ version leaves additional qubits on which one can prescribe arbitrary
 operator coefficients. This note classifies every exception even in
 that version. It grew from the [even parity projection](coherent-site.md).
 The [explicit construction](equatorial-construction.md) gives a
-computable positive radius in the full-support case.
+computable positive radius in the full-support case. For connected
+graph states on at least three sites the [sharp ball](equatorial-graph.md)
+has uniform radius $1/8$ in the sum norm.
 
 ## The classification
 
@@ -96,7 +98,8 @@ gives a factor $\sin(d\cdot\theta-\arg(-f_a/f_b))$ times a function
 of the untouched coordinates. Consequently two such edges must
 change identical or disjoint coordinate sets. Indeed flipping all
 the signs on the first set preserves nonzero coefficients, which
-would break the second restriction on a partial overlap. Identical
+would break the second restriction on a partial overlap. In case
+of strict containment take the smaller set first. Identical
 sets require parallel directions and agreeing slices modulo $\pi$.
 
 **Shape of the support.** A segment changing all bits has the
