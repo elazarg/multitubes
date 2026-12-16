@@ -382,6 +382,7 @@ It is likely a good fit if you need to formalize one of the following.
 | Quantum correlations | [Full equatorial correlations at zero fidelity](RESULTS.md#result-226) |
 | Quantum correlations | [A certified ball of correlations](RESULTS.md#result-227) |
 | Quantum correlations | [The sharp equatorial radius for graph states](RESULTS.md#result-228) |
+| Quantum correlations | [Zero fidelity and spanning-tree parity](RESULTS.md#result-229) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

@@ -2994,3 +2994,16 @@ The three-site path attains this bound.
 *Written proof* with exact checks on 23,936 words across
 770 connected labelled graphs through five sites.
 [Proof and checks](Applications/QuantumChannels/algorithms/equatorial-graph.md)
+
+### <a id="result-229"></a>229. Zero fidelity and spanning-tree parity
+
+Let $G$ be connected on $n\ge2$ sites with binary Laplacian
+nullity $r$. Among fully separable states matching all full
+equatorial correlations of its ideal graph state, the possible
+fidelities are exactly $[0,2^{r-n}]$ for an even number of
+spanning trees and the singleton $\{2^{1-n}\}$ for an odd number.
+A single product suffices for zero in the even case.
+
+*Written proof* with independent spanning-tree enumeration on
+770 connected labelled graphs.
+[Proof and checks](Applications/QuantumChannels/algorithms/equatorial-graph.md#the-ideal-signal-and-spanning-trees)

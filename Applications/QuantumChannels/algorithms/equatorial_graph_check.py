@@ -8,6 +8,22 @@ def parity(mask):
     return mask.bit_count() % 2
 
 
+def spanning_trees(adj):
+    """Count connected edge sets of size n-1 without using determinants."""
+    n = len(adj)
+    edges = [(1 << i) | (1 << j) for i, j in combinations(range(n), 2)
+             if adj[i] & (1 << j)]
+    trees = 0
+    for subset in combinations(edges, n-1):
+        seen = 1
+        for _ in range(n):
+            for edge in subset:
+                if seen & edge:
+                    seen |= edge
+        trees += seen == (1 << n)-1
+    return trees
+
+
 def check_graph(adj):
     n = len(adj)
     size = 1 << n
@@ -17,6 +33,9 @@ def check_graph(adj):
         bit = mask & -mask
         odd.append(odd[mask ^ bit] ^ adj[bit.bit_length()-1])
     t = odd[-1]
+    # Diagonal stabilizers in the T basis, including the identity.
+    diagonal = [s for s in range(size) if odd[s] == s & t]
+    assert (len(diagonal) == 2) == bool(spanning_trees(adj) % 2)
     # Full words have X mask all_bits and Z mask w.
     counts = [1, 0, 0]
     for w in range(size):

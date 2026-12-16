@@ -115,6 +115,61 @@ $(1-r_i^2)/(1+r_i^2)$ is at most $1/8$. Mixing preserves this
 upper bound. This is the same one-coordinate obstruction as in
 the [uniform extension proof](uniform-extension.md).
 
+## The ideal signal and spanning trees
+
+**Theorem.** Let $G$ be connected on $n\ge2$ sites, with binary
+Laplacian nullity $r$. Among fully separable states matching
+every full equatorial correlation of the pure graph state, the
+possible fidelities with it are exactly
+$$
+ \begin{cases}
+       \{2^{1-n}\}, & \text{odd number of spanning trees},\\
+       [0,2^{r-n}], & \text{even number of spanning trees}.
+ \end{cases}
+$$
+In the even case one pure product already achieves zero.
+Thus the path and the even cycle give opposite answers.
+This concerns all full correlators and leaves marginals free.
+
+Indeed the graph state has just one nonzero full $X/Y$ entry,
+the signed word $T$ with expectation one. A separable match
+must attain one on each contributing pure product. This forces
+each factor to be an eigenvector of its local axis in $T$,
+with the required total parity. Conversely every such word
+gives zero on every other full entry.
+
+Let $A$ be the binary adjacency matrix. The $Y$ positions
+of $T$ are the ones of $A\mathbf1$. The stabilizer selected
+by a binary column $s$ is diagonal in the $T$ bases exactly
+if $As=\operatorname{diag}(A\mathbf1)s$. Hence there are
+$2^r$ diagonal stabilizers. By character summation the graph
+state has squared overlap $2^{r-n}$ on $2^{n-r}$ words and
+zero on all others. These words are contained in the required
+parity class, which they fill exactly when $r=1$.
+
+Delete a row of the binary vertex-edge incidence matrix to
+obtain $B$. The corresponding reduced Laplacian is $BB^t$,
+of the same rank as the original Laplacian by zero row and
+column sums. By Cauchy–Binet its determinant counts spanning
+trees modulo two. A cycle gives dependent columns, and the
+reduced incidence matrix of a tree is invertible by stripping
+leaves away from the deleted vertex. This proves the claim.
+The checker independently counts spanning trees on all 770
+graphs by enumerating connected edge sets.
+
+## Entangled inputs at every size
+
+Take a connected graph on $n\ge3$ sites. Independent dephasing
+with common retained coherence $t=8^{-1/n}$ gives just the
+single full signal $\langle T\rangle=t^n=1/8$. The sharp ball
+therefore supplies a separable match of zero fidelity with the
+ideal graph state. The input itself is entangled. Conditioning
+outside an edge on computational zeros gives the two-site graph
+state at coherence $t\ge1/2$, whose partial transpose has
+eigenvalue $(1-2t-t^2)/4<0$. As $n$ grows the local phase-flip
+probability tends to zero and the input fidelity
+$((1+t)/2)^n$ tends to $1/\sqrt8$.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

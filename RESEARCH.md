@@ -231,6 +231,7 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Which full correlations can separable states reproduce while remaining orthogonal to a given pure vector? | There are exactly two exceptional forms, even with arbitrary operator coefficients on the other sites. For a connected graph state a measured pair fails precisely on a bridge. | [Result 226](RESULTS.md#result-226) |
 | Can one construct the zero-fidelity mixtures with a certified radius? | A nonsingular two-site face with three or more nonzero entries gives an explicit list of twice the correlation dimension and a positive radius. | [Result 227](RESULTS.md#result-227) |
 | Can the zero-fidelity radius be independent of graph size? | Yes. The full correlation ball in the sum norm has uniform radius 1/8 on connected graphs with at least three sites, sharp on the three-site path. | [Result 228](RESULTS.md#result-228) |
+| Can a product mimic the ideal full equatorial signal with zero graph-state fidelity? | Exactly when the connected graph has an even number of spanning trees. In the odd case every separable match has the same fidelity. | [Result 229](RESULTS.md#result-229) |
 
 ## Manuscripts
 
@@ -240,7 +241,7 @@ support files, in `closed-walks/`. Keep local build output outside the checkout.
 
 | Manuscript | Source | Verification and next question |
 | --- | --- | --- |
-| **Full equatorial correlations at zero fidelity** | `equatorial-faces.tex` | [Classification](RESULTS.md#result-226), [certified ball](RESULTS.md#result-227) and [sharp graph radius](RESULTS.md#result-228). What changes at fixed signal strength or with two forbidden vectors? |
+| **Full equatorial correlations at zero fidelity** | `equatorial-faces.tex` | [Classification](RESULTS.md#result-226), [certified ball](RESULTS.md#result-227), [sharp graph radius](RESULTS.md#result-228) and [tree parity](RESULTS.md#result-229). What changes with two forbidden vectors? |
 | **Exponentially many local bases on a noisy tree** | `thermal-bases.tex` | [Trees](RESULTS.md#result-216), [Pauli settings](RESULTS.md#result-218) and [arbitrary local axes](RESULTS.md#result-219). Can rotating the axes improve the exponential rate? |
 | [Closed-walk criteria](https://arxiv.org/abs/2612.11522) | `closed-walks.tex` | [Companion](Paper.lean). The revised text distinguishes earlier tight-path proofs from the all-solutions theorem. Check the revision against the posted preprint before replacing it. |
 | How many hidden vertices does a max-network need? | `hidden-vertices.tex` | [Companion](Paper/Equilibria.lean). The duplicate-column test and optimization arguments remain written proofs. See [Result 27](RESULTS.md#result-27) for minimization with multiplicities. |
