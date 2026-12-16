@@ -1,6 +1,6 @@
 # A nearly noiseless site of arbitrary degree
 
-**Theorem.** Remove a site $v$ and all its neighbours $I$ from
+**Theorem.** Remove a nonisolated site $v$ and all its neighbours $I$ from
 a bipartite graph. Suppose the remaining background $H$ is
 connected, strictly passing at fixed positive coherences, and
 each $i\in I$ has nonempty contacts $A_i$ there. Test each

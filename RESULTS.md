@@ -2946,7 +2946,7 @@ the two parity embeddings.
 
 ### <a id="result-225"></a>225. A nearly noiseless site of arbitrary degree
 
-**Remove one site and its neighbours.** Fix a connected strictly
+**Remove one nonisolated site and its neighbours.** Fix a connected strictly
 passing remainder at positive coherences. Assume each neighbour
 touches it and has an interior one-site threshold there. At
 sufficiently high coherence of the removed site, colour PPT
