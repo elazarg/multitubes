@@ -75,7 +75,7 @@ binary summary needs at least $(2^k-1)\log_2 M$ bits in general.
 
 This lower bound concerns arbitrary integer demands and interior
 budgets. A uniform pinned instance can impose additional arithmetic
-restrictions. The analogous [quantum boundary](../../QuantumChannels/algorithms/ppt-boundary.md)
+restrictions. The analogous [quantum boundary](https://github.com/elazarg/quantum/blob/main/algorithms/ppt-boundary.md)
 has the same count of observable subset parameters. Its profiles
 multiply, and parity of intersections takes the place of containment.
 
@@ -110,14 +110,14 @@ downward closure. Coefficients can be negative. A center with
 one slot and three unit edges has $f(A)=\max(0,|A|-1)$ and
 $m_{123}=-1$.
 
-For the [quantum profile](../../QuantumChannels/algorithms/parity-profile.md)
+For the [quantum profile](https://github.com/elazarg/quantum/blob/main/algorithms/parity-profile.md)
 the same expansion holds for $\log R$, after forced zeros have been
 handled. Each component contributes additively and depends only on
 its terminal neighbors. In this case the known terminal edges
 enter the test separately. The threshold equation of
-[Result 43](../../QuantumChannels/algorithms/ppt-boundary.md#recovering-the-profile)
+[Result 43](https://github.com/elazarg/quantum/blob/main/algorithms/ppt-boundary.md#recovering-the-profile)
 recovers each needed ratio from smaller ones. The
-[adaptive algorithm](../../QuantumChannels/algorithms/parity-recovery.md)
+[adaptive algorithm](https://github.com/elazarg/quantum/blob/main/algorithms/parity-recovery.md)
 can use fewer queries if the parity expansion is sparse.
 
 The order $d$ is sharp in both models. A center with budget $d-1$

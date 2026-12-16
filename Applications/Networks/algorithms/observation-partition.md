@@ -166,8 +166,12 @@ Starting at $11$, replace just the input from the first vertex to the
 second by a fair independent bit. The next display is $11$ with
 probability one half for the swap and one for the second map. Thus
 even exact knowledge of the equilibrium abstraction leaves some
-interventional questions undecided. [Dephasing](../../QuantumChannels/algorithms/forest-dephasing.md)
-gives a different example in which observations lose phase information.
+interventional questions undecided.
+
+Pinned counts also leave phases undetermined. For counts $(1,1,1,4)$,
+the amplitudes $(1,1,1,\pm2)/\sqrt7$ give the same display probabilities.
+After halving each qubit's off-diagonal entries, only the negative sign
+leaves an entangled state. See [the two-port calculation](https://github.com/elazarg/quantum/blob/main/algorithms/forest-dephasing.md).
 
 ## Prior work
 
