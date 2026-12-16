@@ -6,6 +6,17 @@ tight edges and cycle values. A **partial observation** only bounds a few coordi
 An **algorithm** has to discover its own witnesses from the edge data. The distinction
 matters whenever an existence theorem is used to make a complexity claim.
 
+> [!IMPORTANT]
+> **Featured manuscript · Exponentially many local bases on a noisy tree**
+>
+> Open `thermal-bases.tex` in Overleaf. With a trusted common temperature
+> model one generator mean decides entanglement. With no model promise,
+> a fully separable source can reproduce every joint probability in any
+> list of fewer than $c\,3^{n/2}$ local bases on the same trees.
+> The separable source can depend on the list. See
+> [the construction](RESULTS.md#result-216), [Pauli bases](RESULTS.md#result-218)
+> and [arbitrary axes](RESULTS.md#result-219).
+
 ## Current results
 
 | Question | Main consequence | Where to start |
@@ -209,19 +220,29 @@ matters whenever an existence theorem is used to make a complexity claim.
 | Can mixtures of independent inputs pay for every sign change? | Three independent sites always work. Four can fail even on stars when all signed noise parameters vary. | [Result 215](RESULTS.md#result-215) |
 | Can a few local bases always reveal entanglement on a tree? | Even exact joint probabilities in exponentially many bases can agree with a fully separable state on a family of degree-three trees. | [Result 216](RESULTS.md#result-216) |
 | When do repeated interactions cancel in the separability test? | A cancelling selection has an exact cost at every repetition. Binary dependencies give further bounds on certified backgrounds. | [Result 217](RESULTS.md#result-217) |
+| How many Pauli bases suffice to read every stabilizer? | On a forest the exact answer is the number of dominating sets. On the fixed-temperature trees the certification cost has the tribonacci growth rate. | [Result 218](RESULTS.md#result-218) |
+| How much can rotating the measurement axes help? | Even with arbitrary axes, entanglement certification on the same degree-three trees needs $\Omega(3^{n/2})$ settings. | [Result 219](RESULTS.md#result-219) |
+| Which joint flips of several shared qubits need extra dephasing? | Delete dependent contacts and test binary sums on connected sets. When the test succeeds, only one contact per component can give equality at positive rates. | [Result 220](RESULTS.md#result-220) |
+| Can a component search replace the test on connected sets? | Yes. One search per shared qubit exactly characterizes success of the scalar bound at all rates. | [Result 221](RESULTS.md#result-221) |
+| What fraction of their individual thresholds can several shared qubits retain? | For independent hubs with strict savings on connected joint flips, both regions approach the same independence polynomial region with exponentially small relative error. | [Result 222](RESULTS.md#result-222) |
 
 ## Manuscripts
 
 Open `00-index.tex` in the separate Overleaf checkout for the manuscript index.
-All eleven documents compile from the project root. Only `closed-walks.tex` uses
+All manuscripts compile from the project root. Only `closed-walks.tex` uses
 support files, in `closed-walks/`. Keep local build output outside the checkout.
 
 | Manuscript | Source | Verification and next question |
 | --- | --- | --- |
+| **Exponentially many local bases on a noisy tree** | `thermal-bases.tex` | [Trees](RESULTS.md#result-216), [Pauli settings](RESULTS.md#result-218) and [arbitrary local axes](RESULTS.md#result-219). Can rotating the axes improve the exponential rate? |
 | [Closed-walk criteria](https://arxiv.org/abs/2612.11522) | `closed-walks.tex` | [Companion](Paper.lean). The revised text distinguishes earlier tight-path proofs from the all-solutions theorem. Check the revision against the posted preprint before replacing it. |
 | How many hidden vertices does a max-network need? | `hidden-vertices.tex` | [Companion](Paper/Equilibria.lean). The duplicate-column test and optimization arguments remain written proofs. See [Result 27](RESULTS.md#result-27) for minimization with multiplicities. |
 | Exact least solutions of max-networks with fractional linear edges | `mobius.tex` | [Companion](Paper/Mobius.lean). The comparison-program theorem counts queries and the numeric theorem bounds intermediate heights. Formalize the compilation of the concrete relaxation into that program and the weighted schedule. |
 | Counting equilibria under feedback | `counting-equilibria.tex` | [Companion](Paper/Counting.lean). The connection matrix rank, network realization, completion theorem and limits of polynomial tests use written proofs. |
+| What would a failure of the colour test look like? | `thermal-probe.tex` | [Threshold continuity](RESULTS.md#result-212) and [small witnesses](RESULTS.md#result-213) |
+| How many copies could reveal entanglement? | `thermal-copies.tex` | [Finite multiplicities](RESULTS.md#result-197), [correlated errors](RESULTS.md#result-209) and [rank four](RESULTS.md#result-210) |
+| Compressing the environment of a graph state | `thermal-compression.tex` | [Compression](RESULTS.md#result-193) and [four individual sites](RESULTS.md#result-194) |
+| When do Pauli axes suffice for a separable graph state? | `pauli-products.tex` | [Local Pauli preparations](RESULTS.md#result-188) |
 | When does one partial transpose decide full separability? | `thermal-brief.tex` | Short research note on [integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51) and [phase response](RESULTS.md#result-52). Written proofs and integer verification. |
 | [Full separability of thermal graph states beyond trees](#full-separability-of-thermal-graph-states-beyond-trees) | `thermal-separability.tex` | [Integer certificates](RESULTS.md#result-49), [local geometry](RESULTS.md#result-51), [phase response](RESULTS.md#result-52), [path reduction](RESULTS.md#result-72), [a vertex on all cycles](RESULTS.md#result-73), [arbitrary incidence graphs](RESULTS.md#result-74), [three extra sites](RESULTS.md#result-75), [deletion to an outerplanar graph](RESULTS.md#result-76), [edge deletion](RESULTS.md#result-77), [one variable phase](RESULTS.md#result-78), [copying one terminal](RESULTS.md#result-79), [a uniform separable part](RESULTS.md#result-80), [the degree-four obstruction](RESULTS.md#result-83), [forbidden Pauli coefficients](RESULTS.md#result-84), [optimal product preparations](RESULTS.md#result-85), [failure of the marked induction](RESULTS.md#result-86), [choice of mark](RESULTS.md#result-87), [counting singular cuts](RESULTS.md#result-88), [oriented edges](RESULTS.md#result-89), [the cost of splitting](RESULTS.md#result-90), [the diagonal gap](RESULTS.md#result-91), [the transverse price](RESULTS.md#result-92), [the chain limit](RESULTS.md#result-93), [the two-vertex rate](RESULTS.md#result-94), [edge replacement](RESULTS.md#result-95), [growing a threshold](RESULTS.md#result-96), [several components](RESULTS.md#result-97), [nested thresholds](RESULTS.md#result-98), [stationary edges](RESULTS.md#result-99), [repeated edge splitting](RESULTS.md#result-100), [odd paths](RESULTS.md#result-101), [five independent cycles](RESULTS.md#result-102), [nested neighbourhoods](RESULTS.md#result-103), [averaging over formal sites](RESULTS.md#result-104), [one representative per pair](RESULTS.md#result-105), [physical substitution](RESULTS.md#result-106), [formal copies](RESULTS.md#result-107), [unrestricted repetitions](RESULTS.md#result-108), [the opposite orientation](RESULTS.md#result-109), [repetitions around an oriented edge](RESULTS.md#result-110), [the component test](RESULTS.md#result-111), [one-colour costs](RESULTS.md#result-112), [thermal budgets](RESULTS.md#result-113), [multiplying thresholds](RESULTS.md#result-114), [merged copies](RESULTS.md#result-115) and [finite simplices](RESULTS.md#result-116) |
 | [The complexity of entanglement thresholds in thermal graph states](#the-complexity-of-entanglement-thresholds-in-thermal-graph-states) | `thermal-complexity.tex` | [Hardness](RESULTS.md#result-53), [fixed accuracy](RESULTS.md#result-54) and [tree bounds](RESULTS.md#result-55) |

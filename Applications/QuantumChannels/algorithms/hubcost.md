@@ -15,6 +15,11 @@ The [cancellation bounds](hubxor.md) give the exact cost when
 the contacts cancel, and a sufficient condition using linear
 dependencies when they do not.
 
+The [exclusive contact test](hubcontacts.md) gives a component
+criterion for strict savings on joint flips. With nonadjacent
+hubs such savings determine the [leading constants](hub-limit.md)
+as well, with explicit finite-copy bounds.
+
 ## One pair of words
 
 Consider $m\ge1$ hubs. Label their computational basis by

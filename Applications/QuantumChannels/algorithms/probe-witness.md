@@ -7,6 +7,12 @@ local axes. The states fail the colour test, which is easy to
 evaluate if the graph and noise are known. The lower bound
 concerns certification from measurement data alone.
 
+**Stronger bounds.** On the same trees the number of settings
+required is at least [a constant times $3^{n/2}$](axis-blocks.md)
+for arbitrary bases and [of tribonacci order](dominating-settings.md)
+for Pauli bases. Both statements concern the exact distributions
+in all the chosen bases together.
+
 Suppose we have the rooted graph $D$ of the
 [distant threshold construction](remote-threshold.md), at common
 coherence $0<t<1/16$. Thus the full-separability threshold at its
@@ -42,9 +48,9 @@ probe a separate coherence just above $a$.
 
 The result applies to witnesses nonnegative on all one-qubit
 products. The hypothesis on $D$ together with the colour margin
-is conditional on a failure of the conjecture. The lower bound
-counts individual stabilizer terms, without ruling out a short
-formula or an efficient measurement protocol.
+is conditional on a failure of the conjecture. Counting stabilizer terms
+alone does not exclude efficient measurement protocols. The
+rank argument below bounds the number of bases directly.
 
 ## Remove the attachments
 
@@ -290,7 +296,8 @@ one. Leaf elimination gives exactly $c=r(t)^{-k}=t/b$.
 The resulting trees are entangled since $e>a$ and fail the colour
 test as well. With $k$ fixed they have $n+k+4$ sites. As $k$
 increases the common coherence tends to zero.
-\nEven **maximum degree three** suffices. In the preceding proofs
+
+Even **maximum degree three** suffices. In the preceding proofs
 one may take $0<t\le23/250$. In this range $a<117/1000$ and
 $\alpha<105/1000$, so $(1+\sqrt\alpha)^2<2(1-a)$ and
 $256\alpha^3/(1-a)^6<1$. Also $e/a=b r(t)^2<r(t)$ and

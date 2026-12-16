@@ -171,6 +171,11 @@ $a^{-2}\prod_h R^B_{A_h}\le\prod_h R^H_{A_h}$, as claimed.
 For example this works for $A,D,A+D,A+D$, where $+$ denotes
 symmetric difference, with arbitrary $A,D$ on one colour.
 
+The [connected zero-sum test](hubsyndrome.md) extends this
+argument by deleting dependent masks one at a time. It also
+settles some independent masks and characterizes equality when
+the test succeeds.
+
 ## Formalization
 
 Written proof without Lean formalization. Run

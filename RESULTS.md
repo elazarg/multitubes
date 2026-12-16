@@ -2,6 +2,13 @@
 
 Results built on this library that may interest readers outside it, each stated for someone in or near its field. Each links to a note with the proof, the algorithm and the checks; the note's Formalization section says exactly what is proved in Lean. "New" means unreferenced in the sources checked ([PRIOR_ART.md](PRIOR_ART.md)), which is weaker than new. Several proofs are by Codex, OpenAI's coding agent; the notes say which.
 
+> [!IMPORTANT]
+> **An exponential separation on a tree.** At one fixed temperature,
+> [entangled degree-three trees](#result-216) require
+> [$\Omega(3^{n/2})$ arbitrary local bases](#result-219) or
+> [$\Theta(1.839286\ldots^n)$ Pauli bases](#result-218) to rule out
+> every fully separable state, even with exact joint probabilities.
+
 <a id="status-tags"></a>**Status.** *Lean*: kernel-checked. *Proof + check*: a written proof, tested by exact computation. *Proof*: a written proof only. *Sketch*: an argument with steps not written out. *Conditional*: rests on a named external theorem not verified here (a *lead*).
 
 **Setting.** A *max-network* is a finite directed graph ($n$ vertices, $m$ edges) with a nondecreasing map $f_e$ on each edge $u\to v$ and a floor $\ell_v\ge0$ at each vertex; its *least solution* is the least $x\ge0$ with $x_v=\max(\ell_v,\max_e f_e(x_u))$. In a *min-max network* some vertices take a minimum instead, which makes it a two-player game. A *nonnegative Möbius map* is $y\mapsto(ay+b)/(cy+d)$ with $a,b,c,d\ge0$ and $ad\ge bc$: the scalar Kalman–Riccati recursion, Beverton–Holt maps, Bayes updates in odds; affine maps are the case $c=0$. $L$ is the bit length of the data.
@@ -2816,7 +2823,9 @@ in any $2^{\lfloor(n+1)/6\rfloor-1}$ local product bases agree
 with one fully separable state. For Pauli bases the bound improves
 to $2^{\lceil n/2\rceil-1}$. The comparison state may depend on
 the list of bases. The trees fail the colour test. Certification
-here makes no promise about the state being measured.
+here makes no promise about the state being measured. See the
+stronger [Pauli](#result-218) and [arbitrary-axis](#result-219)
+bounds on the same trees.
 
 *Written proof* with 10,200 path weights, 7,478 forced labels and
 69,904 Pauli matrix entries checked.
@@ -2834,3 +2843,74 @@ contact per background component survives the sum.
 
 *Written proof* with 625 local rotations and 43,904 scalar checks.
 [Proof and checks](Applications/QuantumChannels/algorithms/hubxor.md)
+
+### <a id="result-218"></a>218. Dominating sets count Pauli settings on forests
+
+On a forest the fewest local Pauli bases covering every graph
+stabilizer equals the number of dominating sets. This is also
+the exact entanglement certification cost for graph-diagonal
+states sufficiently close to a positive singular threshold
+on a tree. On the fixed-temperature family of [Result 216](#result-216)
+the cost is $\Theta(\rho^n)$, where $\rho=1.839286\ldots$ solves
+$\rho^3=\rho^2+\rho+1$.
+
+*Written proof* with exact checks on 3,271 forests, 760 graphs
+with cycles and 129 path lengths.
+[Proof and checks](Applications/QuantumChannels/algorithms/dominating-settings.md)
+
+### <a id="result-219"></a>219. Arbitrary local bases on a noisy path
+
+On the degree-three trees of [Result 216](#result-216),
+any list of fewer than $c\,3^{n/2}$ local product bases gives
+exactly the same joint outcome probabilities as a single fully
+separable state, for an absolute $c>0$. This allows arbitrary
+axes. For local measurements whose effects span at most three
+real dimensions the corresponding lower bound is $\Omega((3/2)^{n/2})$.
+
+*Written proof* with 86,870 nonstabilizer words and 61,760 mixed
+intervals checked.
+[Proof and checks](Applications/QuantumChannels/algorithms/axis-blocks.md)
+
+### <a id="result-220"></a>220. A connected zero-sum test for shared qubits
+
+With an interior background and separable induced squarefree
+operators, a test on connected sets of contact labels suffices
+for a selected flip to satisfy the colour bound on its cost.
+One can delete the support of a dependent mask and repeat.
+Upon success at positive coherences, equality holds exactly
+when each background component meets the selected hubs in at
+most one edge.
+
+*Written proof* with 5,084 direct successes and 116 additional
+successes after deletions checked exactly.
+[Proof and checks](Applications/QuantumChannels/algorithms/hubsyndrome.md)
+
+### <a id="result-221"></a>221. Testing exclusive contacts by components
+
+Under the hypotheses of [Result 220](#result-220), for each
+selected hub delete the contacts of the other selected hubs.
+If its remaining contacts lie in different components, for
+every hub, the colour bound holds for the joint flip.
+This strictly extends the connected zero-sum test and is
+necessary for the new scalar estimate to work at all rates.
+Failure of the estimate can occur on an even cycle.
+
+*Written proof* with exact checks of 85,184 mask triples on
+labelled subgraphs of $K_{2,3}$, including 3,996 new successes.
+[Proof and checks](Applications/QuantumChannels/algorithms/hubcontacts.md)
+
+### <a id="result-222"></a>222. Leading constants for repeated backgrounds
+
+Take nonadjacent hubs sharing repeated copies of a fixed interior
+background at positive coherences. Join two hubs if they meet a
+common component. Assume the singleton colour thresholds are
+attained and connected joint flips have strictly smaller exponential
+costs than the product bound. In units of the singleton thresholds,
+the colour and full-separability regions converge to Shearer’s
+region of this graph with exponentially small relative error.
+For a connected background touched by every hub the limiting
+normalized coherences sum to at most one.
+
+*Written proof* with 8,337 polynomial comparisons and 66,544
+inclusion probabilities checked on all four-hub graphs.
+[Proof and checks](Applications/QuantumChannels/algorithms/hub-limit.md)

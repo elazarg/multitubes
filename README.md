@@ -25,6 +25,15 @@ The [thermal graph state manuscripts](RESEARCH.md#manuscripts)
 study when a single partial transpose certifies full separability and
 [how hard it is to compute the entanglement threshold](RESEARCH.md#the-complexity-of-entanglement-thresholds-in-thermal-graph-states).
 
+> [!IMPORTANT]
+> **Entanglement can be easy to decide and hard to certify.**
+> On certain degree-three trees, one measurement setting suffices
+> if the thermal model is trusted. Without that promise, even the
+> exact outcome tables of exponentially many local bases can agree
+> with a single fully separable state. See [the construction](RESULTS.md#result-216),
+> [the sharp Pauli rate](RESULTS.md#result-218) and
+> [the arbitrary-axis bound](RESULTS.md#result-219).
+
 The Lean package is named `maths`, and its modules live under the `Maths` namespace.
 
 ## From weighted and gain graphs to transports and constraints
@@ -362,6 +371,11 @@ It is likely a good fit if you need to formalize one of the following.
 | Thermal graph states | [Three sign changes allow thermal mixtures and four can fail](RESULTS.md#result-215) |
 | Thermal graph states | [Exponentially many local settings on a noisy tree](RESULTS.md#result-216) |
 | Thermal graph states | [Cancellation among the contacts of shared qubits](RESULTS.md#result-217) |
+| Thermal graph states | [Dominating sets count Pauli settings on forests](RESULTS.md#result-218) |
+| Thermal graph states | [Arbitrary local bases on a noisy path](RESULTS.md#result-219) |
+| Thermal graph states | [A connected zero-sum test for shared qubits](RESULTS.md#result-220) |
+| Thermal graph states | [Testing exclusive contacts by components](RESULTS.md#result-221) |
+| Thermal graph states | [Leading constants for repeated backgrounds](RESULTS.md#result-222) |
 | Certified optimal timing from max-plus bottleneck cycles | [`DiscreteEventSystems.CertifiedSchedule`](Applications/DiscreteEventSystems/DiscreteEventSystems/CertifiedSchedule.lean) |
 | Error bounds and least radii for switched and hybrid executions | [`SwitchedHybridControl.LeastRadius`](Applications/SwitchedHybridControl/SwitchedHybridControl/LeastRadius.lean) |
 | Affine, max-affine, Loynes, or two-sided clamped recurrences | [`Maths.Recursion`](Maths/Recursion/TransferSummary.lean) and [`ClampedAffineFixedPoint`](Maths/Recursion/ClampedAffineFixedPoint.lean) |

@@ -235,6 +235,11 @@ modules [`Multitubes/RaisedMajorants`](../Maths/Multitubes/RaisedMajorants.lean)
 | Thermal graph states | Three sign changes allow thermal mixtures and four can fail | [Result 215](../RESULTS.md#result-215) |
 | Thermal graph states | Exponentially many local settings on a noisy tree | [Result 216](../RESULTS.md#result-216) |
 | Thermal graph states | Cancellation among the contacts of shared qubits | [Result 217](../RESULTS.md#result-217) |
+| Thermal graph states | Dominating sets count Pauli settings on forests | [Result 218](../RESULTS.md#result-218) |
+| Thermal graph states | Arbitrary local bases on a noisy path | [Result 219](../RESULTS.md#result-219) |
+| Thermal graph states | A connected zero-sum test for shared qubits | [Result 220](../RESULTS.md#result-220) |
+| Thermal graph states | Testing exclusive contacts by components | [Result 221](../RESULTS.md#result-221) |
+| Thermal graph states | Leading constants for repeated backgrounds | [Result 222](../RESULTS.md#result-222) |
 | Equilibrium summaries | Preserving all visible equilibria with the fewest hidden vertices | [Result 25](../RESULTS.md#result-25) |
 | Nonlinear interfaces | Single-port tests, direct graph representations and the hidden product lattice | [Result 24](../RESULTS.md#result-24) |
 | Weighted migration | Cheapest changed returns and summary size under gluing | [Result 23](../RESULTS.md#result-23) |
